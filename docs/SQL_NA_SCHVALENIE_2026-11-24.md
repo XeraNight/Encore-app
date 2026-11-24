@@ -1,14 +1,19 @@
 # SQL na schválenie (balík E), 24. 11. 2026
 
-**Nič z tohto nebolo spustené.** Každý blok je samostatný súbor v `supabase/migrations/`, ktorý vytvorím až po tvojom "áno" a spustím cez Supabase,
-jeden po druhom, s kontrolou po každom.
+**Stav 24. 11. 2026 (jeho "ok sql bloky urob"): bloky 1, 2 a 3 sú APLIKOVANÉ na produkciu, blok 4 (starý Dancer ID) NIE, čaká na jeho rozhodnutie.**
+Každý blok je súbor v `supabase/migrations/` a bol spustený cez Supabase jeden po druhom, s kontrolou po každom (verzie migrácií
+`device_records_figure_notes`, `user_budgets`, `encore_media_no_uploads`, potom `budget_functions_not_callable_over_the_api`, ktorú
+doplnil bezpečnostný poradca: trigger funkcie sa nesmú dať volať cez API).
+Kontrola po nasadení: obmedzenie druhov záznamov obsahuje `figure_notes`; 12 triggerov a 3 indexy existujú; triggery bežia aj na prázdnych príkazoch,
+aj ako prihlásený používateľ; príliš veľký riadok sa odmietne s `row_too_large`; v `storage.objects` ostali len `encore_media_select`,
+`encore_media_delete` a `active_account_only`.
 
 | # | Čo | Povinné? | Poradie |
 |---|---|---|---|
 | 1 | Nový druh záznamu `figure_notes` (hlasovky vo figúrach na novom iPhone) | áno, **pred buildom**, ktorý to posiela | prvý |
 | 2 | Limity veľkosti: jeden používateľ nezaplní databázu | áno (Free plán má 500 MB) | kedykoľvek |
 | 3 | Bucket `encore-media`: zákaz nahrávania | áno (Free úložisko má 1 GB) | kedykoľvek |
-| 4 | Starý 4-miestny Dancer ID jedného účtu | nie, tvoje rozhodnutie | kedykoľvek |
+| 4 | Starý 4-miestny Dancer ID jedného účtu | NEAPLIKOVANÉ, tvoje rozhodnutie | kedykoľvek |
 
 ## Overené na kópii databázy (Postgres 17, rovnaká verzia ako produkcia)
 
