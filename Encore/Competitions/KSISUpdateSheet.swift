@@ -41,6 +41,9 @@ final class KSISUpdateRun {
     private static let pause = Duration.milliseconds(700)
 
     let job: KSISUpdateJob
+    /// Set when only one couple is read (see `scope`): its history, its class and points when it is the current couple,
+    /// and the crosses and places still missing from its results. Nothing of the other couples, the cup or the calendar.
+    let onlyCouple: UserCouple?
     let web = KSISWebController()
     private(set) var phase: Phase = .reading("Otváram KSIS…")
     /// Which step the update is on and how far, for the panel.
@@ -61,12 +64,40 @@ final class KSISUpdateRun {
     private var problems = KSISUpdateProblems()
     private var isClosed = false
 
-    init(job: KSISUpdateJob) {
+    init(job: KSISUpdateJob, couple: UserCouple? = nil) {
+        let scoped = Self.scope(job: job, couple: couple)
         self.job = job
-        self.progress = KSISReadingProgress(stage: KSISReadingProgress.stages(for: job).first ?? .couples)
+        self.onlyCouple = scoped
+        self.progress = KSISReadingProgress(stage: Self.stages(for: job, couple: scoped).first ?? .couples)
         // Without a dancer there is no first page; saying so beats a spinner that never ends.
         waiter.isPaused = { [weak self] in self?.isWaitingForCheck ?? false }
         if startURL == nil { phase = .failed("Najprv sa nájdi v KSIS: v zozname členov ťukni Som to ja pri svojom mene.") }
+    }
+
+    // MARK: One couple or everyone
+    /// The couple counts only for the update of everything and only when KSIS gave it a page of its own: a couple
+    /// without one has to be found by name first, which the update of everything does.
+    nonisolated static func scope(job: KSISUpdateJob, couple: UserCouple?) -> UserCouple? {
+        guard job == .everything, let couple, couple.coupleId != nil else { return nil }
+        return couple
+    }
+
+    /// The steps the panel shows: one couple has only its history and its crosses.
+    nonisolated static func stages(for job: KSISUpdateJob, couple: UserCouple?) -> [KSISReadingProgress.Stage] {
+        couple == nil ? KSISReadingProgress.stages(for: job) : [.history, .marks]
+    }
+
+    /// The first page of one couple's update: the couple's own page.
+    nonisolated static func firstPath(of couple: UserCouple) -> String? {
+        couple.coupleId.map { "par.php?id=\($0)" }
+    }
+
+    /// The steps the panel shows for this run.
+    var stages: [KSISReadingProgress.Stage] { Self.stages(for: job, couple: onlyCouple) }
+
+    /// What this run is about: one couple's results, or every result of the dancer.
+    private func resultsInScope() -> [CompetitionResult] {
+        onlyCouple.map(manager.results(for:)) ?? manager.results
     }
 
     /// The first page. Nil only without a dancer, and the update is not offered then.
@@ -75,6 +106,7 @@ final class KSISUpdateRun {
         case .calendar: return KSISEvent.calendarURL()
         case .marks: return KSISBrowserView.page("menu.php?akcia=S")
         case .everything:
+            if let couple = onlyCouple, let path = Self.firstPath(of: couple) { return KSISBrowserView.page(path) }
             return manager.dancer.flatMap { KSISBrowserView.couplesURL(surname: KSISBrowserView.surname(of: $0.name)) }
         }
     }
@@ -161,7 +193,11 @@ final class KSISUpdateRun {
             case .marks:
                 try await readMarks()
             case .everything:
-                try await updateEverything(first: first)
+                if let couple = onlyCouple {
+                    try await updateOneCouple(couple, first: first)
+                } else {
+                    try await updateEverything(first: first)
+                }
             }
         } catch is CancellationError {
             // Closed by the dancer.
@@ -197,6 +233,27 @@ final class KSISUpdateRun {
         phase = .finished(summary(newResults: newResults, newMarks: newMarks, marksLeft: marksLeft), marksLeft: marksLeft)
     }
 
+    /// One couple, picked in Výsledky: its own page is the first one open, so its history is read and saved; the current
+    /// couple's class and points come from its detail page; then the crosses and places still missing from its results.
+    private func updateOneCouple(_ couple: UserCouple, first: Page) async throws {
+        let resultsBefore = resultsInScope().count
+        let marksBefore = resultsInScope().filter { $0.rounds?.isEmpty == false }.count
+
+        say("História súťaží…", stage: .history)
+        try await save(first)
+        if couple.isCurrent, let pair = couple.pairNumber, let url = KSISBrowserView.coupleDetail(pair) {
+            say("Triedy a body…", stage: .history)
+            try await save(try await open(url))
+        }
+        await manager.loadAllData()
+        let marksLeft = try await updateMarks()
+        await manager.loadAllData()
+
+        let newResults = resultsInScope().count - resultsBefore
+        let newMarks = resultsInScope().filter { $0.rounds?.isEmpty == false }.count - marksBefore
+        phase = .finished(summary(newResults: newResults, newMarks: newMarks, marksLeft: marksLeft), marksLeft: marksLeft)
+    }
+
     /// The dancer's couples in KSIS, the ended ones too, recognised by the server from the dancer's KSIS number and name.
     private func updateCouples(_ page: Page) async throws {
         say("Hľadám vaše páry…", stage: .couples)
@@ -217,10 +274,10 @@ final class KSISUpdateRun {
     }
 
     private func readMarks() async throws {
-        let marksBefore = manager.results.filter { $0.rounds?.isEmpty == false }.count
+        let marksBefore = resultsInScope().filter { $0.rounds?.isEmpty == false }.count
         let marksLeft = try await updateMarks()
         await manager.loadAllData()
-        let newMarks = manager.results.filter { $0.rounds?.isEmpty == false }.count - marksBefore
+        let newMarks = resultsInScope().filter { $0.rounds?.isEmpty == false }.count - marksBefore
         phase = .finished(summary(newResults: 0, newMarks: newMarks, marksLeft: marksLeft), marksLeft: marksLeft)
     }
 
@@ -283,10 +340,10 @@ final class KSISUpdateRun {
         }
     }
 
-    /// Crosses of the competitions without them and the place of those saved without one, newest first. Returns how
-    /// many are left for the next update.
+    /// Crosses of the competitions without them and the place of those saved without one, newest first (of one couple
+    /// when the run is about one). Returns how many are left for the next update.
     private func updateMarks() async throws -> Int {
-        let missing = manager.results.filter { manager.isMissingMarks($0) || manager.isMissingVenue($0) }
+        let missing = resultsInScope().filter { manager.isMissingMarks($0) || manager.isMissingVenue($0) }
         let batch = missing.prefix(Self.marksPerRun)
         for (index, result) in batch.enumerated() {
             say("Krížiky a miesta \(index + 1) z \(batch.count)…", stage: .marks, done: index, of: batch.count)
@@ -486,8 +543,8 @@ struct KSISUpdateSheet: View {
     /// Counts the tries, so a new try gets a new page view.
     @State private var attempt = 0
 
-    init(job: KSISUpdateJob) {
-        _run = State(initialValue: KSISUpdateRun(job: job))
+    init(job: KSISUpdateJob, couple: UserCouple? = nil) {
+        _run = State(initialValue: KSISUpdateRun(job: job, couple: couple))
     }
 
     var body: some View {
@@ -535,7 +592,7 @@ struct KSISUpdateSheet: View {
     /// A new update from the start; what was saved stays and is not read again.
     private func retry() {
         run.cancel()
-        run = KSISUpdateRun(job: run.job)
+        run = KSISUpdateRun(job: run.job, couple: run.onlyCouple)
         consent = false
         attempt += 1
     }
@@ -557,7 +614,7 @@ struct KSISUpdateSheet: View {
         switch run.job {
         case .calendar: return "Kalendár z KSIS"
         case .marks: return "Krížiky z KSIS"
-        case .everything: return "Aktualizovať z KSIS"
+        case .everything: return run.onlyCouple == nil ? "Aktualizovať z KSIS" : "Výsledky páru z KSIS"
         }
     }
 
@@ -585,7 +642,7 @@ struct KSISUpdateSheet: View {
         VStack(alignment: .leading, spacing: 12) {
             switch run.phase {
             case .reading(let label):
-                KSISReadingPanel(label: label, progress: run.progress, stages: KSISReadingProgress.stages(for: run.job),
+                KSISReadingPanel(label: label, progress: run.progress, stages: run.stages,
                                  isSlow: run.isSlow)
             case .waitingForNetwork:
                 HStack(spacing: 14) {

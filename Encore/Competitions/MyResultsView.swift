@@ -15,6 +15,8 @@ struct MyResultsView: View {
     @State private var selectedResult: CompetitionResult?
     @State private var browser: KSISBrowserTarget?
     @State private var updateJob: KSISUpdateJob?
+    /// The couple an update reads alone (nil: everyone).
+    @State private var updateCouple: UserCouple?
     @State private var coupleToUnlink: UserCouple?
     /// The town picked on the map; the list under it shows its competitions.
     @State private var pickedTown: String?
@@ -47,6 +49,21 @@ struct MyResultsView: View {
 
     private var coupleResults: [CompetitionResult] {
         pickedCouple.map(manager.results(for:)) ?? manager.results
+    }
+
+    /// The buttons that load results read the picked couple alone when KSIS has a page for it; with "Všetky páry" picked,
+    /// or a couple not found by name yet, they read everyone.
+    private var updatesOneCouple: Bool { pickedCouple?.coupleId != nil }
+
+    private func updatePicked() {
+        updateCouple = updatesOneCouple ? pickedCouple : nil
+        updateJob = .everything
+    }
+
+    /// Everyone: the couples are found by name, the cup and the calendar are read too.
+    private func updateAll() {
+        updateCouple = nil
+        updateJob = .everything
     }
 
     private var shown: [CompetitionResult] {
@@ -97,7 +114,7 @@ struct MyResultsView: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if manager.dancer != nil {
-                    Button { updateJob = .everything } label: {
+                    Button { updateAll() } label: {
                         Image(systemName: "arrow.clockwise")
                             .font(.subheadline.weight(.bold))
                             .foregroundColor(Color.gold400)
@@ -131,7 +148,7 @@ struct MyResultsView: View {
             Text(errorText ?? "")
         }
         .fullScreenCover(item: $browser) { KSISBrowserView(startURL: $0.url) }
-        .fullScreenCover(item: $updateJob) { KSISUpdateSheet(job: $0) }
+        .fullScreenCover(item: $updateJob, onDismiss: { updateCouple = nil }) { KSISUpdateSheet(job: $0, couple: updateCouple) }
         .sheet(item: $selectedResult) { result in
             KSISResultDetailView(result: result) { url in
                 selectedResult = nil
@@ -260,12 +277,14 @@ struct MyResultsView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    /// Loading everything from KSIS, looking into KSIS itself, and removing a couple before that is not this dancer's.
+    /// Loading the picked couple's results (everyone's with "Všetky páry") from KSIS, looking into KSIS itself, and
+    /// removing a couple before that is not this dancer's.
     private var footer: some View {
         VStack(spacing: 4) {
             if manager.dancer != nil, !shown.isEmpty {
-                Button { updateJob = .everything } label: {
-                    Label("Načítať všetky výsledky z KSIS", systemImage: "arrow.clockwise")
+                Button { updatePicked() } label: {
+                    Label(updatesOneCouple ? "Načítať výsledky tohto páru z KSIS" : "Načítať všetky výsledky z KSIS",
+                          systemImage: "arrow.clockwise")
                         .font(.footnote.weight(.semibold))
                         .foregroundColor(Color.gold400)
                         .frame(maxWidth: .infinity, minHeight: 44)
@@ -307,7 +326,7 @@ struct MyResultsView: View {
 
     /// Aktualizovať z KSIS finds every couple's KSIS id by name and saves its history.
     private var missingHistory: some View {
-        Button { updateJob = .everything } label: {
+        Button { updateAll() } label: {
             HStack(spacing: 12) {
                 Image(systemName: "clock.badge.questionmark")
                     .foregroundColor(Color.gold400)
@@ -368,13 +387,16 @@ struct MyResultsView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(manager.loadFailed
                          ? "Výsledky sa nepodarilo načítať. Potiahni obrazovku nadol a skús znova."
-                         : "Zatiaľ žiadne. Načítaj ich z KSIS: nájdu sa všetky tvoje páry a uložia sa ich súťaže s krížikmi.")
+                         : (updatesOneCouple
+                            ? "Zatiaľ žiadne. Načítaj ich z KSIS: uložia sa súťaže tohto páru s krížikmi."
+                            : "Zatiaľ žiadne. Načítaj ich z KSIS: nájdu sa všetky tvoje páry a uložia sa ich súťaže s krížikmi."))
                         .font(.footnote)
                         .foregroundColor(Color.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if manager.dancer != nil, !manager.loadFailed {
-                        PrimarySheetButton(title: "Načítať výsledky z KSIS", isLoading: false, isEnabled: true) {
-                            updateJob = .everything
+                        PrimarySheetButton(title: updatesOneCouple ? "Načítať výsledky tohto páru z KSIS" : "Načítať výsledky z KSIS",
+                                           isLoading: false, isEnabled: true) {
+                            updatePicked()
                         }
                     }
                 }
