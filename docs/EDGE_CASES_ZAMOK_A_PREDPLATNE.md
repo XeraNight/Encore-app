@@ -90,10 +90,31 @@ Základ pred zmenami: 264 testov prešlo, 0 zlyhalo. Po zmenách: 283 po oprave 
 
 | # | Scenár | Má sa stať | Stav |
 |---|---|---|---|
-| F1 | Free: jedna zostava na tanec | druhá otvorí paywall | [kód] jediné miesto je `DanceDetailView`; [plán] test čistej funkcie |
+| F1 | Free: jedna zostava na tanec | druhá otvorí paywall | **[opravené]** [test] `PlanLimitTests`: Free má jednu zostavu na tanec, Plus, Premium a majiteľ bez limitu, po konci plánu sa limit vráti; jediné miesto v kóde je `DanceDetailView` |
 | F2 | Koniec Plus s viacerými zostavami | existujúce ostanú, nové nejde | [iPhone] |
 | F3 | Koniec Plus s vlastnou ikonou a témou | vráti sa základný vzhľad | [kód] (`applyFreeLookIfNeeded`), pozri D13 |
 
 ## Čo sa nedá otestovať v simulátore
 
 `SKTestSession` (StoreKitTest) som skúšal trikrát: relácia sa vytvorí a produkty sa načítajú, ale každý simulovaný nákup padne na internej chybe (`SKInternalErrorDomain` 3, `.notEntitled`) a Ask to Buy visí. Nákup, upgrade, expirácia, vrátenie peňazí a Ask to Buy preto idú do sandboxu na iPhone (B1 až B3, B10, C1 až C5, C8), v kóde ich pokryje len čistá logika (mapovanie produktu na plán, rozhodnutie paywallu, `resolve`, poradie kontrol).
+
+## Audit kódu 25. 11. 2026
+
+Znova prečítané `SubscriptionManager` a paywall (bez zmeny kódu), ďalej databáza a server. Chybu v kóde nákupu som nenašiel. Čo sa dá overiť len na iPhone, je v tabuľke `docs/APP_STORE_LISTING_V1.md` §7.
+
+**Overené čítaním:**
+- Sledovanie `Transaction.updates` a `Product.SubscriptionInfo.Status.updates` sa spustí pri štarte (`EncoreApp` drží `SubscriptionManager.shared`), takže nákup z iného zariadenia, schválený Ask to Buy a obnovenie dorazia aj bez otvoreného paywallu.
+- Nákup: overený doklad, potom `finish()` a kontrola plánu. Neoverený doklad plán nedá, `pending` a zrušenie nič nemenia, druhé ťuknutie počas nákupu sa ignoruje, nákup nesie `appAccountToken` účtu.
+- Plán sa po návrate z pozadia obnovuje najviac raz za 10 minút a hneď pri každej zmene od Apple. Vrátené peniaze (`revocationDate`) plán neudelia.
+- Paywall: ceny len z App Store („…“, kým neodpovie), produkty sa načítajú znova pri každom otvorení, text o obnovení a zrušení, odkazy na podmienky a zásady, Obnoviť nákupy.
+- Server: názvy všetkých 15 tabuliek a 20 funkcií (RPC), ktoré appka volá, existujú v databáze (RLS je všade zapnuté), a všetky štyri serverové funkcie (`delete-account`, `owner-delete-account`, `media-share`, `ksis-page`) sú nasadené. Nekontrolovalo sa, či sedia všetky stĺpce a argumenty.
+
+**Rozhodnutia, ktoré treba poznať (nie chyby):**
+1. Plán sa riadi Apple ID, nie účtom v Encore: kto sa na tom istom iPhone s tým istým Apple ID prihlási iným účtom, má ten istý kúpený plán. Nákup nesie `appAccountToken`, pri čítaní sa nekontroluje. Pre v1 vyhovuje (všetky výhody sú lokálne).
+2. Odklad pri neúspešnej platbe (billing retry) appka nesleduje sama, spolieha sa na `currentEntitlements`. Čo Apple v tom čase vráti, ukáže len sandbox.
+3. Kúpený plán overuje len iPhone, server ho nepozná. V1 nemá nič, čo by server strážil podľa plánu (`sharedVideos` a `coachTools` sú vypnuté).
+4. Nákupy sa automaticky skúsiť nedajú (`SKTestSession` v tomto prostredí trikrát zlyhal, pozri vyššie), idú do sandboxu.
+
+**Testy:** celá sada pred pridaním mala 406 testov a všetky prešli; nový `PlanLimitTests` má 7 a všetky prešli.
+
+**Bezpečnostné upozornenia Supabase (kontrola 25. 11., nič nové):** 6 tabuliek s RLS bez politík (zámer, len server), `pg_net` v schéme public, `get_friend_invite_preview` volateľná bez prihlásenia (náhľad pozvánky, zámer), 28 funkcií `SECURITY DEFINER` volateľných prihlásenými (RPC appky, každá kontroluje oprávnenie vnútri), vypnutá ochrana pred uniknutými heslami (patrí k plánu Pro).
