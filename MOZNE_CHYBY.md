@@ -215,7 +215,7 @@ Inšpirované aplikáciami ako *Apple Camera, Halide, Blackmagic Cam, Hudl Techn
 | A11 | Hromadné registrácie botov | ➖ | Žiadna CAPTCHA ani limit. Turnstile / App Attest. |
 | A12 | Používateľ mladší ako 16 rokov (tanečníci sú často juniori) | ✅ | Povinné potvrdenie veku (16+ alebo súhlas rodiča), uložené v metadátach. Formálne overenie veku nie je. |
 | A13 | Apple „Skryť môj e-mail“ (relay adresa) | ❓ | Pozvánky a prepojenia podľa e-mailu nebudú fungovať, účty sa nedajú spojiť. |
-| A14 | Apple pošle meno len pri prvom prihlásení, prvá výmena tokenu zlyhá | ❌ | Meno sa stratí natrvalo. Uložiť hneď po autorizácii. |
+| A14 | Apple pošle meno len pri prvom prihlásení, prvá výmena tokenu zlyhá | ✅ | Opravené 25. 11.: meno sa drží (`PendingAppleName`, podľa Apple používateľa), kým sa prihlásenie nepodarí, a použije sa pri opakovaní. Test `PendingAppleNameTests`. |
 | A15 | Súhlas s podmienkami a zásadami | ⚠️ | Len text pod tlačidlom. Overiť požiadavky GDPR a zhodu s `PrivacyInfo.xcprivacy` (❓). |
 
 #### Prihlásenie

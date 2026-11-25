@@ -509,14 +509,18 @@ struct AuthSheetView: View {
                 return nil
             }()
             let appleEmail = credential.email
+            // Apple sends the name only once: it is kept until a sign-in works, so a failed first try loses nothing.
+            let appleUser = credential.user
+            let name = PendingAppleName.resolve(sent: fullName, appleUser: appleUser)
 
             tapFeedback += 1
             Task {
                 let success = await authManager.signInWithApple(
                     idToken: idTokenString,
-                    fullName: fullName,
+                    fullName: name,
                     email: appleEmail
                 )
+                if success { PendingAppleName.forget(appleUser: appleUser) }
                 if success && isSheet { dismiss() }
             }
         case .failure(let error):

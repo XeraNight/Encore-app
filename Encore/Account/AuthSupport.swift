@@ -10,6 +10,29 @@ enum AuthFeatureFlags {
     static let appleSignInEnabled = true
 }
 
+// MARK: - The name Sign in with Apple sends once
+/// Apple sends the person's name only the first time they allow the app. If the sign-in that follows fails (no signal, a
+/// server hiccup), the retry brings no name and it would be lost for good, so the name waits here, per Apple user, until a
+/// sign-in has worked.
+enum PendingAppleName {
+    private static func key(_ appleUser: String) -> String { "encore_pending_apple_name_\(appleUser)" }
+
+    /// The name to sign in with: the one Apple just sent (kept until the sign-in works), or else the one kept from an
+    /// attempt that failed.
+    static func resolve(sent: String?, appleUser: String, defaults: UserDefaults = .standard) -> String? {
+        if let sent, !sent.isEmpty {
+            defaults.set(sent, forKey: key(appleUser))
+            return sent
+        }
+        return defaults.string(forKey: key(appleUser))
+    }
+
+    /// The sign-in worked and the name is saved with the profile.
+    static func forget(appleUser: String, defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: key(appleUser))
+    }
+}
+
 // MARK: - Password rules
 /// Mirrors the server rule (Dashboard: minimum 8 characters) so users get an instant, clear message.
 /// Length matters more than special characters, so there is no "must contain a symbol" rule.
