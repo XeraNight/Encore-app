@@ -135,8 +135,8 @@ Appka nesleduje (tracking = nie), nemá reklamu ani analytiku. Videá ostávajú
 
 1. **Build:** vyber najnovší z TestFlightu. Exportnú zhodu rieši `ITSAppUsesNonExemptEncryption = false` (appka používa len HTTPS a SHA-256).
 2. **Demo účet** a poznámky z §4.
-3. **E-maily pri registrácii:** zaregistruj sa v TestFlight verzii novým e-mailom mimo tímu a over, že potvrdzovací e-mail príde. Zo servera to overiť nejde (5 e-mailových účtov je potvrdených, ale môžu byť tvoje).
-4. **Supabase nesmie spať počas review.** Projekt na Free sa po 7 dňoch bez aktivity uspí. Buď appku denne otvor, alebo zapni Pro na mesiac okolo odoslania (25 USD, potom sa dá vrátiť na Free). Teraz máš Free.
+3. **E-maily:** zmena zabudnutého hesla je overená (25. 11., Jakub). Ešte zaregistruj v TestFlight verzii nový účet e-mailom mimo tímu a over, že potvrdzovací e-mail príde (zo servera to overiť nejde, 5 e-mailových účtov je potvrdených, ale môžu byť tvoje).
+4. **Supabase nesmie spať počas review.** Free projekt sa uspí, ak má za týždeň málo aktivity v databáze (podľa Supabase stačí pár dopytov denne). Teraz máš Free. Buď appku denne otváraj, alebo zapni Pro na mesiac okolo odoslania (25 USD, potom sa dá vrátiť na Free), alebo daj databáze úlohu `keep_project_awake` (`pg_cron` raz za 6 hodín prečíta jednoriadkovú tabuľku `app_config`; SQL čaká na tvoje áno).
 5. **Sandbox test nákupov** na iPhone (tabuľka nižšie).
 6. **Skúška na iPhone:** zámok Face ID a prepínač appiek, metronóm pri zamknutom telefóne (inak treba odstrániť režim audio na pozadí, pravidlo 2.5.4), kamera bez mikrofónu, lietadlový režim a pásik „Bez internetu“, KSIS „Aktualizovať“, Wallet.
 7. **Web:** `/privacy`, `/terms`, `/support`, `/delete-account`, `/add/…` a `apple-app-site-association` sú živé (overené 25. 11.). **Odkazy `/quick/<akcia>` dávajú 404** (web, Antigravity): s nainštalovanou appkou ich otvorí appka, bez nej by človek videl chybu.
@@ -165,3 +165,20 @@ V sandboxe sa mesačné predplatné obnovuje každých 5 minút (ročné každú
 - **Prázdny paywall:** ak produkty v ASC nie sú Ready to Submit alebo majú iné ID, paywall ukáže „…“ a recenzent nič nekúpi (pravidlo 2.1). ID sa musia zhodovať presne.
 - **Mŕtvy server počas review:** pozri §7 bod 4.
 - **Skrytá funkcia (2.3.1):** konzola majiteľa je len pre majiteľa, v poznámkach je to uvedené.
+
+## 9. Hlavička a výsledky vyhľadávania (nové, iOS 27)
+
+Hlášky „Supported sizes include 5244 × 2950px and 3840 × 1646px“ a „… 5244 × 2950px, 3840 × 2560px and 1920 × 1280px“ **nie sú o snímkach obrazovky**. Sú to dve nové, podľa všetkého voliteľné miesta na široký obrázok (tzv. creative assets), ktoré App Store ukazuje od iOS 27 a iPadOS 27. Tvoje snímky 1320 × 2868 patria do sekcie **Screenshots** a tam sú v poriadku. Do hlavičky ani do vyhľadávania sa nezmestia, lebo sú na výšku a tieto miesta chcú na šírku.
+
+| Miesto | Pomer | Rozmer | Formát | Kľúčový obrázok musí byť v |
+|---|---|---|---|---|
+| Hlavička stránky appky (header) | 21:9 | 3840 × 1646 | PNG | 1646 × 661 px od x 1097, y 493 |
+| Výsledky vyhľadávania (search) | 3:2 | 1920 × 1280 až 3840 × 2560 | PNG alebo JPEG | do 2168 × 1030 px od x 836, y 765 |
+| **Univerzálny** súbor (obe miesta naraz) | 16:9 | **5244 × 2950** | PNG | 1402 × 962 px od x 1921, y 660 |
+
+- Bez priehľadnosti (alfa). Stačí **jeden univerzálny PNG 5244 × 2950** pre obe miesta (Apple to výslovne dovoľuje).
+- Bez týchto obrázkov App Store ukáže vo vyhľadávaní tvoje snímky, náhľadové videá a udalosti (najviac tri snímky). Na odoslanie ich podľa Apple netreba.
+- Dá sa pridať spolu s verziou alebo neskôr cez Asset Library.
+- Pravidlá Apple pre tento obrázok: povolený je krátky text, nesmie byť cena, zľava, adresa webu, značka © ani tvrdenia, ktoré sa nedajú overiť (ocenenia), ani logá iných platforiem alebo obchodov, ani označenia od Apple (Editor's Choice). Obsah musí sedieť na vekové hodnotenie 4+ a na pravidlo 2.3.
+- Apple dáva na stránke App Store asset best practices šablóny pre Figma, Photoshop, Pixelmator a Sketch.
+- Rozmery a oblasti pochádzajú zo zhrnutia stránky Apple („Creative assets specifications“), over ich v šablóne pred nahraním.
