@@ -68,6 +68,19 @@ Deno.test("places, standings and points read exactly as KSIS writes them", () =>
   assertEquals(disciplineOf("MSR Dospelí 10T"), "10T");
   // An E class has no discipline and KSIS does not keep its results: not saved.
   assertEquals(disciplineOf("Deti II E"), null);
+  // The older competitions are written with a plain S: the same discipline (a couple's 2022 results were dropped).
+  assertEquals(disciplineOf("Junior II C STT"), "STT");
+  assertEquals(disciplineOf("Dospelí D Štt"), "STT");
+  assertEquals(disciplineOf("Junior II C lat"), "LAT");
+  assertEquals(disciplineOf(""), null);
+});
+
+Deno.test("a result written with a plain STT is kept as a standard result", () => {
+  const history = parseCouplePage(fixture("couple_page_18978.html")).history;
+  const plain = { ...history[0], category: "Junior II C STT", sutazId: 999_997, date: "2022-06-12" };
+  const kept = historyToStore([plain]);
+  assertEquals(kept.length, 1);
+  assertEquals([kept[0].discipline, kept[0].sutazId, kept[0].isWdsf], ["STT", 999_997, false]);
 });
 
 Deno.test("Cloudflare challenge is recognised, the normal page script is not", () => {

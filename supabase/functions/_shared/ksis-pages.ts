@@ -209,9 +209,11 @@ export type Discipline = "STT" | "LAT" | "10T";
  * categories held in Slovakia, and "10T" for the ten-dance of the Slovak championship; nothing else is inferred.
  */
 export function disciplineOf(category: string): Discipline | null {
-  const last = clean(category).split(" ").at(-1);
-  if (last === "10T") return "10T";
-  return last === "ŠTT" || last === "ST" ? "STT" : last === "LAT" || last === "LA" ? "LAT" : null;
+  // KSIS writes the older competitions "STT" and the newer ones "ŠTT": one discipline, so the last word is read without
+  // its marks. A row read as no discipline is dropped, and a couple's older history used to vanish that way.
+  const last = normalizeDancerName(clean(category).split(" ").at(-1) ?? "");
+  if (last === "10t") return "10T";
+  return last === "stt" || last === "st" ? "STT" : last === "lat" || last === "la" ? "LAT" : null;
 }
 
 /** WDSF categories on the couple's page are written in English: "Rising Stars Standard", "Adult Latin". */
