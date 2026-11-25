@@ -1,0 +1,167 @@
+# App Store: stránka verzie 1.0 (návrh z 25. 11. 2026)
+
+Texty na skopírovanie do App Store Connect (ASC), kontrolný zoznam pred odoslaním a poznámky pre review. Čo je hotové, vychádza z `docs/V1_REMAINING_WORK.md` (stav 28. 10.), takže **stav v ASC over očami**. Limity a rozmery pochádzajú zo stránok Apple (prečítané 25. 11., zhrnutie z modelu; pri nahrávaní ich ASC aj tak skontroluje).
+
+## 1. Čo je podľa našich poznámok hotové a čo zostáva
+
+| Hotové (28. 10.) | Na tebe |
+|---|---|
+| Zmluva Paid Apps, W-8BEN, Certificate of Foreign Status, DSA obchodník | **App Privacy:** päť častí „Set Up“ podľa tabuľky v §6, potom Publish |
+| 4 predplatné so slovenskými textami, úrovňami a review screenshotom | **Small Business Program:** prihlásiť sa (neprihlási sa samo, provízia 15 % platí od 15 dní po konci mesiaca schválenia) |
+| Vekové hodnotenie (7 krokov) | **Predplatné** do stavu Ready to Submit a pripojiť k verzii 1.0 |
+| | **Availability:** odškrtnúť China mainland (treba ICP) |
+| | **Stránka verzie 1.0:** texty z §2, snímky z §3, demo účet a poznámky z §4, build |
+
+Skontroluj v ASC → Business, že zmluvy a banka majú stav **Active**. Bez toho sa predplatné nedá predávať.
+
+## 2. Texty (kopíruj)
+
+| Pole | Hodnota | Dĺžka / limit |
+|---|---|---|
+| Názov | **Encore Dance** (rovnaký ako pod ikonou; ak ho ASC neprijal, použi napríklad „Encore: tanečný denník“) | 12 / 30 |
+| Podtitul | **Denník a zostavy tanečníka** | 26 / 30 |
+| Propagačný text | Po lekcii zapíšeš poznámku, hlasovku alebo video a nájdeš ich pri správnej figúre. Zostavy na parkete, výsledky z KSIS a tréningy na jednom mieste. | 147 / 170 |
+| Kľúčové slová | `tanec,tanečný šport,standard,latina,valčík,tango,slowfox,quickstep,samba,rumba,jive,KSIS` | 93 / 100 bajtov (diakritika má 2 bajty) |
+| Kategória | Hlavná **Šport (Sports)**, vedľajšia **Zdravie a kondícia (Health & Fitness)** | |
+| URL podpory | `https://www.encore-sk.com/support` | živá (overené 25. 11.) |
+| URL marketingu | `https://www.encore-sk.com` | živá |
+| URL zásad súkromia | `https://www.encore-sk.com/privacy` | živá |
+| Copyright | `2026 Jakub Kalina` | |
+| Verzia | `1.0` (pole „Čo je nové“ pri prvej verzii nie je) | |
+| Uvoľnenie | **Manually release** (po schválení si sám vyberieš deň) | |
+| Ceny | Free; predplatné 5,99 / 49,99 € (Plus), 14,99 / 129,99 € (Premium) v základnej krajine | |
+
+Názov a podtitul sa v hľadaní indexujú, preto sa ich slová (denník, zostavy, tanečníka) v kľúčových slovách nopakovať nemusia.
+
+### Popis (2 116 / 4 000 znakov)
+Platí len to, čo je v 1.0 zapnuté (`AppFeatures`: tréner, zdieľané videá aj živé zostavy s partnerom sú vypnuté, nespomínať ich). Žiadne ceny ani tvrdenia typu „najlepšia“ (pravidlo 2.3).
+
+```
+Encore je denník, plánovač zostáv a zápisník pre súťažných tanečníkov štandardných a latinskoamerických tancov. Po lekcii zapíšeš poznámku, nahráš hlasovku alebo video a nájdeš ich pri správnej figúre. Zostavy máš na parkete, výsledky z KSIS a tréningy na jednom mieste.
+
+ČO V ENCORE NÁJDEŠ
+• Rýchly zápis po lekcii: text, hlasovka alebo video za pár sekúnd. Všetko je v Denníku.
+• Zostavy na parkete: poskladáš figúry v poradí, vidíš, kde na sále čo tancuješ, a koľko taktov zostava trvá.
+• Detail figúry: video, poznámky (aj s hlasovkou alebo videom priamo vo vete), rytmus a takty. V knižnici je 100 základných figúr pre všetkých 10 tancov a pridáš aj vlastné.
+• Kamera: vodováha, priesvitné video vzoru a metronóm v rytme tanca. Zrkadlo na cvičenie doma.
+• Kalendár: tréningy, reflexie po tréningu a priority.
+• Súťaže: tvoje výsledky z KSIS (kolá, krížiky, finále) a história na jednom mieste.
+• Nástroje: metronóm v taktoch a úderoch, AirPlay na televízor.
+• Členská karta v Apple Peňaženke, rýchle tlačidlá na zamknutej obrazovke a v Ovládacom centre.
+• Súkromie: zámok Face ID, export tvojich dát a zmazanie účtu priamo v aplikácii.
+
+FREE, PLUS A PREMIUM
+Free ostáva zadarmo: Denník a poznámky, plátno (jedna zostava na tanec), knižnica figúr, kamera, zrkadlo, metronóm a výsledky z KSIS.
+Plus pridáva: neobmedzené zostavy, Top 3 priority po lekcii, Moju sezónu, vývoj tréningov, súťažný deň, strih hodinového videa z lekcie na figúry a vzhľad aplikácie.
+Premium pridáva k Plus: porovnanie so vzorom (prekrytie, olovnica, sklon ramien, korekcie) a časovú os figúry.
+
+PREDPLATNÉ
+Plus a Premium sú predplatné s automatickým obnovením (mesačné alebo ročné). Platba sa strhne z tvojho Apple ID pri potvrdení nákupu. Predplatné sa obnovuje automaticky, kým ho nezrušíš aspoň 24 hodín pred koncom aktuálneho obdobia. Spravuješ ho v Nastaveniach iPhonu pod svojím Apple ID.
+
+Podmienky používania: https://www.encore-sk.com/terms
+Zásady ochrany súkromia: https://www.encore-sk.com/privacy
+Podpora: https://www.encore-sk.com/support
+
+Encore je nezávislá aplikácia a nie je spojená so zväzom SZTŠ ani so systémom KSIS.
+```
+
+Pravidlá, ktoré text spĺňa: 3.1.2 (opis predplatného, obnovenie, zrušenie, odkazy na podmienky a zásady) a 2.3.2 (pri funkciách za predplatné je uvedené, v ktorom pláne sú). Veta o nezávislosti je návrh: zníži riziko, že Apple (5.2) alebo zväz uvidí zdanie spolupráce. Odstráň ju, ak s ňou nesúhlasíš.
+
+Angličtina: appka je zatiaľ len po slovensky, preto len slovenský popis. Anglický popis pridaj až s anglickým rozhraním.
+
+## 3. Snímky obrazovky
+
+- **Povinné:** aspoň 1, najviac 10 na veľkosť. PNG alebo JPEG, bez priehľadnosti (alfa).
+- **Veľkosť:** pošli len najväčšiu sadu **iPhone 6,9": 1320 × 2868 px** (na výšku, prípadne 1290 × 2796). Menšie iPhony si ASC zmenší sám, ak je rozhranie rovnaké. iPad netreba (appka je len pre iPhone).
+- **Počet:** 6 až 8. Plán, obsah a nápisy sú v `docs/V1_RELEASE_READINESS.md` §3 (plátno, detail figúry, duel, Domov s Denníkom, Kalendár, Súťaže, modul zostavy, kamera so vzorom).
+- **Pravidlo 2.3.2:** snímka s funkciou za predplatné musí byť označená. Duel a Porovnanie dostanú štítok **Premium**, Strih lekcie a Moja sezóna štítok **Plus**.
+- Skutočné dáta, čas 9:41, bez cudzích osobných údajov (výsledky iných párov z KSIS zakryť) a bez cien (v simulátore sa ceny nenačítajú).
+- Video ukážka (App Preview) je voliteľná: 15 až 30 s, do 500 MB, H.264, na iPhone 886 × 1920.
+- Podľa správ budú od apríla 2027 povinné aj snímky pre iPhone Duo (skladací). Teraz sa netýka.
+
+## 4. Review: demo účet a poznámky
+
+V ASC → verzia 1.0 → App Review Information: meno, e-mail a telefón kontaktu, **demo účet (e-mail + heslo, nesmie vypršať)** a poznámky. Heslo nikdy nedávaj do gitu.
+
+Demo účet vytvor cez appku (registrácia e-mailom) a daj mi vedieť. Plán Premium mu nastavím ako dar majiteľa (SQL ti najprv ukážem), aby recenzent videl všetky funkcie. Nákup stále otestuje cez sandbox.
+
+Poznámky pre review (po anglicky):
+
+```
+Encore is a training diary and routine planner for competitive ballroom dancers (Standard and Latin).
+
+Sign-in: please use the demo account below (e-mail and password). Sign in with Apple and Google are also offered on the sign-in screen.
+Demo account: <e-mail> / <password>   (Premium is unlocked on this account so that all features are visible)
+
+In-app purchases: Profile > Členství (membership) opens the paywall with Plus and Premium (monthly and annual). Please test purchases with a sandbox account. "Obnoviť nákupy" (restore purchases) is at the bottom of the paywall. Terms of Use and Privacy Policy are linked on the paywall and in the app description.
+
+Account deletion: Profile > Settings > delete account (confirmed with Face ID or the device passcode). Data export is in the same place.
+
+Permissions: camera and microphone (recording training videos and voice notes), Photos (videos are saved to an "Encore" album), speech recognition (dictating notes), calendar (optional export of trainings), Face ID (optional app lock).
+
+KSIS: competition results are read from the public pages of the Slovak ballroom competition system (KSIS) that the user opens inside the app and refreshes by tapping a button. Nothing is fetched in the background. Encore is independent and not affiliated with KSIS or the federation.
+
+An owner console exists in the app but is visible only to the owner account (server-checked), so it is not available to reviewers.
+
+Support: support@encore-sk.com
+```
+
+## 5. Predplatné v ASC (kontrola)
+
+| Čo | Hodnota |
+|---|---|
+| Skupina | jedna skupina, 4 produkty |
+| ID produktov | `com.jakub.encore.sub.plus.monthly`, `.plus.annual`, `.premium.monthly`, `.premium.annual` (v appke presne tie isté) |
+| Úrovne | Premium = úroveň 1 (vyššia), Plus = úroveň 2 |
+| Ceny v základnej krajine | 5,99 / 49,99 € a 14,99 / 129,99 € |
+| Každý produkt | zobrazovaný názov a popis po slovensky, snímka paywallu pre review, stav **Ready to Submit** |
+| Family Sharing | vypnuté (ak ho raz zapneš, nedá sa vypnúť) |
+| Odoslanie | prvé predplatné ide spolu s verziou 1.0: na stránke verzie v časti „In-App Purchases and Subscriptions“ ich pridaj k verzii |
+
+## 6. App Privacy (z `Encore/PrivacyInfo.xcprivacy`)
+
+Všetko: **prepojené s používateľom, nie na sledovanie, účel „App Functionality“.**
+
+| Kategória v ASC | Typ |
+|---|---|
+| Contact Info | Email Address, Name |
+| Identifiers | User ID |
+| User Content | Audio Data, Other User Content |
+| Other Data | Other Data Types |
+
+Appka nesleduje (tracking = nie), nemá reklamu ani analytiku. Videá ostávajú vo Fotkách (zdieľané videá sú vypnuté). Rozhrania Apple, ktoré vyžadujú dôvod: UserDefaults (CA92.1), voľné miesto (E174.1), časové značky súborov (C617.1). Všetky sú v manifeste, nič ďalšie kód nepoužíva (overené 25. 11.).
+
+## 7. Pred odoslaním (kontrolný zoznam)
+
+1. **Build:** vyber najnovší z TestFlightu. Exportnú zhodu rieši `ITSAppUsesNonExemptEncryption = false` (appka používa len HTTPS a SHA-256).
+2. **Demo účet** a poznámky z §4.
+3. **E-maily pri registrácii:** zaregistruj sa v TestFlight verzii novým e-mailom mimo tímu a over, že potvrdzovací e-mail príde. Zo servera to overiť nejde (5 e-mailových účtov je potvrdených, ale môžu byť tvoje).
+4. **Supabase nesmie spať počas review.** Projekt na Free sa po 7 dňoch bez aktivity uspí. Buď appku denne otvor, alebo zapni Pro na mesiac okolo odoslania (25 USD, potom sa dá vrátiť na Free). Teraz máš Free.
+5. **Sandbox test nákupov** na iPhone (tabuľka nižšie).
+6. **Skúška na iPhone:** zámok Face ID a prepínač appiek, metronóm pri zamknutom telefóne (inak treba odstrániť režim audio na pozadí, pravidlo 2.5.4), kamera bez mikrofónu, lietadlový režim a pásik „Bez internetu“, KSIS „Aktualizovať“, Wallet.
+7. **Web:** `/privacy`, `/terms`, `/support`, `/delete-account`, `/add/…` a `apple-app-site-association` sú živé (overené 25. 11.). **Odkazy `/quick/<akcia>` dávajú 404** (web, Antigravity): s nainštalovanou appkou ich otvorí appka, bez nej by človek videl chybu.
+8. Pri odoslaní zvoľ **Manually release**.
+
+### Sandbox test nákupov (TestFlight)
+V sandboxe sa mesačné predplatné obnovuje každých 5 minút (ročné každú hodinu) najviac 6-krát a potom skončí, takže skúšku konca predplatného vidíš za pol hodiny.
+
+| # | Čo skúsiť | Má sa stať |
+|---|---|---|
+| 1 | Kúpiť Plus mesačne | okno nákupu s nápisom Sandbox, potom plán Plus a zavretý paywall |
+| 2 | Z Plus mesačne na Premium | hneď Premium |
+| 3 | Z mesačného na ročné (rovnaký plán) | paywall to ponúkne |
+| 4 | Zavrieť okno nákupu krížikom | bez správy a bez zmeny |
+| 5 | Rýchle dvojité ťuknutie na „Pokračovať“ | jeden nákup |
+| 6 | Obnoviť nákupy po preinštalovaní | „Nákupy sa obnovili. Máš plán …“ |
+| 7 | Počkať na koniec predplatného (6 obnovení) a vrátiť sa do appky | Free; zostavy nad limit ostanú, nová nejde |
+| 8 | Lietadlový režim po nákupe | plán ostane |
+| 9 | Appka zabitá počas nákupu | po štarte je plán správny |
+| 10 | Odhlásiť sa a prihlásiť iným účtom na tom istom iPhone | plán sa riadi Apple ID, nie účtom v Encore (zámer v1) |
+
+## 8. Riziká pri review
+
+- **KSIS (pravidlo 5.2.2, služba tretej strany):** nemáš písomný súhlas zväzu. Zmierňuje to, že appka nič nečíta na pozadí a číta len stránku, ktorú používateľ sám otvorí. Veta o nezávislosti v popise a vysvetlenie v poznámkach pre review to podporujú. E-mail zväzu je pripravený v `docs/KSIS_SZTS_EMAIL.md`.
+- **Obsah predplatného (2.3.2, 3.1.2):** snímky s Plus a Premium funkciami musia byť označené, paywall to spĺňa (ceny z App Store, obnova, zrušenie, odkazy, Obnoviť nákupy).
+- **Prázdny paywall:** ak produkty v ASC nie sú Ready to Submit alebo majú iné ID, paywall ukáže „…“ a recenzent nič nekúpi (pravidlo 2.1). ID sa musia zhodovať presne.
+- **Mŕtvy server počas review:** pozri §7 bod 4.
+- **Skrytá funkcia (2.3.1):** konzola majiteľa je len pre majiteľa, v poznámkach je to uvedené.
