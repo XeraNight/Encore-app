@@ -11,6 +11,8 @@ struct OwnerUserDetailsView: View {
     /// Changes after every owner action, so the card shows the new state and the new record entry.
     let reload: Int
     let isBusy: Bool
+    /// The owner's own account: shown for support's sake, nothing on it can be removed from here.
+    var isReadOnly = false
     /// The console's runner: shows the result and counts the success.
     let run: (@escaping () async throws -> String) -> Void
 
@@ -92,7 +94,9 @@ struct OwnerUserDetailsView: View {
                     line("Toto číslo si vybral ešte iný účet (\(dancer.otherAccounts)).",
                          systemImage: "exclamationmark.triangle.fill")
                 }
-                actionButton("Odpojiť od KSIS", systemImage: "link", destructive: true) { removal = .unlink(dancer) }
+                if !isReadOnly {
+                    actionButton("Odpojiť od KSIS", systemImage: "link", destructive: true) { removal = .unlink(dancer) }
+                }
             } else {
                 line("Nie je prepojený s KSIS.", systemImage: "minus.circle")
             }
@@ -168,16 +172,18 @@ struct OwnerUserDetailsView: View {
                     .foregroundColor(Color.textSecondary)
             }
             Spacer(minLength: 8)
-            Button(action: onRemove) {
-                Image(systemName: "trash")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundColor(Color.latinRed)
-                    .frame(width: 40, height: 40)
-                    .background(Color.latinRed.opacity(0.12), in: Circle())
+            if !isReadOnly {
+                Button(action: onRemove) {
+                    Image(systemName: "trash")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundColor(Color.latinRed)
+                        .frame(width: 40, height: 40)
+                        .background(Color.latinRed.opacity(0.12), in: Circle())
+                }
+                .buttonStyle(.pressable)
+                .disabled(isBusy)
+                .accessibilityLabel("Odobrať")
             }
-            .buttonStyle(.pressable)
-            .disabled(isBusy)
-            .accessibilityLabel("Odobrať")
         }
         .padding(10)
         .homeCard(cornerRadius: 14)

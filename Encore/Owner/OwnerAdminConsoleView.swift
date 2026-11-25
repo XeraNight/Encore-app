@@ -186,7 +186,9 @@ struct OwnerAdminConsoleView: View {
                 }
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 4) {
-                    if item.isBanned {
+                    if item.isOwner {
+                        badge("MAJITEĽ", color: Color.gold400)
+                    } else if item.isBanned {
                         badge("ZABLOKOVANÝ", color: Color.latinRed)
                     } else if item.tier != .free {
                         badge(item.tier.title.uppercased(), color: Color.gold400)
@@ -223,48 +225,74 @@ struct OwnerAdminConsoleView: View {
                     .textSelection(.enabled)
             }
 
-            OwnerUserDetailsView(userId: user.id, reload: successCount, isBusy: isActionInProgress, run: perform)
+            OwnerUserDetailsView(userId: user.id, reload: successCount, isBusy: isActionInProgress, isReadOnly: user.isOwner, run: perform)
 
-            HomeSectionHeader(title: "DAROVAŤ PLÁN", systemImage: "gift.fill")
-            grantForm(actionTitle: "Udeliť \(user.name)") { grant(to: user) }
-
-            HomeSectionHeader(title: "MODERÁCIA", systemImage: "shield.lefthalf.filled")
-            if user.isBanned {
-                Button { setBan(false, for: user) } label: {
-                    Label("Odblokovať účet", systemImage: "lock.open.fill")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundColor(.white)
-                        .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                }
-                .buttonStyle(.pressable(scale: 0.97))
-                .disabled(isActionInProgress)
+            if user.isOwner {
+                ownerSelfNote
             } else {
-                PlannerTextField(placeholder: "Dôvod zablokovania", text: $banReasonText, systemImage: "text.bubble")
-                Button { userToBan = user } label: {
-                    Label("Zablokovať účet", systemImage: "slash.circle.fill")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundColor(Color.latinRed)
-                        .frame(maxWidth: .infinity, minHeight: 48)
-                        .background(Color.latinRed.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.latinRed.opacity(0.35), lineWidth: 1))
-                }
-                .buttonStyle(.pressable(scale: 0.97))
-                .disabled(isActionInProgress || user.id == authManager.currentUser?.id)
+                userActions(user)
             }
-            Button { userToDelete = user } label: {
-                Label("Zmazať účet natrvalo", systemImage: "trash.fill")
-                    .font(.subheadline.weight(.bold))
-                    .foregroundColor(Color.latinRed)
-                    .frame(maxWidth: .infinity, minHeight: 48)
-                    .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-            }
-            .buttonStyle(.pressable(scale: 0.97))
-            .disabled(isActionInProgress || user.id == authManager.currentUser?.id)
         }
         .padding(16)
         .homeCard(cornerRadius: 20)
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.gold400.opacity(0.35), lineWidth: 1))
+    }
+
+    /// Gift a plan, ban or delete: what the owner does with someone else's account.
+    @ViewBuilder
+    private func userActions(_ user: AdminUserSearchItem) -> some View {
+        HomeSectionHeader(title: "DAROVAŤ PLÁN", systemImage: "gift.fill")
+        grantForm(actionTitle: "Udeliť \(user.name)") { grant(to: user) }
+
+        HomeSectionHeader(title: "MODERÁCIA", systemImage: "shield.lefthalf.filled")
+        if user.isBanned {
+            Button { setBan(false, for: user) } label: {
+                Label("Odblokovať účet", systemImage: "lock.open.fill")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            }
+            .buttonStyle(.pressable(scale: 0.97))
+            .disabled(isActionInProgress)
+        } else {
+            PlannerTextField(placeholder: "Dôvod zablokovania", text: $banReasonText, systemImage: "text.bubble")
+            Button { userToBan = user } label: {
+                Label("Zablokovať účet", systemImage: "slash.circle.fill")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundColor(Color.latinRed)
+                    .frame(maxWidth: .infinity, minHeight: 48)
+                    .background(Color.latinRed.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(Color.latinRed.opacity(0.35), lineWidth: 1))
+            }
+            .buttonStyle(.pressable(scale: 0.97))
+            .disabled(isActionInProgress)
+        }
+        Button { userToDelete = user } label: {
+            Label("Zmazať účet natrvalo", systemImage: "trash.fill")
+                .font(.subheadline.weight(.bold))
+                .foregroundColor(Color.latinRed)
+                .frame(maxWidth: .infinity, minHeight: 48)
+                .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(.pressable(scale: 0.97))
+        .disabled(isActionInProgress)
+    }
+
+    /// The owner's own account is shown, never changed from here (the server refuses it too).
+    private var ownerSelfNote: some View {
+        Label {
+            Text("Tvoj vlastný účet sa z konzoly nemení: ani plán, ani blokovanie, ani zmazanie, ani páry. Majiteľ má všetko odomknuté sám a plán nepotrebuje. Takú zmenu by vyžadovalo iné povolenie než táto konzola.")
+                .font(.footnote)
+                .foregroundColor(.white.opacity(0.75))
+                .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: "lock.shield.fill")
+                .foregroundColor(Color.gold400)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color.gold500.opacity(0.10), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     // MARK: E-mail
@@ -443,7 +471,8 @@ struct OwnerAdminConsoleView: View {
                     isBanned: profile.account_status == "banned",
                     tier: expired ? .free : plan.flatMap { SubscriptionTier(serverValue: $0.tier) } ?? .free,
                     expiresAt: expired ? nil : plan?.expires_at,
-                    createdAt: profile.created_at
+                    createdAt: profile.created_at,
+                    isOwner: profile.id == authManager.currentUser?.id
                 )
             }
             listsNewest = !isSearch
@@ -465,6 +494,10 @@ struct OwnerAdminConsoleView: View {
     private func grantByEmail() {
         let email = directEmail.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !email.isEmpty else { return }
+        guard email.lowercased() != authManager.userEmail.lowercased() else {
+            statusMessage = "Tvoj účet má všetko odomknuté, plán sa mu nemení."
+            return
+        }
         perform {
             let message = try await subscriptionManager.grantEntitlementByEmailAsOwner(
                 targetEmail: email, tier: grantTier, durationMonths: grantLength, notes: grantNote)
@@ -517,8 +550,11 @@ struct AdminUserSearchItem: Identifiable, Equatable {
     let tier: SubscriptionTier
     let expiresAt: Date?
     let createdAt: Date?
+    /// The signed-in owner's own account (only the owner sees the console): it has everything and no plan row.
+    var isOwner = false
 
     var planText: String {
+        if isOwner { return "Majiteľ: všetko odomknuté" }
         guard tier != .free else { return "Plán: Free" }
         guard let expiresAt else { return "Plán: \(tier.title), navždy" }
         return "Plán: \(tier.title) do \(expiresAt.formatted(.dateTime.day().month().year()))"
