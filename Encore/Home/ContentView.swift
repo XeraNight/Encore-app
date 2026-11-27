@@ -45,21 +45,6 @@ struct ContentView: View {
             ZStack {
                 EllegancePageBackground()
 
-                // Tap outside closes the open logo hub.
-                if isRadialHubOpen {
-                    Color.clear
-                        .contentShape(Rectangle())
-                        .ignoresSafeArea()
-                        .onTapGesture {
-                            withAnimation(.spring(response: 0.28, dampingFraction: 0.75)) {
-                                isRadialHubOpen = false
-                            }
-                        }
-                        .zIndex(20)
-                        .accessibilityLabel("Zavrieť rýchle akcie")
-                        .accessibilityAddTraits(.isButton)
-                }
-
                 GeometryReader { geo in
                     let logoSize: CGFloat = geo.size.width < 380 ? 78 : 92
                     let fieldHeight = max(geo.size.height * 0.30, 220)
@@ -70,33 +55,39 @@ struct ContentView: View {
                             VStack(spacing: 18) {
                                 workspaceTopHeader(logoSize: logoSize)
                                     .padding(.top, safeTop - 24)
+                                    .background { if isRadialHubOpen { hubCloser } }
                                     .zIndex(isRadialHubOpen ? 100 : 1)
                                     // Fade out while it scrolls under the status bar instead of being cut off.
                                     .scrollTransition(.animated(.easeOut(duration: 0.15))) { content, phase in
                                         content.opacity(phase.isIdentity ? 1 : 0)
                                     }
 
-                                HomeCaptureWorkspace(
-                                    fieldHeight: fieldHeight,
-                                    isTyping: $isTyping,
-                                    isCameraPresented: $showCameraModal
-                                )
-                                .id("capture")
-                                .zIndex(isRadialHubOpen ? 0 : 2)
+                                // Everything under the logo. While the hub is open a tap here only closes it. The catcher
+                                // lies on this part alone: over the whole page it would take the taps of the hub's buttons.
+                                VStack(spacing: 18) {
+                                    HomeCaptureWorkspace(
+                                        fieldHeight: fieldHeight,
+                                        isTyping: $isTyping,
+                                        isCameraPresented: $showCameraModal
+                                    )
+                                    .id("capture")
 
-                                NotesInboxStrip(
-                                    notes: sortedInbox,
-                                    onOpenAll: { showNotesInbox = true },
-                                    onOpenNote: { noteToEdit = $0 }
-                                )
+                                    NotesInboxStrip(
+                                        notes: sortedInbox,
+                                        onOpenAll: { showNotesInbox = true },
+                                        onOpenNote: { noteToEdit = $0 }
+                                    )
 
-                                LessonPrioritiesSection(showsWhenEmpty: false)
+                                    LessonPrioritiesSection(showsWhenEmpty: false)
 
-                                if let recent = routines.first {
-                                    HomeRecentRoutineCard(routine: recent) {
-                                        selectedRoutineForNavigation = recent
+                                    if let recent = routines.first {
+                                        HomeRecentRoutineCard(routine: recent) {
+                                            selectedRoutineForNavigation = recent
+                                        }
                                     }
                                 }
+                                .overlay { if isRadialHubOpen { hubCloser } }
+                                .zIndex(isRadialHubOpen ? 0 : 2)
 
                                 // Room for the tab bar
                                 Spacer().frame(height: 120)
@@ -187,6 +178,19 @@ struct ContentView: View {
                 }
             }
         }
+    }
+
+    /// A tap beside the open hub's buttons closes it.
+    private var hubCloser: some View {
+        Color.clear
+            .contentShape(Rectangle())
+            .onTapGesture {
+                withAnimation(.spring(response: 0.28, dampingFraction: 0.75)) {
+                    isRadialHubOpen = false
+                }
+            }
+            .accessibilityLabel("Zavrieť rýchle akcie")
+            .accessibilityAddTraits(.isButton)
     }
 
     // MARK: - 1. Top Minimal Header with Centered Pure Gold Logo & Interactive Radial Hub
