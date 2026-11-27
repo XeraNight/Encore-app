@@ -17,6 +17,8 @@ struct CompetitionTrackerView: View {
     @State private var searchText = ""
     @State private var selectedResult: CompetitionResult?
     @State private var coupleToUnlink: UserCouple?
+    /// The search for oneself is open again, to change the picked dancer.
+    @State private var isChangingDancer = false
     @State private var errorText: String?
     @State private var refreshCount = 0
     @State private var editsOtherSurname = false
@@ -118,29 +120,52 @@ struct CompetitionTrackerView: View {
 
     // MARK: Dancer
     /// Who the user is in KSIS: found by name or the personal number. One line once the couples are saved.
+    /// A wrong pick is changed here: the same search opens again, and picking another dancer asks first.
     @ViewBuilder
     private var dancerSection: some View {
         if let dancer = manager.dancer {
-            if manager.couples.isEmpty {
-                findCouplesSection(dancer)
-            } else {
-                HStack(spacing: 8) {
-                    Image(systemName: "person.text.rectangle")
-                        .font(.caption.weight(.bold))
-                        .foregroundColor(Color.gold400)
-                        .accessibilityHidden(true)
-                    Text(dancer.name)
-                        .font(.subheadline.weight(.bold))
-                        .foregroundColor(.white)
-                    Text("č. \(dancer.personNumber)")
-                        .font(.caption)
-                        .foregroundColor(Color.textSecondary)
+            VStack(alignment: .leading, spacing: 12) {
+                if manager.couples.isEmpty {
+                    findCouplesSection(dancer)
+                    changeDancerButton
+                        .frame(maxWidth: .infinity)
+                } else {
+                    HStack(spacing: 8) {
+                        HStack(spacing: 8) {
+                            Image(systemName: "person.text.rectangle")
+                                .font(.caption.weight(.bold))
+                                .foregroundColor(Color.gold400)
+                                .accessibilityHidden(true)
+                            Text(dancer.name)
+                                .font(.subheadline.weight(.bold))
+                                .foregroundColor(.white)
+                            Text("č. \(dancer.personNumber)")
+                                .font(.caption)
+                                .foregroundColor(Color.textSecondary)
+                        }
+                        .accessibilityElement(children: .combine)
+                        Spacer(minLength: 8)
+                        changeDancerButton
+                    }
                 }
-                .accessibilityElement(children: .combine)
+                if isChangingDancer { findYourselfSection }
             }
+            .animation(.spring(response: 0.4, dampingFraction: 0.85), value: isChangingDancer)
+            .onChange(of: dancer.personNumber) { isChangingDancer = false }
         } else {
             findYourselfSection
         }
+    }
+
+    private var changeDancerButton: some View {
+        Button { isChangingDancer.toggle() } label: {
+            Text(isChangingDancer ? "Nechať tak" : "Nie som to ja")
+                .font(.caption.weight(.semibold))
+                .foregroundColor(Color.gold300)
+                .frame(minHeight: 32)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressable)
     }
 
     private func findCouplesSection(_ dancer: KSISDancer) -> some View {
