@@ -149,6 +149,9 @@ final class SubscriptionManager: ObservableObject {
         async let ownerAnswer = sources.isOwner()
         async let banAnswer = sources.ban()
         async let grantAnswer = sources.grant()
+        // The plan the server gave last time (the owner, a gift) shows at once too: with no network, or a slow one,
+        // the dancer is not Free until the question fails.
+        if user != checkedUserId { applyKeptPlan() }
         let storeKit = await sources.storeKit()
         guard isCurrent() else { return }
         activeProductID = storeKit.productID
@@ -167,7 +170,7 @@ final class SubscriptionManager: ObservableObject {
         if let owner {
             isAppOwner = owner
         } else if !sameDancer {
-            isAppOwner = false
+            isAppOwner = loadCachedEntitlement()?.source == .appOwner
         }
         if let ban {
             isAccountBanned = ban.isBanned
@@ -181,7 +184,8 @@ final class SubscriptionManager: ObservableObject {
             currentTier = .premium
             entitlementSource = .appOwner
             isAccountBanned = false
-            saveCachedEntitlement(tier: .premium, source: .appOwner)
+            // Saved only on a real answer: a kept one runs out 30 days after the last.
+            if owner != nil { saveCachedEntitlement(tier: .premium, source: .appOwner) }
         } else if isAccountBanned {
             currentTier = .free
             entitlementSource = .none
@@ -232,6 +236,16 @@ final class SubscriptionManager: ObservableObject {
     }
 
     // MARK: - Offline Entitlements Cache
+    /// What only the server knows, from its last answer to this dancer. It only shows and hides things on this iPhone;
+    /// every owner action and every shared thing is checked on the server again.
+    private func applyKeptPlan() {
+        guard let kept = loadCachedEntitlement(), kept.source == .appOwner || kept.source == .ownerGrant,
+              kept.tier > currentTier else { return }
+        isAppOwner = kept.source == .appOwner
+        currentTier = kept.tier
+        entitlementSource = kept.source
+    }
+
     private func saveCachedEntitlement(tier: SubscriptionTier, source: EntitlementSource) {
         let uid = sources.userId()?.uuidString ?? "guest"
         UserDefaults.standard.set(tier.rawValue, forKey: "encore_cached_tier_\(uid)")

@@ -69,6 +69,43 @@ struct SubscriptionRefreshTests {
 
     // MARK: What shows first
 
+    @Test func theOwnerStaysTheOwnerWithoutASignal() async {
+        let world = World()
+        world.owner = true
+        await SubscriptionManager(sources: world.sources).refreshEntitlements()
+        // The app opened again with no network: nothing can be asked.
+        world.owner = nil
+        world.ban = nil
+        world.grant = .unavailable
+        let manager = SubscriptionManager(sources: world.sources)
+        await manager.refreshEntitlements()
+        #expect(manager.isAppOwner && manager.currentTier == .premium)
+    }
+
+    @Test func theKeptGiftShowsBeforeASlowServerAnswers() async {
+        let world = World()
+        world.grant = gift(.plus)
+        await SubscriptionManager(sources: world.sources).refreshEntitlements()
+        world.holdsServer = true
+        let manager = SubscriptionManager(sources: world.sources)
+        let check = Task { await manager.refreshEntitlements() }
+        await waitUntil { manager.currentTier == .plus }
+        #expect(manager.currentTier == .plus && manager.entitlementSource == .ownerGrant)
+        world.release()
+        await check.value
+    }
+
+    @Test func aKeptOwnerEndsWhenTheServerSaysOtherwise() async {
+        let world = World()
+        world.owner = true
+        await SubscriptionManager(sources: world.sources).refreshEntitlements()
+        world.owner = false
+        let manager = SubscriptionManager(sources: world.sources)
+        await manager.refreshEntitlements()
+        #expect(!manager.isAppOwner && manager.currentTier == .free)
+    }
+
+
     @Test func aPlanBoughtInTheAppStoreShowsBeforeTheServerAnswers() async {
         let world = World()
         world.storeKit = .plus
