@@ -118,7 +118,7 @@ struct NewFigureSheet: View {
                         }
                         if fixedDance == nil {
                             labeled("TANEC") {
-                                DanceMenuCapsule(selection: $dance, emptyTitle: "Vyber tanec", clearTitle: "Bez tanca")
+                                DanceMenuCapsule(selection: $dance, emptyTitle: String(localized: "Vyber tanec"), clearTitle: String(localized: "Bez tanca"))
                             }
                         }
                         labeled("RYTMUS") {

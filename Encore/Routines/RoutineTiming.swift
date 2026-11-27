@@ -28,11 +28,7 @@ nonisolated enum RoutineTiming {
 
     /// "1 takt", "2 takty", "5 taktov".
     static func barsText(_ bars: Int) -> String {
-        switch bars {
-        case 1: return "1 takt"
-        case 2...4: return "\(bars) takty"
-        default: return "\(bars) taktov"
-        }
+        String(localized: "\(bars) taktov")
     }
 }
 

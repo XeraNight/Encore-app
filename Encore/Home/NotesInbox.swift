@@ -12,9 +12,9 @@ extension InstantNote {
     var previewText: String {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmed.isEmpty { return trimmed }
-        if audioPath != nil { return "Hlasová poznámka · \(voiceTimeString(audioDuration ?? 0))" }
-        if imagePath != nil { return "Fotka" }
-        return videoPath != nil ? "Tréningové video" : "Prázdna poznámka"
+        if audioPath != nil { return String(localized: "Hlasová poznámka · \(voiceTimeString(audioDuration ?? 0))") }
+        if imagePath != nil { return String(localized: "Fotka") }
+        return videoPath != nil ? String(localized: "Tréningové video") : String(localized: "Prázdna poznámka")
     }
 }
 
@@ -32,7 +32,7 @@ struct NotesInboxStrip: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "DENNÍK", systemImage: "book.pages", count: notes.count) {
+            HomeSectionHeader(title: String(localized: "DENNÍK"), systemImage: "book.pages", count: notes.count) {
                 Button(action: onOpenAll) {
                     HStack(spacing: 4) {
                         Text("Všetky")
@@ -185,7 +185,7 @@ struct NoteDetailSheet: View {
                         meta
 
                         if let audioPath = note.audioPath {
-                            section("NAHRÁVKA", systemImage: "waveform") {
+                            section(String(localized: "NAHRÁVKA"), systemImage: "waveform") {
                                 VoiceNotePlayerView(fileName: audioPath)
                                     .padding(14)
                                     .homeCard()
@@ -213,7 +213,7 @@ struct NoteDetailSheet: View {
                         }
 
                         if let imagePath = note.imagePath, let image = MediaResolver.resolveImage(path: imagePath) {
-                            section("FOTKA", systemImage: "photo") {
+                            section(String(localized: "FOTKA"), systemImage: "photo") {
                                 Image(uiImage: image)
                                     .resizable()
                                     .scaledToFit()
@@ -321,7 +321,7 @@ struct NoteDetailSheet: View {
             }
 
             PrimarySheetButton(
-                title: note.isImported ? "Pridať k ďalšej figúre" : "Pridať k figúre",
+                title: note.isImported ? String(localized: "Pridať k ďalšej figúre") : String(localized: "Pridať k figúre"),
                 isLoading: false,
                 isEnabled: canAdd
             ) {
@@ -366,7 +366,7 @@ extension InstantNote {
     }
 
     /// Said before a note that is also a reflection is deleted.
-    static let reflectionDeleteWarning = "Je to aj reflexia. " + TrainingLogEntry.deleteWarning
+    static let reflectionDeleteWarning = String(localized: "Je to aj reflexia. ") + TrainingLogEntry.deleteWarning
 
     /// Deletes the note with what is only its own: its recording, photo and video, and the reflection whose words it carries.
     /// A reflection and its note are one text shown twice, so neither is left behind (`TrainingLogEntry.delete(in:)`
@@ -436,13 +436,13 @@ struct FigurePickerSheet: View {
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 10) {
                         if !matchingNodes.isEmpty {
-                            HomeSectionHeader(title: "Z MOJICH ZOSTÁV", systemImage: "square.grid.2x2.fill")
+                            HomeSectionHeader(title: String(localized: "Z MOJICH ZOSTÁV"), systemImage: "square.grid.2x2.fill")
                             ForEach(matchingNodes) { node in
                                 figureRow(title: node.figureName, subtitle: node.routine?.name ?? "") { add(to: node) }
                             }
                         }
                         if note.hasText, !matchingLibrary.isEmpty {
-                            HomeSectionHeader(title: "KNIŽNICA FIGÚR", systemImage: "books.vertical.fill")
+                            HomeSectionHeader(title: String(localized: "KNIŽNICA FIGÚR"), systemImage: "books.vertical.fill")
                                 .padding(.top, matchingNodes.isEmpty ? 0 : 12)
                             ForEach(matchingLibrary) { item in
                                 figureRow(title: item.name, subtitle: item.danceName) { add(to: item) }

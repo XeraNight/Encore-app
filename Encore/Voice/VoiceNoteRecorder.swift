@@ -23,11 +23,11 @@ final class VoiceNoteRecorder: NSObject, ObservableObject, AVAudioRecorderDelega
     func start() async {
         errorMessage = nil
         guard await AVAudioApplication.requestRecordPermission() else {
-            errorMessage = "Povoľ mikrofón v Nastaveniach iPhonu (Encore → Mikrofón)."
+            errorMessage = String(localized: "Povoľ mikrofón v Nastaveniach iPhonu (Encore → Mikrofón).")
             return
         }
         guard MediaStorageManager.hasAvailableDiskSpace(minMB: 50) else {
-            errorMessage = "V iPhone je málo miesta na nahrávanie."
+            errorMessage = String(localized: "V iPhone je málo miesta na nahrávanie.")
             return
         }
         do {
@@ -53,7 +53,7 @@ final class VoiceNoteRecorder: NSObject, ObservableObject, AVAudioRecorderDelega
             startTimer()
             observeInterruptions()
         } catch {
-            errorMessage = "Nahrávanie sa nepodarilo spustiť. Skús to znova."
+            errorMessage = String(localized: "Nahrávanie sa nepodarilo spustiť. Skús to znova.")
             await AudioSessionCoordinator.shared.deactivate(.voiceNote)
         }
     }
@@ -135,7 +135,7 @@ final class VoiceNoteRecorder: NSObject, ObservableObject, AVAudioRecorderDelega
 
     nonisolated func audioRecorderEncodeErrorDidOccur(_ recorder: AVAudioRecorder, error: Error?) {
         Task { @MainActor in
-            self.errorMessage = "Pri nahrávaní nastala chyba. Nahrávka sa uložila, len ak je dostatočne dlhá."
+            self.errorMessage = String(localized: "Pri nahrávaní nastala chyba. Nahrávka sa uložila, len ak je dostatočne dlhá.")
             if self.state == .recording { self.stop() }
         }
     }

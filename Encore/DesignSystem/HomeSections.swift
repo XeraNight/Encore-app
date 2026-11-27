@@ -162,8 +162,8 @@ struct HomeRowGroup<Content: View>: View {
 struct DanceMenuCapsule: View {
     @Binding var selection: String?
     /// Shown when nothing is chosen; in a filter nothing chosen means "all dances".
-    var emptyTitle = "Tanec"
-    var clearTitle = "Bez tanca"
+    var emptyTitle = String(localized: "Tanec")
+    var clearTitle = String(localized: "Bez tanca")
 
     @Query(sort: \Dance.name) private var dances: [Dance]
 
@@ -206,7 +206,7 @@ struct DanceMenuCapsule: View {
         }
         .sensoryFeedback(.selection, trigger: selection)
         .accessibilityLabel("Tanec")
-        .accessibilityValue(selection.map(DanceNames.display) ?? "nevybraný")
+        .accessibilityValue(selection.map(DanceNames.display) ?? String(localized: "nevybraný"))
     }
 
     /// In competition order (Waltz, Tango, …), not alphabetical.
@@ -350,7 +350,7 @@ struct RoutineCard: View {
                     .font(.system(.headline, design: .rounded).weight(.bold))
                     .foregroundColor(.white)
                     .lineLimit(1)
-                Text("\(DanceNames.display(routine.danceName)) · \(routine.isLatin ? "Latina" : "Štandard")")
+                Text("\(DanceNames.display(routine.danceName)) · \(routine.isLatin ? String(localized: "Latina") : String(localized: "Štandard"))")
                     .font(.caption.weight(.medium))
                     .foregroundColor(Color.textSecondary)
             }
@@ -375,9 +375,10 @@ struct RoutineCard: View {
 
     private var detailRow: some View {
         let withVideo = orderedNodes.filter { $0.displayVideoPath != nil }.count
+        let figures = String(localized: "\(orderedNodes.count) figúr")
         return HStack {
             // "nahraté", not "s videom": beside "23 s" that read as seconds.
-            Text("\(slovakCount(orderedNodes.count, one: "figúra", few: "figúry", many: "figúr")) · \(withVideo) nahraté")
+            Text("\(figures) · \(withVideo) nahraté")
             Spacer(minLength: 8)
             Text(routine.updatedAt, format: .relative(presentation: .named))
         }
@@ -387,8 +388,10 @@ struct RoutineCard: View {
 
     private var accessibilityText: String {
         var parts = [routine.name, DanceNames.display(routine.danceName),
-                     slovakCount(orderedNodes.count, one: "figúra", few: "figúry", many: "figúr")]
-        if let lengthText { parts.append("dĺžka \(lengthText.replacingOccurrences(of: "≈ ", with: "približne "))") }
+                     String(localized: "\(orderedNodes.count) figúr")]
+        if let lengthText {
+            parts.append(String(localized: "dĺžka \(lengthText.replacingOccurrences(of: "≈ ", with: String(localized: "približne ")))"))
+        }
         return parts.joined(separator: ", ")
     }
 }
@@ -437,7 +440,7 @@ struct HomeRecentRoutineCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "NAPOSLEDY UPRAVOVANÉ")
+            HomeSectionHeader(title: String(localized: "NAPOSLEDY UPRAVOVANÉ"))
             RoutineCard(routine: routine, onOpen: onOpen)
         }
     }

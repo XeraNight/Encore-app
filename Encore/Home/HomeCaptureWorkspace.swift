@@ -3,11 +3,17 @@ import SwiftData
 
 // MARK: - Capture modes
 enum CaptureInputMode: String, CaseIterable, Identifiable {
-    case text = "Text"
-    case voice = "Hlas"
-    case camera = "Kamera"
+    case text, voice, camera
 
     var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .text: return String(localized: "Text")
+        case .voice: return String(localized: "Hlas")
+        case .camera: return String(localized: "Kamera")
+        }
+    }
 
     var iconName: String {
         switch self {
@@ -51,7 +57,7 @@ struct HomeCaptureWorkspace: View {
             DanceMenuCapsule(selection: $selectedDance)
         }
         .fullScreenCover(isPresented: $isCameraPresented) {
-            DanceCameraView(savesToPhotos: true, saveTitle: "Uložiť do Denníka") { localPath in
+            DanceCameraView(savesToPhotos: true, saveTitle: String(localized: "Uložiť do Denníka")) { localPath in
                 capturedVideoPath = localPath
                 // No text: Denník names a clip "Tréningové video" itself, and a stored label landed in figure notes.
                 save(InstantNote(videoPath: localPath, danceName: selectedDance))
@@ -191,7 +197,7 @@ struct HomeCaptureWorkspace: View {
                     )
                     .overlay(alignment: .topTrailing) {
                         // The clip is already saved in Denník; this only hides the preview.
-                        LiquidGlassCircleButton(icon: "xmark", label: "Skryť náhľad", size: 36) {
+                        LiquidGlassCircleButton(icon: "xmark", label: String(localized: "Skryť náhľad"), size: 36) {
                             withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { capturedVideoPath = nil }
                         }
                         .padding(10)
@@ -254,7 +260,7 @@ struct HomeCaptureWorkspace: View {
                 Button {
                     withAnimation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.78)) { mode = item }
                 } label: {
-                    Label(item.rawValue, systemImage: item.iconName)
+                    Label(item.title, systemImage: item.iconName)
                         .font(.footnote.weight(isSelected ? .bold : .medium))
                         .foregroundColor(isSelected ? .white : Color.white.opacity(0.75))
                         .padding(.vertical, 9)

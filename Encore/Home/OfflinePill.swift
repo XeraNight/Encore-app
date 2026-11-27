@@ -48,17 +48,17 @@ private struct OfflineHelpSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     private static let works = [
-        "Poznámky, hlasovky, videá a Denník",
-        "Zostavy, plátno a figúry",
-        "Kalendár, reflexie a Top 3",
-        "Metronóm, zrkadlo, kamera a porovnanie videí",
-        "Uložené výsledky, páry a zoznam priateľov"
+        String(localized: "Poznámky, hlasovky, videá a Denník"),
+        String(localized: "Zostavy, plátno a figúry"),
+        String(localized: "Kalendár, reflexie a Top 3"),
+        String(localized: "Metronóm, zrkadlo, kamera a porovnanie videí"),
+        String(localized: "Uložené výsledky, páry a zoznam priateľov")
     ]
     private static let waits = [
-        "Odoslanie zmien do cloudu a partnerovi (odíde samo po pripojení)",
-        "Načítanie a stránky KSIS",
-        "Pridávanie a rušenie prepojení",
-        "Nákup alebo obnovenie predplatného"
+        String(localized: "Odoslanie zmien do cloudu a partnerovi (odíde samo po pripojení)"),
+        String(localized: "Načítanie a stránky KSIS"),
+        String(localized: "Pridávanie a rušenie prepojení"),
+        String(localized: "Nákup alebo obnovenie predplatného")
     ]
 
     var body: some View {
@@ -67,8 +67,8 @@ private struct OfflineHelpSheet: View {
                 EllegancePageBackground()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        section("FUNGUJE AJ TERAZ", icon: "checkmark.circle.fill", tint: Color.syncEmerald, items: Self.works)
-                        section("POČKÁ NA INTERNET", icon: "clock.fill", tint: Color.gold400, items: Self.waits)
+                        section(String(localized: "FUNGUJE AJ TERAZ"), icon: "checkmark.circle.fill", tint: Color.syncEmerald, items: Self.works)
+                        section(String(localized: "POČKÁ NA INTERNET"), icon: "clock.fill", tint: Color.gold400, items: Self.waits)
                     }
                     .padding(20)
                 }

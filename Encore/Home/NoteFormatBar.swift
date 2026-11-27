@@ -25,13 +25,13 @@ struct NoteFormatBar: View {
 
     /// Bright enough to read on the dark notes card.
     private let inks: [InkColor] = [
-        InkColor(name: "Biela", color: nil),
-        InkColor(name: "Zlatá", color: Color.gold400),
-        InkColor(name: "Červená", color: Color(red: 1.0, green: 0.45, blue: 0.50)),
-        InkColor(name: "Modrá", color: Color(red: 0.50, green: 0.70, blue: 1.0)),
-        InkColor(name: "Zelená", color: Color(red: 0.40, green: 0.88, blue: 0.60)),
-        InkColor(name: "Oranžová", color: Color(red: 1.0, green: 0.68, blue: 0.30)),
-        InkColor(name: "Fialová", color: Color(red: 0.78, green: 0.62, blue: 1.0))
+        InkColor(name: String(localized: "Biela"), color: nil),
+        InkColor(name: String(localized: "Zlatá"), color: Color.gold400),
+        InkColor(name: String(localized: "Červená"), color: Color(red: 1.0, green: 0.45, blue: 0.50)),
+        InkColor(name: String(localized: "Modrá"), color: Color(red: 0.50, green: 0.70, blue: 1.0)),
+        InkColor(name: String(localized: "Zelená"), color: Color(red: 0.40, green: 0.88, blue: 0.60)),
+        InkColor(name: String(localized: "Oranžová"), color: Color(red: 1.0, green: 0.68, blue: 0.30)),
+        InkColor(name: String(localized: "Fialová"), color: Color(red: 0.78, green: 0.62, blue: 1.0))
     ]
 
     var body: some View {
@@ -77,10 +77,10 @@ struct NoteFormatBar: View {
     // MARK: Font
     private var fontMenu: some View {
         Menu {
-            fontButton("Štandardný", .default)
-            fontButton("Pätkový", .serif)
-            fontButton("Zaoblený", .rounded)
-            fontButton("Strojopis", .monospaced)
+            fontButton(String(localized: "Štandardný"), .default)
+            fontButton(String(localized: "Pätkový"), .serif)
+            fontButton(String(localized: "Zaoblený"), .rounded)
+            fontButton(String(localized: "Strojopis"), .monospaced)
             Divider()
             Toggle(isOn: Binding(get: { isBold }, set: { isBold = $0; applyFont() })) {
                 Label("Tučné", systemImage: "bold")

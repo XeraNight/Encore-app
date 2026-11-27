@@ -9,10 +9,10 @@ nonisolated enum DanceNames {
 
     static func display(_ stored: String) -> String {
         switch stored {
-        case "Viennese Waltz": return "Viedenský valčík"
-        case "Slowfoxtrot": return "Slowfox"
-        case "Cha-Cha-Cha": return "Cha-cha-cha"
-        case "Paso Doble": return "Paso doble"
+        case "Viennese Waltz": return String(localized: "Viedenský valčík")
+        case "Slowfoxtrot": return String(localized: "Slowfox")
+        case "Cha-Cha-Cha": return String(localized: "Cha-cha-cha")
+        case "Paso Doble": return String(localized: "Paso doble")
         default: return stored
         }
     }

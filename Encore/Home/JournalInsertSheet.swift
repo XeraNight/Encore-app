@@ -138,15 +138,15 @@ struct JournalInsertSheet: View {
     @ViewBuilder
     private func actionButtons(for note: InstantNote) -> some View {
         if note.hasText {
-            Button { insert(note, .text) } label: { actionLabel("Vložiť text", icon: "text.quote") }
+            Button { insert(note, .text) } label: { actionLabel(String(localized: "Vložiť text"), icon: "text.quote") }
                 .buttonStyle(.pressable(scale: 0.96))
         }
         if note.audioPath != nil {
-            Button { insert(note, .voice) } label: { actionLabel("Vložiť hlasovku", icon: "waveform") }
+            Button { insert(note, .voice) } label: { actionLabel(String(localized: "Vložiť hlasovku"), icon: "waveform") }
                 .buttonStyle(.pressable(scale: 0.96))
         }
         if note.imagePath != nil {
-            Button { insert(note, .photo) } label: { actionLabel("Vložiť fotku", icon: "photo") }
+            Button { insert(note, .photo) } label: { actionLabel(String(localized: "Vložiť fotku"), icon: "photo") }
                 .buttonStyle(.pressable(scale: 0.96))
         }
         if note.videoPath != nil {
@@ -190,10 +190,10 @@ enum PlacedPiece: Equatable {
 
     var hint: String {
         switch self {
-        case .text: return "Potiahni text na miesto v poznámkach"
-        case .voice: return "Potiahni hlasovku na miesto v texte"
-        case .video: return "Potiahni video medzi odseky"
-        case .photo: return "Potiahni fotku medzi odseky"
+        case .text: return String(localized: "Potiahni text na miesto v poznámkach")
+        case .voice: return String(localized: "Potiahni hlasovku na miesto v texte")
+        case .video: return String(localized: "Potiahni video medzi odseky")
+        case .photo: return String(localized: "Potiahni fotku medzi odseky")
         }
     }
 }
@@ -342,7 +342,7 @@ struct PlacementOverlay: View {
     }
 }
 
-/// Under the notes while a piece is placed: what to do, "Zrušiť" and "Vložiť sem".
+/// Under the notes while a piece is placed: what to do, "Zrušiť" and String(localized: "Vložiť sem").
 struct PlacementBar: View {
     let hint: String
     let canPlace: Bool
@@ -369,7 +369,7 @@ struct PlacementBar: View {
                         .background(Color.white.opacity(0.12), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
                 .buttonStyle(.pressable)
-                PrimarySheetButton(title: "Vložiť sem", isLoading: false, isEnabled: canPlace, action: onPlace)
+                PrimarySheetButton(title: String(localized: "Vložiť sem"), isLoading: false, isEnabled: canPlace, action: onPlace)
             }
         }
         .padding(14)

@@ -4,7 +4,7 @@ import SwiftUI
 
 // MARK: - Denník (all notes)
 /// Every note by day, like a training journal (BRAND_GUIDELINES §1A): a strip of days, the training's
-/// reflection on top, the day's notes as glass cards with a short voice note right inside the sentence, "Počúvať" plays the day's voice notes one
+/// reflection on top, the day's notes as glass cards with a short voice note right inside the sentence, String(localized: "Počúvať") plays the day's voice notes one
 /// after another, and Hlas | Text writes a new note in a card that comes up while the rest blurs.
 struct TrainingJournalView: View {
     @Environment(\.modelContext) private var modelContext
@@ -38,8 +38,19 @@ struct TrainingJournalView: View {
 
     /// What kind of note to look for across all days.
     enum JournalFilter: String, CaseIterable, Identifiable {
-        case all = "Všetko", text = "Text", voice = "Hlas", video = "Video", photo = "Fotka", unassigned = "Bez figúry"
+        case all, text, voice, video, photo, unassigned
         var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .all: return String(localized: "Všetko")
+            case .text: return String(localized: "Text")
+            case .voice: return String(localized: "Hlas")
+            case .video: return String(localized: "Video")
+            case .photo: return String(localized: "Fotka")
+            case .unassigned: return String(localized: "Bez figúry")
+            }
+        }
 
         func matches(_ note: InstantNote) -> Bool {
             switch self {
@@ -143,7 +154,7 @@ struct TrainingJournalView: View {
             .sheet(item: $noteToEdit) { NoteDetailSheet(note: $0) }
             .sheet(item: $debriefEntry) { DebriefSheet(entry: $0).presentationDetents([.large]) }
             .sheet(item: $noteForFigure) { note in
-                FigurePickerSheet(note: note) { showToast("Pridané k figúre") }
+                FigurePickerSheet(note: note) { showToast(String(localized: "Pridané k figúre")) }
             }
             .confirmationDialog("Zmazať poznámku?", isPresented: Binding(get: { noteToDelete != nil }, set: { if !$0 { noteToDelete = nil } }),
                                 titleVisibility: .visible, presenting: noteToDelete) { note in
@@ -177,7 +188,7 @@ struct TrainingJournalView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     filterBar
                     if showsList {
-                        HomeSectionHeader(title: isSearching ? "VÝSLEDKY" : "POZNÁMKY", systemImage: isSearching ? "magnifyingglass" : "line.3.horizontal.decrease", count: searchResults.count)
+                        HomeSectionHeader(title: isSearching ? String(localized: "VÝSLEDKY") : String(localized: "POZNÁMKY"), systemImage: isSearching ? "magnifyingglass" : "line.3.horizontal.decrease", count: searchResults.count)
                         if searchResults.isEmpty {
                             Text("Nič také tu nie je.")
                                 .font(.subheadline)
@@ -235,7 +246,7 @@ struct TrainingJournalView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 6) {
                 ForEach(JournalFilter.allCases) { kind in
-                    filterChip(kind.rawValue, isOn: filter == kind) {
+                    filterChip(kind.title, isOn: filter == kind) {
                         withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { filter = kind }
                     }
                 }
@@ -246,7 +257,7 @@ struct TrainingJournalView: View {
                             Button(DanceNames.display(dance)) { danceFilter = dance }
                         }
                     } label: {
-                        chipLabel(danceFilter.map(DanceNames.display) ?? "Tanec", isOn: danceFilter != nil, showsChevron: true)
+                        chipLabel(danceFilter.map(DanceNames.display) ?? String(localized: "Tanec"), isOn: danceFilter != nil, showsChevron: true)
                     }
                     .accessibilityLabel("Filter podľa tanca")
                 }
@@ -326,7 +337,7 @@ struct TrainingJournalView: View {
             HomeSectionHeader(title: trainingTitle, systemImage: "figure.dance",
                               count: nil) {
                 if !dayNotes.isEmpty {
-                    Text(slovakCount(dayNotes.count, one: "poznámka", few: "poznámky", many: "poznámok"))
+                    Text("\(dayNotes.count) poznámok")
                         .font(.caption.weight(.medium))
                         .foregroundColor(Color.textSecondary)
                         .contentTransition(.numericText())
@@ -356,10 +367,10 @@ struct TrainingJournalView: View {
 
     /// "TRÉNING 18:00" when the Kalendár has a training that day (the one closest to the notes).
     private var trainingTitle: String {
-        guard let day, let firstTime = dayNotes.first?.createdAt ?? dayReflections.first?.day else { return "POZNÁMKY" }
+        guard let day, let firstTime = dayNotes.first?.createdAt ?? dayReflections.first?.day else { return String(localized: "POZNÁMKY") }
         let trainings = TrainingOccurrence.on(day, cadences: cadences, sessions: sessions, logs: logs, wholePast: true)
         guard let training = trainings.min(by: { abs($0.start.timeIntervalSince(firstTime)) < abs($1.start.timeIntervalSince(firstTime)) })
-        else { return "POZNÁMKY" }
+        else { return String(localized: "POZNÁMKY") }
         let time = training.hasTime ? " " + training.start.formatted(date: .omitted, time: .shortened) : ""
         return training.title.uppercased() + time
     }
@@ -382,7 +393,7 @@ struct TrainingJournalView: View {
                                 .foregroundColor(.white.opacity(0.7))
                         }
                         Spacer(minLength: 6)
-                        Text(entry.title.isEmpty ? "Tréning" : entry.title)
+                        Text(entry.title.isEmpty ? String(localized: "Tréning") : entry.title)
                             .font(.caption)
                             .foregroundColor(Color.textSecondary)
                             .lineLimit(1)
@@ -463,18 +474,18 @@ struct TrainingJournalView: View {
     private var bottomBar: some View {
         VStack(spacing: 10) {
             if voiceNotes.count > 1 {
-                PlannerChoice(options: [(JournalMode.read, "Čítať"), (.listen, "Počúvať")], selection: $mode)
+                PlannerChoice(options: [(JournalMode.read, String(localized: "Čítať")), (.listen, String(localized: "Počúvať"))], selection: $mode)
             }
             HStack(spacing: 0) {
-                newNoteButton(title: "Hlas", systemImage: "mic.fill", kind: .voice)
+                newNoteButton(title: String(localized: "Hlas"), systemImage: "mic.fill", kind: .voice)
                 Rectangle().fill(Color.obsidian900.opacity(0.2)).frame(width: 1, height: 24)
-                newNoteButton(title: "Text", systemImage: "square.and.pencil", kind: .text)
+                newNoteButton(title: String(localized: "Text"), systemImage: "square.and.pencil", kind: .text)
                 Rectangle().fill(Color.obsidian900.opacity(0.2)).frame(width: 1, height: 24)
                 FotkyPicker(danceName: dayNotes.last?.danceName, onImported: { note in
                     withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
                         selectedDay = calendar.startOfDay(for: note.createdAt)
                     }
-                    showToast(note.imagePath != nil ? "Fotka je v denníku" : "Video je v denníku")
+                    showToast(note.imagePath != nil ? String(localized: "Fotka je v denníku") : String(localized: "Video je v denníku"))
                 }) { isImporting in
                     Group {
                         if isImporting {
@@ -543,7 +554,7 @@ struct TrainingJournalView: View {
         }
         try? modelContext.save()
         savedTick += 1
-        showToast("Uložené")
+        showToast(String(localized: "Uložené"))
     }
 
     private func showToast(_ text: String) {
@@ -563,7 +574,7 @@ struct TrainingJournalView: View {
     private func delete(_ entry: TrainingLogEntry) {
         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { entry.delete(in: modelContext) }
         try? modelContext.save()
-        showToast("Reflexia je zmazaná")
+        showToast(String(localized: "Reflexia je zmazaná"))
     }
 
     private func delete(_ note: InstantNote) {
@@ -595,7 +606,7 @@ struct TrainingJournalView: View {
                 player.stop()
                 listeningId = nil
                 mode = .read
-                showToast("Prehraté všetky hlasovky")
+                showToast(String(localized: "Prehraté všetky hlasovky"))
                 return
             }
             withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { listeningId = queue[index].id }
@@ -967,9 +978,9 @@ struct JournalComposer: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: isRecording ? "NAHRÁVAM" : "NOVÁ POZNÁMKA",
+            HomeSectionHeader(title: isRecording ? String(localized: "NAHRÁVAM") : String(localized: "NOVÁ POZNÁMKA"),
                               systemImage: isRecording ? "waveform" : "square.and.pencil", count: nil) {
-                LiquidGlassCircleButton(icon: "xmark", label: "Zavrieť", size: 36) { close() }
+                LiquidGlassCircleButton(icon: "xmark", label: String(localized: "Zavrieť"), size: 36) { close() }
             }
             TextField("", text: $text,
                       prompt: Text(kind == .voice ? "Dopíš k hlasovke (nepovinné)" : "Čo si chceš z tréningu zapamätať?")
@@ -993,11 +1004,11 @@ struct JournalComposer: View {
                 DanceMenuCapsule(selection: $dance)
                 Spacer()
                 LiquidGlassCircleButton(icon: isRecording ? "stop.fill" : "mic.fill",
-                                        label: isRecording ? "Zastaviť nahrávanie" : "Nahrať hlasovku",
+                                        label: isRecording ? String(localized: "Zastaviť nahrávanie") : String(localized: "Nahrať hlasovku"),
                                         isActive: isRecording, activeColor: Color.latinRed) { toggleRecording() }
                     .disabled(voice != nil && !isRecording)
             }
-            PrimarySheetButton(title: voice != nil || isRecording ? "Uložiť s hlasovkou" : "Uložiť poznámku",
+            PrimarySheetButton(title: voice != nil || isRecording ? String(localized: "Uložiť s hlasovkou") : String(localized: "Uložiť poznámku"),
                                isLoading: false, isEnabled: canSave) { save() }
         }
         .padding(16)

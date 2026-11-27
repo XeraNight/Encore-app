@@ -23,7 +23,7 @@ struct VoiceCaptureView: View {
 
             switch recorder.state {
             case .idle:
-                Text(recorder.errorMessage ?? "Klepni na mikrofón a nahraj poznámku. Zvuk sa uloží v plnej kvalite, vypočuješ si ho neskôr.")
+                Text(recorder.errorMessage ?? String(localized: "Klepni na mikrofón a nahraj poznámku. Zvuk sa uloží v plnej kvalite, vypočuješ si ho neskôr."))
                     .font(.system(size: 14))
                     .foregroundColor(recorder.errorMessage == nil ? .white.opacity(0.45) : Color.latinRed)
                     .multilineTextAlignment(.center)

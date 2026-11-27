@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 // MARK: - Top 3 section (Home and Plán)
-/// "TOP 3 PRIORITY": the coach's main corrections per dance, ticked off one by one. Writing a new Top 3
+/// String(localized: "TOP 3 PRIORITY"): the coach's main corrections per dance, ticked off one by one. Writing a new Top 3
 /// is Plus; ticking off what is already there always works.
 struct LessonPrioritiesSection: View {
     /// Home shows the section only when something is open; Plán always shows it, with an invitation.
@@ -29,7 +29,7 @@ struct LessonPrioritiesSection: View {
         if !sets.isEmpty || showsWhenEmpty {
             VStack(alignment: .leading, spacing: 10) {
                 HomeSectionHeader(
-                    title: "TOP 3 PRIORITY",
+                    title: String(localized: "TOP 3 PRIORITY"),
                     systemImage: "target",
                     iconBounce: targetBounce
                 ) {
@@ -243,7 +243,7 @@ struct LessonPriorityFields: View {
     }
 
     private func placeholder(_ index: Int) -> String {
-        ["Napríklad: ramená dole v otočke", "Druhá korekcia", "Tretia korekcia"][index]
+        [String(localized: "Napríklad: ramená dole v otočke"), String(localized: "Druhá korekcia"), String(localized: "Tretia korekcia")][index]
     }
 }
 
@@ -293,7 +293,7 @@ struct LessonPrioritiesSheet: View {
                             .fixedSize(horizontal: false, vertical: true)
 
                         VStack(alignment: .leading, spacing: 10) {
-                            HomeSectionHeader(title: "TANEC", systemImage: "music.note")
+                            HomeSectionHeader(title: String(localized: "TANEC"), systemImage: "music.note")
                             DanceChoiceChips(dances: dances.map(\.name), selection: $danceName)
                         }
 
@@ -305,7 +305,7 @@ struct LessonPrioritiesSheet: View {
                                     .font(.footnote)
                                     .foregroundColor(Color.textSecondary)
                             } else if openCount > 0 {
-                                Text("Z minula ti ostalo \(slovakCount(openCount, one: "nedokončené", few: "nedokončené", many: "nedokončených")). Nechaj ich, alebo ich prepíš. Prepísané nájdeš nižšie.")
+                                Text("Z minula ti ostalo \(openCount) nedokončených. Nechaj ich, alebo ich prepíš. Prepísané nájdeš nižšie.")
                                     .font(.footnote)
                                     .foregroundColor(Color.textSecondary)
                                     .fixedSize(horizontal: false, vertical: true)
@@ -314,7 +314,7 @@ struct LessonPrioritiesSheet: View {
 
                         if !earlier.isEmpty {
                             VStack(alignment: .leading, spacing: 8) {
-                                HomeSectionHeader(title: "Z MINULA", systemImage: "clock.arrow.circlepath")
+                                HomeSectionHeader(title: String(localized: "Z MINULA"), systemImage: "clock.arrow.circlepath")
                                 ForEach(earlier, id: \.self) { text in
                                     earlierRow(text)
                                 }
@@ -329,7 +329,7 @@ struct LessonPrioritiesSheet: View {
 
                 VStack {
                     Spacer()
-                    PrimarySheetButton(title: "Uložiť Top 3", isLoading: false, isEnabled: canSave, action: save)
+                    PrimarySheetButton(title: String(localized: "Uložiť Top 3"), isLoading: false, isEnabled: canSave, action: save)
                         .padding(.horizontal, 20)
                         .padding(.bottom, 16)
                 }

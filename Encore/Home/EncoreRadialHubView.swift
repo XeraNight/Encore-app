@@ -11,19 +11,19 @@ public enum RadialHubAction: String, CaseIterable, Identifiable {
 
     public var title: String {
         switch self {
-        case .newRoutine:    return "Nová zostava"
-        case .mirror:        return "Zrkadlo"
-        case .metronome:     return "Metronóm"
-        case .compare:       return "Porovnanie videí"
+        case .newRoutine:    return String(localized: "Nová zostava")
+        case .mirror:        return String(localized: "Zrkadlo")
+        case .metronome:     return String(localized: "Metronóm")
+        case .compare:       return String(localized: "Porovnanie videí")
         }
     }
 
     public var shortTitle: String {
         switch self {
-        case .newRoutine:    return "Nová zostava"
-        case .mirror:        return "Zrkadlo"
-        case .metronome:     return "Metronóm"
-        case .compare:       return "Porovnať"
+        case .newRoutine:    return String(localized: "Nová zostava")
+        case .mirror:        return String(localized: "Zrkadlo")
+        case .metronome:     return String(localized: "Metronóm")
+        case .compare:       return String(localized: "Porovnať")
         }
     }
 

@@ -66,18 +66,18 @@ enum TrainingFeeling: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .great: return "Skvelý pocit"
-        case .tired: return "Únava"
-        case .breakthrough: return "Prelom v technike"
+        case .great: return String(localized: "Skvelý pocit")
+        case .tired: return String(localized: "Únava")
+        case .breakthrough: return String(localized: "Prelom v technike")
         }
     }
 
     /// The prompt for the note under the feeling: where it happened.
     var notePrompt: String {
         switch self {
-        case .great: return "Čo išlo, napr. Rumba konečne s hudbou"
-        case .tired: return "Kde, napr. na konci Jive nohy nestíhali"
-        case .breakthrough: return "Čo sa podarilo, napr. otočka v Tangu"
+        case .great: return String(localized: "Čo išlo, napr. Rumba konečne s hudbou")
+        case .tired: return String(localized: "Kde, napr. na konci Jive nohy nestíhali")
+        case .breakthrough: return String(localized: "Čo sa podarilo, napr. otočka v Tangu")
         }
     }
 }
@@ -163,7 +163,7 @@ final class TrainingLogEntry {
     }
 
     /// Said before a reflection, or the note that carries it, is deleted.
-    static let deleteWarning = "Zmaže sa celý zápis z tohto tréningu: poznámka, pocity aj záznam o účasti. Tréning v pláne ostane. Nedá sa to vrátiť."
+    static let deleteWarning = String(localized: "Zmaže sa celý zápis z tohto tréningu: poznámka, pocity aj záznam o účasti. Tréning v pláne ostane. Nedá sa to vrátiť.")
 }
 
 // MARK: - Competitions

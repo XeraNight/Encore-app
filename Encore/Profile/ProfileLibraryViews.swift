@@ -59,7 +59,7 @@ struct ProfileFiguresListView: View {
                 LazyVStack(alignment: .leading, spacing: 10, pinnedViews: []) {
                     HStack(spacing: 10) {
                         searchField
-                        DanceMenuCapsule(selection: $danceFilter, emptyTitle: "Všetky", clearTitle: "Všetky tance")
+                        DanceMenuCapsule(selection: $danceFilter, emptyTitle: String(localized: "Všetky"), clearTitle: String(localized: "Všetky tance"))
                     }
                     .padding(.bottom, 6)
 
