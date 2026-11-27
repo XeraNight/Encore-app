@@ -105,7 +105,8 @@ struct ProfileSettingsView: View {
     private var accountSection: some View {
         HomeRowGroup(title: "ÚČET") {
             HomeRow(icon: "envelope.fill", title: "E-mail",
-                    subtitle: authManager.signInMethod == "email" ? "Teraz prihlásený heslom · \(authManager.userEmail)" : authManager.userEmail,
+                    // The address first, on its own line, so it is read whole.
+                    subtitle: authManager.signInMethod == "email" ? "\(authManager.userEmail)\nTeraz prihlásený heslom" : authManager.userEmail,
                     showsChevron: false)
 
             if AppFeatures.coachTools {

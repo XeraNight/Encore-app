@@ -13,6 +13,7 @@ struct OwnerAdminConsoleView: View {
     @ObservedObject private var authManager = AuthManager.shared
 
     enum Mode: Hashable { case search, email }
+    @State private var copiedEmail: String?
 
     @State private var mode: Mode = .search
     @State private var directEmail = ""
@@ -130,7 +131,7 @@ struct OwnerAdminConsoleView: View {
                 Text(authManager.userEmail)
                     .font(.subheadline)
                     .foregroundColor(.white.opacity(0.7))
-                    .lineLimit(1)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
         }
@@ -179,10 +180,17 @@ struct OwnerAdminConsoleView: View {
                     Text(item.name)
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(.white)
-                    Text([item.dancerCode, item.club, item.email].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                    Text([item.dancerCode, item.club].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
                         .font(.caption)
                         .foregroundColor(Color.textSecondary)
                         .lineLimit(1)
+                    if let email = item.email, !email.isEmpty {
+                        Text(email)
+                            .font(.caption)
+                            .foregroundColor(Color.textSecondary)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 Spacer(minLength: 8)
                 VStack(alignment: .trailing, spacing: 4) {
@@ -219,6 +227,7 @@ struct OwnerAdminConsoleView: View {
                 Text(user.planText)
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(Color.gold300)
+                if let email = user.email, !email.isEmpty { emailRow(email) }
                 Text(user.id.uuidString)
                     .font(.caption2.monospaced())
                     .foregroundColor(.white.opacity(0.45))
@@ -236,6 +245,28 @@ struct OwnerAdminConsoleView: View {
         .padding(16)
         .homeCard(cornerRadius: 20)
         .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Color.gold400.opacity(0.35), lineWidth: 1))
+    }
+
+    /// The whole address, never cut off: tap copies it.
+    private func emailRow(_ email: String) -> some View {
+        Button { UIPasteboard.general.string = email; copiedEmail = email } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(email)
+                    .font(.subheadline)
+                    .foregroundColor(.white)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Image(systemName: copiedEmail == email ? "checkmark" : "doc.on.doc")
+                    .font(.caption.weight(.bold))
+                    .foregroundColor(Color.gold400)
+                    .contentTransition(.symbolEffect(.replace))
+            }
+            .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.pressable)
+        .sensoryFeedback(.success, trigger: copiedEmail)
+        .accessibilityLabel("Skopírovať e-mail \(email)")
     }
 
     /// Gift a plan, ban or delete: what the owner does with someone else's account.
