@@ -24,6 +24,19 @@ public final class ConnectionManager: ObservableObject {
     
     @Published public var isLoading: Bool = false
     @Published public var errorMessage: String? = nil
+    /// The last load did not reach the server: what is on screen is the copy kept on this iPhone, if there is one.
+    @Published private(set) var loadFailed = false
+
+    /// The lists of the last answer, kept per account so they show in a hall without a signal.
+    private struct Kept: Codable, Sendable {
+        var connections, partners, students, coaches, incoming, outgoing: [DancerConnection]
+        var blocked: [DancerSearchResult]
+    }
+
+    private static func keptFile(_ userId: UUID) -> LocalFile { LocalFile("connections-\(userId.uuidString).json") }
+    /// The account whose lists are in memory; its file goes when it signs out.
+    private var listedUser: UUID?
+    private var hasServerAnswer = false
     
     private var cancellables = Set<AnyCancellable>()
     
@@ -34,7 +47,8 @@ public final class ConnectionManager: ObservableObject {
             .removeDuplicates()
             .receive(on: RunLoop.main)
             .sink { [weak self] userId in
-                if userId != nil {
+                if let userId {
+                    self?.restoreKept(for: userId)
                     Task { [weak self] in
                         await self?.fetchAllConnections()
                     }
@@ -48,6 +62,15 @@ public final class ConnectionManager: ObservableObject {
     public func reset() {
         sharingKnown = nil
         UserDefaults.standard.removeObject(forKey: Self.sharingKey)
+        if let listedUser { Self.keptFile(listedUser).remove() }
+        listedUser = nil
+        clearLists()
+        errorMessage = nil
+    }
+
+    private func clearLists() {
+        hasServerAnswer = false
+        loadFailed = false
         activeConnections = []
         activePartners = []
         activeStudents = []
@@ -56,7 +79,36 @@ public final class ConnectionManager: ObservableObject {
         outgoingRequests = []
         blockedDancers = []
         couplesByUser = [:]
-        errorMessage = nil
+    }
+
+    private func restoreKept(for userId: UUID) {
+        if listedUser != userId { clearLists() }
+        listedUser = userId
+        let file = Self.keptFile(userId)
+        Task { [weak self] in
+            let kept = await Task.detached(priority: .userInitiated) {
+                file.read().flatMap { try? JSONDecoder().decode(Kept.self, from: $0) }
+            }.value
+            // The server's answer is never overwritten by the older copy.
+            guard let self, let kept, !self.hasServerAnswer, self.listedUser == userId else { return }
+            self.activeConnections = kept.connections
+            self.activePartners = kept.partners
+            self.activeStudents = kept.students
+            self.activeCoaches = kept.coaches
+            self.incomingRequests = kept.incoming
+            self.outgoingRequests = kept.outgoing
+            self.blockedDancers = kept.blocked
+        }
+    }
+
+    private func keepLists(for userId: UUID) {
+        let kept = Kept(connections: activeConnections, partners: activePartners, students: activeStudents,
+                        coaches: activeCoaches, incoming: incomingRequests, outgoing: outgoingRequests,
+                        blocked: blockedDancers)
+        let file = Self.keptFile(userId)
+        Task.detached(priority: .utility) {
+            if let data = try? JSONEncoder().encode(kept) { file.write(data) }
+        }
     }
     
     // MARK: - Is anyone else in my routines?
@@ -216,8 +268,13 @@ public final class ConnectionManager: ObservableObject {
             rememberSharing(!(partners.isEmpty && students.isEmpty && coaches.isEmpty))
             self.incomingRequests = incoming
             self.outgoingRequests = outgoing
+            hasServerAnswer = true
+            loadFailed = false
+            listedUser = myId
+            keepLists(for: myId)
             
         } catch {
+            loadFailed = true
             Logger.general.notice("fetchAllConnections: \(error.localizedDescription, privacy: .public)")
             self.errorMessage = error.localizedDescription
         }

@@ -54,6 +54,7 @@ struct FriendsListView: View {
                     quickActions
                     tabsBar
                     if showsSearch { searchBar }
+                    if connectionManager.loadFailed { staleNote }
                     tabContent
                 }
                 .padding(.horizontal, 20)
@@ -64,6 +65,10 @@ struct FriendsListView: View {
             .softTopEdge()
             .scrollDismissesKeyboard(.interactively)
             .refreshable { await connectionManager.fetchAllConnections() }
+        }
+        // The signal came back while the screen is open: the list is asked for again.
+        .task(id: NetworkMonitor.shared.isOnline) {
+            if NetworkMonitor.shared.isOnline, connectionManager.loadFailed { await connectionManager.fetchAllConnections() }
         }
         .navigationTitle("Prepojenia")
         .navigationBarTitleDisplayMode(.inline)
@@ -689,7 +694,33 @@ struct FriendsListView: View {
         .homeCard(cornerRadius: 14)
     }
 
+    /// The server was not reached: what shows is the copy from last time, which may be old.
+    private var staleNote: some View {
+        Label("Nedá sa spojiť so serverom. Ukazujem, čo je uložené v iPhone.", systemImage: "icloud.slash")
+            .font(.footnote)
+            .foregroundColor(Color.gold300)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 4)
+    }
+
+    /// Nothing to list. Without an answer from the server that is not "you have nobody", so it is not said.
+    @ViewBuilder
     private func emptyStateView(icon: String, title: String, subtitle: String, actionTitle: String) -> some View {
+        if connectionManager.loadFailed {
+            Button { Task { await connectionManager.fetchAllConnections() } } label: {
+                Label("Skúsiť znova", systemImage: "arrow.clockwise")
+                    .font(.footnote.weight(.bold))
+                    .foregroundColor(Color.gold400)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .homeCard(cornerRadius: 14)
+            }
+            .buttonStyle(.pressable)
+        } else {
+            nobodyYet(icon: icon, title: title, subtitle: subtitle, actionTitle: actionTitle)
+        }
+    }
+
+    private func nobodyYet(icon: String, title: String, subtitle: String, actionTitle: String) -> some View {
         VStack(spacing: 10) {
             Image(systemName: icon)
                 .font(.title)
