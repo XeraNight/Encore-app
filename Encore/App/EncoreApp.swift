@@ -16,6 +16,7 @@ class AppDelegate: NSObject, UIApplicationDelegate {
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         // The notification delegate must be in place before launch ends, or the tap that opened the app is lost.
         _ = NotificationManager.shared
+        KeyboardCloseButton.install()
         return true
     }
 }
