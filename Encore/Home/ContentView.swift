@@ -54,7 +54,8 @@ struct ContentView: View {
                         ScrollView(.vertical, showsIndicators: false) {
                             VStack(spacing: 18) {
                                 workspaceTopHeader(logoSize: logoSize)
-                                    .padding(.top, safeTop - 24)
+                                    // Without a signal the pill takes the top; the logo steps down under it.
+                                    .padding(.top, safeTop - 24 + (NetworkMonitor.shared.isOnline ? 0 : 36))
                                     .background { if isRadialHubOpen { hubCloser } }
                                     .zIndex(isRadialHubOpen ? 100 : 1)
                                     // Fade out while it scrolls under the status bar instead of being cut off.
