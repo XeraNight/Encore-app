@@ -36,6 +36,8 @@ struct KSISBrowserView: View {
     @State private var isPanelExpanded = true
     @State private var panelContentHeight: CGFloat = 0
     @State private var readGeneration = 0
+    /// The page did not load (no internet, KSIS down); without this the screen stays white.
+    @State private var pageFailed = false
     @State private var lastAdvancedRound: String?
     @State private var successTick = 0
     @State private var advanceTick = 0
@@ -56,15 +58,28 @@ struct KSISBrowserView: View {
             ZStack(alignment: .bottom) {
                 KSISWebView(startURL: startURL, controller: web) { url, html in
                     pageLoaded(url: url, html: html)
+                } onPageFailed: {
+                    pageFailed = true
                 }
                 .ignoresSafeArea(edges: .bottom)
 
-                panel
-                    .padding(.horizontal, 10)
-                    .padding(.bottom, 8)
-                    // The page can scroll its last rows up above the panel.
-                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { web.setBottomInset($0) }
+                if pageFailed {
+                    KSISUnreachableView { web.load(web.currentURL ?? startURL) }
+                } else {
+                    panel
+                        .padding(.horizontal, 10)
+                        .padding(.bottom, 8)
+                        // The page can scroll its last rows up above the panel.
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { web.setBottomInset($0) }
+                }
             }
+        }
+        // Any new load (a tab, "Skúsiť znova", reload) takes the message away.
+        .onChange(of: web.isLoading) { _, loading in
+            if loading { pageFailed = false }
+        }
+        .onChange(of: NetworkMonitor.shared.isOnline) { _, online in
+            if online, pageFailed { web.load(web.currentURL ?? startURL) }
         }
         .background(EllegancePageBackground())
         .sensoryFeedback(.success, trigger: successTick)
@@ -847,6 +862,42 @@ struct KSISConsentToggle: View {
     }
 }
 
+// MARK: - No page
+/// Covers the web view when KSIS could not be opened, and says what still works.
+struct KSISUnreachableView: View {
+    let retry: () -> Void
+
+    var body: some View {
+        ZStack {
+            EllegancePageBackground()
+            VStack(spacing: 12) {
+                Image(systemName: NetworkMonitor.shared.isOnline ? "exclamationmark.triangle" : "icloud.slash")
+                    .font(.largeTitle)
+                    .foregroundColor(Color.gold400)
+                Text(NetworkMonitor.shared.isOnline ? "KSIS sa nedá otvoriť" : "Bez internetu")
+                    .font(.system(.title3, design: .rounded).weight(.bold))
+                    .foregroundColor(.white)
+                Text("Stránky KSIS potrebujú pripojenie. Tvoje uložené páry a výsledky sú v Súťažiach aj bez neho.")
+                    .font(.subheadline)
+                    .foregroundColor(.white.opacity(0.75))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button(action: retry) {
+                    Label("Skúsiť znova", systemImage: "arrow.clockwise")
+                        .font(.subheadline.weight(.bold))
+                        .foregroundColor(Color.obsidian900)
+                        .padding(.horizontal, 20)
+                        .frame(minHeight: 44)
+                        .background(Color.gold400, in: Capsule())
+                }
+                .buttonStyle(.pressable)
+                .padding(.top, 4)
+            }
+            .padding(32)
+        }
+    }
+}
+
 // MARK: - Parts of KSIS
 /// The parts of KSIS a dancer moves between. A page opened from a link lights up the part it belongs to.
 enum KSISTab: String, CaseIterable, Identifiable {
@@ -1049,7 +1100,10 @@ struct KSISWebView: UIViewRepresentable {
 
         private func failed(_ webView: WKWebView, _ error: Error) {
             finished(webView)
-            if (error as NSError).code != NSURLErrorCancelled { onPageFailed?() }
+            let failure = error as NSError
+            // A load that was replaced or refused by the app itself (WebKit's 102) is not a failure.
+            let refused = failure.domain == "WebKitErrorDomain" && failure.code == 102
+            if failure.code != NSURLErrorCancelled, !refused { onPageFailed?() }
         }
 
         private func finished(_ webView: WKWebView) {

@@ -561,6 +561,10 @@ struct KSISUpdateSheet: View {
                     .ignoresSafeArea(edges: .bottom)
                     .allowsHitTesting(run.isWaitingForCheck)
                 }
+                // Without a signal the page behind the panel is only a white sheet.
+                if !NetworkMonitor.shared.isOnline {
+                    EllegancePageBackground()
+                }
                 panel
                     .padding(.horizontal, 10)
                     .padding(.bottom, 8)
