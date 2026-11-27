@@ -60,9 +60,16 @@ struct TrainingJournalView: View {
         logs.filter { !$0.reflectionNote.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
     }
 
+    /// A reflection also lives as a note (for search and for adding it to a figure). A day shows it once, as the
+    /// reflection.
+    private var dayPageNotes: [InstantNote] {
+        let carried = Set(reflections.compactMap(\.noteId))
+        return notes.filter { !carried.contains($0.id) }
+    }
+
     /// Days that have notes or a reflection, oldest first (the strip reads left to right like a calendar).
     private var days: [Date] {
-        let all = notes.map { calendar.startOfDay(for: $0.createdAt) } + reflections.map { calendar.startOfDay(for: $0.day) }
+        let all = dayPageNotes.map { calendar.startOfDay(for: $0.createdAt) } + reflections.map { calendar.startOfDay(for: $0.day) }
         return Set(all).sorted()
     }
 
@@ -75,7 +82,7 @@ struct TrainingJournalView: View {
 
     private var dayNotes: [InstantNote] {
         guard let day else { return [] }
-        return notes.filter { calendar.isDate($0.createdAt, inSameDayAs: day) }
+        return dayPageNotes.filter { calendar.isDate($0.createdAt, inSameDayAs: day) }
     }
 
     /// Across all days, newest first: what the search and the filters leave. The search also reads the dance and the
@@ -360,40 +367,71 @@ struct TrainingJournalView: View {
     // MARK: Cards
     /// The reflection written after the day's training; tapped, it opens for editing.
     private func reflectionCard(_ entry: TrainingLogEntry) -> some View {
-        Button { debriefEntry = entry } label: {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(spacing: 6) {
-                    Text("REFLEXIA")
-                        .font(.system(.caption, design: .rounded).weight(.black))
-                        .tracking(1.4)
-                        .foregroundColor(Color.gold400)
-                    if let feeling = entry.feeling {
-                        Label(feeling.title, systemImage: feeling.symbol)
+        let note = notes.first { $0.id == entry.noteId }
+        return VStack(alignment: .leading, spacing: 10) {
+            Button { debriefEntry = entry } label: {
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 6) {
+                        Text("REFLEXIA")
+                            .font(.system(.caption, design: .rounded).weight(.black))
+                            .tracking(1.4)
+                            .foregroundColor(Color.gold400)
+                        if let feeling = entry.feeling {
+                            Label(feeling.title, systemImage: feeling.symbol)
+                                .font(.caption)
+                                .foregroundColor(.white.opacity(0.7))
+                        }
+                        Spacer(minLength: 6)
+                        Text(entry.title.isEmpty ? "Tréning" : entry.title)
                             .font(.caption)
-                            .foregroundColor(.white.opacity(0.7))
+                            .foregroundColor(Color.textSecondary)
+                            .lineLimit(1)
                     }
-                    Spacer(minLength: 6)
-                    Text(entry.title.isEmpty ? "Tréning" : entry.title)
-                        .font(.caption)
-                        .foregroundColor(Color.textSecondary)
-                        .lineLimit(1)
+                    Text(entry.reflectionNote)
+                        .font(.body)
+                        .foregroundColor(.white)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                Text(entry.reflectionNote)
-                    .font(.body)
-                    .foregroundColor(.white)
-                    .multilineTextAlignment(.leading)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .padding(14)
-            .homeCard(cornerRadius: 18)
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.gold400.opacity(0.25), lineWidth: 1))
+            .buttonStyle(.pressable(scale: 0.98))
+            .accessibilityHint("Otvorí reflexiu na úpravu. Podržaním ju zmažeš.")
+
+            if let note { reflectionFigure(note) }
         }
-        .buttonStyle(.pressable(scale: 0.98))
+        .padding(14)
+        .homeCard(cornerRadius: 18)
+        .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(Color.gold400.opacity(0.25), lineWidth: 1))
         .contextMenu {
             Button { debriefEntry = entry } label: { Label("Upraviť", systemImage: "pencil") }
+            if let note, note.canGoToFigure, !note.isImported {
+                Button { noteForFigure = note } label: { Label("Pridať k figúre", systemImage: "plus.circle") }
+            }
             Button(role: .destructive) { reflectionToDelete = entry } label: { Label("Zmazať reflexiu", systemImage: "trash") }
         }
-        .accessibilityHint("Otvorí reflexiu na úpravu. Podržaním ju zmažeš.")
+    }
+
+    /// Where the reflection's words went, or the way to put them to a figure.
+    @ViewBuilder
+    private func reflectionFigure(_ note: InstantNote) -> some View {
+        if let name = note.linkedFigureId.flatMap({ figureNames[$0] }) {
+            Label(name, systemImage: "figure.dance")
+                .font(.caption.weight(.semibold))
+                .foregroundColor(Color.gold300)
+        } else if note.canGoToFigure && !note.isImported {
+            Button { noteForFigure = note } label: {
+                Label("K figúre", systemImage: "plus")
+                    .font(.caption.weight(.semibold))
+                    .foregroundColor(Color.gold400)
+                    .padding(.horizontal, 10)
+                    .frame(minHeight: 28)
+                    .overlay(Capsule().stroke(Color.gold400.opacity(0.45), lineWidth: 1))
+            }
+            .buttonStyle(.pressable(scale: 0.92))
+            .accessibilityLabel("Pridať k figúre")
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        }
     }
 
     private func card(for note: InstantNote, showsDate: Bool) -> some View {
