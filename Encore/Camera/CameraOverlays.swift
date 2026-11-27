@@ -131,38 +131,43 @@ struct QuickSaveVideoSheet: View {
 
     @State private var isSaving = false
     @State private var confirmDiscard = false
+    /// Width to height of the take, so the whole picture shows, upright or lying.
+    @State private var shape: CGFloat = 9 / 16
 
     var body: some View {
         NavigationStack {
             ZStack {
                 EllegancePageBackground()
-                ScrollView {
-                    VStack(alignment: .leading, spacing: 16) {
-                        LoopingPlayback(videoURL: videoURL, rate: 1)
-                            .id(videoURL)   // a trimmed take is a new file
-                            .frame(height: 380)
-                            .frame(maxWidth: .infinity)
-                            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
-                            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.gold400.opacity(0.3), lineWidth: 1))
+                // No scrolling: the take gets all the room the rest does not need.
+                VStack(alignment: .leading, spacing: 12) {
+                    LoopingPlayback(videoURL: videoURL, rate: 1)
+                        .id(videoURL)   // a trimmed take is a new file
+                        .aspectRatio(shape, contentMode: .fit)
+                        .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+                        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.gold400.opacity(0.3), lineWidth: 1))
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                        Button(action: onTrimRequest) {
-                            HomeRow(icon: "scissors", title: "Orezať začiatok a koniec",
-                                    subtitle: "Bez príchodu k partnerke a odchodu")
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 6)
-                                .homeCard(cornerRadius: 18)
-                        }
-                        .buttonStyle(.pressable(scale: 0.98))
-
-                        Text(savesToPhotos
-                             ? "Video sa uloží do tvojich Fotiek v plnej kvalite, v albume Encore."
-                             : "Video sa uloží v Encore v tomto iPhone.")
-                            .font(.caption)
-                            .foregroundColor(Color.textSecondary)
+                    Button(action: onTrimRequest) {
+                        HomeRow(icon: "scissors", title: "Orezať začiatok a koniec",
+                                subtitle: "Bez príchodu k partnerke a odchodu")
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 6)
+                            .homeCard(cornerRadius: 18)
                     }
-                    .padding(20)
+                    .buttonStyle(.pressable(scale: 0.98))
+
+                    Text(savesToPhotos
+                         ? "Video sa uloží do tvojich Fotiek v plnej kvalite, v albume Encore."
+                         : "Video sa uloží v Encore v tomto iPhone.")
+                        .font(.caption)
+                        .foregroundColor(Color.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
-                .softTopEdge()
+                .padding(.horizontal, 20)
+                .padding(.vertical, 8)
+            }
+            .task(id: videoURL) {
+                if let found = await Self.shape(of: videoURL) { shape = found }
             }
             .safeAreaBar(edge: .bottom) {
                 VStack(spacing: 10) {
@@ -200,6 +205,16 @@ struct QuickSaveVideoSheet: View {
         .preferredColorScheme(.dark)
         // A swipe down would lose the take silently.
         .interactiveDismissDisabled()
+    }
+
+    /// The picture's width to height as it is shown (the camera stores it turned and says so).
+    private static func shape(of url: URL) async -> CGFloat? {
+        let asset = AVURLAsset(url: url)
+        guard let track = try? await asset.loadTracks(withMediaType: .video).first,
+              let (size, turn) = try? await track.load(.naturalSize, .preferredTransform) else { return nil }
+        let shown = size.applying(turn)
+        guard shown.width != 0, shown.height != 0 else { return nil }
+        return abs(shown.width / shown.height)
     }
 }
 
