@@ -5,7 +5,12 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>sk</string>
+	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>sk</string>
+		<string>en</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Encore Dance</string>
 	<key>CFBundleExecutable</key>

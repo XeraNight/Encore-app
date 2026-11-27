@@ -104,7 +104,7 @@ struct AuthSheetView: View {
                         Spacer(minLength: 12)
                         header
                         PlannerChoice(
-                            options: [(AuthTab.signIn, "Prihlásenie"), (AuthTab.signUp, "Registrácia")],
+                            options: [(AuthTab.signIn, String(localized: "Prihlásenie")), (AuthTab.signUp, String(localized: "Registrácia"))],
                             selection: $selectedTab
                         )
                         .accessibilityIdentifier("auth.mode")
@@ -185,7 +185,7 @@ struct AuthSheetView: View {
         VStack(spacing: 14) {
             if isSignUp {
                 if AppFeatures.coachTools {
-                    PlannerChoice(options: [("dancer", "Tanečník"), ("coach", "Tréner")], selection: $danceRole)
+                    PlannerChoice(options: [("dancer", String(localized: "Tanečník")), ("coach", String(localized: "Tréner"))], selection: $danceRole)
                         .accessibilityLabel("Kto som")
                         .transition(.move(edge: .top).combined(with: .opacity))
                 }
@@ -216,7 +216,7 @@ struct AuthSheetView: View {
                 .authFieldChrome(isFocused: focus == .email)
 
             PasswordField(
-                prompt: isSignUp ? "Heslo (aspoň \(PasswordPolicy.minLength) znakov)" : "Heslo",
+                prompt: isSignUp ? String(localized: "Heslo (aspoň \(PasswordPolicy.minLength) znakov)") : String(localized: "Heslo"),
                 text: $password,
                 contentType: isSignUp ? .newPassword : .password,
                 submitLabel: isSignUp ? .done : .go,
@@ -232,7 +232,7 @@ struct AuthSheetView: View {
             messages
 
             PrimarySheetButton(
-                title: isSignUp ? "Vytvoriť účet" : "Prihlásiť sa",
+                title: isSignUp ? String(localized: "Vytvoriť účet") : String(localized: "Prihlásiť sa"),
                 isLoading: authManager.isLoading,
                 isEnabled: canSubmit,
                 action: handleAuthSubmit
@@ -272,7 +272,7 @@ struct AuthSheetView: View {
             .transition(.move(edge: .top).combined(with: .opacity))
     }
 
-    private func fieldPrompt(_ text: String) -> Text {
+    private func fieldPrompt(_ text: LocalizedStringKey) -> Text {
         Text(text).foregroundColor(Color.textSecondary)
     }
 
@@ -438,12 +438,12 @@ struct AuthSheetView: View {
         guard !canSubmit, !authManager.isLoading else { return nil }
         let started = !cleanEmail.isEmpty || !password.isEmpty || (isSignUp && !nickname.isEmpty)
         guard started else { return nil }
-        if !isSignUp { return "Zadaj e-mail aj heslo." }
-        if nickname.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return "Doplň meno alebo prezývku." }
-        if !EmailValidator.isValid(cleanEmail) { return "Zadaj platný e-mail, napr. meno@domena.sk." }
-        if PasswordPolicy.issue(for: password, email: cleanEmail) != nil { return "Heslo ešte nespĺňa pravidlá vyššie." }
-        if birthYear == nil { return "Vyber rok narodenia." }
-        if !BirthYear.isComplete(birthYear, parentConsent: parentConsent) { return "Pod 16 rokov potvrď súhlas rodiča." }
+        if !isSignUp { return String(localized: "Zadaj e-mail aj heslo.") }
+        if nickname.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return String(localized: "Doplň meno alebo prezývku.") }
+        if !EmailValidator.isValid(cleanEmail) { return String(localized: "Zadaj platný e-mail, napr. meno@domena.sk.") }
+        if PasswordPolicy.issue(for: password, email: cleanEmail) != nil { return String(localized: "Heslo ešte nespĺňa pravidlá vyššie.") }
+        if birthYear == nil { return String(localized: "Vyber rok narodenia.") }
+        if !BirthYear.isComplete(birthYear, parentConsent: parentConsent) { return String(localized: "Pod 16 rokov potvrď súhlas rodiča.") }
         return nil
     }
 
@@ -497,7 +497,7 @@ struct AuthSheetView: View {
             guard let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
                   let tokenData = credential.identityToken,
                   let idTokenString = String(data: tokenData, encoding: .utf8) else {
-                authManager.authErrorMessage = "Nepodarilo sa získať Apple prihlasovací token."
+                authManager.authErrorMessage = String(localized: "Nepodarilo sa získať Apple prihlasovací token.")
                 return
             }
 
@@ -527,7 +527,7 @@ struct AuthSheetView: View {
             // User cancelling the sheet isn't a real error — don't show a scary message for it.
             let nsError = error as NSError
             if nsError.code != ASAuthorizationError.canceled.rawValue {
-                authManager.authErrorMessage = AuthErrorMapper.message(for: error, fallback: "Prihlásenie cez Apple zlyhalo")
+                authManager.authErrorMessage = AuthErrorMapper.message(for: error, fallback: String(localized: "Prihlásenie cez Apple zlyhalo"))
             }
         }
     }

@@ -1,0 +1,1910 @@
+{
+  "sourceLanguage" : "sk",
+  "strings" : {
+    "%@ nie je na tomto zariadení povolené. Povoľ ho v Nastaveniach iPhonu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is not allowed on this device. Allow it in iPhone Settings."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ nie je na tomto zariadení povolené. Povoľ ho v Nastaveniach iPhonu."
+          }
+        }
+      }
+    },
+    "%@. Skús to prosím znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Please try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Skús to prosím znova."
+          }
+        }
+      }
+    },
+    "%lld-miestny kód z e-mailu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld-digit code from the e-mail"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld-miestny kód z e-mailu"
+          }
+        }
+      }
+    },
+    "Biometrické overenie zlyhalo (kód %lld)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometric check failed (code %lld)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biometrické overenie zlyhalo (kód %lld)."
+          }
+        }
+      }
+    },
+    "Chyba prihlásenia cez Apple: chýba bezpečnostný nonce. Skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with Apple error: the security value is missing. Try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chyba prihlásenia cez Apple: chýba bezpečnostný nonce. Skús to znova."
+          }
+        }
+      }
+    },
+    "Chyba spojenia: Chýba platná konfigurácia Supabase servera." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection error: the server configuration is missing."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chyba spojenia: Chýba platná konfigurácia Supabase servera."
+          }
+        }
+      }
+    },
+    "Dobré" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Good"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dobré"
+          }
+        }
+      }
+    },
+    "Doplň meno alebo prezývku." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a name or nickname."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doplň meno alebo prezývku."
+          }
+        }
+      }
+    },
+    "E-mail" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail"
+          }
+        }
+      }
+    },
+    "E-mail alebo heslo nie je správne. Ak si sa registroval cez Google, použi Pokračovať cez Google." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wrong e-mail or password. If you signed up with Google, use Continue with Google."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail alebo heslo nie je správne. Ak si sa registroval cez Google, použi Pokračovať cez Google."
+          }
+        }
+      }
+    },
+    "E-mail ešte nie je potvrdený. Zadaj kód z e-mailu alebo si vyžiadaj nový." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The e-mail is not confirmed yet. Enter the code from the e-mail or request a new one."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail ešte nie je potvrdený. Zadaj kód z e-mailu alebo si vyžiadaj nový."
+          }
+        }
+      }
+    },
+    "E-mail sme ti už nedávno poslali. Počkaj chvíľu a skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We sent you an e-mail recently. Wait a moment and try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail sme ti už nedávno poslali. Počkaj chvíľu a skús to znova."
+          }
+        }
+      }
+    },
+    "E-mailová adresa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mail address"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-mailová adresa"
+          }
+        }
+      }
+    },
+    "Google prihlásenie zlyhalo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google sign-in failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google prihlásenie zlyhalo"
+          }
+        }
+      }
+    },
+    "Heslo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslo"
+          }
+        }
+      }
+    },
+    "Heslo (aspoň %lld znakov)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password (at least %lld characters)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslo (aspoň %lld znakov)"
+          }
+        }
+      }
+    },
+    "Heslo ešte nespĺňa pravidlá vyššie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The password does not meet the rules above yet."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslo ešte nespĺňa pravidlá vyššie."
+          }
+        }
+      }
+    },
+    "Heslo je príliš slabé alebo sa objavilo v uniknutých databázach. Zvoľ iné." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The password is too weak or has appeared in leaked databases. Choose another."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslo je príliš slabé alebo sa objavilo v uniknutých databázach. Zvoľ iné."
+          }
+        }
+      }
+    },
+    "Heslo musí mať aspoň %lld znakov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The password must have at least %lld characters."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslo musí mať aspoň %lld znakov."
+          }
+        }
+      }
+    },
+    "Heslo môže mať najviac %lld znakov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The password can have at most %lld characters."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslo môže mať najviac %lld znakov."
+          }
+        }
+      }
+    },
+    "Heslo nemôže byť len opakovaný znak." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The password cannot be one repeated character."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslo nemôže byť len opakovaný znak."
+          }
+        }
+      }
+    },
+    "Heslo nesmie byť rovnaké ako e-mail." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The password cannot be the same as your e-mail."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslo nesmie byť rovnaké ako e-mail."
+          }
+        }
+      }
+    },
+    "Heslá sa nezhodujú." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The passwords do not match."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heslá sa nezhodujú."
+          }
+        }
+      }
+    },
+    "Jazyk appky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App language"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jazyk appky"
+          }
+        }
+      }
+    },
+    "Kto som" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who I am"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kto som"
+          }
+        }
+      }
+    },
+    "Kód je nesprávny alebo už vypršal. Skontroluj ho alebo si vyžiadaj nový." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code is wrong or has expired. Check it or request a new one."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kód je nesprávny alebo už vypršal. Skontroluj ho alebo si vyžiadaj nový."
+          }
+        }
+      }
+    },
+    "Kód sa nepodarilo overiť. Skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The code could not be verified. Try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kód sa nepodarilo overiť. Skús to znova."
+          }
+        }
+      }
+    },
+    "Meno alebo prezývka" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name or nickname"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meno alebo prezývka"
+          }
+        }
+      }
+    },
+    "Mám kód z e-mailu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I have the e-mail code"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mám kód z e-mailu"
+          }
+        }
+      }
+    },
+    "Na tomto zariadení zatiaľ nie sú uložené prihlasovacie údaje. Prihlás sa najprv e-mailom, cez Google alebo Apple." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sign-in details are saved on this device yet. Sign in with e-mail, Google or Apple first."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na tomto zariadení zatiaľ nie sú uložené prihlasovacie údaje. Prihlás sa najprv e-mailom, cez Google alebo Apple."
+          }
+        }
+      }
+    },
+    "Na zmazanie účtu sa potvrď cez Apple. Nič nebolo zmazané." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To delete the account, confirm with Apple. Nothing was deleted."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na zmazanie účtu sa potvrď cez Apple. Nič nebolo zmazané."
+          }
+        }
+      }
+    },
+    "Najprv sa zaregistruj alebo prihlás." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign up or sign in first."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv sa zaregistruj alebo prihlás."
+          }
+        }
+      }
+    },
+    "Nastavenia → Jazyk. Chýba tam? Pridaj v iPhone druhý jazyk." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings → Language. Not there? Add a second iPhone language."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastavenia → Jazyk. Chýba tam? Pridaj v iPhone druhý jazyk."
+          }
+        }
+      }
+    },
+    "Nepodarilo sa odoslať e-mail s kódom. Skús to o chvíľu alebo napíš na podporu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The e-mail with the code could not be sent. Try again in a moment or contact support."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepodarilo sa odoslať e-mail s kódom. Skús to o chvíľu alebo napíš na podporu."
+          }
+        }
+      }
+    },
+    "Nepodarilo sa spojiť so serverom. Skontroluj pripojenie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not connect to the server. Check your connection."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepodarilo sa spojiť so serverom. Skontroluj pripojenie."
+          }
+        }
+      }
+    },
+    "Nepodarilo sa zistiť e-mail účtu. Prihlás sa znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not find the account's e-mail. Sign in again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepodarilo sa zistiť e-mail účtu. Prihlás sa znova."
+          }
+        }
+      }
+    },
+    "Nepodarilo sa získať Apple prihlasovací token." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not get the Apple sign-in token."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepodarilo sa získať Apple prihlasovací token."
+          }
+        }
+      }
+    },
+    "Nepodarilo sa získať Google token." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not get the Google token."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepodarilo sa získať Google token."
+          }
+        }
+      }
+    },
+    "Neskôr" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neskôr"
+          }
+        }
+      }
+    },
+    "Nie si pripojený na internet. Skontroluj pripojenie a skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are not connected to the internet. Check your connection and try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie si pripojený na internet. Skontroluj pripojenie a skús to znova."
+          }
+        }
+      }
+    },
+    "Nové heslo musí byť iné ako súčasné." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new password must differ from the current one."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nové heslo musí byť iné ako súčasné."
+          }
+        }
+      }
+    },
+    "Odkaz sa nepodarilo spracovať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The link could not be processed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odkaz sa nepodarilo spracovať"
+          }
+        }
+      }
+    },
+    "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého si ho vyžiadal, alebo použi kód z e-mailu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The link could not be processed. Open it on the same iPhone you requested it from, or use the code from the e-mail."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého si ho vyžiadal, alebo použi kód z e-mailu."
+          }
+        }
+      }
+    },
+    "Odkaz už nie je platný. Vyžiadaj si nový alebo použi kód z e-mailu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The link is no longer valid. Request a new one or use the code from the e-mail."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odkaz už nie je platný. Vyžiadaj si nový alebo použi kód z e-mailu."
+          }
+        }
+      }
+    },
+    "Odomknúť Encore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock Encore"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odomknúť Encore"
+          }
+        }
+      }
+    },
+    "Odoslanie kódu zlyhalo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending the code failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odoslanie kódu zlyhalo"
+          }
+        }
+      }
+    },
+    "Otvoriť Nastavenia iPhonu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open iPhone Settings"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvoriť Nastavenia iPhonu"
+          }
+        }
+      }
+    },
+    "Overenie hesla zlyhalo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checking the password failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overenie hesla zlyhalo"
+          }
+        }
+      }
+    },
+    "Overenie sa nepodarilo (kód %lld). Skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verification failed (code %lld). Try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overenie sa nepodarilo (kód %lld). Skús to znova."
+          }
+        }
+      }
+    },
+    "Overenie zlyhalo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verification failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overenie zlyhalo"
+          }
+        }
+      }
+    },
+    "Overenie, že nie si robot, zlyhalo. Skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The check that you are not a robot failed. Try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overenie, že nie si robot, zlyhalo. Skús to znova."
+          }
+        }
+      }
+    },
+    "Platnosť Google prihlásenia vypršala. Ťukni na Pokračovať cez Google." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your Google sign-in has expired. Tap Continue with Google."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platnosť Google prihlásenia vypršala. Ťukni na Pokračovať cez Google."
+          }
+        }
+      }
+    },
+    "Platnosť prihlásenia pre %@ vypršala. Prihlás sa heslom (môžeš použiť automatické dopĺňanie) alebo cez Google." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your %@ sign-in has expired. Sign in with your password (AutoFill works) or with Google."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platnosť prihlásenia pre %@ vypršala. Prihlás sa heslom (môžeš použiť automatické dopĺňanie) alebo cez Google."
+          }
+        }
+      }
+    },
+    "Pod 16 rokov potvrď súhlas rodiča alebo zákonného zástupcu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under 16, confirm a parent's or legal guardian's consent."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pod 16 rokov potvrď súhlas rodiča alebo zákonného zástupcu."
+          }
+        }
+      }
+    },
+    "Pod 16 rokov potvrď súhlas rodiča." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under 16, confirm a parent's consent."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pod 16 rokov potvrď súhlas rodiča."
+          }
+        }
+      }
+    },
+    "Pod 16 rokov to vyžaduje zákon. Podľa mena ťa nikto nenájde, len cez ID tanečníka alebo QR kód." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under 16 the law requires it. Nobody can find you by name, only by your dancer ID or QR code."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pod 16 rokov to vyžaduje zákon. Podľa mena ťa nikto nenájde, len cez ID tanečníka alebo QR kód."
+          }
+        }
+      }
+    },
+    "Podľa veku nastavíme, kto ťa môže v Encore nájsť. Ukladáme iba rok a zmeniť sa nedá." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your age sets who can find you in Encore. We store only the year and it cannot be changed."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podľa veku nastavíme, kto ťa môže v Encore nájsť. Ukladáme iba rok a zmeniť sa nedá."
+          }
+        }
+      }
+    },
+    "Pokračovaním súhlasíš s [Podmienkami používania](encore-legal://terms) a [Zásadami ochrany súkromia](encore-legal://privacy)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By continuing you agree to the [Terms of Use](encore-legal://terms) and the [Privacy Policy](encore-legal://privacy)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračovaním súhlasíš s [Podmienkami používania](encore-legal://terms) a [Zásadami ochrany súkromia](encore-legal://privacy)."
+          }
+        }
+      }
+    },
+    "Pokračovať cez Google" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue with Google"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračovať cez Google"
+          }
+        }
+      }
+    },
+    "Poslať kód znova" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the code again"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslať kód znova"
+          }
+        }
+      }
+    },
+    "Poslať kód znova (%lld s)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send the code again (%lld s)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslať kód znova (%lld s)"
+          }
+        }
+      }
+    },
+    "Potvrdenie pre %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmation for %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potvrdenie pre %@"
+          }
+        }
+      }
+    },
+    "Pre túto zmenu sa najprv znova prihlás." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in again before making this change."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pre túto zmenu sa najprv znova prihlás."
+          }
+        }
+      }
+    },
+    "Prihlás sa a pokračuj tam, kde si skončil." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in and pick up where you left off."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlás sa a pokračuj tam, kde si skončil."
+          }
+        }
+      }
+    },
+    "Prihlásenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásenie"
+          }
+        }
+      }
+    },
+    "Prihlásenie cez Apple zlyhalo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with Apple failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásenie cez Apple zlyhalo"
+          }
+        }
+      }
+    },
+    "Prihlásenie cez Google zlyhalo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with Google failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásenie cez Google zlyhalo"
+          }
+        }
+      }
+    },
+    "Prihlásenie sa nepodarilo pridať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The sign-in method could not be added"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásenie sa nepodarilo pridať"
+          }
+        }
+      }
+    },
+    "Prihlásenie vypršalo. Prihlás sa prosím znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your session has expired. Please sign in again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásenie vypršalo. Prihlás sa prosím znova."
+          }
+        }
+      }
+    },
+    "Prihlásenie zlyhalo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-in failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásenie zlyhalo"
+          }
+        }
+      }
+    },
+    "Prihlásiť sa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásiť sa"
+          }
+        }
+      }
+    },
+    "Prihlásiť sa cez %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásiť sa cez %@"
+          }
+        }
+      }
+    },
+    "Prihlásiť sa do Encore pomocou %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in to Encore with %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásiť sa do Encore pomocou %@"
+          }
+        }
+      }
+    },
+    "Problém so sieťou. Skús to o chvíľu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Network problem. Try again in a moment."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Problém so sieťou. Skús to o chvíľu."
+          }
+        }
+      }
+    },
+    "Príliš veľa pokusov za krátky čas. Počkaj chvíľu a skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too many attempts in a short time. Wait a moment and try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Príliš veľa pokusov za krátky čas. Počkaj chvíľu a skús to znova."
+          }
+        }
+      }
+    },
+    "Registrácia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign up"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrácia"
+          }
+        }
+      }
+    },
+    "Registrácia e-mailom momentálne nie je dostupná." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-up by e-mail is not available right now."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrácia e-mailom momentálne nie je dostupná."
+          }
+        }
+      }
+    },
+    "Registrácia zlyhala" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign-up failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Registrácia zlyhala"
+          }
+        }
+      }
+    },
+    "Rodič alebo zákonný zástupca súhlasí" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A parent or legal guardian agrees"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rodič alebo zákonný zástupca súhlasí"
+          }
+        }
+      }
+    },
+    "Rok narodenia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Year of birth"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rok narodenia"
+          }
+        }
+      }
+    },
+    "Server má momentálne problém. Skús to o chvíľu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server has a problem right now. Try again in a moment."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server má momentálne problém. Skús to o chvíľu."
+          }
+        }
+      }
+    },
+    "Server neodpovedá. Skús to o chvíľu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server is not responding. Try again in a moment."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server neodpovedá. Skús to o chvíľu."
+          }
+        }
+      }
+    },
+    "Sila hesla: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password strength: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sila hesla: %@"
+          }
+        }
+      }
+    },
+    "Silné" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strong"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silné"
+          }
+        }
+      }
+    },
+    "Skontroluj zadané údaje." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check what you entered."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skontroluj zadané údaje."
+          }
+        }
+      }
+    },
+    "Skryť heslo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide password"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skryť heslo"
+          }
+        }
+      }
+    },
+    "Slabé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weak"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slabé"
+          }
+        }
+      }
+    },
+    "Súčasné heslo nie je správne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The current password is wrong."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súčasné heslo nie je správne."
+          }
+        }
+      }
+    },
+    "Tanečník" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dancer"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanečník"
+          }
+        }
+      }
+    },
+    "Tento účet bol zablokovaný. Napíš na podporu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This account has been blocked. Contact support."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento účet bol zablokovaný. Napíš na podporu."
+          }
+        }
+      }
+    },
+    "Tento účet už patrí inému účtu v Encore. Prihlás sa ním a zmaž ho v Nastaveniach, potom ho sem pridáš." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This account already belongs to another Encore account. Sign in with it and delete it in Settings, then add it here."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento účet už patrí inému účtu v Encore. Prihlás sa ním a zmaž ho v Nastaveniach, potom ho sem pridáš."
+          }
+        }
+      }
+    },
+    "Toto heslo je príliš časté. Zvoľ iné." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This password is too common. Choose another."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto heslo je príliš časté. Zvoľ iné."
+          }
+        }
+      }
+    },
+    "Tréner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coach"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tréner"
+          }
+        }
+      }
+    },
+    "Veľmi silné" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Very strong"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veľmi silné"
+          }
+        }
+      }
+    },
+    "Vitaj späť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome back"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitaj späť"
+          }
+        }
+      }
+    },
+    "Vyber" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyber"
+          }
+        }
+      }
+    },
+    "Vyber rok narodenia." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose your year of birth."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyber rok narodenia."
+          }
+        }
+      }
+    },
+    "Vytvor si účet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create your account"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vytvor si účet"
+          }
+        }
+      }
+    },
+    "Vytvoriť účet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create account"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vytvoriť účet"
+          }
+        }
+      }
+    },
+    "Vítaj späť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome back"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vítaj späť"
+          }
+        }
+      }
+    },
+    "Vítaj v" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome to"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vítaj v"
+          }
+        }
+      }
+    },
+    "Zabezpečené spojenie zlyhalo. Skontroluj dátum a čas v iPhone alebo skús inú sieť (Wi-Fi s prihlásením v hoteli či hale to často blokuje)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The secure connection failed. Check the date and time on your iPhone or try another network (Wi-Fi with a sign-in page in a hotel or hall often blocks it)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zabezpečené spojenie zlyhalo. Skontroluj dátum a čas v iPhone alebo skús inú sieť (Wi-Fi s prihlásením v hoteli či hale to často blokuje)."
+          }
+        }
+      }
+    },
+    "Zabudnuté heslo?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Forgot password?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zabudnuté heslo?"
+          }
+        }
+      }
+    },
+    "Zadaj %lld-miestny kód z e-mailu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the %lld-digit code from the e-mail."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadaj %lld-miestny kód z e-mailu."
+          }
+        }
+      }
+    },
+    "Zadaj e-mail aj heslo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your e-mail and password."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadaj e-mail aj heslo."
+          }
+        }
+      }
+    },
+    "Zadaj meno (najviac %lld znakov)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a name (at most %lld characters)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadaj meno (najviac %lld znakov)."
+          }
+        }
+      }
+    },
+    "Zadaj platný e-mail, napr. meno@domena.sk." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a valid e-mail, e.g. name@domain.com."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadaj platný e-mail, napr. meno@domena.sk."
+          }
+        }
+      }
+    },
+    "Zadaj platný formát e-mailovej adresy (napr. meno@domena.sk)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a valid e-mail address (e.g. name@domain.com)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadaj platný formát e-mailovej adresy (napr. meno@domena.sk)."
+          }
+        }
+      }
+    },
+    "Zadaj prosím e-mail aj heslo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please enter your e-mail and password."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadaj prosím e-mail aj heslo."
+          }
+        }
+      }
+    },
+    "Zadaj súčasné heslo." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter your current password."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadaj súčasné heslo."
+          }
+        }
+      }
+    },
+    "Zapnúť prihlásenie cez %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on sign-in with %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapnúť prihlásenie cez %@"
+          }
+        }
+      }
+    },
+    "Zmena hesla zlyhala" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changing the password failed"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmena hesla zlyhala"
+          }
+        }
+      }
+    },
+    "Zobraziť heslo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show password"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť heslo"
+          }
+        }
+      }
+    },
+    "Zostavy, tréningy a súťaže na jednom mieste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routines, trainings and competitions in one place."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zostavy, tréningy a súťaže na jednom mieste."
+          }
+        }
+      }
+    },
+    "alebo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "or"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alebo"
+          }
+        }
+      }
+    },
+    "Účet s týmto e-mailom už existuje. Prihlás sa, obnov si heslo, alebo použi Pokračovať cez Google, ak si sa tak registroval." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An account with this e-mail already exists. Sign in, reset your password, or use Continue with Google if that is how you signed up."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Účet s týmto e-mailom už existuje. Prihlás sa, obnov si heslo, alebo použi Pokračovať cez Google, ak si sa tak registroval."
+          }
+        }
+      }
+    },
+    "Účet sa nenašiel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account not found."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Účet sa nenašiel."
+          }
+        }
+      }
+    },
+    "Účet sa nepodarilo zmazať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The account could not be deleted"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Účet sa nepodarilo zmazať"
+          }
+        }
+      }
+    },
+    "Účet sa nepodarilo zmazať. Nič nebolo zmazané. Skús to znova alebo napíš na podporu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The account could not be deleted. Nothing was deleted. Try again or contact support."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Účet sa nepodarilo zmazať. Nič nebolo zmazané. Skús to znova alebo napíš na podporu."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -267,10 +267,10 @@ final class AuthManager: ObservableObject {
 
     var biometryName: String {
         switch biometryType {
-        case .touchID: return "Touch ID"
-        case .faceID:  return "Face ID"
-        case .opticID: return "Optic ID"
-        default:       return "Face ID"
+        case .touchID: return String(localized: "Touch ID")
+        case .faceID:  return String(localized: "Face ID")
+        case .opticID: return String(localized: "Optic ID")
+        default:       return String(localized: "Face ID")
         }
     }
 
@@ -294,7 +294,7 @@ final class AuthManager: ObservableObject {
         }
     }
 
-    private static let missingConfigMessage = "Chyba spojenia: Chýba platná konfigurácia Supabase servera."
+    private static let missingConfigMessage = String(localized: "Chyba spojenia: Chýba platná konfigurácia Supabase servera.")
 
     /// Keeps only the digits of a pasted code ("123 456" -> "123456").
     private static func digits(_ text: String) -> String {
@@ -310,11 +310,11 @@ final class AuthManager: ObservableObject {
         let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
         // Passwords may legitimately contain leading/trailing spaces – never trim them.
         guard !cleanEmail.isEmpty, !pass.isEmpty else {
-            authErrorMessage = "Zadaj prosím e-mail aj heslo."
+            authErrorMessage = String(localized: "Zadaj prosím e-mail aj heslo.")
             return false
         }
         guard EmailValidator.isValid(cleanEmail) else {
-            authErrorMessage = "Zadaj platný formát e-mailovej adresy (napr. meno@domena.sk)."
+            authErrorMessage = String(localized: "Zadaj platný formát e-mailovej adresy (napr. meno@domena.sk).")
             return false
         }
 
@@ -349,11 +349,11 @@ final class AuthManager: ObservableObject {
         let cleanName = name.trimmingCharacters(in: .whitespacesAndNewlines)
 
         guard !cleanName.isEmpty, cleanName.count <= NameRules.maxLength else {
-            authErrorMessage = "Zadaj meno (najviac \(NameRules.maxLength) znakov)."
+            authErrorMessage = String(localized: "Zadaj meno (najviac \(NameRules.maxLength) znakov).")
             return false
         }
         guard EmailValidator.isValid(cleanEmail) else {
-            authErrorMessage = "Zadaj platný formát e-mailovej adresy (napr. meno@domena.sk)."
+            authErrorMessage = String(localized: "Zadaj platný formát e-mailovej adresy (napr. meno@domena.sk).")
             return false
         }
         if let issue = PasswordPolicy.issue(for: pass, email: cleanEmail) {
@@ -361,7 +361,7 @@ final class AuthManager: ObservableObject {
             return false
         }
         guard BirthYear.isComplete(birthYear, parentConsent: parentConsent) else {
-            authErrorMessage = "Pod 16 rokov potvrď súhlas rodiča alebo zákonného zástupcu."
+            authErrorMessage = String(localized: "Pod 16 rokov potvrď súhlas rodiča alebo zákonného zástupcu.")
             return false
         }
 
@@ -416,12 +416,12 @@ final class AuthManager: ObservableObject {
     /// Returns an error message, or nil on success.
     func verifySignupCode(_ rawCode: String) async -> String? {
         guard let client else { return Self.missingConfigMessage }
-        guard let email = pendingConfirmationEmail else { return "Najprv sa zaregistruj alebo prihlás." }
+        guard let email = pendingConfirmationEmail else { return String(localized: "Najprv sa zaregistruj alebo prihlás.") }
         let code = Self.digits(rawCode)
-        guard EmailCodePolicy.isComplete(code) else { return "Zadaj \(EmailCodePolicy.length)-miestny kód z e-mailu." }
+        guard EmailCodePolicy.isComplete(code) else { return String(localized: "Zadaj \(EmailCodePolicy.length)-miestny kód z e-mailu.") }
         do {
             let response = try await client.auth.verifyOTP(email: email, token: code, type: .signup)
-            guard let session = response.session else { return "Kód sa nepodarilo overiť. Skús to znova." }
+            guard let session = response.session else { return String(localized: "Kód sa nepodarilo overiť. Skús to znova.") }
             applySession(session)
             if case let .string(name)? = session.user.userMetadata["name"], !name.isEmpty {
                 UserProfileStore.shared.saveProfile(name: name, club: "")
@@ -430,19 +430,19 @@ final class AuthManager: ObservableObject {
             pendingConfirmationEmail = nil
             return nil
         } catch {
-            return friendlyAuthError(from: error, fallbackPrefix: "Overenie zlyhalo")
+            return friendlyAuthError(from: error, fallbackPrefix: String(localized: "Overenie zlyhalo"))
         }
     }
 
     /// Sends a new confirmation code. Returns an error message, or nil on success.
     func resendSignupCode() async -> String? {
         guard let client else { return Self.missingConfigMessage }
-        guard let email = pendingConfirmationEmail else { return "Najprv sa zaregistruj alebo prihlás." }
+        guard let email = pendingConfirmationEmail else { return String(localized: "Najprv sa zaregistruj alebo prihlás.") }
         do {
             try await client.auth.resend(email: email, type: .signup, emailRedirectTo: Self.authCallbackURL)
             return nil
         } catch {
-            return friendlyAuthError(from: error, fallbackPrefix: "Odoslanie kódu zlyhalo")
+            return friendlyAuthError(from: error, fallbackPrefix: String(localized: "Odoslanie kódu zlyhalo"))
         }
     }
 
@@ -457,14 +457,14 @@ final class AuthManager: ObservableObject {
         guard let client else { return Self.missingConfigMessage }
         let clean = email.trimmingCharacters(in: .whitespacesAndNewlines)
         guard EmailValidator.isValid(clean) else {
-            return "Zadaj platný formát e-mailovej adresy (napr. meno@domena.sk)."
+            return String(localized: "Zadaj platný formát e-mailovej adresy (napr. meno@domena.sk).")
         }
         do {
             try await client.auth.resetPasswordForEmail(clean, redirectTo: Self.authCallbackURL)
             UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: Self.pendingResetKey)
             return nil
         } catch {
-            return friendlyAuthError(from: error, fallbackPrefix: "Odoslanie kódu zlyhalo")
+            return friendlyAuthError(from: error, fallbackPrefix: String(localized: "Odoslanie kódu zlyhalo"))
         }
     }
 
@@ -474,16 +474,16 @@ final class AuthManager: ObservableObject {
         guard let client else { return Self.missingConfigMessage }
         let clean = email.trimmingCharacters(in: .whitespacesAndNewlines)
         let code = Self.digits(rawCode)
-        guard EmailCodePolicy.isComplete(code) else { return "Zadaj \(EmailCodePolicy.length)-miestny kód z e-mailu." }
+        guard EmailCodePolicy.isComplete(code) else { return String(localized: "Zadaj \(EmailCodePolicy.length)-miestny kód z e-mailu.") }
         do {
             let response = try await client.auth.verifyOTP(email: clean, token: code, type: .recovery)
-            guard let session = response.session else { return "Kód sa nepodarilo overiť. Skús to znova." }
+            guard let session = response.session else { return String(localized: "Kód sa nepodarilo overiť. Skús to znova.") }
             UserDefaults.standard.removeObject(forKey: Self.pendingResetKey)
             applySession(session)
             showPasswordRecoverySheet = true
             return nil
         } catch {
-            return friendlyAuthError(from: error, fallbackPrefix: "Overenie zlyhalo")
+            return friendlyAuthError(from: error, fallbackPrefix: String(localized: "Overenie zlyhalo"))
         }
     }
 
@@ -500,7 +500,7 @@ final class AuthManager: ObservableObject {
             try? await client.auth.signOut(scope: .others)
             return nil
         } catch {
-            return friendlyAuthError(from: error, fallbackPrefix: "Zmena hesla zlyhala")
+            return friendlyAuthError(from: error, fallbackPrefix: String(localized: "Zmena hesla zlyhala"))
         }
     }
 
@@ -509,9 +509,9 @@ final class AuthManager: ObservableObject {
     func changePassword(current: String, new newPassword: String) async -> String? {
         guard let client else { return Self.missingConfigMessage }
         let email = (currentUser?.email ?? userEmail).trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !email.isEmpty else { return "Nepodarilo sa zistiť e-mail účtu. Prihlás sa znova." }
-        guard !current.isEmpty else { return "Zadaj súčasné heslo." }
-        guard newPassword != current else { return "Nové heslo musí byť iné ako súčasné." }
+        guard !email.isEmpty else { return String(localized: "Nepodarilo sa zistiť e-mail účtu. Prihlás sa znova.") }
+        guard !current.isEmpty else { return String(localized: "Zadaj súčasné heslo.") }
+        guard newPassword != current else { return String(localized: "Nové heslo musí byť iné ako súčasné.") }
         if let issue = PasswordPolicy.issue(for: newPassword, email: email) { return issue }
 
         // Re-verify the current password (also guarantees a fresh session for the update).
@@ -520,9 +520,9 @@ final class AuthManager: ObservableObject {
             applySession(session)
         } catch {
             if let authError = error as? AuthError, authError.errorCode == .invalidCredentials {
-                return "Súčasné heslo nie je správne."
+                return String(localized: "Súčasné heslo nie je správne.")
             }
-            return friendlyAuthError(from: error, fallbackPrefix: "Overenie hesla zlyhalo")
+            return friendlyAuthError(from: error, fallbackPrefix: String(localized: "Overenie hesla zlyhalo"))
         }
         return await setNewPassword(newPassword)
     }
@@ -593,7 +593,7 @@ final class AuthManager: ObservableObject {
             isBiometricsEnabled = false
             return
         }
-        if await confirmDeviceOwner(reason: "Zapnúť prihlásenie cez \(biometryName)") {
+        if await confirmDeviceOwner(reason: String(localized: "Zapnúť prihlásenie cez \(biometryName)")) {
             isBiometricsEnabled = true
         }
     }
@@ -641,22 +641,22 @@ final class AuthManager: ObservableObject {
         if provider == "google" {
             if await restoreGoogleSignInAsync(silent: false) { return true }
             if authErrorMessage == nil {
-                authErrorMessage = "Platnosť Google prihlásenia vypršala. Ťukni na Pokračovať cez Google."
+                authErrorMessage = String(localized: "Platnosť Google prihlásenia vypršala. Ťukni na Pokračovať cez Google.")
             }
             return false
         }
 
         if !email.isEmpty {
-            authErrorMessage = "Platnosť prihlásenia pre \(email) vypršala. Prihlás sa heslom (môžeš použiť automatické dopĺňanie) alebo cez Google."
+            authErrorMessage = String(localized: "Platnosť prihlásenia pre \(email) vypršala. Prihlás sa heslom (môžeš použiť automatické dopĺňanie) alebo cez Google.")
         } else {
-            authErrorMessage = "Na tomto zariadení zatiaľ nie sú uložené prihlasovacie údaje. Prihlás sa najprv e-mailom, cez Google alebo Apple."
+            authErrorMessage = String(localized: "Na tomto zariadení zatiaľ nie sú uložené prihlasovacie údaje. Prihlás sa najprv e-mailom, cez Google alebo Apple.")
         }
         return false
     }
 
     // MARK: - Friendly Error Translation
     private func friendlyAuthError(from error: Error, isSignUp: Bool) -> String {
-        friendlyAuthError(from: error, fallbackPrefix: isSignUp ? "Registrácia zlyhala" : "Prihlásenie zlyhalo")
+        friendlyAuthError(from: error, fallbackPrefix: isSignUp ? String(localized: "Registrácia zlyhala") : String(localized: "Prihlásenie zlyhalo"))
     }
 
     private func friendlyAuthError(from error: Error, fallbackPrefix: String) -> String {
@@ -703,13 +703,13 @@ final class AuthManager: ObservableObject {
                     } else {
                         Logger.auth.error("[GoogleSignIn] Error: \(error.localizedDescription, privacy: .public)")
                         continuation.resume(returning: .failure(
-                            AuthErrorMapper.message(for: error, fallback: "Prihlásenie cez Google zlyhalo")
+                            AuthErrorMapper.message(for: error, fallback: String(localized: "Prihlásenie cez Google zlyhalo"))
                         ))
                     }
                     return
                 }
                 guard let user = signInResult?.user, let idToken = user.idToken?.tokenString else {
-                    continuation.resume(returning: .failure("Nepodarilo sa získať Google token."))
+                    continuation.resume(returning: .failure(String(localized: "Nepodarilo sa získať Google token.")))
                     return
                 }
                 continuation.resume(returning: .success(GoogleCredentialPayload(
@@ -765,10 +765,10 @@ final class AuthManager: ObservableObject {
             _ = try await client.auth.linkIdentityWithIdToken(credentials: credentials)
             return nil
         } catch let error as AuthError where error.errorCode == .identityAlreadyExists {
-            return "Tento účet už patrí inému účtu v Encore. Prihlás sa ním a zmaž ho v Nastaveniach, potom ho sem pridáš."
+            return String(localized: "Tento účet už patrí inému účtu v Encore. Prihlás sa ním a zmaž ho v Nastaveniach, potom ho sem pridáš.")
         } catch {
             Logger.auth.error("[AuthManager] Linking a sign-in failed: \(error.localizedDescription, privacy: .public)")
-            return friendlyAuthError(from: error, fallbackPrefix: "Prihlásenie sa nepodarilo pridať")
+            return friendlyAuthError(from: error, fallbackPrefix: String(localized: "Prihlásenie sa nepodarilo pridať"))
         }
     }
 
@@ -776,7 +776,7 @@ final class AuthManager: ObservableObject {
     /// when the exchange really succeeded – no half-logged-in state without a server session.
     private func completeGoogleLogin(_ payload: GoogleCredentialPayload, silent: Bool) async -> Bool {
         guard let client else {
-            if !silent { authErrorMessage = "Chyba spojenia: Chýba platná konfigurácia Supabase servera." }
+            if !silent { authErrorMessage = String(localized: "Chyba spojenia: Chýba platná konfigurácia Supabase servera.") }
             return false
         }
         do {
@@ -794,7 +794,7 @@ final class AuthManager: ObservableObject {
         } catch {
             Logger.auth.error("[GoogleSignIn] Supabase token exchange error: \(error.localizedDescription, privacy: .public)")
             if !silent {
-                authErrorMessage = friendlyAuthError(from: error, fallbackPrefix: "Google prihlásenie zlyhalo")
+                authErrorMessage = friendlyAuthError(from: error, fallbackPrefix: String(localized: "Google prihlásenie zlyhalo"))
             }
             return false
         }
@@ -857,11 +857,11 @@ final class AuthManager: ObservableObject {
     /// Call after ASAuthorizationAppleIDCredential returns an identityToken.
     func signInWithApple(idToken: String, fullName: String? = nil, email: String? = nil) async -> Bool {
         guard let client else {
-            authErrorMessage = "Chyba spojenia: Chýba platná konfigurácia Supabase servera."
+            authErrorMessage = String(localized: "Chyba spojenia: Chýba platná konfigurácia Supabase servera.")
             return false
         }
         guard let nonce = currentAppleNonce else {
-            authErrorMessage = "Chyba prihlásenia cez Apple: chýba bezpečnostný nonce. Skús to znova."
+            authErrorMessage = String(localized: "Chyba prihlásenia cez Apple: chýba bezpečnostný nonce. Skús to znova.")
             return false
         }
         isLoading = true
@@ -884,7 +884,7 @@ final class AuthManager: ObservableObject {
             return true
         } catch {
             Logger.auth.error("[AppleSignIn] Supabase token exchange error: \(error.localizedDescription, privacy: .public)")
-            authErrorMessage = friendlyAuthError(from: error, fallbackPrefix: "Prihlásenie cez Apple zlyhalo")
+            authErrorMessage = friendlyAuthError(from: error, fallbackPrefix: String(localized: "Prihlásenie cez Apple zlyhalo"))
             return false
         }
     }
@@ -905,7 +905,7 @@ final class AuthManager: ObservableObject {
             return true
         } catch {
             if (error as? ASWebAuthenticationSessionError)?.code == .canceledLogin { return false }
-            authErrorMessage = friendlyAuthError(from: error, fallbackPrefix: "Prihlásenie cez Google zlyhalo")
+            authErrorMessage = friendlyAuthError(from: error, fallbackPrefix: String(localized: "Prihlásenie cez Google zlyhalo"))
             return false
         }
     }
@@ -934,7 +934,7 @@ final class AuthManager: ObservableObject {
             authErrorMessage = nil
         } catch {
             Logger.auth.error("[AuthManager] Deep link error: \(error.localizedDescription, privacy: .public)")
-            authErrorMessage = friendlyAuthError(from: error, fallbackPrefix: "Odkaz sa nepodarilo spracovať")
+            authErrorMessage = friendlyAuthError(from: error, fallbackPrefix: String(localized: "Odkaz sa nepodarilo spracovať"))
         }
     }
 
@@ -978,7 +978,7 @@ final class AuthManager: ObservableObject {
         if isAppleAccount {
             // Apple requires revoking its tokens; that needs a fresh code from Apple.
             guard let code = await AppleReauthorization.authorizationCode() else {
-                return "Na zmazanie účtu sa potvrď cez Apple. Nič nebolo zmazané."
+                return String(localized: "Na zmazanie účtu sa potvrď cez Apple. Nič nebolo zmazané.")
             }
             body["appleAuthorizationCode"] = code
         }
@@ -991,9 +991,9 @@ final class AuthManager: ObservableObject {
         } catch {
             Logger.auth.error("[AuthManager] delete-account failed: \(error.localizedDescription, privacy: .public)")
             if (error as NSError).domain == NSURLErrorDomain {
-                return friendlyAuthError(from: error, fallbackPrefix: "Účet sa nepodarilo zmazať")
+                return friendlyAuthError(from: error, fallbackPrefix: String(localized: "Účet sa nepodarilo zmazať"))
             }
-            return "Účet sa nepodarilo zmazať. Nič nebolo zmazané. Skús to znova alebo napíš na podporu."
+            return String(localized: "Účet sa nepodarilo zmazať. Nič nebolo zmazané. Skús to znova alebo napíš na podporu.")
         }
 
         if GIDSignIn.sharedInstance.hasPreviousSignIn() {

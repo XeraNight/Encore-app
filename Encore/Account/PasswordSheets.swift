@@ -150,7 +150,7 @@ struct PasswordField: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.pressable(scale: 0.85))
-            .accessibilityLabel(isRevealed ? "Skryť heslo" : "Zobraziť heslo")
+            .accessibilityLabel(isRevealed ? String(localized: "Skryť heslo") : String(localized: "Zobraziť heslo"))
         }
         .authFieldChrome(isFocused: focus.wrappedValue == field)
     }
@@ -171,10 +171,10 @@ struct PasswordStrengthBar: View {
     private var label: String {
         switch level {
         case 0: return ""
-        case 1: return "Slabé"
-        case 2: return "Dobré"
-        case 3: return "Silné"
-        default: return "Veľmi silné"
+        case 1: return String(localized: "Slabé")
+        case 2: return String(localized: "Dobré")
+        case 3: return String(localized: "Silné")
+        default: return String(localized: "Veľmi silné")
         }
     }
 

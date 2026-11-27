@@ -48,13 +48,13 @@ enum PasswordPolicy {
 
     /// Returns a Slovak message describing the problem, or nil when the password is acceptable.
     static func issue(for password: String, email: String = "") -> String? {
-        if password.count < minLength { return "Heslo musí mať aspoň \(minLength) znakov." }
-        if password.count > maxLength { return "Heslo môže mať najviac \(maxLength) znakov." }
-        if Set(password).count == 1 { return "Heslo nemôže byť len opakovaný znak." }
-        if commonPasswords.contains(password.lowercased()) { return "Toto heslo je príliš časté. Zvoľ iné." }
+        if password.count < minLength { return String(localized: "Heslo musí mať aspoň \(minLength) znakov.") }
+        if password.count > maxLength { return String(localized: "Heslo môže mať najviac \(maxLength) znakov.") }
+        if Set(password).count == 1 { return String(localized: "Heslo nemôže byť len opakovaný znak.") }
+        if commonPasswords.contains(password.lowercased()) { return String(localized: "Toto heslo je príliš časté. Zvoľ iné.") }
         let cleanEmail = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         if !cleanEmail.isEmpty, password.lowercased() == cleanEmail {
-            return "Heslo nesmie byť rovnaké ako e-mail."
+            return String(localized: "Heslo nesmie byť rovnaké ako e-mail.")
         }
         return nil
     }
@@ -183,7 +183,7 @@ extension UIViewController {
 /// codes, never at the English text, so it works the same on a Slovak or English iPhone.
 enum AuthErrorMapper {
     /// Also used when sign-up returns a user without identities (Supabase's way of saying "already registered").
-    static let accountExists = "Účet s týmto e-mailom už existuje. Prihlás sa, obnov si heslo, alebo použi Pokračovať cez Google, ak si sa tak registroval."
+    static let accountExists = String(localized: "Účet s týmto e-mailom už existuje. Prihlás sa, obnov si heslo, alebo použi Pokračovať cez Google, ak si sa tak registroval.")
 
     static func message(for error: Error, fallback: String) -> String {
         if let network = networkMessage(for: error) { return network }
@@ -191,64 +191,64 @@ enum AuthErrorMapper {
         if let authError = error as? AuthError {
             switch authError {
             case .weakPassword:
-                return "Heslo je príliš slabé alebo sa objavilo v uniknutých databázach. Zvoľ iné."
+                return String(localized: "Heslo je príliš slabé alebo sa objavilo v uniknutých databázach. Zvoľ iné.")
             case .sessionMissing:
-                return "Prihlásenie vypršalo. Prihlás sa prosím znova."
+                return String(localized: "Prihlásenie vypršalo. Prihlás sa prosím znova.")
             case .pkceGrantCodeExchange, .implicitGrantRedirect:
-                return "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého si ho vyžiadal, alebo použi kód z e-mailu."
+                return String(localized: "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého si ho vyžiadal, alebo použi kód z e-mailu.")
             case .api(let apiMessage, let code, _, let response):
                 if let mapped = message(forCode: code) { return mapped }
                 // The server could not send the confirmation / recovery e-mail (SMTP problem).
                 let lower = apiMessage.lowercased()
                 if response.statusCode >= 500, lower.contains("email") || lower.contains("smtp") {
-                    return "Nepodarilo sa odoslať e-mail s kódom. Skús to o chvíľu alebo napíš na podporu."
+                    return String(localized: "Nepodarilo sa odoslať e-mail s kódom. Skús to o chvíľu alebo napíš na podporu.")
                 }
                 if response.statusCode == 429 {
-                    return "Príliš veľa pokusov za krátky čas. Počkaj chvíľu a skús to znova."
+                    return String(localized: "Príliš veľa pokusov za krátky čas. Počkaj chvíľu a skús to znova.")
                 }
                 if response.statusCode >= 500 {
-                    return "Server má momentálne problém. Skús to o chvíľu."
+                    return String(localized: "Server má momentálne problém. Skús to o chvíľu.")
                 }
             default:
                 if let mapped = message(forCode: authError.errorCode) { return mapped }
             }
         }
 
-        return "\(fallback). Skús to prosím znova."
+        return String(localized: "\(fallback). Skús to prosím znova.")
     }
 
     static func message(forCode code: ErrorCode) -> String? {
         switch code {
         case .invalidCredentials:
-            return "E-mail alebo heslo nie je správne. Ak si sa registroval cez Google, použi Pokračovať cez Google."
+            return String(localized: "E-mail alebo heslo nie je správne. Ak si sa registroval cez Google, použi Pokračovať cez Google.")
         case .emailNotConfirmed:
-            return "E-mail ešte nie je potvrdený. Zadaj kód z e-mailu alebo si vyžiadaj nový."
+            return String(localized: "E-mail ešte nie je potvrdený. Zadaj kód z e-mailu alebo si vyžiadaj nový.")
         case .userAlreadyExists, .emailExists:
             return AuthErrorMapper.accountExists
         case .weakPassword:
-            return "Heslo je príliš slabé alebo sa objavilo v uniknutých databázach. Zvoľ iné."
+            return String(localized: "Heslo je príliš slabé alebo sa objavilo v uniknutých databázach. Zvoľ iné.")
         case .samePassword:
-            return "Nové heslo musí byť iné ako súčasné."
+            return String(localized: "Nové heslo musí byť iné ako súčasné.")
         case .otpExpired:
-            return "Kód je nesprávny alebo už vypršal. Skontroluj ho alebo si vyžiadaj nový."
+            return String(localized: "Kód je nesprávny alebo už vypršal. Skontroluj ho alebo si vyžiadaj nový.")
         case .overEmailSendRateLimit:
-            return "E-mail sme ti už nedávno poslali. Počkaj chvíľu a skús to znova."
+            return String(localized: "E-mail sme ti už nedávno poslali. Počkaj chvíľu a skús to znova.")
         case .overRequestRateLimit:
-            return "Príliš veľa pokusov za krátky čas. Počkaj chvíľu a skús to znova."
+            return String(localized: "Príliš veľa pokusov za krátky čas. Počkaj chvíľu a skús to znova.")
         case .userBanned:
-            return "Tento účet bol zablokovaný. Napíš na podporu."
+            return String(localized: "Tento účet bol zablokovaný. Napíš na podporu.")
         case .signupDisabled, .emailProviderDisabled:
-            return "Registrácia e-mailom momentálne nie je dostupná."
+            return String(localized: "Registrácia e-mailom momentálne nie je dostupná.")
         case .validationFailed:
-            return "Skontroluj zadané údaje."
+            return String(localized: "Skontroluj zadané údaje.")
         case .flowStateExpired, .flowStateNotFound:
-            return "Odkaz už nie je platný. Vyžiadaj si nový alebo použi kód z e-mailu."
+            return String(localized: "Odkaz už nie je platný. Vyžiadaj si nový alebo použi kód z e-mailu.")
         case .reauthenticationNeeded, .reauthenticationNotValid:
-            return "Pre túto zmenu sa najprv znova prihlás."
+            return String(localized: "Pre túto zmenu sa najprv znova prihlás.")
         case .captchaFailed:
-            return "Overenie, že nie si robot, zlyhalo. Skús to znova."
+            return String(localized: "Overenie, že nie si robot, zlyhalo. Skús to znova.")
         case .userNotFound:
-            return "Účet sa nenašiel."
+            return String(localized: "Účet sa nenašiel.")
         default:
             return nil
         }
@@ -259,18 +259,18 @@ enum AuthErrorMapper {
         guard ns.domain == NSURLErrorDomain else { return nil }
         switch ns.code {
         case NSURLErrorNotConnectedToInternet, NSURLErrorDataNotAllowed, NSURLErrorInternationalRoamingOff:
-            return "Nie si pripojený na internet. Skontroluj pripojenie a skús to znova."
+            return String(localized: "Nie si pripojený na internet. Skontroluj pripojenie a skús to znova.")
         case NSURLErrorTimedOut:
-            return "Server neodpovedá. Skús to o chvíľu."
+            return String(localized: "Server neodpovedá. Skús to o chvíľu.")
         case NSURLErrorNetworkConnectionLost, NSURLErrorCannotConnectToHost, NSURLErrorCannotFindHost,
              NSURLErrorDNSLookupFailed:
-            return "Nepodarilo sa spojiť so serverom. Skontroluj pripojenie."
+            return String(localized: "Nepodarilo sa spojiť so serverom. Skontroluj pripojenie.")
         case NSURLErrorSecureConnectionFailed, NSURLErrorServerCertificateUntrusted,
              NSURLErrorServerCertificateHasBadDate, NSURLErrorServerCertificateNotYetValid,
              NSURLErrorServerCertificateHasUnknownRoot:
-            return "Zabezpečené spojenie zlyhalo. Skontroluj dátum a čas v iPhone alebo skús inú sieť (Wi-Fi s prihlásením v hoteli či hale to často blokuje)."
+            return String(localized: "Zabezpečené spojenie zlyhalo. Skontroluj dátum a čas v iPhone alebo skús inú sieť (Wi-Fi s prihlásením v hoteli či hale to často blokuje).")
         default:
-            return "Problém so sieťou. Skús to o chvíľu."
+            return String(localized: "Problém so sieťou. Skús to o chvíľu.")
         }
     }
 }

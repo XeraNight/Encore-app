@@ -50,8 +50,8 @@ struct BirthYearField: View {
 
             if let year, BirthYear.needsParentConsent(year) {
                 PlannerToggleRow(
-                    title: "Rodič alebo zákonný zástupca súhlasí",
-                    subtitle: "Pod 16 rokov to vyžaduje zákon. Podľa mena ťa nikto nenájde, len cez ID tanečníka alebo QR kód.",
+                    title: String(localized: "Rodič alebo zákonný zástupca súhlasí"),
+                    subtitle: String(localized: "Pod 16 rokov to vyžaduje zákon. Podľa mena ťa nikto nenájde, len cez ID tanečníka alebo QR kód."),
                     systemImage: "figure.and.child.holdinghands",
                     isOn: $parentConsent
                 )

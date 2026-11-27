@@ -5,6 +5,7 @@ import SwiftData
 /// Everything about the app and the account in one place: account, sign-in, notifications, playback,
 /// data, help, the owner console and account deletion.
 struct ProfileSettingsView: View {
+    @Environment(\.openURL) private var openURL
     @Environment(\.modelContext) private var modelContext
 
     @ObservedObject private var authManager = AuthManager.shared
@@ -140,6 +141,18 @@ struct ProfileSettingsView: View {
                 }
                 .buttonStyle(.pressable(scale: 0.98))
             }
+
+            HomeRowDivider()
+
+            // The language is the iPhone's, per app: Settings → Encore → Language. iOS shows that row only when the
+            // iPhone knows a second language, so the line says what to do when it is missing.
+            Button {
+                if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+            } label: {
+                HomeRow(icon: "globe", title: String(localized: "Jazyk appky"),
+                        subtitle: String(localized: "Nastavenia → Jazyk. Chýba tam? Pridaj v iPhone druhý jazyk."))
+            }
+            .buttonStyle(.pressable(scale: 0.98))
 
             HomeRowDivider()
 
