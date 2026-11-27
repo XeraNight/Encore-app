@@ -19,8 +19,8 @@ enum KeyboardCloseButton {
             textField.inputAccessoryView = Bar(closing: textField)
             textField.reloadInputViews()
         } else if let textView = field as? UITextView {
-            // The rich note editor has the button in its own format bar.
-            guard textView.isEditable, !textView.allowsEditingTextAttributes, isFree(textView.inputAccessoryView) else { return }
+            // The figure's notes have the button in their own format bar.
+            guard textView.isEditable, !(textView is NotesTextView), isFree(textView.inputAccessoryView) else { return }
             textView.inputAccessoryView = Bar(closing: textView)
             textView.reloadInputViews()
         }
