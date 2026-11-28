@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useLanguage } from '@/components/LanguageProvider'
 import PhoneFrame from './PhoneFrame'
 import { IconCalendar, IconCheck, IconFloor, IconMic, IconTrophy } from './Icons'
 
@@ -38,6 +39,8 @@ function FeatureIcon({ name, className }: { name: SplitFeatureItem['iconName']; 
  * - Only the active chapter's <PhoneVideo> decodes/plays (active={isActive}), cutting GPU video load by 75%.
  */
 export default function FeatureSplitShowcase({ features }: { features: SplitFeatureItem[] }) {
+  const { locale } = useLanguage()
+  const isEn = locale === 'en'
   const [activeIndex, setActiveIndex] = useState(0)
   const chapterRefs = useRef<(HTMLElement | null)[]>([])
 
@@ -68,7 +71,7 @@ export default function FeatureSplitShowcase({ features }: { features: SplitFeat
   return (
     <section
       id="funkcie"
-      aria-label="Hlavné funkcie Encore"
+      aria-label={isEn ? 'Core Encore features' : 'Hlavné funkcie Encore'}
       className="relative bg-[#F6E9CE] text-[#23090C]"
     >
       {/* Desktop Framed Two-Tone Sticky Split (clean full-width cream canvas -> clean horizontal exit to dark velvet) */}
@@ -103,7 +106,7 @@ export default function FeatureSplitShowcase({ features }: { features: SplitFeat
             </div>
 
             {/* Interactive Chapter Switcher Pills */}
-            <div className="flex items-center gap-2" role="tablist" aria-label="Prepínač obrazoviek apky">
+            <div className="flex items-center gap-2" role="tablist" aria-label={isEn ? 'App screen switcher' : 'Prepínač obrazoviek apky'}>
               {features.map((feature, index) => {
                 const isActive = index === activeIndex
                 return (

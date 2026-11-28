@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useLanguage } from '@/components/LanguageProvider'
 
 const WIDE = {
   mp4: '/video/encore-showreel-1920x1080.mp4',
@@ -19,6 +20,8 @@ const TALL = {
  * nothing is downloaded twice.
  */
 export default function ShowreelVideo() {
+  const { locale } = useLanguage()
+  const isEn = locale === 'en'
   const videoRef = useRef<HTMLVideoElement>(null)
   const frameRef = useRef<HTMLDivElement>(null)
   // null until the screen is measured: only the poster is shown, no video is requested yet
@@ -77,7 +80,7 @@ export default function ShowreelVideo() {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={WIDE.poster}
-          alt="Náhľad ukážkového videa aplikácie Encore"
+          alt={isEn ? 'Preview of the Encore app demo video' : 'Náhľad ukážkového videa aplikácie Encore'}
           width={1920}
           height={1080}
           loading="lazy"
@@ -97,7 +100,11 @@ export default function ShowreelVideo() {
           loop
           playsInline
           preload="none"
-          aria-label="Ukážka aplikácie Encore: poznámka po lekcii, Top 3 priority, zostava na parkete, metronóm a kalendár"
+          aria-label={
+            isEn
+              ? 'Encore app preview: post-lesson note, Top 3 priorities, 2D floor routine, metronome, and calendar'
+              : 'Ukážka aplikácie Encore: poznámka po lekcii, Top 3 priority, zostava na parkete, metronóm a kalendár'
+          }
         >
           <source src={source.webm} type="video/webm" />
           <source src={source.mp4} type="video/mp4" />
@@ -106,7 +113,15 @@ export default function ShowreelVideo() {
       <button
         type="button"
         onClick={() => setChoice(wantsPlay ? 'pause' : 'play')}
-        aria-label={wantsPlay ? 'Pozastaviť video' : 'Spustiť video'}
+        aria-label={
+          wantsPlay
+            ? isEn
+              ? 'Pause video'
+              : 'Pozastaviť video'
+            : isEn
+              ? 'Play video'
+              : 'Spustiť video'
+        }
         className="absolute bottom-3 right-3 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/55 text-[#FFE088] backdrop-blur-md transition hover:border-[#FFE088]/50 active:scale-95"
       >
         {wantsPlay ? (

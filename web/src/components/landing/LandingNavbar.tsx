@@ -4,15 +4,26 @@ import { useRef, useState, type MouseEvent } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useLanguage } from '@/components/LanguageProvider'
+import LanguageToggle from '@/components/LanguageToggle'
 import AppStoreButton from './AppStoreButton'
 
-const LINKS = [
-  { href: '/#funkcie', label: 'Funkcie' },
-  { href: '/#pre-koho', label: 'Pre koho' },
-  { href: '/#cennik', label: 'Cenník' },
-  { href: '/#otazky', label: 'Otázky' },
-  { href: '/support', label: 'Podpora' },
-]
+const LINKS = {
+  sk: [
+    { href: '/#funkcie', label: 'Funkcie' },
+    { href: '/#pre-koho', label: 'Pre koho' },
+    { href: '/#cennik', label: 'Cenník' },
+    { href: '/#otazky', label: 'Otázky' },
+    { href: '/support', label: 'Podpora' },
+  ],
+  en: [
+    { href: '/#funkcie', label: 'Features' },
+    { href: '/#pre-koho', label: 'Who it’s for' },
+    { href: '/#cennik', label: 'Pricing' },
+    { href: '/#otazky', label: 'FAQ' },
+    { href: '/support', label: 'Support' },
+  ],
+} as const
 
 /**
  * Always a frosted bar so nothing underneath ever collides with links.
@@ -20,6 +31,9 @@ const LINKS = [
  */
 export default function LandingNavbar() {
   const pathname = usePathname()
+  const { locale } = useLanguage()
+  const isEn = locale === 'en'
+  const links = LINKS[locale]
   const popoverRef = useRef<HTMLDivElement>(null)
   const [fallbackOpen, setFallbackOpen] = useState(false)
 
@@ -53,12 +67,15 @@ export default function LandingNavbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#120206b8] backdrop-blur-xl backdrop-saturate-150">
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6" aria-label="Hlavná navigácia">
+      <nav
+        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-3 sm:px-6"
+        aria-label={isEn ? 'Primary' : 'Hlavná'}
+      >
         <Link
           href="/"
           onClick={handleLogoClick}
-          className="group flex h-12 items-center gap-2.5 rounded-xl pr-1.5 transition"
-          aria-label="Encore – späť na začiatok úvodnej stránky"
+          className="group flex h-12 items-center gap-2 rounded-xl pr-1 transition sm:gap-2.5 sm:pr-1.5"
+          aria-label={isEn ? 'Encore – back to top of homepage' : 'Encore – späť na začiatok úvodnej stránky'}
         >
           <Image
             src="/encore_mark.png"
@@ -68,13 +85,13 @@ export default function LandingNavbar() {
             priority
             className="h-9 w-auto flex-none transition duration-200 group-hover:scale-[1.06] group-hover:drop-shadow-[0_0_12px_rgba(255,224,136,0.45)] sm:h-10"
           />
-          <span className="font-rounded text-[18px] font-black tracking-[0.22em] text-[#FFF8E7] transition group-hover:text-[#FFE088] sm:text-[19px]">
+          <span className="font-rounded text-[17px] font-black tracking-[0.22em] text-[#FFF8E7] transition group-hover:text-[#FFE088] sm:text-[19px]">
             ENCORE
           </span>
         </Link>
 
         <ul className="hidden items-center gap-7 text-sm text-white/75 md:flex">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="transition hover:text-[#FFE088]">
                 {link.label}
@@ -84,13 +101,16 @@ export default function LandingNavbar() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <AppStoreButton size="small" />
+          <LanguageToggle />
+          <div className="hidden sm:block">
+            <AppStoreButton size="small" />
+          </div>
           <button
             type="button"
             popoverTarget="mobile-nav-menu"
             popoverTargetAction="toggle"
             onClick={toggleMenu}
-            aria-label="Otvoriť navigáciu"
+            aria-label={isEn ? 'Open menu' : 'Otvoriť navigáciu'}
             aria-controls="mobile-nav-menu"
             className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.07] text-white/90 transition hover:border-[#FFE088]/40 hover:text-[#FFE088] active:scale-95 md:hidden"
           >
@@ -110,14 +130,14 @@ export default function LandingNavbar() {
       >
         <div className="flex items-center justify-between border-b border-white/10 pb-3">
           <span className="font-rounded text-xs font-black uppercase tracking-[0.18em] text-[#FFE088]">
-            NAVIGÁCIA
+            {isEn ? 'MENU' : 'NAVIGÁCIA'}
           </span>
           <button
             type="button"
             popoverTarget="mobile-nav-menu"
             popoverTargetAction="hide"
             onClick={closeMenu}
-            aria-label="Zavrieť navigáciu"
+            aria-label={isEn ? 'Close menu' : 'Zavrieť navigáciu'}
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.06] text-white/80 hover:text-white"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true">
@@ -126,7 +146,7 @@ export default function LandingNavbar() {
           </button>
         </div>
         <ul className="mt-2 flex flex-col gap-1">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
@@ -139,6 +159,9 @@ export default function LandingNavbar() {
             </li>
           ))}
         </ul>
+        <div className="mt-3 border-t border-white/10 pt-3 sm:hidden">
+          <AppStoreButton size="small" />
+        </div>
       </div>
     </header>
   )

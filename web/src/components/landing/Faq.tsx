@@ -1,6 +1,13 @@
-import { FAQ } from '@/lib/site'
+'use client'
+
+import { FAQ_BY_LOCALE } from '@/lib/site'
+import { useLanguage } from '@/components/LanguageProvider'
 
 export default function Faq() {
+  const { locale } = useLanguage()
+  const isEn = locale === 'en'
+  const items = FAQ_BY_LOCALE[locale]
+
   return (
     <section
       id="otazky"
@@ -9,13 +16,15 @@ export default function Faq() {
     >
       <div className="mx-auto max-w-3xl px-5 py-24 sm:px-6 sm:py-28">
         <div className="text-center">
-          <p className="font-rounded text-xs font-black uppercase tracking-[0.16em] text-[#7A0A1B]">ČASTÉ OTÁZKY</p>
+          <p className="font-rounded text-xs font-black uppercase tracking-[0.16em] text-[#7A0A1B]">
+            {isEn ? 'FAQ' : 'ČASTÉ OTÁZKY'}
+          </p>
           <h2 id="otazky-nadpis" className="font-rounded mt-3 text-3xl font-black tracking-tight text-[#23090C] sm:text-5xl">
-            Čo sa často pýtate
+            {isEn ? 'Frequently asked questions' : 'Čo sa často pýtate'}
           </h2>
         </div>
         <div className="encore-faq mt-10 space-y-3">
-          {FAQ.map((item) => (
+          {items.map((item) => (
             <details
               key={item.q}
               className="group rounded-[20px] border border-[#23090C]/12 bg-[#FBF2DF] px-6 py-4 transition hover:border-[#7A0A1B]/35"

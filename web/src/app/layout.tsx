@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
 import { PostHogProvider } from '@/components/PostHogProvider'
+import { LanguageProvider } from '@/components/LanguageProvider'
 import { Analytics } from '@vercel/analytics/next'
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'], display: 'swap', variable: '--font-inter' })
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="sk" className={`dark ${inter.variable}`}>
       <body className="font-sans antialiased bg-[#140206] text-[#F5F5F5] selection:bg-[#D4AF37]/30 selection:text-white">
         <PostHogProvider>
-          {children}
+          <LanguageProvider>{children}</LanguageProvider>
         </PostHogProvider>
         <Analytics />
       </body>

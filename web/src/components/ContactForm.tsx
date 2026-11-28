@@ -1,15 +1,28 @@
 'use client'
 
 import { useRef, useState, type FormEvent } from 'react'
+import { useLanguage } from '@/components/LanguageProvider'
 
-const CATEGORIES = [
-  { value: 'bug', label: 'Nahlásenie chyby' },
-  { value: 'feature', label: 'Nápad na funkciu' },
-  { value: 'account', label: 'Účet alebo dáta' },
-  { value: 'other', label: 'Iné' },
-] as const
+const CATEGORIES = {
+  sk: [
+    { value: 'bug', label: 'Nahlásenie chyby' },
+    { value: 'feature', label: 'Nápad na funkciu' },
+    { value: 'account', label: 'Účet alebo dáta' },
+    { value: 'other', label: 'Iné' },
+  ],
+  en: [
+    { value: 'bug', label: 'Report a bug' },
+    { value: 'feature', label: 'Feature idea' },
+    { value: 'account', label: 'Account or data' },
+    { value: 'other', label: 'Other' },
+  ],
+} as const
 
 export function ContactForm() {
+  const { locale } = useLanguage()
+  const isEn = locale === 'en'
+  const categories = CATEGORIES[locale]
+
   const [category, setCategory] = useState<string>('bug')
   const [submitting, setSubmitting] = useState(false)
   const [succeeded, setSucceeded] = useState(false)
@@ -55,7 +68,12 @@ export function ContactForm() {
       }
 
       if (!response.ok || !json.ok) {
-        setErrorMessage(json.message || 'Správu sa teraz nepodarilo odoslať. Skús to prosím znova.')
+        setErrorMessage(
+          json.message ||
+            (isEn
+              ? 'We couldn’t send your message right now. Please try again.'
+              : 'Správu sa teraz nepodarilo odoslať. Skús to prosím znova.'),
+        )
         if (json.field) {
           setFieldError(json.field)
           form.querySelector<HTMLElement>(`[name="${json.field}"]`)?.focus()
@@ -66,7 +84,11 @@ export function ContactForm() {
       setSucceeded(true)
       form.reset()
     } catch {
-      setErrorMessage('Chyba spojenia. Skontroluj internet alebo nám napíš priamo na support@encore-sk.com.')
+      setErrorMessage(
+        isEn
+          ? 'Connection error. Please check your internet or email us directly at support@encore-sk.com.'
+          : 'Chyba spojenia. Skontroluj internet alebo nám napíš priamo na support@encore-sk.com.',
+      )
     } finally {
       setSubmitting(false)
     }
@@ -82,16 +104,20 @@ export function ContactForm() {
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FFE088] font-rounded text-xl font-black text-[#140802]">
           ✓
         </span>
-        <h3 className="font-rounded text-xl font-bold text-white">Správa odoslaná</h3>
+        <h3 className="font-rounded text-xl font-bold text-white">
+          {isEn ? 'Message sent' : 'Správa odoslaná'}
+        </h3>
         <p className="max-w-sm text-sm leading-relaxed text-white/75">
-          Ďakujeme za správu. Ozveme sa ti na e-mail spravidla do 24 až 48 hodín.
+          {isEn
+            ? 'Thanks for reaching out. We’ll get back to you by email within 24 to 48 hours.'
+            : 'Ďakujeme za správu. Ozveme sa ti na e-mail spravidla do 24 až 48 hodín.'}
         </p>
         <button
           type="button"
           onClick={() => setSucceeded(false)}
           className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-white/15 bg-white/[0.07] px-4 py-2 text-xs font-semibold text-white/85 transition hover:border-[#FFE088]/40 hover:text-white"
         >
-          Poslať ďalšiu správu
+          {isEn ? 'Send another message' : 'Poslať ďalšiu správu'}
         </button>
       </div>
     )
@@ -101,17 +127,17 @@ export function ContactForm() {
     <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" noValidate>
       {/* Accessible honeypot field: hidden from real users & screen readers, catches bots */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="support-website">Webstránka</label>
+        <label htmlFor="support-website">{isEn ? 'Website' : 'Webstránka'}</label>
         <input id="support-website" name="_website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       {/* Category: 4 visible radio options instead of <select> for single-tap scanning */}
       <fieldset className="space-y-2.5">
         <legend className="font-rounded text-xs font-black uppercase tracking-[0.14em] text-[#FFE088]">
-          TÉMA SPRÁVY
+          {isEn ? 'TOPIC' : 'TÉMA SPRÁVY'}
         </legend>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-          {CATEGORIES.map((item) => {
+          {categories.map((item) => {
             const checked = category === item.value
             return (
               <label
@@ -140,7 +166,7 @@ export function ContactForm() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
           <label htmlFor="support-name" className="block font-rounded text-xs font-black uppercase tracking-[0.12em] text-white/80">
-            Meno <span aria-hidden="true" className="text-[#FFE088]">*</span>
+            {isEn ? 'Name' : 'Meno'} <span aria-hidden="true" className="text-[#FFE088]">*</span>
           </label>
           <input
             id="support-name"
@@ -155,14 +181,14 @@ export function ContactForm() {
             onInput={() => {
               if (fieldError === 'name') setFieldError(null)
             }}
-            placeholder="Tvoje meno"
+            placeholder={isEn ? 'Your name' : 'Tvoje meno'}
             className="encore-field min-h-12 w-full rounded-xl border border-white/15 bg-black/35 px-4 py-3 text-base text-white placeholder:text-white/40 transition focus:border-[#FFE088]/70"
           />
         </div>
 
         <div className="space-y-1.5">
           <label htmlFor="support-email" className="block font-rounded text-xs font-black uppercase tracking-[0.12em] text-white/80">
-            E-mail <span aria-hidden="true" className="text-[#FFE088]">*</span>
+            {isEn ? 'Email' : 'E-mail'} <span aria-hidden="true" className="text-[#FFE088]">*</span>
           </label>
           <input
             id="support-email"
@@ -179,7 +205,7 @@ export function ContactForm() {
             onInput={() => {
               if (fieldError === 'email') setFieldError(null)
             }}
-            placeholder="tvoj@email.sk"
+            placeholder={isEn ? 'you@example.com' : 'tvoj@email.sk'}
             className="encore-field min-h-12 w-full rounded-xl border border-white/15 bg-black/35 px-4 py-3 text-base text-white placeholder:text-white/40 transition focus:border-[#FFE088]/70"
           />
         </div>
@@ -187,7 +213,7 @@ export function ContactForm() {
 
       <div className="space-y-1.5">
         <label htmlFor="support-message" className="block font-rounded text-xs font-black uppercase tracking-[0.12em] text-white/80">
-          Správa <span aria-hidden="true" className="text-[#FFE088]">*</span>
+          {isEn ? 'Message' : 'Správa'} <span aria-hidden="true" className="text-[#FFE088]">*</span>
         </label>
         <textarea
           id="support-message"
@@ -200,7 +226,11 @@ export function ContactForm() {
           onInput={() => {
             if (fieldError === 'message') setFieldError(null)
           }}
-          placeholder="Opíš svoj problém, návrh alebo otázku čo najpresnejšie..."
+          placeholder={
+            isEn
+              ? 'Describe your issue, idea, or question as clearly as you can...'
+              : 'Opíš svoj problém, návrh alebo otázku čo najpresnejšie...'
+          }
           className="encore-field w-full rounded-xl border border-white/15 bg-black/35 px-4 py-3 text-base text-white placeholder:text-white/40 transition focus:border-[#FFE088]/70"
         />
       </div>
@@ -216,7 +246,7 @@ export function ContactForm() {
         disabled={submitting}
         className="encore-gold-btn w-full sm:w-auto disabled:cursor-not-allowed disabled:opacity-60"
       >
-        {submitting ? 'Odosielam…' : 'Odoslať správu'}
+        {submitting ? (isEn ? 'Sending…' : 'Odosielam…') : isEn ? 'Send message' : 'Odoslať správu'}
       </button>
     </form>
   )

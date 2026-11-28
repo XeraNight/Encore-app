@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useLanguage, type Locale } from '@/components/LanguageProvider'
 
 interface SignalPill {
   id: string
@@ -11,24 +12,86 @@ interface SignalPill {
   rot: number
 }
 
-const SIGNALS: SignalPill[] = [
-  { id: 'elbow', text: 'Ľavý lakeť vyššie v držaní', priority: true, cx: 280, cy: -102, rot: 8 },
-  { id: 'rise', text: 'Rise až na druhej dobe', priority: true, cx: 345, cy: -20, rot: -10 },
-  { id: 'step1', text: 'Dlhší krok na prvej dobe', priority: true, cx: 235, cy: 64, rot: 6 },
-  { id: 'zasvih', text: 'Zášvih po krátkej stene', cx: 370, cy: -80, rot: -7 },
-  { id: 'shoulder', text: 'Nezalamovať pravé rameno', cx: 195, cy: -58, rot: 11 },
-  { id: 'rumba', text: 'Rumba Walk cez celé chodidlo', cx: 320, cy: 32, rot: 9 },
-  { id: 'head', text: 'Hlavu viac vľavo v Reverse Turn', cx: 260, cy: 4, rot: -6 },
-  { id: 'lock', text: 'Lock Step bližšie k sebe', cx: 160, cy: 36, rot: -11 },
-  { id: 'feather', text: 'Feather Step plynulý švih', cx: 360, cy: -4, rot: 10 },
-  { id: 'running', text: 'Ramená dole v Running Finish', cx: 295, cy: 88, rot: -8 },
-]
+const SIGNALS_BY_LOCALE: Record<Locale, SignalPill[]> = {
+  sk: [
+    { id: 'elbow', text: 'Ľavý lakeť vyššie v držaní', priority: true, cx: 280, cy: -102, rot: 8 },
+    { id: 'rise', text: 'Rise až na druhej dobe', priority: true, cx: 345, cy: -20, rot: -10 },
+    { id: 'step1', text: 'Dlhší krok na prvej dobe', priority: true, cx: 235, cy: 64, rot: 6 },
+    { id: 'zasvih', text: 'Zášvih po krátkej stene', cx: 370, cy: -80, rot: -7 },
+    { id: 'shoulder', text: 'Nezalamovať pravé rameno', cx: 195, cy: -58, rot: 11 },
+    { id: 'rumba', text: 'Rumba Walk cez celé chodidlo', cx: 320, cy: 32, rot: 9 },
+    { id: 'head', text: 'Hlavu viac vľavo v Reverse Turn', cx: 260, cy: 4, rot: -6 },
+    { id: 'lock', text: 'Lock Step bližšie k sebe', cx: 160, cy: 36, rot: -11 },
+    { id: 'feather', text: 'Feather Step plynulý švih', cx: 360, cy: -4, rot: 10 },
+    { id: 'running', text: 'Ramená dole v Running Finish', cx: 295, cy: 88, rot: -8 },
+  ],
+  en: [
+    { id: 'elbow', text: 'Left elbow higher in frame', priority: true, cx: 280, cy: -102, rot: 8 },
+    { id: 'rise', text: 'Delay rise until beat two', priority: true, cx: 345, cy: -20, rot: -10 },
+    { id: 'step1', text: 'Longer drive on beat one', priority: true, cx: 235, cy: 64, rot: 6 },
+    { id: 'zasvih', text: 'Swing down the short wall', cx: 370, cy: -80, rot: -7 },
+    { id: 'shoulder', text: 'Keep right shoulder level', cx: 195, cy: -58, rot: 11 },
+    { id: 'rumba', text: 'Roll through foot in Rumba Walk', cx: 320, cy: 32, rot: 9 },
+    { id: 'head', text: 'Head further left in Reverse Turn', cx: 260, cy: 4, rot: -6 },
+    { id: 'lock', text: 'Tighter feet in Lock Step', cx: 160, cy: 36, rot: -11 },
+    { id: 'feather', text: 'Smooth swing through Feather Step', cx: 360, cy: -4, rot: 10 },
+    { id: 'running', text: 'Shoulders down in Running Finish', cx: 295, cy: 88, rot: -8 },
+  ],
+}
 
-const PRIORITIES = [
-  'Ľavý lakeť vyššie v držaní',
-  'Rise až na druhej dobe',
-  'Dlhší krok na prvej dobe',
-]
+const PRIORITIES_BY_LOCALE: Record<Locale, string[]> = {
+  sk: [
+    'Ľavý lakeť vyššie v držaní',
+    'Rise až na druhej dobe',
+    'Dlhší krok na prvej dobe',
+  ],
+  en: [
+    'Left elbow higher in frame',
+    'Delay rise until beat two',
+    'Longer drive on beat one',
+  ],
+}
+
+const COPY = {
+  sk: {
+    eyebrow: 'Z CHAOSU PO LEKCII DO PORIADKU',
+    headingStart: 'Dvadsať pokynov za hodinu.',
+    headingAccent: 'Tri priority na ďalší tréning.',
+    desktopLead:
+      'Po lekcii máš hlavu plnú opráv z parketu, správ v chate a videí v galérii. Encore šum odloží bokom a na Domove ti nechá len to, čo má zmeniť tvoj najbližší tréning.',
+    mobileLead: 'Encore odloží šum bokom a na Domove ti nechá len tri korekcie, na ktorých naozaj záleží.',
+    statusOrdered: 'Upratané do 3 priorít',
+    statusScroll: 'Scrolluj nadol',
+    cardLeft: 'PO LEKCII · WALTZ',
+    cardRight: 'TOP 3 PRIORITY',
+    cardHeading: 'Držanie, zdvih a prvý krok.',
+    markAll: 'Všetko zvládnuté',
+    resetAll: 'Vrátiť späť',
+    seeInApp: 'Pozrieť v apke',
+    tabChaos: 'Hlava po lekcii',
+    tabEncore: 'V Encore',
+    mobileCardEyebrow: 'TOP 3 PRIORITY · WALTZ',
+  },
+  en: {
+    eyebrow: 'FROM POST-LESSON CHAOS TO FOCUS',
+    headingStart: 'Twenty corrections in an hour.',
+    headingAccent: 'Three priorities for your next practice.',
+    desktopLead:
+      'After a lesson your head is packed with floor cues, chat messages, and camera roll clips. Encore sets the noise aside and keeps only what should change your next session right on Home.',
+    mobileLead: 'Encore sets the noise aside and pins just the three cues that matter most on Home.',
+    statusOrdered: 'Sorted into 3 priorities',
+    statusScroll: 'Scroll down',
+    cardLeft: 'AFTER LESSON · WALTZ',
+    cardRight: 'TOP 3 PRIORITIES',
+    cardHeading: 'Frame, rise, and first drive.',
+    markAll: 'Mark all done',
+    resetAll: 'Reset',
+    seeInApp: 'See in app',
+    tabChaos: 'Right after lesson',
+    tabEncore: 'In Encore',
+    mobileCardEyebrow: 'TOP 3 PRIORITIES · WALTZ',
+  },
+} as const
 
 function easeOutCubic(t: number): number {
   const clamped = Math.max(0, Math.min(1, t))
@@ -41,6 +104,11 @@ function easeOutCubic(t: number): number {
  * so scrolling triggers ZERO React re-renders (silky 120fps on ProMotion displays).
  */
 export default function ChaosToOrderSection() {
+  const { locale } = useLanguage()
+  const copy = COPY[locale]
+  const signals = SIGNALS_BY_LOCALE[locale]
+  const priorities = PRIORITIES_BY_LOCALE[locale]
+
   const trackRef = useRef<HTMLDivElement>(null)
   const orderedRef = useRef(false)
   const [isOrdered, setIsOrdered] = useState(false)
@@ -79,7 +147,6 @@ export default function ChaosToOrderSection() {
       const eased = easeOutCubic(raw)
       const card = easeOutCubic((raw - 0.16) / 0.66)
 
-      // Update CSS variables directly on DOM — zero React re-renders during scroll!
       el.style.setProperty('--p', eased.toFixed(4))
       el.style.setProperty('--cp', card.toFixed(4))
 
@@ -121,26 +188,23 @@ export default function ChaosToOrderSection() {
       >
         <div className="sticky top-16 flex h-[calc(100dvh-4rem)] items-center overflow-x-clip">
           <div className="mx-auto grid w-full max-w-6xl grid-cols-[1.12fr_0.88fr] items-center gap-10 px-6 py-8">
-            {/* Left Column: Copy + GPU-driven Signal Pills */}
             <div className="relative z-10">
               <p className="font-rounded text-xs font-black uppercase tracking-[0.18em] text-[#7A0A1B]">
-                Z CHAOSU PO LEKCII DO PORIADKU
+                {copy.eyebrow}
               </p>
               <h2
                 id="chaos-nadpis"
                 className="font-rounded mt-3 max-w-xl text-4xl font-black leading-[1.04] tracking-tight text-[#23090C] xl:text-5xl"
               >
-                Dvadsať pokynov za hodinu.{' '}
-                <span className="text-[#7A0A1B]">Tri priority na ďalší tréning.</span>
+                {copy.headingStart}{' '}
+                <span className="text-[#7A0A1B]">{copy.headingAccent}</span>
               </h2>
               <p className="mt-4 max-w-lg text-base leading-relaxed text-[#23090C]/75 xl:text-[17px]">
-                Po lekcii máš hlavu plnú opráv z parketu, správ v chate a videí v galérii. Encore šum odloží bokom a na
-                Domove ti nechá len to, čo má zmeniť tvoj najbližší tréning.
+                {copy.desktopLead}
               </p>
 
-              {/* Transforming Signal Pills (pure CSS var GPU transform) */}
               <div className="relative mt-7 flex flex-wrap gap-2">
-                {SIGNALS.map((pill) => {
+                {signals.map((pill) => {
                   const highlight = Boolean(pill.priority && isOrdered)
                   const pillStyle: CSSProperties = {
                     ['--cx' as string]: `${pill.cx}px`,
@@ -173,11 +237,10 @@ export default function ChaosToOrderSection() {
                     style={{ transform: 'scaleX(max(0.08, var(--p)))' }}
                   />
                 </span>
-                <span>{isOrdered ? 'Upratané do 3 priorít' : 'Scrolluj nadol'}</span>
+                <span>{isOrdered ? copy.statusOrdered : copy.statusScroll}</span>
               </div>
             </div>
 
-            {/* Right Column: Distilled §1A Crimson Priority Card (pure CSS var GPU transform) */}
             <div
               className="relative z-20"
               style={{
@@ -189,19 +252,19 @@ export default function ChaosToOrderSection() {
             >
               <div className="rounded-[24px] border border-[#FFE088]/25 bg-[radial-gradient(90%_75%_at_20%_10%,#7C0B1E_0%,#470410_58%,#250208_100%)] p-7 text-white shadow-[0_32px_70px_-24px_rgba(35,9,12,0.5)] xl:p-8">
                 <div className="flex items-center justify-between font-rounded text-[11px] font-black uppercase tracking-[0.16em] text-[#FFE088]/85">
-                  <span>PO LEKCII · WALTZ</span>
-                  <span>TOP 3 PRIORITY</span>
+                  <span>{copy.cardLeft}</span>
+                  <span>{copy.cardRight}</span>
                 </div>
 
                 <h3 className="font-rounded mt-3.5 text-2xl font-black leading-[1.12] tracking-tight text-[#FFF3CF] xl:text-3xl">
-                  Držanie, zdvih a prvý krok.
+                  {copy.cardHeading}
                 </h3>
 
                 <ul className="mt-5 space-y-3 border-t border-white/15 pt-5">
-                  {PRIORITIES.map((item, idx) => {
+                  {priorities.map((item, idx) => {
                     const isDone = doneItems.includes(idx)
                     return (
-                      <li key={item}>
+                      <li key={idx}>
                         <button
                           type="button"
                           onClick={() => toggleDone(idx)}
@@ -236,13 +299,13 @@ export default function ChaosToOrderSection() {
                     onClick={() => setDoneItems(doneItems.length === 3 ? [] : [0, 1, 2])}
                     className="rounded-full bg-[#FFE088] px-4 py-2 font-rounded text-xs font-black text-[#1C0408] transition hover:brightness-105 active:scale-95"
                   >
-                    {doneItems.length === 3 ? 'Vrátiť späť' : 'Všetko zvládnuté'}
+                    {doneItems.length === 3 ? copy.resetAll : copy.markAll}
                   </button>
                   <a
                     href="#funkcie"
                     className="rounded-full border border-white/25 px-4 py-2 font-rounded text-xs font-bold text-white/85 transition hover:border-[#FFE088]/60 hover:text-white"
                   >
-                    Pozrieť v apke
+                    {copy.seeInApp}
                   </a>
                 </div>
               </div>
@@ -254,40 +317,40 @@ export default function ChaosToOrderSection() {
       {/* Mobile Compact Interactive Version (< lg) */}
       <div className="mx-auto max-w-2xl px-5 py-20 lg:hidden">
         <p className="font-rounded text-xs font-black uppercase tracking-[0.16em] text-[#7A0A1B]">
-          Z CHAOSU PO LEKCII DO PORIADKU
+          {copy.eyebrow}
         </p>
         <h2 className="font-rounded mt-3 text-3xl font-black leading-[1.08] tracking-tight text-[#23090C] sm:text-4xl">
-          Dvadsať pokynov za hodinu.{' '}
-          <span className="text-[#7A0A1B]">Tri priority na ďalší tréning.</span>
+          {copy.headingStart}{' '}
+          <span className="text-[#7A0A1B]">{copy.headingAccent}</span>
         </h2>
-        <p className="mt-4 text-base leading-relaxed text-[#23090C]/75">
-          Encore odloží šum bokom a na Domove ti nechá len tri korekcie, na ktorých naozaj záleží.
-        </p>
+        <p className="mt-4 text-base leading-relaxed text-[#23090C]/75">{copy.mobileLead}</p>
 
         <div className="mt-6 inline-flex rounded-full border border-[#23090C]/15 bg-[#EFE0BD] p-1">
           <button
             type="button"
             onClick={() => setMobileOrdered(false)}
+            aria-pressed={!mobileOrdered}
             className={`min-h-10 rounded-full px-4 font-rounded text-xs font-black transition ${
               !mobileOrdered ? 'bg-[#5C0614] text-[#FFE8A3]' : 'text-[#23090C]/70'
             }`}
           >
-            Hlava po lekcii
+            {copy.tabChaos}
           </button>
           <button
             type="button"
             onClick={() => setMobileOrdered(true)}
+            aria-pressed={mobileOrdered}
             className={`min-h-10 rounded-full px-4 font-rounded text-xs font-black transition ${
               mobileOrdered ? 'bg-[#5C0614] text-[#FFE8A3]' : 'text-[#23090C]/70'
             }`}
           >
-            V Encore
+            {copy.tabEncore}
           </button>
         </div>
 
         {!mobileOrdered ? (
           <div className="mt-6 flex flex-wrap gap-2">
-            {SIGNALS.slice(0, 8).map((pill, i) => (
+            {signals.slice(0, 8).map((pill, i) => (
               <span
                 key={pill.id}
                 style={{ transform: reducedMotion ? 'none' : `rotate(${(i % 2 === 0 ? 1 : -1) * ((i % 3) + 1.5)}deg)` }}
@@ -300,11 +363,11 @@ export default function ChaosToOrderSection() {
         ) : (
           <div className="mt-6 rounded-[20px] border border-[#FFE088]/25 bg-[radial-gradient(90%_75%_at_20%_10%,#7C0B1E_0%,#470410_58%,#250208_100%)] p-6 text-white shadow-xl">
             <p className="font-rounded text-[11px] font-black uppercase tracking-[0.16em] text-[#FFE088]">
-              TOP 3 PRIORITY · WALTZ
+              {copy.mobileCardEyebrow}
             </p>
             <ul className="mt-4 space-y-3">
-              {PRIORITIES.map((item, idx) => (
-                <li key={item} className="flex items-center gap-3 text-sm font-medium text-white/95">
+              {priorities.map((item, idx) => (
+                <li key={idx} className="flex items-center gap-3 text-sm font-medium text-white/95">
                   <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full border border-[#FFE088]/70 font-rounded text-xs font-black text-[#FFE088]">
                     {idx + 1}
                   </span>

@@ -1,13 +1,18 @@
 'use client'
 
 import { useState, type KeyboardEvent } from 'react'
-import { PLANS, type Billing } from '@/lib/site'
+import Link from 'next/link'
+import { PLANS_BY_LOCALE, type Billing } from '@/lib/site'
+import { useLanguage } from '@/components/LanguageProvider'
 import AppStoreButton from './AppStoreButton'
 import { IconCheck } from './Icons'
 
 const BILLING_OPTIONS: Billing[] = ['monthly', 'annual']
 
 export default function PricingSection() {
+  const { locale } = useLanguage()
+  const isEn = locale === 'en'
+  const plans = PLANS_BY_LOCALE[locale]
   const [billing, setBilling] = useState<Billing>('annual')
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -22,12 +27,16 @@ export default function PricingSection() {
   return (
     <section id="cennik" aria-labelledby="cennik-nadpis" className="mx-auto max-w-6xl px-5 py-24 sm:px-6 sm:py-28">
       <div className="mx-auto max-w-2xl text-center">
-        <p className="font-rounded text-xs font-black uppercase tracking-[0.16em] text-[#FFE088]">ČLENSTVO A CENNÍK</p>
+        <p className="font-rounded text-xs font-black uppercase tracking-[0.16em] text-[#FFE088]">
+          {isEn ? 'MEMBERSHIP & PRICING' : 'ČLENSTVO A CENNÍK'}
+        </p>
         <h2 id="cennik-nadpis" className="font-rounded mt-3 text-3xl font-black tracking-tight text-white sm:text-5xl">
-          Viac času na tanec. Začni zadarmo.
+          {isEn ? 'More time for dancing. Start free.' : 'Viac času na tanec. Začni zadarmo.'}
         </h2>
         <p className="mt-4 text-lg text-white/75">
-          Free ti ostane navždy: poznámky, parket a výsledky z KSIS. Plus a Premium si aktivuješ v aplikácii cez App Store a zrušíš kedykoľvek.
+          {isEn
+            ? 'Free stays free forever: notes, floor plan, and KSIS results. Activate Plus or Premium anytime in the app via the App Store and cancel whenever you want.'
+            : 'Free ti ostane navždy: poznámky, parket a výsledky z KSIS. Plus a Premium si aktivuješ v aplikácii cez App Store a zrušíš kedykoľvek.'}
         </p>
       </div>
 
@@ -35,10 +44,18 @@ export default function PricingSection() {
         <div
           className="inline-flex rounded-[16px] border border-white/10 bg-white/[0.07] p-1"
           role="tablist"
-          aria-label="Spôsob platby"
+          aria-label={isEn ? 'Billing cycle' : 'Spôsob platby'}
         >
           {BILLING_OPTIONS.map((option, index) => {
             const active = billing === option
+            const label =
+              option === 'monthly'
+                ? isEn
+                  ? 'Monthly'
+                  : 'Mesačne'
+                : isEn
+                  ? 'Annual · save 30%'
+                  : 'Ročne · ušetríš 30 %'
             return (
               <button
                 key={option}
@@ -53,7 +70,7 @@ export default function PricingSection() {
                   active ? 'bg-[#FFE088] text-[#080808] shadow-sm' : 'text-white/75 hover:text-white'
                 }`}
               >
-                {option === 'monthly' ? 'Mesačne' : 'Ročne · ušetríš 30 %'}
+                {label}
               </button>
             )
           })}
@@ -61,7 +78,7 @@ export default function PricingSection() {
       </div>
 
       <div className="mt-10 grid gap-5 lg:grid-cols-3">
-        {PLANS.map((plan) => (
+        {plans.map((plan) => (
           <article
             key={plan.name}
             className={`group relative flex flex-col rounded-[20px] border p-7 transition ${
@@ -72,7 +89,7 @@ export default function PricingSection() {
           >
             {plan.highlighted && (
               <span className="absolute -top-3 left-7 rounded-full bg-[#FFE088] px-3.5 py-1 font-rounded text-[11px] font-black uppercase tracking-wider text-[#080808]">
-                Najčastejšia voľba
+                {isEn ? 'Most popular' : 'Najčastejšia voľba'}
               </span>
             )}
             <h3 className="font-rounded text-xl font-bold text-white">{plan.name}</h3>
@@ -82,7 +99,9 @@ export default function PricingSection() {
                 {plan.price[billing]}
               </span>
               {plan.name !== 'Free' && (
-                <span className="text-sm text-white/70">{billing === 'monthly' ? 'mesačne' : 'ročne'}</span>
+                <span className="text-sm text-white/70">
+                  {billing === 'monthly' ? (isEn ? '/ month' : 'mesačne') : isEn ? '/ year' : 'ročne'}
+                </span>
               )}
             </p>
             <p className="mt-1 h-5 font-rounded text-xs font-bold uppercase tracking-wider text-[#FFE088]">
@@ -103,16 +122,34 @@ export default function PricingSection() {
       <div className="mt-10 flex flex-col items-center gap-4 text-center">
         <AppStoreButton />
         <p className="max-w-xl text-xs leading-relaxed text-white/65">
-          Ceny sú v eurách vrátane DPH pre Slovensko. Predplatné sa obnovuje automaticky, kým ho nezrušíš aspoň 24 hodín
-          pred koncom obdobia v Nastaveniach iPhonu. Platia{' '}
-          <a href="/terms" className="underline hover:text-white">
-            Podmienky používania
-          </a>{' '}
-          a{' '}
-          <a href="/privacy" className="underline hover:text-white">
-            Zásady ochrany súkromia
-          </a>
-          .
+          {isEn ? (
+            <>
+              Prices are in euros including Slovak VAT (local App Store prices may vary by country). Subscriptions renew
+              automatically unless canceled at least 24 hours before the end of the current period in iPhone Settings.
+              Subject to our{' '}
+              <Link href="/terms" className="underline hover:text-white">
+                Terms of Use
+              </Link>{' '}
+              and{' '}
+              <Link href="/privacy" className="underline hover:text-white">
+                Privacy Policy
+              </Link>
+              .
+            </>
+          ) : (
+            <>
+              Ceny sú v eurách vrátane DPH pre Slovensko. Predplatné sa obnovuje automaticky, kým ho nezrušíš aspoň 24
+              hodín pred koncom obdobia v Nastaveniach iPhonu. Platia{' '}
+              <Link href="/terms" className="underline hover:text-white">
+                Podmienky používania
+              </Link>{' '}
+              a{' '}
+              <Link href="/privacy" className="underline hover:text-white">
+                Zásady ochrany súkromia
+              </Link>
+              .
+            </>
+          )}
         </p>
       </div>
     </section>
