@@ -104,10 +104,10 @@ struct KSISResultDetailView: View {
                     .foregroundColor(Color.textSecondary)
             }
             HStack(spacing: 10) {
-                tile(result.placeLine, caption: "miesto")
-                if result.givesPoints { tile("+\(result.pointsEarned)", caption: "body") }
+                tile(result.placeLine, caption: String(localized: "miesto"))
+                if result.givesPoints { tile("+\(result.pointsEarned)", caption: String(localized: "body")) }
                 if let total = result.cumulativeStats {
-                    tile(total, caption: "spolu po súťaži")
+                    tile(total, caption: String(localized: "spolu po súťaži"))
                 }
             }
             if let start = result.startNumber, !start.isEmpty {
@@ -150,7 +150,7 @@ struct KSISResultDetailView: View {
                     fact(round.isFinal || round.isScores ? "Suma" : "Krížiky", round.sumText)
                     if let place = round.place { fact(round.isFinal || round.isScores ? "Miesto" : "Poradie v kole", place.display) }
                     if let advancedCount = round.advancedCount, !round.isFinal {
-                        fact("Postúpilo", "\(advancedCount) z \(round.couplesInRound)")
+                        fact(String(localized: "Postúpilo"), "\(advancedCount) z \(round.couplesInRound)")
                     }
                 }
 
@@ -253,7 +253,7 @@ struct KSISResultDetailView: View {
     private var judgesLegend: some View {
         if !publishedJudges.isEmpty || !hiddenJudges.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                HomeSectionHeader(title: "POROTCOVIA", systemImage: "person.3.fill")
+                HomeSectionHeader(title: String(localized: "POROTCOVIA"), systemImage: "person.3.fill")
                 VStack(alignment: .leading, spacing: 8) {
                     ForEach((result.judges ?? []).filter { !$0.isShadow }) { judge in
                         judgeLine(judge)
@@ -319,7 +319,7 @@ struct KSISResultDetailView: View {
                 Text("Otvor hodnotenie tejto súťaže v KSIS a ťukni Uložiť krížiky.")
                     .font(.footnote)
                     .foregroundColor(.white.opacity(0.65))
-                PrimarySheetButton(title: "Otvoriť hodnotenie", isLoading: false, isEnabled: true) {
+                PrimarySheetButton(title: String(localized: "Otvoriť hodnotenie"), isLoading: false, isEnabled: true) {
                     open("hodnot_sut.php?sutaz_id=\(result.sutazId)")
                 }
             } else {

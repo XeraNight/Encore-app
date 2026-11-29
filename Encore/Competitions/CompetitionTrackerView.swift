@@ -170,7 +170,7 @@ struct CompetitionTrackerView: View {
 
     private func findCouplesSection(_ dancer: KSISDancer) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "TANEČNÍK V KSIS", systemImage: "person.text.rectangle")
+            HomeSectionHeader(title: String(localized: "TANEČNÍK V KSIS"), systemImage: "person.text.rectangle")
             VStack(alignment: .leading, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(dancer.name)
@@ -184,7 +184,7 @@ struct CompetitionTrackerView: View {
                     .font(.footnote)
                     .foregroundColor(Color.gold300)
                     .fixedSize(horizontal: false, vertical: true)
-                loadFromKSISButton("Načítať páry a výsledky")
+                loadFromKSISButton(String(localized: "Načítať páry a výsledky"))
                 Button { openCouples(of: dancer) } label: {
                     Text("Pozrieť páry v KSIS")
                         .font(.footnote.weight(.semibold))
@@ -219,7 +219,7 @@ struct CompetitionTrackerView: View {
 
     private var findYourselfSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "NÁJDI SA V KSIS", systemImage: "magnifyingglass")
+            HomeSectionHeader(title: String(localized: "NÁJDI SA V KSIS"), systemImage: "magnifyingglass")
             VStack(alignment: .leading, spacing: 14) {
                 Text("Vyhľadaj sa v zozname členov KSIS a ťukni Som to ja. Appka potom spozná tvoje páry, aj tie skončené, a uvidíš triedu, body, finále a výsledky s krížikmi od každého porotcu.")
                     .font(.subheadline)
@@ -236,7 +236,7 @@ struct CompetitionTrackerView: View {
                     .padding(14)
                     .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
 
-                PrimarySheetButton(title: "Hľadať v KSIS", isLoading: false, isEnabled: true, action: search)
+                PrimarySheetButton(title: String(localized: "Hľadať v KSIS"), isLoading: false, isEnabled: true, action: search)
             }
             .padding(16)
             .homeCard(cornerRadius: 20)
@@ -253,7 +253,7 @@ struct CompetitionTrackerView: View {
     // MARK: Couple
     private func coupleSection(_ couple: UserCouple) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "NÁŠ PÁR", systemImage: "person.2.fill") {
+            HomeSectionHeader(title: String(localized: "NÁŠ PÁR"), systemImage: "person.2.fill") {
                 Menu {
                     if let dancer = manager.dancer {
                         Button { openCouples(of: dancer) } label: {
@@ -302,7 +302,7 @@ struct CompetitionTrackerView: View {
                 tenDanceLink(couple)
 
                 if couple.coupleId == nil {
-                    loadFromKSISButton("Načítať históriu súťaží")
+                    loadFromKSISButton(String(localized: "Načítať históriu súťaží"))
                 }
 
                 if let refreshed = couple.refreshedAt.flatMap(Self.parseTimestamp) {
@@ -416,7 +416,7 @@ struct CompetitionTrackerView: View {
 
     private func competitionDaySection(_ competition: PlannedCompetition) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "DNES SÚŤAŽÍTE", systemImage: "dot.radiowaves.left.and.right")
+            HomeSectionHeader(title: String(localized: "DNES SÚŤAŽÍTE"), systemImage: "dot.radiowaves.left.and.right")
             Button {
                 if let url = KSISBrowserView.page("menu.php?akcia=S") {
                     browser = KSISBrowserTarget(url: url)
@@ -541,7 +541,7 @@ struct CompetitionTrackerView: View {
 
     private var latestResultsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "VÝSLEDKY", systemImage: "trophy.fill") {
+            HomeSectionHeader(title: String(localized: "VÝSLEDKY"), systemImage: "trophy.fill") {
                 if !manager.results.isEmpty {
                     NavigationLink { MyResultsView() } label: {
                         HStack(spacing: 3) {

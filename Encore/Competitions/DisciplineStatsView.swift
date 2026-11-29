@@ -211,7 +211,7 @@ struct DisciplineStatsView: View {
             let saved = cupStore.standings(group: group, discipline: cupDiscipline)
             let entry = saved.flatMap { SlovakCup.entry(in: $0.standings, for: couple) }
             VStack(alignment: .leading, spacing: 10) {
-                HomeSectionHeader(title: "SLOVENSKÝ POHÁR", systemImage: "trophy.fill")
+                HomeSectionHeader(title: String(localized: "SLOVENSKÝ POHÁR"), systemImage: "trophy.fill")
                 VStack(alignment: .leading, spacing: 12) {
                     if let saved, let entry {
                         SlovakCupStatusView(status: SlovakCup.status(of: entry, in: saved.standings, group: group),
@@ -290,7 +290,7 @@ struct DisciplineStatsView: View {
             }
         let picked = results.first { $0.id == pickedId }
         return VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: (chartShowsCrosses ? "KRÍŽIKY" : "UMIESTNENIA") + scopeSuffix, systemImage: "chart.xyaxis.line") {
+            HomeSectionHeader(title: (chartShowsCrosses ? String(localized: "KRÍŽIKY") : String(localized: "UMIESTNENIA")) + scopeSuffix, systemImage: "chart.xyaxis.line") {
                 GoldModeSwitch(isSecond: $chartShowsCrosses, first: ("list.number", "Miesto"), second: ("xmark.square", "Krížiky"))
             }
             VStack(alignment: .leading, spacing: 10) {
@@ -385,7 +385,7 @@ struct DisciplineStatsView: View {
         if let rated = stats.disciplines.first {
             if !rated.dances.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
-                    HomeSectionHeader(title: "KRÍŽIKY PODĽA TANCOV" + scopeSuffix, systemImage: "xmark.circle")
+                    HomeSectionHeader(title: String(localized: "KRÍŽIKY PODĽA TANCOV") + scopeSuffix, systemImage: "xmark.circle")
                     VStack(alignment: .leading, spacing: 12) {
                         ForEach(rated.dances) { dance in
                             crossBar(dance, isWeakest: dance.id == rated.weakest?.id)
@@ -405,7 +405,7 @@ struct DisciplineStatsView: View {
             }
             if !rated.finals.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
-                    HomeSectionHeader(title: "VO FINÁLE" + scopeSuffix, systemImage: "trophy.fill")
+                    HomeSectionHeader(title: String(localized: "VO FINÁLE") + scopeSuffix, systemImage: "trophy.fill")
                     VStack(alignment: .leading, spacing: 10) {
                         ForEach(rated.finals) { final in
                             HStack {
@@ -471,7 +471,7 @@ struct DisciplineStatsView: View {
         if !judges.isEmpty {
             let shown = showsAllJudges ? judges : Array(judges.prefix(8))
             VStack(alignment: .leading, spacing: 10) {
-                HomeSectionHeader(title: "POROTCOVIA" + scopeSuffix, systemImage: "person.3.fill", count: judges.count)
+                HomeSectionHeader(title: String(localized: "POROTCOVIA") + scopeSuffix, systemImage: "person.3.fill", count: judges.count)
                 VStack(spacing: 0) {
                     ForEach(shown) { judge in
                         judgeRow(judge)
@@ -584,7 +584,7 @@ struct DisciplineStatsView: View {
     @ViewBuilder
     private func placesSection(_ results: [CompetitionResult]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "KDE STE TANCOVALI" + scopeSuffix, systemImage: "map")
+            HomeSectionHeader(title: String(localized: "KDE STE TANCOVALI") + scopeSuffix, systemImage: "map")
             ResultPlacesMap(results: results, town: $pickedTown)
         }
         .animation(spring, value: pickedTown)

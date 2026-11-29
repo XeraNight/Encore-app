@@ -96,7 +96,7 @@ struct KSISCalendarView: View {
                 .font(.subheadline)
                 .foregroundColor(.white.opacity(0.85))
                 .fixedSize(horizontal: false, vertical: true)
-            PrimarySheetButton(title: "Načítať kalendár z KSIS", isLoading: false, isEnabled: true) { job = .calendar }
+            PrimarySheetButton(title: String(localized: "Načítať kalendár z KSIS"), isLoading: false, isEnabled: true) { job = .calendar }
         }
         .padding(16)
         .homeCard(cornerRadius: 20)
@@ -130,17 +130,17 @@ struct KSISCalendarView: View {
                     Button {
                         filter.onlyMine.toggle()
                     } label: {
-                        FilterChip(title: "Moja kategória", isOn: filter.onlyMine)
+                        FilterChip(title: String(localized: "Moja kategória"), isOn: filter.onlyMine)
                     }
                     .buttonStyle(.pressable)
                 }
-                menu("Vek", selection: $filter.age, options: KSISCalendarFilter.ages.map { ($0, $0) })
-                menu("Trieda", selection: $filter.className, options: KSISCalendarFilter.classes.map { ($0, $0) })
-                menu("ŠTT / LAT", selection: $filter.discipline, options: KSISCalendarFilter.disciplines.map { ($0, $0) })
-                menu("Typ", selection: kindFilter, options: [(.slovakCup, "Slovenský pohár"), (.championship, "MSR"), (.wdsf, "WDSF")])
+                menu(String(localized: "Vek"), selection: $filter.age, options: KSISCalendarFilter.ages.map { ($0, $0) })
+                menu(String(localized: "Trieda"), selection: $filter.className, options: KSISCalendarFilter.classes.map { ($0, $0) })
+                menu(String(localized: "ŠTT / LAT"), selection: $filter.discipline, options: KSISCalendarFilter.disciplines.map { ($0, $0) })
+                menu(String(localized: "Typ"), selection: kindFilter, options: [(.slovakCup, "Slovenský pohár"), (.championship, "MSR"), (.wdsf, "WDSF")])
                 // On the map a town is picked on the map itself.
                 if !showsMap {
-                    menu("Mesto", selection: $filter.city, options: cityCounts.keys.sorted { $0.compare($1, locale: Locale(identifier: "sk")) == .orderedAscending }.map { ($0, $0) })
+                    menu(String(localized: "Mesto"), selection: $filter.city, options: cityCounts.keys.sorted { $0.compare($1, locale: Locale(identifier: "sk")) == .orderedAscending }.map { ($0, $0) })
                 }
             }
         }
@@ -437,7 +437,7 @@ struct KSISEventSheet: View {
             AddedConfirmation { confirmsRemoval = true }
                 .transition(.scale(scale: 0.92).combined(with: .opacity))
         } else {
-            PrimarySheetButton(title: "Pridať", isLoading: false, isEnabled: true, action: add)
+            PrimarySheetButton(title: String(localized: "Pridať"), isLoading: false, isEnabled: true, action: add)
                 .transition(.scale(scale: 0.96).combined(with: .opacity))
         }
     }
@@ -456,7 +456,7 @@ struct KSISEventSheet: View {
 
     private var categories: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HomeSectionHeader(title: "KATEGÓRIE", systemImage: "list.bullet", count: event.categories.count)
+            HomeSectionHeader(title: String(localized: "KATEGÓRIE"), systemImage: "list.bullet", count: event.categories.count)
             if !myCategories.isEmpty {
                 Text(myCategories.joined(separator: " · "))
                     .font(.footnote.weight(.bold))

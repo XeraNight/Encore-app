@@ -28,7 +28,7 @@ nonisolated enum SlovakCup {
         case latin = "L"
 
         var id: String { rawValue }
-        var title: String { self == .standard ? "ŠTT" : "LAT" }
+        var title: String { self == .standard ? String(localized: "ŠTT") : String(localized: "LAT") }
     }
 
     /// The disciplines the couple dances the cup in, from its KSIS age category and class (článok 23): adults

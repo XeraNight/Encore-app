@@ -178,14 +178,14 @@ struct MyResultsView: View {
     private var couplePicker: some View {
         Menu {
             if let current = manager.activeCouple {
-                pickerButton("Aktuálny pár: \(name(of: current))", .current)
+                pickerButton(String(localized: "Aktuálny pár: \(name(of: current))"), .current)
             }
             Section("Bývalé páry") {
                 ForEach(manager.previousCouples) { couple in
                     pickerButton(name(of: couple), .couple(couple.id))
                 }
             }
-            pickerButton("Všetky páry", .all)
+            pickerButton(String(localized: "Všetky páry"), .all)
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: "person.2.fill")
@@ -245,10 +245,10 @@ struct MyResultsView: View {
     // MARK: Summary
     private var summary: some View {
         HStack(spacing: 10) {
-            stat(shown.count, caption: "súťaží")
-            stat(shown.filter { ($0.placement ?? .max) <= 3 }.count, caption: "na pódiu")
+            stat(shown.count, caption: String(localized: "súťaží"))
+            stat(shown.filter { ($0.placement ?? .max) <= 3 }.count, caption: String(localized: "na pódiu"))
             if shown.isEmpty || shown.contains(where: \.givesPoints) {
-                stat(shown.map(\.pointsEarned).reduce(0, +), caption: "získané body")
+                stat(shown.map(\.pointsEarned).reduce(0, +), caption: String(localized: "získané body"))
             }
         }
     }
@@ -355,10 +355,10 @@ struct MyResultsView: View {
     private var filters: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
-                chip("Všetko", nil)
-                chip("ŠTT", .discipline("STT"))
-                chip("LAT", .discipline("LAT"))
-                if coupleResults.contains(where: { $0.discipline == "10T" }) { chip("10T", .discipline("10T")) }
+                chip(String(localized: "Všetko"), nil)
+                chip(String(localized: "ŠTT"), .discipline("STT"))
+                chip(String(localized: "LAT"), .discipline("LAT"))
+                if coupleResults.contains(where: { $0.discipline == "10T" }) { chip(String(localized: "10T"), .discipline("10T")) }
                 ForEach(categories, id: \.self) { chip($0, .category($0)) }
             }
         }
@@ -394,7 +394,7 @@ struct MyResultsView: View {
                         .foregroundColor(Color.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                     if manager.dancer != nil, !manager.loadFailed {
-                        PrimarySheetButton(title: updatesOneCouple ? "Načítať výsledky tohto páru z KSIS" : "Načítať výsledky z KSIS",
+                        PrimarySheetButton(title: updatesOneCouple ? String(localized: "Načítať výsledky tohto páru z KSIS") : String(localized: "Načítať výsledky z KSIS"),
                                            isLoading: false, isEnabled: true) {
                             updatePicked()
                         }
@@ -433,7 +433,7 @@ struct MyResultsView: View {
     /// Nothing is stored on this iPhone yet and the competitions are on their way: the real rows with made-up data.
     private var resultsSkeleton: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HomeSectionHeader(title: "SÚŤAŽE", systemImage: "trophy.fill") { InfinityLoopView(width: 30) }
+            HomeSectionHeader(title: String(localized: "SÚŤAŽE"), systemImage: "trophy.fill") { InfinityLoopView(width: 30) }
             SlowLoadNotice(isLoading: manager.isLoading)
             VStack(spacing: 0) {
                 ForEach(CompetitionResult.placeholders) { result in
@@ -453,7 +453,7 @@ struct MyResultsView: View {
         let seasons = Dictionary(grouping: shown) { $0.dateValue.map { SeasonStats.seasonStartYear(of: $0) } ?? 0 }
         ForEach(seasons.keys.sorted(by: >), id: \.self) { season in
             VStack(alignment: .leading, spacing: 8) {
-                HomeSectionHeader(title: season > 0 ? "SEZÓNA \(SeasonStats.seasonTitle(season))" : "BEZ DÁTUMU",
+                HomeSectionHeader(title: season > 0 ? String(localized: "SEZÓNA \(SeasonStats.seasonTitle(season))") : String(localized: "BEZ DÁTUMU"),
                                   count: seasons[season]?.count)
                 VStack(spacing: 0) {
                     ForEach(seasons[season] ?? []) { result in

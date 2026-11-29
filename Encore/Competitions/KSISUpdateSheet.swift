@@ -221,7 +221,7 @@ final class KSISUpdateRun {
         await manager.loadAllData()
         try await updateCup()
 
-        say("Kalendár súťaží…", stage: .calendar)
+        say(String(localized: "Kalendár súťaží…"), stage: .calendar)
         do {
             if let url = KSISEvent.calendarURL() { try rememberCalendar(try await open(url)) }
         } catch KSISCalendarPage.Failure.layoutChanged {
@@ -239,10 +239,10 @@ final class KSISUpdateRun {
         let resultsBefore = resultsInScope().count
         let marksBefore = resultsInScope().filter { $0.rounds?.isEmpty == false }.count
 
-        say("História súťaží…", stage: .history)
+        say(String(localized: "História súťaží…"), stage: .history)
         try await save(first)
         if couple.isCurrent, let pair = couple.pairNumber, let url = KSISBrowserView.coupleDetail(pair) {
-            say("Triedy a body…", stage: .history)
+            say(String(localized: "Triedy a body…"), stage: .history)
             try await save(try await open(url))
         }
         await manager.loadAllData()
@@ -256,7 +256,7 @@ final class KSISUpdateRun {
 
     /// The dancer's couples in KSIS, the ended ones too, recognised by the server from the dancer's KSIS number and name.
     private func updateCouples(_ page: Page) async throws {
-        say("Hľadám vaše páry…", stage: .couples)
+        say(String(localized: "Hľadám vaše páry…"), stage: .couples)
         let mine = (try await manager.read(url: page.url, html: page.html).couples ?? []).filter(\.isMine)
         guard !mine.isEmpty else { return }
         let new = mine.filter { !$0.isLinked }
@@ -296,7 +296,7 @@ final class KSISUpdateRun {
 
     private func searchCouples(surname: String, otherName: String?, of dancer: KSISDancer) async throws {
         guard let url = KSISBrowserView.nameSearchURL(surname) else { return }
-        say("Hľadám všetky vaše páry…", stage: .couples)
+        say(String(localized: "Hľadám všetky vaše páry…"), stage: .couples)
         let page = try await open(url)
         let found: [KSISPageReply.FoundCouple]
         do {
@@ -327,7 +327,7 @@ final class KSISUpdateRun {
     /// only its history: its pair number can belong to a new couple by now.
     private func updatePointsAndHistory() async throws {
         if let pair = manager.activeCouple?.pairNumber, let url = KSISBrowserView.coupleDetail(pair) {
-            say("Triedy a body…", stage: .history)
+            say(String(localized: "Triedy a body…"), stage: .history)
             try await save(try await open(url))
         }
         let histories = manager.couples.compactMap(\.coupleId)
@@ -346,7 +346,7 @@ final class KSISUpdateRun {
         let missing = resultsInScope().filter { manager.isMissingMarks($0) || manager.isMissingVenue($0) }
         let batch = missing.prefix(Self.marksPerRun)
         for (index, result) in batch.enumerated() {
-            say("Krížiky a miesta \(index + 1) z \(batch.count)…", stage: .marks, done: index, of: batch.count)
+            say(String(localized: "Krížiky a miesta \(index + 1) z \(batch.count)…"), stage: .marks, done: index, of: batch.count)
             var outcome = SavedPage.notThere
             // The crosses page carries the place too. A competition KSIS has no crosses for keeps its place on
             // the results page.
@@ -399,7 +399,7 @@ final class KSISUpdateRun {
         guard let couple = manager.activeCouple, let group = SlovakCup.Group(ageCategory: couple.ageCategory) else { return }
         let disciplines = SlovakCup.disciplines(for: couple)
         for (index, discipline) in disciplines.enumerated() {
-            say("Slovenský pohár \(discipline.title)…", stage: .cup, done: index, of: disciplines.count)
+            say(String(localized: "Slovenský pohár \(discipline.title)…"), stage: .cup, done: index, of: disciplines.count)
             guard let url = SlovakCup.standingsURL(group: group, discipline: discipline) else { continue }
             let page = try await open(url)
             do {
@@ -624,7 +624,7 @@ struct KSISUpdateSheet: View {
 
     private var topBar: some View {
         HStack(spacing: 10) {
-            LiquidGlassCircleButton(icon: "xmark", label: "Zavrieť", size: 40) { dismiss() }
+            LiquidGlassCircleButton(icon: "xmark", label: String(localized: "Zavrieť"), size: 40) { dismiss() }
             Spacer(minLength: 4)
             VStack(spacing: 1) {
                 Text(title)
@@ -681,10 +681,10 @@ struct KSISUpdateSheet: View {
                 }
                 if marksLeft > 0 {
                     marksLeftNote(marksLeft)
-                    PrimarySheetButton(title: "Čítať ďalej", isLoading: false, isEnabled: true) { run.readMoreMarks() }
+                    PrimarySheetButton(title: String(localized: "Čítať ďalej"), isLoading: false, isEnabled: true) { run.readMoreMarks() }
                     secondaryButton("Neskôr") { dismiss() }
                 } else {
-                    PrimarySheetButton(title: "Hotovo", isLoading: false, isEnabled: true) { dismiss() }
+                    PrimarySheetButton(title: String(localized: "Hotovo"), isLoading: false, isEnabled: true) { dismiss() }
                 }
             case .failed(let text):
                 Text(text)
@@ -692,10 +692,10 @@ struct KSISUpdateSheet: View {
                     .foregroundColor(.white)
                     .fixedSize(horizontal: false, vertical: true)
                 if run.startURL != nil {
-                    PrimarySheetButton(title: "Skúsiť znova", isLoading: false, isEnabled: true) { retry() }
+                    PrimarySheetButton(title: String(localized: "Skúsiť znova"), isLoading: false, isEnabled: true) { retry() }
                     secondaryButton("Zavrieť") { dismiss() }
                 } else {
-                    PrimarySheetButton(title: "Zavrieť", isLoading: false, isEnabled: true) { dismiss() }
+                    PrimarySheetButton(title: String(localized: "Zavrieť"), isLoading: false, isEnabled: true) { dismiss() }
                 }
             }
         }
@@ -714,7 +714,7 @@ struct KSISUpdateSheet: View {
                 .foregroundColor(Color.gold300)
         }
         KSISConsentToggle(isOn: $consent)
-        PrimarySheetButton(title: "Uložiť", isLoading: false, isEnabled: consent) {
+        PrimarySheetButton(title: String(localized: "Uložiť"), isLoading: false, isEnabled: consent) {
             run.answerNewCouples(save: true)
             // The yes was for these couples; the ones found next are asked about on their own.
             consent = false
@@ -742,7 +742,7 @@ struct KSISUpdateSheet: View {
             foundRows(couples)
         }
         KSISConsentToggle(isOn: $consent)
-        PrimarySheetButton(title: run.ticked.isEmpty ? "Ani jeden nie je môj" : "Uložiť", isLoading: false,
+        PrimarySheetButton(title: run.ticked.isEmpty ? String(localized: "Ani jeden nie je môj") : String(localized: "Uložiť"), isLoading: false,
                            isEnabled: run.ticked.isEmpty || consent) {
             run.answerFoundCouples(save: true)
             // The yes was for these couples; the next ones are asked about on their own.

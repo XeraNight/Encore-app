@@ -106,8 +106,8 @@ struct KSISBrowserView: View {
     // MARK: Top bar
     private var topBar: some View {
         HStack(spacing: 10) {
-            LiquidGlassCircleButton(icon: "xmark", label: "Zavrieť", size: 40) { dismiss() }
-            LiquidGlassCircleButton(icon: "chevron.left", label: "Späť", size: 40) { web.goBack() }
+            LiquidGlassCircleButton(icon: "xmark", label: String(localized: "Zavrieť"), size: 40) { dismiss() }
+            LiquidGlassCircleButton(icon: "chevron.left", label: String(localized: "Späť"), size: 40) { web.goBack() }
                 .disabled(!web.canGoBack)
                 .opacity(web.canGoBack ? 1 : 0.4)
             Spacer(minLength: 4)
@@ -124,9 +124,9 @@ struct KSISBrowserView: View {
                 InfinityLoopView(width: 34)
                     .frame(width: 40, height: 40)
             } else {
-                LiquidGlassCircleButton(icon: "arrow.clockwise", label: "Obnoviť stránku", size: 40) { web.reload() }
+                LiquidGlassCircleButton(icon: "arrow.clockwise", label: String(localized: "Obnoviť stránku"), size: 40) { web.reload() }
             }
-            LiquidGlassCircleButton(icon: "safari", label: "Otvoriť v Safari", size: 40) {
+            LiquidGlassCircleButton(icon: "safari", label: String(localized: "Otvoriť v Safari"), size: 40) {
                 if let url = web.currentURL { UIApplication.shared.open(url) }
             }
         }
@@ -277,7 +277,7 @@ struct KSISBrowserView: View {
             case .marks: marksPage(reply)
             case .registrations: registrations(reply, url: url)
             case .slpStandings: slovakCup(reply)
-            case .blocked: hint("Dokonči overenie na stránke vyššie. Potom sa panel sám obnoví.")
+            case .blocked: hint(String(localized: "Dokonči overenie na stránke vyššie. Potom sa panel sám obnoví."))
             case .unsupported: guide(url)
             }
         }
@@ -288,10 +288,10 @@ struct KSISBrowserView: View {
     private func membersList(_ reply: KSISPageReply) -> some View {
         let members = reply.members ?? []
         if members.isEmpty {
-            hint("Nikoho som nenašiel. Skús priezvisko bez diakritiky alebo číslo z preukazu.")
+            hint(String(localized: "Nikoho som nenašiel. Skús priezvisko bez diakritiky alebo číslo z preukazu."))
         } else {
             if manager.dancer == nil {
-                hint("Kto z nich si? Ťukni Som to ja pri svojom mene a appka spozná tvoje páry.")
+                hint(String(localized: "Kto z nich si? Ťukni Som to ja pri svojom mene a appka spozná tvoje páry."))
             }
             ForEach(members) { member in
                 HStack(alignment: .center, spacing: 10) {
@@ -309,7 +309,7 @@ struct KSISBrowserView: View {
                             .font(.caption.weight(.bold))
                             .foregroundColor(Color.syncEmerald)
                     } else {
-                        smallButton("Som to ja") {
+                        smallButton(String(localized: "Som to ja")) {
                             if manager.dancer == nil { save(personNumber: member.personNumber) } else { dancerToReplace = member }
                         }
                     }
@@ -318,7 +318,7 @@ struct KSISBrowserView: View {
                 .homeCard(cornerRadius: 14)
             }
             if let me = members.first(where: \.isMe), let url = Self.couplesURL(surname: Self.surname(of: me.name)) {
-                primaryButton("Nájsť moje páry") { web.load(url) }
+                primaryButton(String(localized: "Nájsť moje páry")) { web.load(url) }
             }
         }
     }
@@ -334,9 +334,9 @@ struct KSISBrowserView: View {
         let notMine = manager.dancer.map { KSISNotMine.ids(for: $0.personNumber) } ?? []
         let found = (reply.found ?? []).filter { !notMine.contains($0.parId) }
         if manager.dancer == nil {
-            hint("Najprv sa nájdi v zozname členov. Potom appka spozná, ktoré páry sú tvoje.")
+            hint(String(localized: "Najprv sa nájdi v zozname členov. Potom appka spozná, ktoré páry sú tvoje."))
         } else if found.isEmpty {
-            hint("Tvoj pár tu nie je. Hľadaj svoje priezvisko.")
+            hint(String(localized: "Tvoj pár tu nie je. Hľadaj svoje priezvisko."))
         } else {
             ForEach(found) { couple in
                 VStack(alignment: .leading, spacing: 3) {
@@ -353,7 +353,7 @@ struct KSISBrowserView: View {
                 .homeCard(cornerRadius: 14)
             }
             if found.contains(where: \.isNew) {
-                hint("Neuložené páry pridáš cez Aktualizovať z KSIS v Súťažiach.")
+                hint(String(localized: "Neuložené páry pridáš cez Aktualizovať z KSIS v Súťažiach."))
             }
         }
     }
@@ -362,9 +362,9 @@ struct KSISBrowserView: View {
     private func couplesList(_ reply: KSISPageReply) -> some View {
         let mine = (reply.couples ?? []).filter(\.isMine)
         if manager.dancer == nil {
-            hint("Najprv sa nájdi v zozname členov. Potom appka spozná, ktoré páry sú tvoje.")
+            hint(String(localized: "Najprv sa nájdi v zozname členov. Potom appka spozná, ktoré páry sú tvoje."))
         } else if mine.isEmpty {
-            hint("Tvoj pár tu nie je. Vyhľadaj svoje priezvisko a odškrtni Aktívne, nech sa ukážu aj skončené páry.")
+            hint(String(localized: "Tvoj pár tu nie je. Vyhľadaj svoje priezvisko a odškrtni Aktívne, nech sa ukážu aj skončené páry."))
         } else {
             ForEach(mine) { couple in
                 listedCoupleRow(couple)
@@ -373,10 +373,10 @@ struct KSISBrowserView: View {
                 consentToggle
                 primaryButton(mine.count == 1 ? "Uložiť môj pár" : "Uložiť moje páry (\(mine.count))", isEnabled: consent, action: { save() })
             } else if let current = mine.first(where: \.isActive), let url = Self.coupleDetail(current.pairNumber) {
-                hint("Páry sú uložené. Trieda a body aktuálneho páru sú v jeho detaile.")
-                primaryButton("Trieda a body aktuálneho páru") { web.load(url) }
+                hint(String(localized: "Páry sú uložené. Trieda a body aktuálneho páru sú v jeho detaile."))
+                primaryButton(String(localized: "Trieda a body aktuálneho páru")) { web.load(url) }
             } else {
-                hint("Páry sú uložené. Ulož si súťaže: otvor výsledky súťaže, kde ste tancovali.")
+                hint(String(localized: "Páry sú uložené. Ulož si súťaže: otvor výsledky súťaže, kde ste tancovali."))
             }
         }
     }
@@ -412,15 +412,15 @@ struct KSISBrowserView: View {
         if let couple = reply.couple {
             coupleCard(couple)
             if reply.isLinked == true {
-                primaryButton("Aktualizovať triedu a body", action: { save() })
-                hint("Ďalej: otvor výsledky súťaže, kde ste tancovali, a ulož ju do histórie.")
+                primaryButton(String(localized: "Aktualizovať triedu a body"), action: { save() })
+                hint(String(localized: "Ďalej: otvor výsledky súťaže, kde ste tancovali, a ulož ju do histórie."))
             } else if reply.isMine == true {
                 consentToggle
-                primaryButton("Uložiť pár", isEnabled: consent, action: { save() })
+                primaryButton(String(localized: "Uložiť pár"), isEnabled: consent, action: { save() })
             } else if manager.dancer == nil {
-                hint("Najprv sa nájdi v zozname členov, potom appka spozná svoje páry.")
+                hint(String(localized: "Najprv sa nájdi v zozname členov, potom appka spozná svoje páry."))
             } else {
-                hint("Toto nie je tvoj pár.")
+                hint(String(localized: "Toto nie je tvoj pár."))
             }
         }
     }
@@ -431,11 +431,11 @@ struct KSISBrowserView: View {
             coupleCard(couple)
         }
         if reply.isOwn == true {
-            primaryButton("Uložiť históriu (\(reply.competitions ?? 0) súťaží)", action: { save() })
+            primaryButton(String(localized: "Uložiť históriu (\(reply.competitions ?? 0) súťaží)"), action: { save() })
         } else if reply.isLinked == true {
-            hint("Toto nie je stránka tvojho páru.")
+            hint(String(localized: "Toto nie je stránka tvojho páru."))
         } else {
-            hint("Najprv ulož svoje páry: nájdi sa v zozname členov a potom v zozname párov.")
+            hint(String(localized: "Najprv ulož svoje páry: nájdi sa v zozname členov a potom v zozname párov."))
         }
     }
 
@@ -445,16 +445,16 @@ struct KSISBrowserView: View {
             competitionHeader(competition)
             if let own = reply.own {
                 HStack(spacing: 8) {
-                    statPill(own.place.map { "\($0.display) z \(competition.couples ?? 0)" } ?? "–", caption: "miesto")
+                    statPill(own.place.map { "\($0.display) z \(competition.couples ?? 0)" } ?? "–", caption: String(localized: "miesto"))
                     if let slp = own.slp {
-                        statPill(slp.place?.display ?? "–", caption: "v pohári")
-                        statPill(slp.points.map { "+\($0)" } ?? "–", caption: "body do pohára")
+                        statPill(slp.place?.display ?? "–", caption: String(localized: "v pohári"))
+                        statPill(slp.points.map { "+\($0)" } ?? "–", caption: String(localized: "body do pohára"))
                     } else if reply.scoring != "none" {
-                        statPill(own.points.map { "+\($0)" } ?? "–", caption: "body")
-                        if let total = own.total { statPill("\(total.points)/\(total.finals)F", caption: "spolu") }
+                        statPill(own.points.map { "+\($0)" } ?? "–", caption: String(localized: "body"))
+                        if let total = own.total { statPill("\(total.points)/\(total.finals)F", caption: String(localized: "spolu")) }
                     }
                 }
-                primaryButton("Uložiť do histórie", action: saveResultAndMarks)
+                primaryButton(String(localized: "Uložiť do histórie"), action: saveResultAndMarks)
                 secondaryButton("Uložiť všetky súťaže páru") { saveHistory(parId: own.parId) }
                 if own.slp != nil, let url = cupURL(for: competition.category) {
                     secondaryButton("Poradie Slovenského pohára") { web.load(url) }
@@ -470,8 +470,8 @@ struct KSISBrowserView: View {
     @ViewBuilder
     private func marksPage(_ reply: KSISPageReply) -> some View {
         if reply.needsDefaultView == true, let raw = reply.defaultUrl, let url = URL(string: raw) {
-            hint("Toto zobrazenie appka nečíta. Prepni na základné hodnotenie.")
-            primaryButton("Základné hodnotenie") { web.load(url) }
+            hint(String(localized: "Toto zobrazenie appka nečíta. Prepni na základné hodnotenie."))
+            primaryButton(String(localized: "Základné hodnotenie")) { web.load(url) }
         } else if let competition = reply.competition {
             competitionHeader(competition)
             if let rounds = reply.rounds, !rounds.isEmpty {
@@ -483,8 +483,8 @@ struct KSISBrowserView: View {
                 ForEach(rounds) { round in
                     KSISRoundSummaryRow(round: round)
                 }
-                primaryButton("Uložiť krížiky do denníka", action: { save() })
-                hint("Počas súťaže potiahni stránku nadol. Keď KSIS zverejní ďalšie kolo, uvidíš ho tu.")
+                primaryButton(String(localized: "Uložiť krížiky do denníka"), action: { save() })
+                hint(String(localized: "Počas súťaže potiahni stránku nadol. Keď KSIS zverejní ďalšie kolo, uvidíš ho tu."))
             } else {
                 hint(manager.couples.isEmpty
                      ? "Najprv ulož svoje páry, potom appka nájde vaše krížiky."
@@ -521,7 +521,7 @@ struct KSISBrowserView: View {
                     }
                 }
             }
-            hint("Potiahni stránku nadol a poradie sa obnoví.")
+            hint(String(localized: "Potiahni stránku nadol a poradie sa obnoví."))
             if let url = SlovakCup.resultsURL {
                 secondaryButton("Výsledky pohára a MSR") { web.load(url) }
             }
@@ -539,12 +539,12 @@ struct KSISBrowserView: View {
                     .font(.footnote)
                     .foregroundColor(.white.opacity(0.85))
                 if event.date.flatMap({ Self.isoDay.date(from: $0) }) != nil {
-                    primaryButton("Pridať do kalendára") {
+                    primaryButton(String(localized: "Pridať do kalendára")) {
                         addToPlan(event: event, categories: categories, propId: KSISEvent.propId(in: url))
                     }
                 } else {
                     // Without a date it would land on today; better to add it by hand with the right day.
-                    hint("KSIS tu neuvádza dátum súťaže. Pridaj ju v Kalendári s dátumom ručne.")
+                    hint(String(localized: "KSIS tu neuvádza dátum súťaže. Pridaj ju v Kalendári s dátumom ručne."))
                 }
             } else {
                 hint(reply.isLinked == true
@@ -561,15 +561,15 @@ struct KSISBrowserView: View {
         let akcia = url.flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false)?.queryItems }?
             .first(where: { $0.name == "akcia" })?.value
         if manager.dancer == nil {
-            hint("Najprv sa nájdi: v zozname členov vyhľadaj svoje priezvisko alebo číslo z preukazu a ťukni Som to ja.")
+            hint(String(localized: "Najprv sa nájdi: v zozname členov vyhľadaj svoje priezvisko alebo číslo z preukazu a ťukni Som to ja."))
         } else if akcia == "KS" {
-            hint("Ťukni na podujatie a potom na Prihlášky. Ukážem, či ste prihlásení, a pridáš si súťaž do kalendára.")
+            hint(String(localized: "Ťukni na podujatie a potom na Prihlášky. Ukážem, či ste prihlásení, a pridáš si súťaž do kalendára."))
         } else if akcia == "S" {
-            hint("Ťukni na súťaž, kde ste tancovali. Ukážem vaše miesto a uložíš ho do histórie jedným ťuknutím.")
+            hint(String(localized: "Ťukni na súťaž, kde ste tancovali. Ukážem vaše miesto a uložíš ho do histórie jedným ťuknutím."))
         } else if url?.lastPathComponent == "slp_msr.php" {
-            hint("Výsledky Slovenského pohára a MSR. Živé poradie otvoríš zeleným tlačidlom Priebežné poradie SLP.")
+            hint(String(localized: "Výsledky Slovenského pohára a MSR. Živé poradie otvoríš zeleným tlačidlom Priebežné poradie SLP."))
         } else {
-            hint("Otvor výsledky súťaže, prihlášky alebo poradie pohára. Appka ich rozpozná sama.")
+            hint(String(localized: "Otvor výsledky súťaže, prihlášky alebo poradie pohára. Appka ich rozpozná sama."))
         }
     }
 

@@ -22,7 +22,7 @@ struct ConnectionResultsSheet: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
                         header
-                        HomeSectionHeader(title: "SÚŤAŽE", systemImage: "trophy.fill", count: results.isEmpty ? nil : results.count) {
+                        HomeSectionHeader(title: String(localized: "SÚŤAŽE"), systemImage: "trophy.fill", count: results.isEmpty ? nil : results.count) {
                             if isLoading { InfinityLoopView(width: 30) }
                         }
                         if isLoading {
@@ -31,10 +31,10 @@ struct ConnectionResultsSheet: View {
                             ForEach(CompetitionResult.placeholders) { row($0) }
                                 .encoreSkeleton(true)
                         } else if loadFailed {
-                            hint("Súťaže sa nepodarilo načítať. Skontroluj pripojenie.")
-                            PrimarySheetButton(title: "Skúsiť znova", isLoading: false, isEnabled: true) { Task { await load() } }
+                            hint(String(localized: "Súťaže sa nepodarilo načítať. Skontroluj pripojenie."))
+                            PrimarySheetButton(title: String(localized: "Skúsiť znova"), isLoading: false, isEnabled: true) { Task { await load() } }
                         } else if results.isEmpty {
-                            hint("Zatiaľ nemá uložené žiadne súťaže.")
+                            hint(String(localized: "Zatiaľ nemá uložené žiadne súťaže."))
                         } else {
                             ForEach(results) { result in
                                 Button { selected = result } label: { row(result) }
