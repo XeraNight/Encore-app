@@ -22,8 +22,9 @@ func plannerSectionTitle(_ text: String) -> some View {
 /// Third dock tab: the month with the chosen day (today first) and what matters now, and the weekly rhythm.
 struct DancePlannerView: View {
     enum Section: String, CaseIterable, Identifiable {
-        case calendar = "Kalendár", routine = "Režim"
+        case calendar, routine
         var id: String { rawValue }
+        var title: String { self == .calendar ? String(localized: "Kalendár") : String(localized: "Režim") }
     }
 
     @Environment(\.scenePhase) private var scenePhase
@@ -158,7 +159,7 @@ struct DancePlannerView: View {
                 Button {
                     withAnimation(.spring(response: 0.32, dampingFraction: 0.8)) { section = item }
                 } label: {
-                    Text(item.rawValue)
+                    Text(item.title)
                         .font(.footnote.weight(isSelected ? .bold : .medium))
                         .foregroundColor(isSelected ? .white : Color.white.opacity(0.6))
                         .padding(.vertical, 8)

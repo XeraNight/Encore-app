@@ -49,45 +49,45 @@ struct SessionEditorSheet: View {
 
     var body: some View {
         PlannerEditorScaffold(
-            title: session == nil ? "Nový tréning" : "Upraviť tréning",
+            title: session == nil ? String(localized: "Nový tréning") : String(localized: "Upraviť tréning"),
             canSave: true,
             hasChanges: loaded.map { $0 != signature } ?? false,
             onSave: save,
             delete: session.map { session -> PlannerEditorDelete in
                 let written = TrainingLogEntry.written(after: session.id, in: modelContext)
                 return PlannerEditorDelete(
-                    buttonTitle: "Zmazať tréning",
-                    question: "Zmazať tréning?",
+                    buttonTitle: String(localized: "Zmazať tréning"),
+                    question: String(localized: "Zmazať tréning?"),
                     message: written.isEmpty
-                        ? "Zmizne z Encore aj z Apple Kalendára."
-                        : "Zmizne z Encore aj z Apple Kalendára. Reflexia z neho môže ostať v Denníku, alebo ju zmaž s ním.",
+                        ? String(localized: "Zmizne z Encore aj z Apple Kalendára.")
+                        : String(localized: "Zmizne z Encore aj z Apple Kalendára. Reflexia z neho môže ostať v Denníku, alebo ju zmaž s ním."),
                     actions: written.isEmpty
-                        ? [.init(title: "Zmazať") { session.delete(in: modelContext) }]
-                        : [.init(title: "Zmazať, reflexia ostane") { session.delete(in: modelContext) },
-                           .init(title: "Zmazať aj reflexiu") {
+                        ? [.init(title: String(localized: "Zmazať")) { session.delete(in: modelContext) }]
+                        : [.init(title: String(localized: "Zmazať, reflexia ostane")) { session.delete(in: modelContext) },
+                           .init(title: String(localized: "Zmazať aj reflexiu")) {
                                written.forEach { $0.delete(in: modelContext) }
                                session.delete(in: modelContext)
                            }]
                 )
             }
         ) {
-            PlannerFormSection(title: "TRÉNING", systemImage: "figure.dance") {
+            PlannerFormSection(title: String(localized: "TRÉNING"), systemImage: "figure.dance") {
                 PlannerChoice(options: SessionKind.allCases.map { ($0, $0.title) }, selection: $kind)
-                PlannerTextField(placeholder: "Názov (nepovinné)", text: $title, systemImage: "textformat")
-                PlannerTextField(placeholder: "Miesto (napr. Sála 2)", text: $location, systemImage: "mappin.and.ellipse")
+                PlannerTextField(placeholder: String(localized: "Názov (nepovinné)"), text: $title, systemImage: "textformat")
+                PlannerTextField(placeholder: String(localized: "Miesto (napr. Sála 2)"), text: $location, systemImage: "mappin.and.ellipse")
                 PlannerChoice(options: PlannerDisciplineChoice.training, selection: $category)
             }
 
-            PlannerFormSection(title: "KEDY", systemImage: "calendar") {
-                PlannerDateRow(title: "Deň", systemImage: "calendar", date: $day)
-                PlannerDateRow(title: "Začiatok", systemImage: "clock", date: $startTime, components: .hourAndMinute)
+            PlannerFormSection(title: String(localized: "KEDY"), systemImage: "calendar") {
+                PlannerDateRow(title: String(localized: "Deň"), systemImage: "calendar", date: $day)
+                PlannerDateRow(title: String(localized: "Začiatok"), systemImage: "clock", date: $startTime, components: .hourAndMinute)
                 PlannerDurationStepper(minutes: $duration)
             }
 
             goalSection
 
-            PlannerFormSection(title: "PRIPOMIENKY", systemImage: "bell.fill") {
-                PlannerCalendarToggle(subtitle: "Udalosť s pripomienkou 30 minút vopred.", isOn: $inCalendar)
+            PlannerFormSection(title: String(localized: "PRIPOMIENKY"), systemImage: "bell.fill") {
+                PlannerCalendarToggle(subtitle: String(localized: "Udalosť s pripomienkou 30 minút vopred."), isOn: $inCalendar)
             }
         }
         .sensoryFeedback(.success, trigger: saveTick)
@@ -96,7 +96,7 @@ struct SessionEditorSheet: View {
     }
 
     private var goalSection: some View {
-        PlannerFormSection(title: "CIEĽ", systemImage: "target") {
+        PlannerFormSection(title: String(localized: "CIEĽ"), systemImage: "target") {
             Text("Nemusíš mať plán. Cieľ môžeš doplniť aj po tréningu a v reflexii napísať, čo ste nakoniec riešili.")
                 .font(.footnote)
                 .foregroundColor(Color.textSecondary)
@@ -106,7 +106,7 @@ struct SessionEditorSheet: View {
                 priorityRow(priority)
             }
 
-            PlannerTextField(placeholder: "Vlastný cieľ (napr. chassé v rytme)", text: ownGoal, systemImage: "pencil")
+            PlannerTextField(placeholder: String(localized: "Vlastný cieľ (napr. chassé v rytme)"), text: ownGoal, systemImage: "pencil")
         }
     }
 

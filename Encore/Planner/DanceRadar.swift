@@ -10,19 +10,19 @@ struct DanceRadar: Equatable {
 
         var title: String {
             switch self {
-            case .training: return "Tréning"
-            case .feelings: return "Pocity"
-            case .corrections: return "Korekcie"
-            case .competitions: return "Súťaže"
+            case .training: return String(localized: "Tréning")
+            case .feelings: return String(localized: "Pocity")
+            case .corrections: return String(localized: "Korekcie")
+            case .competitions: return String(localized: "Súťaže")
             }
         }
 
         var explanation: String {
             switch self {
-            case .training: return "Koľkokrát si tanec zapísal v reflexii po tréningu."
-            case .feelings: return "Skvelé pocity a prelomy oproti únave, z poznámok Ako to bolo."
-            case .corrections: return "Koľko korekcií z Top 3 od trénera si zvládol."
-            case .competitions: return "Podiel krížikov od porotcov v súťažiach z KSIS."
+            case .training: return String(localized: "Koľkokrát si tanec zapísal v reflexii po tréningu.")
+            case .feelings: return String(localized: "Skvelé pocity a prelomy oproti únave, z poznámok Ako to bolo.")
+            case .corrections: return String(localized: "Koľko korekcií z Top 3 od trénera si zvládol.")
+            case .competitions: return String(localized: "Podiel krížikov od porotcov v súťažiach z KSIS.")
             }
         }
     }
@@ -30,7 +30,7 @@ struct DanceRadar: Equatable {
     enum Discipline: String, CaseIterable, Identifiable {
         case standard, latin
         var id: String { rawValue }
-        var title: String { self == .standard ? "ŠTT" : "LAT" }
+        var title: String { self == .standard ? String(localized: "ŠTT") : String(localized: "LAT") }
         /// Dances as Encore stores them, in the order KSIS dances them.
         var dances: [String] { self == .standard ? Array(DanceNames.order.prefix(5)) : Array(DanceNames.order.suffix(5)) }
         var ksisCode: String { self == .standard ? "STT" : "LAT" }
@@ -161,7 +161,7 @@ struct DanceRadarChart: View {
 
     private var accessibilityText: String {
         radar.dances.indices.map { index in
-            let now = radar.now[index].map { "\(Int(($0 * 100).rounded())) %" } ?? "bez údajov"
+            let now = radar.now[index].map { "\(Int(($0 * 100).rounded())) %" } ?? String(localized: "bez údajov")
             return "\(DanceNames.display(radar.dances[index])): \(now)"
         }.joined(separator: ", ")
     }
@@ -179,7 +179,7 @@ struct DanceRadarSection: View {
     var body: some View {
         let radar = DanceRadar.make(metric, discipline, logs: logs, priorities: priorities, results: competitions.results)
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "AKO MI IDÚ TANCE", systemImage: "pentagon")
+            HomeSectionHeader(title: String(localized: "AKO MI IDÚ TANCE"), systemImage: "pentagon")
             VStack(alignment: .leading, spacing: 12) {
                 PlannerChoice(options: DanceRadar.Discipline.allCases.map { ($0, $0.title) }, selection: $discipline)
                 PlannerChoice(options: DanceRadar.Metric.allCases.map { ($0, $0.title) }, selection: $metric)
@@ -188,8 +188,8 @@ struct DanceRadarSection: View {
                         .id("\(metric.rawValue).\(discipline.rawValue)")
                         .transition(.scale(scale: 0.85).combined(with: .opacity))
                     HStack(spacing: 16) {
-                        legend("Začiatok sezóny", color: .white.opacity(0.55), dashed: true)
-                        legend("Teraz", color: Color.gold400, dashed: false)
+                        legend(String(localized: "Začiatok sezóny"), color: .white.opacity(0.55), dashed: true)
+                        legend(String(localized: "Teraz"), color: Color.gold400, dashed: false)
                     }
                 } else {
                     Text(emptyText)
@@ -217,10 +217,10 @@ struct DanceRadarSection: View {
 
     private var emptyText: String {
         switch metric {
-        case .training: return "Pri reflexii po tréningu vyber tanec a tvar sa tu začne kresliť."
-        case .feelings: return "V Ako to bolo pridaj k pocitom aj tanec."
-        case .corrections: return "Po lekcii zapíš k tancu Top 3 korekcie od trénera."
-        case .competitions: return "V Súťažiach ulož krížiky porotcov zo súťaží tejto sezóny."
+        case .training: return String(localized: "Pri reflexii po tréningu vyber tanec a tvar sa tu začne kresliť.")
+        case .feelings: return String(localized: "V Ako to bolo pridaj k pocitom aj tanec.")
+        case .corrections: return String(localized: "Po lekcii zapíš k tancu Top 3 korekcie od trénera.")
+        case .competitions: return String(localized: "V Súťažiach ulož krížiky porotcov zo súťaží tejto sezóny.")
         }
     }
 

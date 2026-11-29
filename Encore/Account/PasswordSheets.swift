@@ -264,7 +264,7 @@ private struct AuthSheetScaffold<Content: View>: View {
     let systemImage: String
     let title: String
     let message: String
-    var closeLabel = "Zavrieť"
+    var closeLabel = String(localized: "Zavrieť")
     var isBusy = false
     var onTapBackground: () -> Void = {}
     @ViewBuilder let content: Content
@@ -343,8 +343,8 @@ struct EmailCodeSheet: View {
     var body: some View {
         AuthSheetScaffold(
             systemImage: "envelope.badge.fill",
-            title: "Potvrď e-mail",
-            message: "Poslali sme \(EmailCodePolicy.length)-miestny kód na \(email). Zadaj ho sem. Skontroluj aj spam.",
+            title: String(localized: "Potvrď e-mail"),
+            message: String(localized: "Poslali sme \(EmailCodePolicy.length)-miestny kód na \(email). Zadaj ho sem. Skontroluj aj spam."),
             isBusy: isVerifying,
             onTapBackground: { focus = nil }
         ) {
@@ -354,12 +354,12 @@ struct EmailCodeSheet: View {
             if let errorText { SheetBanner(text: errorText, isError: true) }
             if let infoText { SheetBanner(text: infoText, isError: false) }
 
-            PrimarySheetButton(title: "Potvrdiť", isLoading: isVerifying, isEnabled: EmailCodePolicy.isComplete(code), action: verify)
+            PrimarySheetButton(title: String(localized: "Potvrdiť"), isLoading: isVerifying, isEnabled: EmailCodePolicy.isComplete(code), action: verify)
 
             HStack {
                 ResendButton(cooldown: cooldown, action: resend)
                 Spacer()
-                SheetTextButton(title: "Zmeniť e-mail") {
+                SheetTextButton(title: String(localized: "Zmeniť e-mail")) {
                     authManager.cancelPendingConfirmation()
                     dismiss()
                 }
@@ -409,7 +409,7 @@ struct EmailCodeSheet: View {
             if let error = await authManager.resendSignupCode() {
                 errorText = error
             } else {
-                infoText = "Nový kód je na ceste."
+                infoText = String(localized: "Nový kód je na ceste.")
                 cooldown = 60
             }
         }
@@ -443,10 +443,10 @@ struct ForgotPasswordSheet: View {
     var body: some View {
         AuthSheetScaffold(
             systemImage: step == .email ? "key.horizontal.fill" : "envelope.open.fill",
-            title: "Obnova hesla",
+            title: String(localized: "Obnova hesla"),
             message: step == .email
-                ? "Zadaj e-mail, s ktorým si sa zaregistroval. Pošleme ti \(EmailCodePolicy.length)-miestny kód. Funguje na ktoromkoľvek zariadení."
-                : "Ak k adrese \(cleanEmail) existuje účet, kód je na ceste. Skontroluj aj spam. Kód platí 10 minút.",
+                ? String(localized: "Zadaj e-mail, s ktorým si sa zaregistroval. Pošleme ti \(EmailCodePolicy.length)-miestny kód. Funguje na ktoromkoľvek zariadení.")
+                : String(localized: "Ak k adrese \(cleanEmail) existuje účet, kód je na ceste. Skontroluj aj spam. Kód platí 10 minút."),
             isBusy: isBusy,
             onTapBackground: { focus = nil }
         ) {
@@ -465,7 +465,7 @@ struct ForgotPasswordSheet: View {
 
                 if let errorText { SheetBanner(text: errorText, isError: true) }
 
-                PrimarySheetButton(title: "Poslať kód", isLoading: isBusy, isEnabled: canSend, action: sendCode)
+                PrimarySheetButton(title: String(localized: "Poslať kód"), isLoading: isBusy, isEnabled: canSend, action: sendCode)
 
             case .code:
                 CodeField(code: $code, focus: $focus, onComplete: verify)
@@ -475,12 +475,12 @@ struct ForgotPasswordSheet: View {
                 if let errorText { SheetBanner(text: errorText, isError: true) }
                 if let infoText { SheetBanner(text: infoText, isError: false) }
 
-                PrimarySheetButton(title: "Overiť kód", isLoading: isBusy, isEnabled: EmailCodePolicy.isComplete(code), action: verify)
+                PrimarySheetButton(title: String(localized: "Overiť kód"), isLoading: isBusy, isEnabled: EmailCodePolicy.isComplete(code), action: verify)
 
                 HStack {
                     ResendButton(cooldown: cooldown, action: sendCode)
                     Spacer()
-                    SheetTextButton(title: "Zmeniť e-mail") {
+                    SheetTextButton(title: String(localized: "Zmeniť e-mail")) {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
                             step = .email
                             code = ""
@@ -523,7 +523,7 @@ struct ForgotPasswordSheet: View {
                 errorText = error
                 shakes += 1
             } else {
-                if step == .code { infoText = "Nový kód je na ceste." }
+                if step == .code { infoText = String(localized: "Nový kód je na ceste.") }
                 withAnimation(.spring(response: 0.4, dampingFraction: 0.85)) { step = .code }
                 cooldown = 60
                 focus = .code
@@ -586,32 +586,32 @@ struct PasswordUpdateSheet: View {
     var body: some View {
         AuthSheetScaffold(
             systemImage: didSucceed ? "checkmark.seal.fill" : "lock.rotation",
-            title: mode == .recovery ? "Nové heslo" : "Zmena hesla",
+            title: mode == .recovery ? String(localized: "Nové heslo") : String(localized: "Zmena hesla"),
             message: mode == .recovery
-                ? "Kód je overený. Zvoľ si nové heslo pre svoj účet. Ak to teraz zavrieš, ostaneš prihlásený a heslo si zmeníš neskôr v Profile."
-                : "Pre bezpečnosť najprv zadaj súčasné heslo.",
-            closeLabel: mode == .recovery ? "Teraz nie" : "Zavrieť",
+                ? String(localized: "Kód je overený. Zvoľ si nové heslo pre svoj účet. Ak to teraz zavrieš, ostaneš prihlásený a heslo si zmeníš neskôr v Profile.")
+                : String(localized: "Pre bezpečnosť najprv zadaj súčasné heslo."),
+            closeLabel: mode == .recovery ? String(localized: "Teraz nie") : String(localized: "Zavrieť"),
             isBusy: isSaving,
             onTapBackground: { focus = nil }
         ) {
             VStack(spacing: 14) {
                 if mode == .change {
                     PasswordField(
-                        prompt: "Súčasné heslo", text: $current, contentType: .password,
+                        prompt: String(localized: "Súčasné heslo"), text: $current, contentType: .password,
                         submitLabel: .next, focus: $focus, field: .currentPassword,
                         onSubmit: { focus = .newPassword }
                     )
                 }
 
                 PasswordField(
-                    prompt: "Nové heslo (min. \(PasswordPolicy.minLength) znakov)", text: $newPassword,
+                    prompt: String(localized: "Nové heslo (min. \(PasswordPolicy.minLength) znakov)"), text: $newPassword,
                     contentType: .newPassword, submitLabel: .next, focus: $focus, field: .newPassword,
                     onSubmit: { focus = .confirmPassword }
                 )
                 PasswordStrengthBar(password: newPassword)
 
                 PasswordField(
-                    prompt: "Zopakuj nové heslo", text: $confirm, contentType: .newPassword,
+                    prompt: String(localized: "Zopakuj nové heslo"), text: $confirm, contentType: .newPassword,
                     submitLabel: .done, focus: $focus, field: .confirmPassword,
                     onSubmit: { if canSubmit { save() } }
                 )
@@ -634,9 +634,9 @@ struct PasswordUpdateSheet: View {
             if let errorText { SheetBanner(text: errorText, isError: true) }
 
             if didSucceed {
-                SheetBanner(text: "Heslo je zmenené. Na ostatných zariadeniach si odhlásený.", isError: false)
+                SheetBanner(text: String(localized: "Heslo je zmenené. Na ostatných zariadeniach si odhlásený."), isError: false)
             } else {
-                PrimarySheetButton(title: "Uložiť nové heslo", isLoading: isSaving, isEnabled: canSubmit) { save() }
+                PrimarySheetButton(title: String(localized: "Uložiť nové heslo"), isLoading: isSaving, isEnabled: canSubmit) { save() }
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: errorText)

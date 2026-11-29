@@ -58,7 +58,7 @@ struct DebriefSheet: View {
 
     /// "dnes" only on the day of the training; a reflection written the next morning asks without it.
     private var question: String {
-        PlannerCalendar.calendar.isDateInToday(entry.day) ? "Čo kľúčové ste dnes vylepšili?" : "Čo kľúčové ste vylepšili?"
+        PlannerCalendar.calendar.isDateInToday(entry.day) ? String(localized: "Čo kľúčové ste dnes vylepšili?") : String(localized: "Čo kľúčové ste vylepšili?")
     }
 
     private var canSave: Bool {
@@ -121,7 +121,7 @@ struct DebriefSheet: View {
                     // The 20-second part first: what, which dance, how it felt. The goal and the coach's Top 3
                     // follow, the Top 3 folded until tapped, so the first look is not all the information at once.
                     VStack(alignment: .leading, spacing: 10) {
-                        plannerSectionTitle("TANEC")
+                        plannerSectionTitle(String(localized: "TANEC"))
                         danceChips(selected: danceName) { name in
                             danceName = (danceName == name) ? nil : name
                         }
@@ -150,7 +150,7 @@ struct DebriefSheet: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .background(EllegancePageBackground())
-            .navigationTitle(entry.title.isEmpty ? "Tréning" : entry.title)
+            .navigationTitle(entry.title.isEmpty ? String(localized: "Tréning") : entry.title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -193,7 +193,7 @@ struct DebriefSheet: View {
     /// The plan and the floor often differ: the goal can be met, half met, or the training went elsewhere.
     private func goalSection(_ session: PlannedSession) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            plannerSectionTitle("CIEĽ")
+            plannerSectionTitle(String(localized: "CIEĽ"))
             VStack(alignment: .leading, spacing: 12) {
                 Label(session.goal, systemImage: "target")
                     .font(.subheadline.weight(.semibold))
@@ -217,9 +217,9 @@ struct DebriefSheet: View {
 
     private func goalHint(_ session: PlannedSession) -> String? {
         switch goalOutcome {
-        case .done: return session.goalPriorityId == nil ? nil : "Priorita sa v Top 3 odškrtne."
-        case .partly: return "Cieľ ostáva otvorený na ďalší tréning."
-        case .other: return "Napíš hore, čo ste riešili namiesto toho. Cieľ ostáva otvorený."
+        case .done: return session.goalPriorityId == nil ? nil : String(localized: "Priorita sa v Top 3 odškrtne.")
+        case .partly: return String(localized: "Cieľ ostáva otvorený na ďalší tréning.")
+        case .other: return String(localized: "Napíš hore, čo ste riešili namiesto toho. Cieľ ostáva otvorený.")
         case nil: return nil
         }
     }
@@ -234,7 +234,7 @@ struct DebriefSheet: View {
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { showsPriorities.toggle() }
                 } label: {
                     HStack(spacing: 10) {
-                        plannerSectionTitle("TOP 3 OD TRÉNERA")
+                        plannerSectionTitle(String(localized: "TOP 3 OD TRÉNERA"))
                         Spacer(minLength: 8)
                         Text(prioritiesSummary)
                             .font(.footnote.weight(.semibold))
@@ -290,11 +290,11 @@ struct DebriefSheet: View {
 
     /// "2 korekcie · Waltz", "Zapíš 3 korekcie", "Vyber tanec".
     private var prioritiesSummary: String {
-        guard let danceName else { return "Vyber tanec" }
+        guard let danceName else { return String(localized: "Vyber tanec") }
         switch cleanedPriorities.count {
-        case 0: return "Zapíš 3 korekcie"
-        case 1: return "1 korekcia · \(danceName)"
-        case let count: return "\(count) korekcie · \(danceName)"
+        case 0: return String(localized: "Zapíš 3 korekcie")
+        case 1: return String(localized: "1 korekcia · \(danceName)")
+        case let count: return String(localized: "\(count) korekcie · \(danceName)")
         }
     }
 
@@ -343,7 +343,7 @@ struct DebriefSheet: View {
     /// Any number of feelings; each one opens to say in which dance and what happened.
     private var feelingsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            plannerSectionTitle("AKO TO BOLO")
+            plannerSectionTitle(String(localized: "AKO TO BOLO"))
             HStack(spacing: 10) {
                 ForEach(TrainingFeeling.allCases) { item in
                     let isOn = moments.contains { $0.feelingRaw == item.rawValue }
@@ -392,7 +392,7 @@ struct DebriefSheet: View {
                         momentPickingDance = picksDance ? nil : moment.wrappedValue.feelingRaw
                     }
                 } label: {
-                    Text(moment.wrappedValue.danceName ?? "Iný tanec")
+                    Text(moment.wrappedValue.danceName ?? String(localized: "Iný tanec"))
                         .font(.caption.weight(.semibold))
                         .foregroundColor(Color.gold400)
                         .frame(minHeight: 44)

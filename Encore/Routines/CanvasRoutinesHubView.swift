@@ -22,9 +22,17 @@ public struct CanvasRoutinesHubView: View {
     @Namespace private var filterNamespace
 
     private enum CategoryFilter: String, CaseIterable, Identifiable {
-        case all = "Všetky", standard = "Štandard", latin = "Latina"
+        case all, standard, latin
 
         var id: String { rawValue }
+
+        var title: String {
+            switch self {
+            case .all: return String(localized: "Všetky")
+            case .standard: return String(localized: "Štandard")
+            case .latin: return String(localized: "Latina")
+            }
+        }
 
         var icon: String? {
             switch self {
@@ -216,7 +224,7 @@ public struct CanvasRoutinesHubView: View {
                                 Image(systemName: icon)
                                     .foregroundColor(item == .standard ? Color.standardBlue : Color.latinCrimson)
                             }
-                            Text(item.rawValue)
+                            Text(item.title)
                         }
                         .font(.footnote.weight(isSelected ? .bold : .medium))
                         .foregroundColor(isSelected ? .white : Color.white.opacity(0.75))

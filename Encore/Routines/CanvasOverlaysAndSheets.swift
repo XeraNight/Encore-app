@@ -363,9 +363,9 @@ enum SketchColor: String, Codable, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .red: return "Červená"
-        case .gold: return "Zlatá"
-        case .white: return "Biela"
+        case .red: return String(localized: "Červená")
+        case .gold: return String(localized: "Zlatá")
+        case .white: return String(localized: "Biela")
         }
     }
 }

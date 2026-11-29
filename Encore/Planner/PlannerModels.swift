@@ -173,9 +173,9 @@ enum CompetitionIntent: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .interested: return "Zvažujem"
-        case .going: return "Idem"
-        case .declined: return "Neidem"
+        case .interested: return String(localized: "Zvažujem")
+        case .going: return String(localized: "Idem")
+        case .declined: return String(localized: "Neidem")
         }
     }
 }
@@ -215,8 +215,8 @@ enum SessionKind: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .solo: return "Samotréning"
-        case .lesson: return "Lekcia"
+        case .solo: return String(localized: "Samotréning")
+        case .lesson: return String(localized: "Lekcia")
         }
     }
 }
@@ -228,9 +228,9 @@ enum SessionGoalOutcome: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .done: return "Splnené"
-        case .partly: return "Čiastočne"
-        case .other: return "Riešili sme iné"
+        case .done: return String(localized: "Splnené")
+        case .partly: return String(localized: "Čiastočne")
+        case .other: return String(localized: "Riešili sme iné")
         }
     }
 }
@@ -414,12 +414,11 @@ enum PlannerCalendar {
     static func daysText(until date: Date, from now: Date = Date()) -> String {
         let days = calendar.dateComponents([.day], from: startOfDay(now), to: startOfDay(date)).day ?? 0
         switch days {
-        case 0: return "Dnes"
-        case 1: return "Zajtra"
-        case 2...4: return "O \(days) dni"
-        case 5...: return "O \(days) dní"
-        case -1: return "Včera"
-        default: return "Pred \(-days) dňami"
+        case 0: return String(localized: "Dnes")
+        case 1: return String(localized: "Zajtra")
+        case 2...: return String(localized: "O \(days) dní")
+        case -1: return String(localized: "Včera")
+        default: return String(localized: "Pred \(-days) dňami")
         }
     }
 }

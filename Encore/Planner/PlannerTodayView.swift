@@ -75,7 +75,7 @@ struct PlannerTodayView: View {
     // MARK: Competition
     private func competitionCard(_ comp: PlannedCompetition) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            plannerSectionTitle("NAJBLIŽŠIA SÚŤAŽ")
+            plannerSectionTitle(String(localized: "NAJBLIŽŠIA SÚŤAŽ"))
             HStack(alignment: .firstTextBaseline) {
                 Text("\(PlannerCalendar.daysText(until: comp.date)) — \(comp.name)")
                     .font(.callout.weight(.bold))
@@ -181,12 +181,12 @@ struct PlannerWeekSummary: View {
         let totals = totals
         if totals.plannedMinutes > 0 {
             VStack(alignment: .leading, spacing: 10) {
-                HomeSectionHeader(title: "TENTO TÝŽDEŇ", systemImage: "chart.bar.fill")
+                HomeSectionHeader(title: String(localized: "TENTO TÝŽDEŇ"), systemImage: "chart.bar.fill")
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 10) {
-                        tile("\(totals.done)", "z \(slovakCount(totals.planned, one: "tréningu", few: "tréningov", many: "tréningov"))")
-                        tile("\(totals.reflected)", "s reflexiou")
-                        tile(totals.topDance.map(DanceNames.display) ?? "–", "najviac riešené")
+                        tile("\(totals.done)", String(localized: "z \(totals.planned) tréningov"))
+                        tile("\(totals.reflected)", String(localized: "s reflexiou"))
+                        tile(totals.topDance.map(DanceNames.display) ?? "–", String(localized: "najviac riešené"))
                     }
                     progressBar(done: totals.doneMinutes, planned: totals.plannedMinutes)
                     trendsButton

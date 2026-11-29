@@ -159,7 +159,16 @@ struct TrainingTrendsView: View {
 }
 
 struct TrainingTrendsContent: View {
+    /// The two series of the hours chart; the same words name them in the legend.
+    private static let trainingsSeries: String = String(localized: "Tréningy")
+    private static let soloSeries: String = String(localized: "Samotréning")
+
     let trends: TrainingTrends
+
+    private func hoursBar(week: Date, minutes: Int, series: String) -> some ChartContent {
+        BarMark(x: .value("Týždeň", week, unit: .weekOfYear), y: .value("Hodiny", Double(minutes) / 60))
+            .foregroundStyle(by: .value("Druh", series))
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
@@ -188,19 +197,15 @@ struct TrainingTrendsContent: View {
     // MARK: Weeks
     private var weeksSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "HODINY ZA \(TrainingTrends.weekCount) TÝŽDŇOV", systemImage: "chart.bar.fill")
+            HomeSectionHeader(title: String(localized: "HODINY ZA \(TrainingTrends.weekCount) TÝŽDŇOV"), systemImage: "chart.bar.fill")
             VStack(alignment: .leading, spacing: 10) {
                 Chart {
                     ForEach(trends.weeks) { week in
-                        BarMark(x: .value("Týždeň", week.start, unit: .weekOfYear),
-                                y: .value("Hodiny", Double(week.otherMinutes) / 60))
-                            .foregroundStyle(by: .value("Druh", "Tréningy"))
-                        BarMark(x: .value("Týždeň", week.start, unit: .weekOfYear),
-                                y: .value("Hodiny", Double(week.soloMinutes) / 60))
-                            .foregroundStyle(by: .value("Druh", "Samotréning"))
+                        hoursBar(week: week.start, minutes: week.otherMinutes, series: Self.trainingsSeries)
+                        hoursBar(week: week.start, minutes: week.soloMinutes, series: Self.soloSeries)
                     }
                 }
-                .chartForegroundStyleScale(["Tréningy": Color.white.opacity(0.75), "Samotréning": Color.gold400])
+                .chartForegroundStyleScale(domain: [Self.trainingsSeries, Self.soloSeries], range: [Color.white.opacity(0.75), Color.gold400])
                 .chartLegend(position: .bottom, alignment: .leading)
                 .chartYAxis {
                     AxisMarks(position: .trailing) { value in
@@ -230,7 +235,7 @@ struct TrainingTrendsContent: View {
     // MARK: Months
     private var monthsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "MESIACE SEZÓNY", systemImage: "calendar")
+            HomeSectionHeader(title: String(localized: "MESIACE SEZÓNY"), systemImage: "calendar")
             VStack(spacing: 0) {
                 ForEach(trends.months.reversed()) { month in
                     HStack(spacing: 12) {
@@ -266,10 +271,10 @@ struct TrainingTrendsContent: View {
     }
 
     private func monthDetail(_ month: TrainingTrends.Month) -> String {
-        var parts = [slovakCount(month.done, one: "tréning", few: "tréningy", many: "tréningov")]
-        if month.cancelled > 0 { parts.append("\(month.cancelled) zrušené") }
+        var parts = [String(localized: "\(month.done) tréningov")]
+        if month.cancelled > 0 { parts.append(String(localized: "\(month.cancelled) zrušené")) }
         if month.reflections > 0 {
-            parts.append(slovakCount(month.reflections, one: "reflexia", few: "reflexie", many: "reflexií"))
+            parts.append(String(localized: "\(month.reflections) reflexií"))
         }
         return parts.joined(separator: " · ")
     }
@@ -277,7 +282,7 @@ struct TrainingTrendsContent: View {
     // MARK: Season
     private var seasonSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "TÁTO SEZÓNA", systemImage: "sparkles")
+            HomeSectionHeader(title: String(localized: "TÁTO SEZÓNA"), systemImage: "sparkles")
             VStack(alignment: .leading, spacing: 14) {
                 if trends.prioritiesDone > 0 {
                     Label("Zvládnuté priority z Top 3: \(trends.prioritiesDone)", systemImage: "checkmark.seal.fill")

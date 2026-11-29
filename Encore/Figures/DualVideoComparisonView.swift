@@ -73,7 +73,7 @@ struct DualVideoComparisonView: View {
     @Binding var pathA: String?
     @Binding var pathB: String?
     var titleA: String = "Ja"
-    var titleB: String = "Vzor"
+    var titleB: String = String(localized: "Vzor")
     /// The figure this comparison belongs to. With `onSaveCorrection` the save button adds a correction
     /// to its notes; without a figure it saves the snapshot to Fotky.
     var figureName: String? = nil

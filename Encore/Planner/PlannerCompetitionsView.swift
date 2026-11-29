@@ -45,7 +45,7 @@ struct PlannerCompetitionsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 2) {
-                plannerSectionTitle("NADCHÁDZAJÚCE SÚŤAŽE")
+                plannerSectionTitle(String(localized: "NADCHÁDZAJÚCE SÚŤAŽE"))
                 if let readAt = checkedAt { checkLine(readAt) }
             }
 
@@ -89,7 +89,7 @@ struct PlannerCompetitionsView: View {
             }
 
             if !past.isEmpty {
-                plannerSectionTitle("MINULÉ")
+                plannerSectionTitle(String(localized: "MINULÉ"))
                     .padding(.top, 8)
                 ForEach(pastShown) { card($0) }
                 if past.count > pastShown.count {
@@ -283,7 +283,7 @@ struct KSISChangeNotice: View {
               PlannerCalendar.startOfDay(competition.date) >= PlannerCalendar.startOfDay(Date()) else { return [] }
         var lines: [String] = []
         if event.isCancelled {
-            lines.append("KSIS súťaž zrušil.")
+            lines.append(String(localized: "KSIS súťaž zrušil."))
         } else {
             let gone = event.missing(from: competition.targetCategories)
             if !gone.isEmpty { lines.append("V KSIS už nie je tvoja kategória: \(gone.joined(separator: ", ")).") }
@@ -321,36 +321,36 @@ struct CompetitionEditorSheet: View {
 
     var body: some View {
         PlannerEditorScaffold(
-            title: competition == nil ? "Nová súťaž" : "Upraviť súťaž",
+            title: competition == nil ? String(localized: "Nová súťaž") : String(localized: "Upraviť súťaž"),
             canSave: !trimmedName.isEmpty,
-            disabledHint: "Doplň názov súťaže.",
+            disabledHint: String(localized: "Doplň názov súťaže."),
             hasChanges: loaded.map { $0 != signature } ?? false,
             onSave: save,
             delete: competition.map { competition in
                 PlannerEditorDelete(
-                    buttonTitle: "Zmazať súťaž",
-                    question: "Zmazať súťaž?",
-                    message: "Zmizne z Encore aj z Apple Kalendára.",
-                    actions: [.init(title: "Zmazať") { competition.delete(in: modelContext) }]
+                    buttonTitle: String(localized: "Zmazať súťaž"),
+                    question: String(localized: "Zmazať súťaž?"),
+                    message: String(localized: "Zmizne z Encore aj z Apple Kalendára."),
+                    actions: [.init(title: String(localized: "Zmazať")) { competition.delete(in: modelContext) }]
                 )
             }
         ) {
-            PlannerFormSection(title: "SÚŤAŽ", systemImage: "trophy.fill") {
-                PlannerTextField(placeholder: "Názov (napr. Grand Prix Žilina)", text: $name, systemImage: "textformat")
-                PlannerTextField(placeholder: "Mesto", text: $city, systemImage: "mappin.and.ellipse")
-                PlannerDateRow(title: "Dátum", systemImage: "calendar", date: $date)
+            PlannerFormSection(title: String(localized: "SÚŤAŽ"), systemImage: "trophy.fill") {
+                PlannerTextField(placeholder: String(localized: "Názov (napr. Grand Prix Žilina)"), text: $name, systemImage: "textformat")
+                PlannerTextField(placeholder: String(localized: "Mesto"), text: $city, systemImage: "mappin.and.ellipse")
+                PlannerDateRow(title: String(localized: "Dátum"), systemImage: "calendar", date: $date)
                 PlannerChoice(options: PlannerDisciplineChoice.competition, selection: $discipline)
             }
 
-            PlannerFormSection(title: "MOJA ÚČASŤ", systemImage: "flag.fill") {
+            PlannerFormSection(title: String(localized: "MOJA ÚČASŤ"), systemImage: "flag.fill") {
                 PlannerChoice(
                     options: CompetitionIntent.allCases.map { ($0, $0.title) },
                     selection: $intent
                 )
                 PlannerCalendarToggle(
                     subtitle: intent == .declined
-                        ? "Pri Neidem súťaž v Apple Kalendári nebude."
-                        : "Celodenná udalosť s pripomienkou deň vopred.",
+                        ? String(localized: "Pri Neidem súťaž v Apple Kalendári nebude.")
+                        : String(localized: "Celodenná udalosť s pripomienkou deň vopred."),
                     isOn: $inCalendar
                 )
                 .disabled(intent == .declined)

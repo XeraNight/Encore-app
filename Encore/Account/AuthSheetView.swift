@@ -126,7 +126,7 @@ struct AuthSheetView: View {
             if isSheet {
                 VStack {
                     HStack {
-                        LiquidGlassCircleButton(icon: "xmark", label: "Zavrieť", size: 40) { dismiss() }
+                        LiquidGlassCircleButton(icon: "xmark", label: String(localized: "Zavrieť"), size: 40) { dismiss() }
                         Spacer()
                     }
                     Spacer()

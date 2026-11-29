@@ -45,7 +45,7 @@ struct AccountBannedNoticeView: View {
                         .font(.system(size: 12, weight: .bold))
                         .foregroundColor(Color.gold400)
                     
-                    Text(reason.isEmpty ? "Porušenie Podmienok používania alebo pravidiel komunity." : reason)
+                    Text(reason.isEmpty ? String(localized: "Porušenie Podmienok používania alebo pravidiel komunity.") : reason)
                         .font(.system(size: 14, weight: .regular))
                         .foregroundColor(.white)
                         .lineSpacing(3)
@@ -62,7 +62,7 @@ struct AccountBannedNoticeView: View {
                 // Action Buttons
                 VStack(spacing: 12) {
                     Button {
-                        if let url = AppContact.mailURL(subject: "Odvolanie voči pozastaveniu účtu") {
+                        if let url = AppContact.mailURL(subject: String(localized: "Odvolanie voči pozastaveniu účtu")) {
                             UIApplication.shared.open(url)
                         }
                     } label: {

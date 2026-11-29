@@ -26,7 +26,7 @@ struct PastCompetitionSheet: View {
                         if results.isEmpty {
                             notSavedCard
                         } else {
-                            HomeSectionHeader(title: "VÝSLEDKY", systemImage: "trophy.fill", count: results.count)
+                            HomeSectionHeader(title: String(localized: "VÝSLEDKY"), systemImage: "trophy.fill", count: results.count)
                             ForEach(results) { result in
                                 Button { detail = result } label: {
                                     CompetitionResultRow(result: result, isMissingMarks: manager.isMissingMarks(result))

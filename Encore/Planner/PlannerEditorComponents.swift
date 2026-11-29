@@ -6,7 +6,7 @@ import SwiftUI
 /// destructive action with confirmation.
 struct PlannerEditorScaffold<Content: View>: View {
     let title: String
-    var saveTitle = "Uložiť"
+    var saveTitle = String(localized: "Uložiť")
     let canSave: Bool
     /// Shown under the dimmed save button: why it cannot be tapped yet.
     var disabledHint: String? = nil
@@ -77,7 +77,7 @@ struct PlannerEditorScaffold<Content: View>: View {
                 .foregroundColor(.white)
                 .accessibilityAddTraits(.isHeader)
             HStack {
-                LiquidGlassCircleButton(icon: "xmark", label: "Zrušiť", size: 40) {
+                LiquidGlassCircleButton(icon: "xmark", label: String(localized: "Zrušiť"), size: 40) {
                     if hasChanges { confirmDiscard = true } else { dismiss() }
                 }
                 Spacer()
@@ -270,7 +270,7 @@ struct PlannerCalendarToggle: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            PlannerToggleRow(title: "V Apple Kalendári", subtitle: subtitle, systemImage: "calendar.badge.plus", isOn: $isOn)
+            PlannerToggleRow(title: String(localized: "V Apple Kalendári"), subtitle: subtitle, systemImage: "calendar.badge.plus", isOn: $isOn)
             if accessDenied {
                 HStack(spacing: 8) {
                     Text("Encore nemá prístup ku kalendáru.")
@@ -333,9 +333,9 @@ struct PlannerDurationStepper: View {
     var step = 15
 
     var body: some View {
-        GoldValueStepper(title: "Dĺžka", systemImage: "timer", value: $minutes, range: range, step: step,
-                         lessLabel: "Kratšie", moreLabel: "Dlhšie",
-                         valueText: { "\($0) min" }, spokenText: { "\($0) minút" })
+        GoldValueStepper(title: String(localized: "Dĺžka"), systemImage: "timer", value: $minutes, range: range, step: step,
+                         lessLabel: String(localized: "Kratšie"), moreLabel: String(localized: "Dlhšie"),
+                         valueText: { "\($0) min" }, spokenText: { String(localized: "\($0) minút") })
     }
 }
 
@@ -346,8 +346,8 @@ struct GoldValueStepper: View {
     @Binding var value: Int
     let range: ClosedRange<Int>
     var step = 1
-    var lessLabel = "Menej"
-    var moreLabel = "Viac"
+    var lessLabel = String(localized: "Menej")
+    var moreLabel = String(localized: "Viac")
     let valueText: (Int) -> String
     var spokenText: ((Int) -> String)? = nil
 
@@ -410,12 +410,13 @@ struct GoldValueStepper: View {
 enum PlannerDisciplineChoice {
     /// Planned competition: stored in `targetCategories`.
     static let competition: [(value: String, title: String)] = [
-        ("Štandard", "Štandard"), ("Latina", "Latina"), ("Obe", "Obe"),
+        ("Štandard", String(localized: "Štandard")), ("Latina", String(localized: "Latina")), ("Obe", String(localized: "Obe")),
     ]
 
     /// Trainings: stored in `danceCategory`.
     static let training: [(value: String, title: String)] = [
-        ("Standard", "Štandard"), ("Latin", "Latina"), ("Mixed", "Obe"), ("Free", "Voľný"),
+        ("Standard", String(localized: "Štandard")), ("Latin", String(localized: "Latina")), ("Mixed", String(localized: "Obe")),
+        ("Free", String(localized: "Voľný")),
     ]
 
     /// Reads older free-text categories ("Dospelí D ŠTT, Dospelí D LAT") too.

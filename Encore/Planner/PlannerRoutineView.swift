@@ -22,7 +22,7 @@ struct PlannerRoutineView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            HomeSectionHeader(title: "MÔJ TÝŽDENNÝ REŽIM", systemImage: "repeat") {
+            HomeSectionHeader(title: String(localized: "MÔJ TÝŽDENNÝ REŽIM"), systemImage: "repeat") {
                 if !sorted.isEmpty {
                     Button(isSelecting ? "Hotovo" : "Vybrať") {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
@@ -90,7 +90,7 @@ struct PlannerRoutineView: View {
             Text("Zmažú sa len udalosti, ktoré vytvorila Encore. Tvoj týždenný režim v aplikácii ostane.")
         }
         .confirmationDialog(
-            "Zmazať \(slovakCount(selected.count, one: "tréning", few: "tréningy", many: "tréningov"))?",
+            String(localized: "Zmazať \(selected.count) tréningov?"),
             isPresented: $confirmDeleteSelected,
             titleVisibility: .visible
         ) {
@@ -160,10 +160,10 @@ struct PlannerRoutineView: View {
                 }
                 modelContext.saveOrLog()
                 calendarMessage = count == 0
-                    ? "V kalendári sa nenašiel žiadny tréning z Encore."
-                    : "Odstránené z kalendára: \(count)."
+                    ? String(localized: "V kalendári sa nenašiel žiadny tréning z Encore.")
+                    : String(localized: "Odstránené z kalendára: \(count).")
             case .accessDenied:
-                calendarMessage = "Chýba prístup ku kalendáru. Povoľ ho v Nastaveniach iPhonu."
+                calendarMessage = String(localized: "Chýba prístup ku kalendáru. Povoľ ho v Nastaveniach iPhonu.")
             }
             isRemovingFromCalendar = false
         }
@@ -184,7 +184,7 @@ struct PlannerRoutineView: View {
                     Text("\(PlannerCalendar.weekdayName(iso: cadence.weekday)) · \(PlannerCalendar.timeRange(of: cadence))")
                         .font(.system(.caption, design: .rounded).weight(.bold))
                         .foregroundColor(Color.gold400)
-                    Text(cadence.title.isEmpty ? "Tréning" : cadence.title)
+                    Text(cadence.title.isEmpty ? String(localized: "Tréning") : cadence.title)
                         .font(.callout.weight(.bold))
                         .foregroundColor(.white)
                     if !cadence.location.isEmpty {
@@ -263,43 +263,43 @@ struct CadenceEditorSheet: View {
 
     var body: some View {
         PlannerEditorScaffold(
-            title: cadence == nil ? "Nový tréning" : "Upraviť tréning",
+            title: cadence == nil ? String(localized: "Nový tréning") : String(localized: "Upraviť tréning"),
             canSave: true,
             hasChanges: loaded.map { $0 != signature } ?? false,
             onSave: save,
             delete: cadence.map { cadence -> PlannerEditorDelete in
                 let written = TrainingLogEntry.written(after: cadence.id, in: modelContext)
                 return PlannerEditorDelete(
-                    buttonTitle: "Zmazať tréning",
-                    question: "Zmazať týždenný tréning?",
+                    buttonTitle: String(localized: "Zmazať tréning"),
+                    question: String(localized: "Zmazať týždenný tréning?"),
                     message: written.isEmpty
-                        ? "Zmizne z Encore a budúce termíny aj z Apple Kalendára."
-                        : "Zmizne z Encore a budúce termíny aj z Apple Kalendára. Reflexie z neho (\(written.count)) môžu ostať v Denníku, alebo ich zmaž s ním.",
+                        ? String(localized: "Zmizne z Encore a budúce termíny aj z Apple Kalendára.")
+                        : String(localized: "Zmizne z Encore a budúce termíny aj z Apple Kalendára. Reflexie z neho (\(written.count)) môžu ostať v Denníku, alebo ich zmaž s ním."),
                     actions: written.isEmpty
-                        ? [.init(title: "Zmazať všetky budúce") { cadence.delete(in: modelContext) }]
-                        : [.init(title: "Zmazať, reflexie ostanú") { cadence.delete(in: modelContext) },
-                           .init(title: "Zmazať aj reflexie") {
+                        ? [.init(title: String(localized: "Zmazať všetky budúce")) { cadence.delete(in: modelContext) }]
+                        : [.init(title: String(localized: "Zmazať, reflexie ostanú")) { cadence.delete(in: modelContext) },
+                           .init(title: String(localized: "Zmazať aj reflexie")) {
                                written.forEach { $0.delete(in: modelContext) }
                                cadence.delete(in: modelContext)
                            }]
                 )
             }
         ) {
-            PlannerFormSection(title: "TRÉNING", systemImage: "figure.dance") {
-                PlannerTextField(placeholder: "Názov (napr. Vedený tréning)", text: $title, systemImage: "textformat")
-                PlannerTextField(placeholder: "Miesto (napr. Sála 1)", text: $location, systemImage: "mappin.and.ellipse")
+            PlannerFormSection(title: String(localized: "TRÉNING"), systemImage: "figure.dance") {
+                PlannerTextField(placeholder: String(localized: "Názov (napr. Vedený tréning)"), text: $title, systemImage: "textformat")
+                PlannerTextField(placeholder: String(localized: "Miesto (napr. Sála 1)"), text: $location, systemImage: "mappin.and.ellipse")
                 PlannerChoice(options: PlannerDisciplineChoice.training, selection: $category)
             }
 
-            PlannerFormSection(title: "KAŽDÝ TÝŽDEŇ", systemImage: "repeat") {
+            PlannerFormSection(title: String(localized: "KAŽDÝ TÝŽDEŇ"), systemImage: "repeat") {
                 PlannerChoice(options: weekdays, selection: $weekday)
-                PlannerDateRow(title: "Začiatok", systemImage: "clock", date: $startDate, components: .hourAndMinute)
+                PlannerDateRow(title: String(localized: "Začiatok"), systemImage: "clock", date: $startDate, components: .hourAndMinute)
                 PlannerDurationStepper(minutes: $duration)
             }
 
-            PlannerFormSection(title: "PRIPOMIENKY", systemImage: "bell.fill") {
+            PlannerFormSection(title: String(localized: "PRIPOMIENKY"), systemImage: "bell.fill") {
                 PlannerCalendarToggle(
-                    subtitle: "Opakovaná udalosť každý týždeň s pripomienkou 30 minút vopred.",
+                    subtitle: String(localized: "Opakovaná udalosť každý týždeň s pripomienkou 30 minút vopred."),
                     isOn: $inCalendar
                 )
             }

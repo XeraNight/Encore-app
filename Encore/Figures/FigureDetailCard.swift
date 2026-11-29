@@ -1181,7 +1181,7 @@ class SpeechRecognizerHelper: ObservableObject {
         }
         let micGranted = await AVAudioApplication.requestRecordPermission()
         guard micGranted else {
-            errorMessage = "Povoľ mikrofón v Nastaveniach iPhonu (Encore → Mikrofón)."
+            errorMessage = String(localized: "Povoľ mikrofón v Nastaveniach iPhonu (Encore → Mikrofón).")
             return false
         }
         guard let recognizer, recognizer.isAvailable else {

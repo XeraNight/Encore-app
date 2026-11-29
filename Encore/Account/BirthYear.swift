@@ -89,7 +89,7 @@ struct BirthYearSheet: View {
                             .foregroundColor(.latinRed)
                     }
                     Spacer()
-                    PrimarySheetButton(title: "Uložiť", isLoading: isSaving,
+                    PrimarySheetButton(title: String(localized: "Uložiť"), isLoading: isSaving,
                                        isEnabled: BirthYear.isComplete(year, parentConsent: parentConsent), action: save)
                 }
                 .padding(20)
@@ -115,7 +115,7 @@ struct BirthYearSheet: View {
                 try await profileStore.setBirthYear(year)
                 dismiss()
             } catch {
-                errorText = "Rok sa nepodarilo uložiť. Skontroluj pripojenie a skús to znova."
+                errorText = String(localized: "Rok sa nepodarilo uložiť. Skontroluj pripojenie a skús to znova.")
             }
         }
     }

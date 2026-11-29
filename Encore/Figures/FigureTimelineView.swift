@@ -44,7 +44,7 @@ struct FigureTake: Identifiable, Equatable {
 
     /// "14. 10." for the comparison slots.
     var shortTitle: String {
-        date?.formatted(.dateTime.day().month(.defaultDigits)) ?? "Aktuálne"
+        date?.formatted(.dateTime.day().month(.defaultDigits)) ?? String(localized: "Aktuálne")
     }
 }
 
@@ -166,7 +166,7 @@ struct FigureTimelineView: View {
                 }
                 Spacer()
                 if isCurrent {
-                    Text("Aktuálne")
+                    Text(String(localized: "Aktuálne"))
                         .font(.caption2.weight(.bold))
                         .foregroundColor(Color.gold300)
                         .padding(.horizontal, 8)

@@ -107,9 +107,9 @@ final class DuelPlayback: ObservableObject {
         case off, mine, model
         var title: String {
             switch self {
-            case .off: return "Bez zvuku"
-            case .mine: return "Zvuk z môjho videa"
-            case .model: return "Zvuk zo vzoru"
+            case .off: return String(localized: "Bez zvuku")
+            case .mine: return String(localized: "Zvuk z môjho videa")
+            case .model: return String(localized: "Zvuk zo vzoru")
             }
         }
     }

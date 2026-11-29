@@ -182,7 +182,7 @@ enum PlannerNotifications {
                 if skipped.contains(key(cadence: cadence.id, day: day)) { continue }
                 trainings.append(UpcomingTraining(
                     reminderId: "\(prefix)before.\(cadence.id.uuidString).\(offset)",
-                    title: cadence.title.isEmpty ? "Tréning" : cadence.title,
+                    title: cadence.title.isEmpty ? String(localized: "Tréning") : cadence.title,
                     start: PlannerCalendar.date(on: day, minutes: cadence.startMinutes),
                     end: PlannerCalendar.date(on: day, minutes: cadence.endMinutes),
                     focus: focus(category: cadence.danceCategory, priorities: remindsFocus ? priorities : []),
@@ -193,8 +193,8 @@ enum PlannerNotifications {
                 guard fire > now else { continue }
                 queue.add(
                     id: "\(prefix)debrief.\(cadence.id.uuidString).\(offset)",
-                    title: "Tréning skončil",
-                    body: "Čo kľúčové ste dnes vylepšili? Zapíš to za 20 sekúnd.",
+                    title: String(localized: "Tréning skončil"),
+                    body: String(localized: "Čo kľúčové ste dnes vylepšili? Zapíš to za 20 sekúnd."),
                     at: fire,
                     open: PlannerOpenRequest(target: .weekly(cadenceId: cadence.id, day: day))
                 )
@@ -217,10 +217,10 @@ enum PlannerNotifications {
             // "Lekcia" and an own name have their own gender, so the title stays neutral.
             queue.add(
                 id: "\(prefix)session.\(session.id.uuidString)",
-                title: "Tréning skončil",
+                title: String(localized: "Tréning skončil"),
                 body: session.goal.isEmpty
-                    ? "\(session.displayTitle): čo ste riešili? Zapíš to za 20 sekúnd."
-                    : "\(session.displayTitle) · cieľ: \(session.goal). Ako to dopadlo?",
+                    ? String(localized: "\(session.displayTitle): čo ste riešili? Zapíš to za 20 sekúnd.")
+                    : String(localized: "\(session.displayTitle) · cieľ: \(session.goal). Ako to dopadlo?"),
                 at: fire,
                 open: PlannerOpenRequest(target: .session(session.id))
             )
@@ -237,9 +237,9 @@ enum PlannerNotifications {
             let day = PlannerCalendar.startOfDay(comp.date)
             let place = comp.city.isEmpty ? comp.name : "\(comp.name), \(comp.city)"
             let reminders: [(id: String, offset: Int, minutes: Int, title: String, body: String)] = [
-                ("eve", -1, 18 * 60, "Zajtra súťaž", "\(place). Zbaľ si tašku a priprav oblečenie."),
-                ("day", 0, 7 * 60, "Dnes súťaž", "\(place). Držíme palce!"),
-                ("after", 1, 10 * 60, "Ulož si výsledok", "\(comp.name): výsledok a krížiky porotcov si uložíš v Súťažiach.")
+                ("eve", -1, 18 * 60, String(localized: "Zajtra súťaž"), String(localized: "\(place). Zbaľ si tašku a priprav oblečenie.")),
+                ("day", 0, 7 * 60, String(localized: "Dnes súťaž"), String(localized: "\(place). Držíme palce!")),
+                ("after", 1, 10 * 60, String(localized: "Ulož si výsledok"), String(localized: "\(comp.name): výsledok a krížiky porotcov si uložíš v Súťažiach."))
             ]
             for reminder in reminders {
                 guard let base = cal.date(byAdding: .day, value: reminder.offset, to: day) else { continue }
@@ -258,7 +258,7 @@ enum PlannerNotifications {
         let fire = training.start.addingTimeInterval(-60 * 60)
         guard fire > now else { return }
         queue.add(id: training.reminderId, title: training.headline,
-                  body: training.focus.isEmpty ? "Tréning začína o hodinu." : training.focus, at: fire)
+                  body: training.focus.isEmpty ? String(localized: "Tréning začína o hodinu.") : training.focus, at: fire)
     }
 
     /// On Plus a reminder says what to focus on: the open Top 3 of the dances trained that day.
@@ -534,7 +534,7 @@ final class CalendarExporter {
 
         let event = EKEvent(eventStore: store)
         event.calendar = calendar
-        event.title = cadence.title.isEmpty ? "Tréning" : cadence.title
+        event.title = cadence.title.isEmpty ? String(localized: "Tréning") : cadence.title
         event.location = cadence.location.isEmpty ? nil : cadence.location
         event.notes = Self.trainingMarker
         event.startDate = PlannerCalendar.date(on: first, minutes: cadence.startMinutes)
@@ -563,7 +563,7 @@ final class CalendarExporter {
         event.calendar = calendar
         event.title = session.displayTitle
         event.location = session.location.isEmpty ? nil : session.location
-        event.notes = session.goal.isEmpty ? Self.sessionMarker : "\(Self.sessionMarker)\nCieľ: \(session.goal)"
+        event.notes = session.goal.isEmpty ? Self.sessionMarker : "\(Self.sessionMarker)\n" + String(localized: "Cieľ: \(session.goal)")
         event.startDate = session.start
         event.endDate = session.end
         event.addAlarm(EKAlarm(relativeOffset: -30 * 60))
@@ -576,7 +576,7 @@ final class CalendarExporter {
         guard let calendar = await targetCalendar(), !cadence.isGone else { return nil }
         let event = EKEvent(eventStore: store)
         event.calendar = calendar
-        event.title = cadence.title.isEmpty ? "Tréning" : cadence.title
+        event.title = cadence.title.isEmpty ? String(localized: "Tréning") : cadence.title
         event.location = cadence.location.isEmpty ? nil : cadence.location
         event.notes = Self.trainingMarker
         event.startDate = PlannerCalendar.date(on: day, minutes: cadence.startMinutes)

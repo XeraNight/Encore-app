@@ -52,17 +52,17 @@ struct TrainingOccurrence: Identifiable {
 
     var title: String {
         switch source {
-        case .weekly(let cadence): return cadence.title.isEmpty ? "Tréning" : cadence.title
+        case .weekly(let cadence): return cadence.title.isEmpty ? String(localized: "Tréning") : cadence.title
         case .session(let session): return session.displayTitle
-        case .recorded(let entry): return entry.title.isEmpty ? "Tréning" : entry.title
+        case .recorded(let entry): return entry.title.isEmpty ? String(localized: "Tréning") : entry.title
         }
     }
 
     var kindTitle: String {
         switch source {
-        case .weekly: return "Každý týždeň"
+        case .weekly: return String(localized: "Každý týždeň")
         case .session(let session): return session.kind.title
-        case .recorded: return "Zapísané"
+        case .recorded: return String(localized: "Zapísané")
         }
     }
 
@@ -232,13 +232,13 @@ struct TrainingOccurrenceCard: View {
             // A training counts unless cancelled, so there is nothing to confirm before it: only "Nejdem".
             if hasEnded {
                 HStack(spacing: 10) {
-                    pill("Zapísať reflexiu", icon: "square.and.pencil", filled: true, action: onDebrief)
-                    pill("Vynechať", icon: "xmark", filled: false) { onSetStatus(.skipped) }
+                    pill(String(localized: "Zapísať reflexiu"), icon: "square.and.pencil", filled: true, action: onDebrief)
+                    pill(String(localized: "Vynechať"), icon: "xmark", filled: false) { onSetStatus(.skipped) }
                 }
             } else {
                 HStack {
                     Spacer()
-                    smallButton("Nejdem", color: .white.opacity(0.7)) { onSetStatus(.skipped) }
+                    smallButton(String(localized: "Nejdem"), color: .white.opacity(0.7)) { onSetStatus(.skipped) }
                 }
             }
         case .skipped:
@@ -247,7 +247,7 @@ struct TrainingOccurrenceCard: View {
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(Color.textSecondary)
                 Spacer()
-                smallButton("Vrátiť", color: Color.gold400) { onSetStatus(.planned) }
+                smallButton(String(localized: "Vrátiť"), color: Color.gold400) { onSetStatus(.planned) }
             }
         case .attended:
             VStack(alignment: .leading, spacing: 8) {
@@ -265,7 +265,7 @@ struct TrainingOccurrenceCard: View {
                             .background(Color.gold400, in: Capsule())
                     }
                     Spacer()
-                    smallButton("Upraviť", color: Color.gold400, action: onDebrief)
+                    smallButton(String(localized: "Upraviť"), color: Color.gold400, action: onDebrief)
                 }
                 if let note = entry?.reflectionNote, !note.isEmpty {
                     Text(note)
@@ -336,10 +336,10 @@ struct PlannerCalendarView: View {
                 selectedDay: $selectedDay,
                 mark: { mark(for: $0, resultsByDay: resultsByDay) },
                 legend: [
-                    (CalendarDayMark(dots: [.white]), "Tréning"),
-                    (CalendarDayMark(dots: [Color.gold400]), "Samotréning"),
-                    (CalendarDayMark(ring: .dashed), "Súťaž"),
-                    (CalendarDayMark(ring: .solid), "Výsledok"),
+                    (CalendarDayMark(dots: [.white]), String(localized: "Tréning")),
+                    (CalendarDayMark(dots: [Color.gold400]), String(localized: "Samotréning")),
+                    (CalendarDayMark(ring: .dashed), String(localized: "Súťaž")),
+                    (CalendarDayMark(ring: .solid), String(localized: "Výsledok")),
                 ],
                 selectsEmptyDays: true,
                 deselectsOnSecondTap: false
@@ -433,7 +433,7 @@ struct PlannerCalendarView: View {
         Menu {
             Button { adding = NewPlanItem(kind: .solo, day: day) } label: { Label("Samotréning", systemImage: "figure.dance") }
             Button { adding = NewPlanItem(kind: .lesson, day: day) } label: { Label("Lekcia", systemImage: "person.2.fill") }
-            Button { adding = NewPlanItem(kind: .competition, day: day) } label: { Label("Súťaž", systemImage: "trophy.fill") }
+            Button { adding = NewPlanItem(kind: .competition, day: day) } label: { Label(String(localized: "Súťaž"), systemImage: "trophy.fill") }
             Button { adding = NewPlanItem(kind: .weekly, day: day) } label: { Label("Týždenný tréning", systemImage: "repeat") }
         } label: {
             Label("Pridať", systemImage: "plus")
@@ -510,9 +510,9 @@ struct PlannerCalendarView: View {
 
     private func nextTrainingText(_ next: TrainingOccurrence) -> String {
         let day = Self.calendar.isDateInTomorrow(next.day)
-            ? "Zajtra"
+            ? String(localized: "Zajtra")
             : PlannerCalendar.weekdayName(iso: PlannerCalendar.isoWeekday(of: next.day))
-        return "Najbližší tréning: \(day) \(next.start.formatted(date: .omitted, time: .shortened)), \(next.title)"
+        return String(localized: "Najbližší tréning: \(day) \(next.start.formatted(date: .omitted, time: .shortened)), \(next.title)")
     }
 
     private func emptyOtherDay(_ day: Date) -> some View {
@@ -567,7 +567,7 @@ struct PlannerCalendarView: View {
 
     private func notesList(_ dayNotes: [InstantNote]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "DENNÍK TOHTO DŇA", systemImage: "book.pages", count: dayNotes.count)
+            HomeSectionHeader(title: String(localized: "DENNÍK TOHTO DŇA"), systemImage: "book.pages", count: dayNotes.count)
             VStack(spacing: 0) {
                 ForEach(dayNotes) { note in
                     Button { openNote = note } label: {
@@ -655,9 +655,9 @@ struct PlannerCalendarView: View {
     }
 
     private func dayTitle(_ day: Date) -> String {
-        if Self.calendar.isDateInToday(day) { return "DNES" }
-        if Self.calendar.isDateInTomorrow(day) { return "ZAJTRA" }
-        if Self.calendar.isDateInYesterday(day) { return "VČERA" }
+        if Self.calendar.isDateInToday(day) { return String(localized: "DNES") }
+        if Self.calendar.isDateInTomorrow(day) { return String(localized: "ZAJTRA") }
+        if Self.calendar.isDateInYesterday(day) { return String(localized: "VČERA") }
         return day.formatted(.dateTime.weekday(.wide).day().month(.wide)).uppercased()
     }
 }

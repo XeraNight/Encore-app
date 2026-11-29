@@ -84,8 +84,8 @@ struct MonthCalendarCard: View {
                 .transition(.scale(scale: 0.6).combined(with: .opacity))
             }
 
-            arrowButton("chevron.left", label: "Predchádzajúci mesiac", offset: -1)
-            arrowButton("chevron.right", label: "Ďalší mesiac", offset: 1)
+            arrowButton("chevron.left", label: String(localized: "Predchádzajúci mesiac"), offset: -1)
+            arrowButton("chevron.right", label: String(localized: "Ďalší mesiac"), offset: 1)
         }
     }
 

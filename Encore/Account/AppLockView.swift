@@ -43,7 +43,7 @@ struct AppLockView: View {
                 Spacer()
 
                 PrimarySheetButton(
-                    title: "Odomknúť cez \(authManager.biometryName)",
+                    title: String(localized: "Odomknúť cez \(authManager.biometryName)"),
                     isLoading: false,
                     isEnabled: true
                 ) {

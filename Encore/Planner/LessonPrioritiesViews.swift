@@ -298,7 +298,7 @@ struct LessonPrioritiesSheet: View {
                         }
 
                         VStack(alignment: .leading, spacing: 10) {
-                            HomeSectionHeader(title: "TOP 3", systemImage: "target")
+                            HomeSectionHeader(title: String(localized: "TOP 3"), systemImage: "target")
                             LessonPriorityFields(texts: $texts, isEnabled: danceName != nil)
                             if danceName == nil {
                                 Text("Najprv vyber tanec.")
