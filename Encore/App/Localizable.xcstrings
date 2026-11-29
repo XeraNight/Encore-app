@@ -5185,6 +5185,22 @@
         }
       }
     },
+    "Odoslanie zmien do cloudu (odíde samo po pripojení)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sending changes to the cloud (goes by itself once you are online)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odoslanie zmien do cloudu (odíde samo po pripojení)"
+          }
+        }
+      }
+    },
     "Odoslanie zmien do cloudu a partnerovi (odíde samo po pripojení)" : {
       "localizations" : {
         "en" : {
