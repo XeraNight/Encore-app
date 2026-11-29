@@ -1,6 +1,6 @@
 # SQL na schválenie (25. 11. 2026): účet majiteľa sa z konzoly nemení
 
-**Nič z toho nie je nasadené.** Najprv povedz „áno“, potom to nasadím a over­ím (migrácia `20261125_owner_account_protected.sql`).
+**Stav 29. 11. 2026: APLIKOVANÉ na produkciu** (jeho „dorob to sql pre majitelskú konzolu“), migrácia `20261129_owner_account_protected.sql`. Overené v transakcii vrátenej späť: pri účte majiteľa štyri funkcie hlásia `42501` a darovanie cez e-mail `OWNER_ACCOUNT`; pri cudzom účte fungujú, cudzí človek je odmietnutý; oprávnenia funkcií sa nezmenili.
 
 ## Prečo
 Majiteľská konzola je nástroj na cudzie účty. Dnes server pri **vlastnom** účte majiteľa nehlídá všetko:
