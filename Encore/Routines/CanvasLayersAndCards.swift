@@ -164,8 +164,8 @@ struct BallroomMarkingsView: View {
             // along the bottom to the right, up the right wall, along the top to the left.
             // The long-wall badges are turned -90°, so "arrow.left" in the badge points down on screen.
             wallBadge(
-                title: "DLHÁ STENA",
-                subTitle: "SMER TANCA",
+                title: String(localized: "DLHÁ STENA"),
+                subTitle: String(localized: "SMER TANCA"),
                 icon: "arrow.left",
                 isVertical: true
             )
@@ -173,8 +173,8 @@ struct BallroomMarkingsView: View {
             
             // Right long wall: up on screen ("arrow.right" in the turned badge)
             wallBadge(
-                title: "DLHÁ STENA",
-                subTitle: "SMER TANCA",
+                title: String(localized: "DLHÁ STENA"),
+                subTitle: String(localized: "SMER TANCA"),
                 icon: "arrow.right",
                 isVertical: true
             )
@@ -209,8 +209,8 @@ struct BallroomMarkingsView: View {
             
             // Top short wall: to the left
             wallBadge(
-                title: "KRÁTKA STENA",
-                subTitle: "SMER TANCA",
+                title: String(localized: "KRÁTKA STENA"),
+                subTitle: String(localized: "SMER TANCA"),
                 icon: "arrow.left",
                 isVertical: false
             )
@@ -218,8 +218,8 @@ struct BallroomMarkingsView: View {
             
             // Bottom short wall: to the right
             wallBadge(
-                title: "KRÁTKA STENA",
-                subTitle: "SMER TANCA",
+                title: String(localized: "KRÁTKA STENA"),
+                subTitle: String(localized: "SMER TANCA"),
                 icon: "arrow.right",
                 isVertical: false
             )
@@ -477,9 +477,9 @@ struct CanvasNodeCardView: View {
     }
 
     private var accessibilityText: String {
-        var parts = ["Figúra \(number ?? node.orderIndex + 1)", node.figureName]
+        var parts = [String(localized: "Figúra \(number ?? node.orderIndex + 1)"), node.figureName]
         if let bars = node.bars { parts.append(RoutineTiming.barsText(bars)) }
-        if let lockedBy = lockedByUserName { parts.append("práve ju posúva \(lockedBy)") }
+        if let lockedBy = lockedByUserName { parts.append(String(localized: "práve ju posúva \(lockedBy)")) }
         return parts.joined(separator: ", ")
     }
 }

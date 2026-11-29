@@ -56,8 +56,7 @@ public struct CanvasRoutinesHubView: View {
 
     private var statsText: String {
         let figures = routines.reduce(0) { $0 + $1.canvasNodes.count }
-        return slovakCount(routines.count, one: "zostava", few: "zostavy", many: "zostáv")
-            + " · " + slovakCount(figures, one: "figúra", few: "figúry", many: "figúr")
+        return String(localized: "\(routines.count) zostáv") + " · " + String(localized: "\(figures) figúr")
     }
 
     public init() {}

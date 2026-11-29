@@ -72,8 +72,8 @@ struct FigureTimelineView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         if takes.count < 2 {
                             hint(takes.isEmpty
-                                 ? "Figúra zatiaľ nemá video. Natoč ju a pri každom ďalšom natočení sa nový záber pridá sem."
-                                 : "Zatiaľ je tu jeden záber. Keď figúru natočíš znova, uvidíš tu oba a porovnáš ich jedným ťuknutím.")
+                                 ? String(localized: "Figúra zatiaľ nemá video. Natoč ju a pri každom ďalšom natočení sa nový záber pridá sem.")
+                                 : String(localized: "Zatiaľ je tu jeden záber. Keď figúru natočíš znova, uvidíš tu oba a porovnáš ich jedným ťuknutím."))
                         } else {
                             firstAndLastButton(takes)
                         }
@@ -94,7 +94,7 @@ struct FigureTimelineView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 if selected.count == 2 {
-                    PrimarySheetButton(title: "Porovnať vybrané", isLoading: false, isEnabled: true) { compareSelected(takes) }
+                    PrimarySheetButton(title: String(localized: "Porovnať vybrané"), isLoading: false, isEnabled: true) { compareSelected(takes) }
                         .padding(.horizontal, 20)
                         .padding(.bottom, 8)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -155,7 +155,7 @@ struct FigureTimelineView: View {
                 MediaThumbnailView(path: take.path, cornerRadius: 10)
                     .frame(width: 72, height: 54)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(take.date?.formatted(.dateTime.day().month(.wide).year()) ?? "Dátum neznámy")
+                    Text(take.date?.formatted(.dateTime.day().month(.wide).year()) ?? String(localized: "Dátum neznámy"))
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(.white)
                     if let date = take.date {

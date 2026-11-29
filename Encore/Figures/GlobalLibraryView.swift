@@ -109,7 +109,7 @@ struct NewFigureSheet: View {
                 EllegancePageBackground()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 18) {
-                        labeled("NÁZOV") {
+                        labeled(String(localized: "NÁZOV")) {
                             TextField("", text: $name, prompt: Text("napr. Double Reverse Spin").foregroundColor(Color.textPlaceholder))
                                 .focused($focus, equals: .name)
                                 .submitLabel(.next)
@@ -117,18 +117,18 @@ struct NewFigureSheet: View {
                                 .authFieldChrome()
                         }
                         if fixedDance == nil {
-                            labeled("TANEC") {
+                            labeled(String(localized: "TANEC")) {
                                 DanceMenuCapsule(selection: $dance, emptyTitle: String(localized: "Vyber tanec"), clearTitle: String(localized: "Bez tanca"))
                             }
                         }
-                        labeled("RYTMUS") {
+                        labeled(String(localized: "RYTMUS")) {
                             TextField("", text: $rhythm, prompt: Text("napr. S Q Q S alebo 1, 2, 3").foregroundColor(Color.textPlaceholder))
                                 .focused($focus, equals: .rhythm)
                                 .submitLabel(.next)
                                 .onSubmit { focus = .notes }
                                 .authFieldChrome()
                         }
-                        labeled("TECHNIKA") {
+                        labeled(String(localized: "TECHNIKA")) {
                             TextEditor(text: $notes)
                                 .focused($focus, equals: .notes)
                                 .scrollContentBackground(.hidden)
@@ -137,7 +137,7 @@ struct NewFigureSheet: View {
                         }
 
                         VStack(spacing: 8) {
-                            PrimarySheetButton(title: "Uložiť do knižnice", isLoading: false, isEnabled: canSave, action: save)
+                            PrimarySheetButton(title: String(localized: "Uložiť do knižnice"), isLoading: false, isEnabled: canSave, action: save)
                             if !canSave {
                                 Text(trimmedName.isEmpty ? "Napíš názov figúry." : "Vyber tanec.")
                                     .font(.footnote)
@@ -265,12 +265,12 @@ struct LibraryFigureDetailSheet: View {
     private var fields: some View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 8) {
-                HomeSectionHeader(title: "NÁZOV")
+                HomeSectionHeader(title: String(localized: "NÁZOV"))
                 TextField("", text: $nameText, prompt: Text("Názov figúry").foregroundColor(Color.textPlaceholder))
                     .authFieldChrome()
             }
             VStack(alignment: .leading, spacing: 8) {
-                HomeSectionHeader(title: "RYTMUS")
+                HomeSectionHeader(title: String(localized: "RYTMUS"))
                 TextField("", text: $rhythmText, prompt: Text("napr. S Q Q S").foregroundColor(Color.textPlaceholder))
                     .authFieldChrome()
             }
@@ -279,7 +279,7 @@ struct LibraryFigureDetailSheet: View {
 
     private var notesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "TECHNIKA", systemImage: "text.alignleft")
+            HomeSectionHeader(title: String(localized: "TECHNIKA"), systemImage: "text.alignleft")
             TextEditor(text: $notesText)
                 .scrollContentBackground(.hidden)
                 .font(.callout)

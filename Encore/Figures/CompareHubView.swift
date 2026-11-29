@@ -31,12 +31,12 @@ struct CompareHubView: View {
                     }
 
                     HStack(alignment: .top, spacing: 12) {
-                        slotCard(.a, title: "JA", path: pathA) { pathA = nil }
-                        slotCard(.b, title: "VZOR", path: pathB) { pathB = nil }
+                        slotCard(.a, title: String(localized: "JA"), path: pathA) { pathA = nil }
+                        slotCard(.b, title: String(localized: "VZOR"), path: pathB) { pathB = nil }
                     }
 
                     VStack(spacing: 8) {
-                        PrimarySheetButton(title: "Spustiť porovnanie", isLoading: false, isEnabled: hasAny) {
+                        PrimarySheetButton(title: String(localized: "Spustiť porovnanie"), isLoading: false, isEnabled: hasAny) {
                             showDirectComparison = true
                         }
                         if !hasAny {
@@ -68,7 +68,7 @@ struct CompareHubView: View {
         }
         .sheet(item: $pickerSlot) { slot in
             UniversalMediaPickerSheet(
-                slotTitle: slot.rawValue,
+                slotTitle: slot.title,
                 currentPath: slot == .a ? pathA : pathB,
                 onSelectMedia: { path in
                     if slot == .a { pathA = path } else { pathB = path }
@@ -116,7 +116,7 @@ struct CompareHubView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
             }
             .buttonStyle(.pressable)
-            .accessibilityLabel(path == nil ? "Vybrať: \(slot.rawValue)" : "Zmeniť: \(slot.rawValue)")
+            .accessibilityLabel(path == nil ? String(localized: "Vybrať: \(slot.title)") : String(localized: "Zmeniť: \(slot.title)"))
 
             if path != nil {
                 HStack {

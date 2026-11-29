@@ -26,15 +26,15 @@ struct FigureInRoutineSheet: View {
                 EllegancePageBackground()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 14) {
-                        PlannerTextField(placeholder: "Názov figúry", text: $name, systemImage: "figure.dance")
-                        PlannerTextField(placeholder: "Rytmus, napr. 1, 2, 3 alebo S, Q, Q", text: $rhythm, systemImage: "metronome")
+                        PlannerTextField(placeholder: String(localized: "Názov figúry"), text: $name, systemImage: "figure.dance")
+                        PlannerTextField(placeholder: String(localized: "Rytmus, napr. 1, 2, 3 alebo S, Q, Q"), text: $rhythm, systemImage: "metronome")
 
                         VStack(alignment: .leading, spacing: 8) {
-                            GoldValueStepper(title: "Takty", systemImage: "music.note", value: $bars,
+                            GoldValueStepper(title: String(localized: "Takty"), systemImage: "music.note", value: $bars,
                                              range: 0...RoutineTiming.barRange.upperBound,
-                                             lessLabel: "Menej taktov", moreLabel: "Viac taktov",
+                                             lessLabel: String(localized: "Menej taktov"), moreLabel: String(localized: "Viac taktov"),
                                              valueText: { $0 == 0 ? "–" : "\($0)" },
-                                             spokenText: { $0 == 0 ? "nezadané" : RoutineTiming.barsText($0) })
+                                             spokenText: { $0 == 0 ? String(localized: "nezadané") : RoutineTiming.barsText($0) })
                             Text(lengthHint)
                                 .font(.caption)
                                 .foregroundColor(Color.textSecondary)
@@ -94,13 +94,13 @@ struct FigureInRoutineSheet: View {
 
     private var lengthHint: String {
         guard bars > 0 else {
-            return "Koľko taktov figúru tancuješ. Encore z toho vypočíta dĺžku figúry aj celej zostavy."
+            return String(localized: "Koľko taktov figúru tancuješ. Encore z toho vypočíta dĺžku figúry aj celej zostavy.")
         }
         guard let barsPerMinute else {
-            return "\(RoutineTiming.barsText(bars)). Dĺžku vypočítam, keď má tanec zadané tempo."
+            return String(localized: "\(RoutineTiming.barsText(bars)). Dĺžku vypočítam, keď má tanec zadané tempo.")
         }
         let seconds = RoutineTiming.seconds(bars: bars, barsPerMinute: barsPerMinute)
-        return "\(RoutineTiming.barsText(bars)) ≈ \(RoutineTiming.text(seconds)) pri tempe \(Int(barsPerMinute.rounded())) taktov za minútu."
+        return String(localized: "\(RoutineTiming.barsText(bars)) ≈ \(RoutineTiming.text(seconds)) pri tempe \(Int(barsPerMinute.rounded())) taktov za minútu.")
     }
 
     private func save() {

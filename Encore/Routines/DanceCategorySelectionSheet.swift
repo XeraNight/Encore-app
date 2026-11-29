@@ -24,8 +24,8 @@ struct DanceCategorySelectionSheet: View {
                         .font(.subheadline)
                         .foregroundColor(.white.opacity(0.7))
 
-                    section("ŠTANDARD", dances(standard: true), dot: Color.standardBlue)
-                    section("LATINA", dances(standard: false), dot: Color.latinCrimson)
+                    section(String(localized: "ŠTANDARD"), dances(standard: true), dot: Color.standardBlue)
+                    section(String(localized: "LATINA"), dances(standard: false), dot: Color.latinCrimson)
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
@@ -72,7 +72,7 @@ struct DanceCategorySelectionSheet: View {
             }
             Spacer(minLength: 8)
             if count > 0 {
-                Text(slovakCount(count, one: "zostava", few: "zostavy", many: "zostáv"))
+                Text("\(count) zostáv")
                     .font(.caption.weight(.semibold))
                     .foregroundColor(Color.gold300)
             }

@@ -132,7 +132,7 @@ struct DanceDetailView: View {
     // MARK: Routines
     private var routinesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "ZOSTAVY", systemImage: "square.grid.2x2.fill", count: routinesForDance.count) {
+            HomeSectionHeader(title: String(localized: "ZOSTAVY"), systemImage: "square.grid.2x2.fill", count: routinesForDance.count) {
                 Button {
                     if canCreateRoutine {
                         showCreateRoutineSheet = true
@@ -202,7 +202,7 @@ struct DanceDetailView: View {
     // MARK: Figures
     private var figuresSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "FIGÚRY", systemImage: "book.closed.fill", count: figuresForDance.count) {
+            HomeSectionHeader(title: String(localized: "FIGÚRY"), systemImage: "book.closed.fill", count: figuresForDance.count) {
                 Button { showAddCustomFigure = true } label: {
                     Label("Figúra", systemImage: "plus")
                         .font(.footnote.weight(.bold))
@@ -282,13 +282,13 @@ struct NewRoutineSheet: View {
             ZStack {
                 EllegancePageBackground()
                 VStack(alignment: .leading, spacing: 16) {
-                    HomeSectionHeader(title: "NÁZOV ZOSTAVY")
+                    HomeSectionHeader(title: String(localized: "NÁZOV ZOSTAVY"))
                     TextField("", text: $name, prompt: Text("napr. Súťažná 2026").foregroundColor(Color.textPlaceholder))
                         .focused($isFocused)
                         .submitLabel(.done)
                         .onSubmit { if !trimmed.isEmpty { onCreate(trimmed) } }
                         .authFieldChrome()
-                    PrimarySheetButton(title: "Založiť a otvoriť plátno", isLoading: false, isEnabled: !trimmed.isEmpty) {
+                    PrimarySheetButton(title: String(localized: "Založiť a otvoriť plátno"), isLoading: false, isEnabled: !trimmed.isEmpty) {
                         onCreate(trimmed)
                     }
                     Spacer()

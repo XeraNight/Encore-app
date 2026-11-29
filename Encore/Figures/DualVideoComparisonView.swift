@@ -11,6 +11,14 @@ enum DualLayoutMode: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
+    var title: String {
+        switch self {
+        case .stacked: return String(localized: "Nad sebou")
+        case .sideBySide: return String(localized: "Vedľa seba")
+        case .singleSwitch: return String(localized: "Prepínanie")
+        }
+    }
+
     var iconName: String {
         switch self {
         case .stacked: return "rectangle.split.1x2"
@@ -26,6 +34,14 @@ enum DualAudioSource: String, CaseIterable, Identifiable {
     case mute = "Bez zvuku"
 
     var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .slotA: return String(localized: "Zvuk z môjho videa")
+        case .slotB: return String(localized: "Zvuk zo vzoru")
+        case .mute: return String(localized: "Bez zvuku")
+        }
+    }
 }
 
 enum DualSlot: String, Identifiable {
@@ -33,6 +49,13 @@ enum DualSlot: String, Identifiable {
     case b = "Vzor"
 
     var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .a: return String(localized: "Moje video alebo fotka")
+        case .b: return String(localized: "Vzor")
+        }
+    }
 }
 
 // MARK: - Porovnanie
@@ -167,7 +190,7 @@ struct DualVideoComparisonView: View {
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: layoutMode)
         .sheet(item: $pickerSlot) { slot in
             UniversalMediaPickerSheet(
-                slotTitle: slot.rawValue,
+                slotTitle: slot.title,
                 currentPath: slot == .a ? pathA : pathB,
                 onSelectMedia: { selectedPath in
                     if slot == .a { pathA = selectedPath } else { pathB = selectedPath }
@@ -188,7 +211,7 @@ struct DualVideoComparisonView: View {
             ) { correction, alsoToPhotos in
                 onSaveCorrection?(correction)
                 successTaps += 1
-                showToast("Korekcia je v poznámkach figúry")
+                showToast(String(localized: "Korekcia je v poznámkach figúry"))
                 if alsoToPhotos, let snapshot = correctionSnapshot {
                     Task { await saveToPhotos(snapshot, announce: false) }
                 }
@@ -207,7 +230,7 @@ struct DualVideoComparisonView: View {
     // MARK: - Top bar
     private var topBar: some View {
         HStack(spacing: 12) {
-            LiquidGlassCircleButton(icon: "xmark", label: "Zavrieť") {
+            LiquidGlassCircleButton(icon: "xmark", label: String(localized: "Zavrieť")) {
                 tearDownPlayers()
                 dismiss()
             }
@@ -229,7 +252,7 @@ struct DualVideoComparisonView: View {
             if hasA || hasB {
                 LiquidGlassCircleButton(
                     icon: isPreparingSnapshot ? "hourglass" : "square.and.arrow.down",
-                    label: onSaveCorrection == nil ? "Uložiť snímku do Fotiek" : "Uložiť korekciu",
+                    label: onSaveCorrection == nil ? String(localized: "Uložiť snímku do Fotiek") : String(localized: "Uložiť korekciu"),
                     isActive: true
                 ) {
                     requirePremium { Task { await startSaving() } }
@@ -253,7 +276,7 @@ struct DualVideoComparisonView: View {
             set: { layoutMode = $0; userPickedLayout = true }
         )) {
             ForEach(DualLayoutMode.allCases) { mode in
-                Label(mode.rawValue, systemImage: mode.iconName).tag(mode)
+                Label(mode.title, systemImage: mode.iconName).tag(mode)
             }
         } label: {
             Label("Rozloženie", systemImage: "rectangle.3.group")
@@ -263,7 +286,7 @@ struct DualVideoComparisonView: View {
         if hasVideo {
             Picker(selection: $audioSource) {
                 ForEach(DualAudioSource.allCases) { source in
-                    Text(source.rawValue).tag(source)
+                    Text(source.title).tag(source)
                 }
             } label: {
                 Label("Zvuk", systemImage: "speaker.wave.2")
@@ -622,9 +645,9 @@ struct DualVideoComparisonView: View {
                 }
 
                 HStack(spacing: 28) {
-                    LiquidGlassCircleButton(icon: "backward.frame.fill", label: "O snímku späť") { stepFrame(by: -1) }
+                    LiquidGlassCircleButton(icon: "backward.frame.fill", label: String(localized: "O snímku späť")) { stepFrame(by: -1) }
                     playButton
-                    LiquidGlassCircleButton(icon: "forward.frame.fill", label: "O snímku dopredu") { stepFrame(by: 1) }
+                    LiquidGlassCircleButton(icon: "forward.frame.fill", label: String(localized: "O snímku dopredu")) { stepFrame(by: 1) }
                 }
             } else if canCompareBoth {
                 Text("Obe sú fotky: porovnaj polohu tela, rúk a ťažisko.")
@@ -677,7 +700,7 @@ struct DualVideoComparisonView: View {
                 Button {
                     startAligning()
                 } label: {
-                    toolChip("Zarovnať", icon: "arrow.left.and.right", isOn: isAligned)
+                    toolChip(String(localized: "Zarovnať"), icon: "arrow.left.and.right", isOn: isAligned)
                 }
                 .buttonStyle(.pressable)
             }
@@ -689,7 +712,7 @@ struct DualVideoComparisonView: View {
                         toolTaps += 1
                     }
                 } label: {
-                    toolChip("Prekrytie", icon: "square.on.square", isOn: isOverlayOn, locked: !isPremium)
+                    toolChip(String(localized: "Prekrytie"), icon: "square.on.square", isOn: isOverlayOn, locked: !isPremium)
                 }
                 .buttonStyle(.pressable)
             }
@@ -700,7 +723,7 @@ struct DualVideoComparisonView: View {
                     toolTaps += 1
                 }
             } label: {
-                toolChip("Čiary", icon: "ruler", isOn: showsGuides, locked: !isPremium)
+                toolChip(String(localized: "Čiary"), icon: "ruler", isOn: showsGuides, locked: !isPremium)
             }
             .buttonStyle(.pressable)
         }
@@ -739,7 +762,7 @@ struct DualVideoComparisonView: View {
     // MARK: - Align deck
     private var alignDeck: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "ZAROVNAŤ VZOR", systemImage: "arrow.left.and.right")
+            HomeSectionHeader(title: String(localized: "ZAROVNAŤ VZOR"), systemImage: "arrow.left.and.right")
             Text("Tvoje video stojí na \(formatTime(currentTime, precise: true)). Posuň vzor na ten istý moment, napríklad na prvý krok figúry.")
                 .font(.footnote)
                 .foregroundColor(.white.opacity(0.75))
@@ -757,13 +780,13 @@ struct DualVideoComparisonView: View {
             .accessibilityValue(formatTime(alignTimeB, precise: true))
 
             HStack(spacing: 20) {
-                LiquidGlassCircleButton(icon: "backward.frame.fill", label: "Vzor o snímku späť") { stepAlign(by: -1) }
+                LiquidGlassCircleButton(icon: "backward.frame.fill", label: String(localized: "Vzor o snímku späť")) { stepAlign(by: -1) }
                 Text(formatTime(alignTimeB, precise: true))
                     .font(.system(.title3, design: .rounded).weight(.bold))
                     .monospacedDigit()
                     .foregroundColor(.white)
                     .contentTransition(.numericText())
-                LiquidGlassCircleButton(icon: "forward.frame.fill", label: "Vzor o snímku dopredu") { stepAlign(by: 1) }
+                LiquidGlassCircleButton(icon: "forward.frame.fill", label: String(localized: "Vzor o snímku dopredu")) { stepAlign(by: 1) }
             }
             .frame(maxWidth: .infinity)
 
@@ -779,7 +802,7 @@ struct DualVideoComparisonView: View {
                 }
                 .buttonStyle(.pressable)
 
-                PrimarySheetButton(title: "Hotovo", isLoading: false, isEnabled: true) { finishAligning() }
+                PrimarySheetButton(title: String(localized: "Hotovo"), isLoading: false, isEnabled: true) { finishAligning() }
             }
         }
         .padding(14)
@@ -800,7 +823,7 @@ struct DualVideoComparisonView: View {
         isAligning = false
         seekPlayers(to: currentTime)
         successTaps += 1
-        showToast("Videá sú zarovnané a hrajú spolu")
+        showToast(String(localized: "Videá sú zarovnané a hrajú spolu"))
     }
 
     private func cancelAligning() {
@@ -834,7 +857,7 @@ struct DualVideoComparisonView: View {
         } else if let snapshot {
             await saveToPhotos(snapshot, announce: true)
         } else {
-            showToast("Snímku sa nepodarilo pripraviť")
+            showToast(String(localized: "Snímku sa nepodarilo pripraviť"))
         }
     }
 
@@ -872,18 +895,18 @@ struct DualVideoComparisonView: View {
         var allowed = PhotoLibraryVideoStore.hasAccess
         if !allowed { allowed = await PhotoLibraryVideoStore.requestAccess() }
         guard allowed, let data = image.jpegData(compressionQuality: 0.9) else {
-            showToast("Povoľ Encore prístup k Fotkám v Nastaveniach")
+            showToast(String(localized: "Povoľ Encore prístup k Fotkám v Nastaveniach"))
             return
         }
         do {
             try await PhotoLibraryVideoStore.save(imageData: data)
             if announce {
                 successTaps += 1
-                showToast("Snímka je vo Fotkách v albume Encore")
+                showToast(String(localized: "Snímka je vo Fotkách v albume Encore"))
             }
         } catch {
             Logger.camera.error("Saving comparison snapshot failed: \(error.localizedDescription, privacy: .public)")
-            showToast("Snímku sa nepodarilo uložiť")
+            showToast(String(localized: "Snímku sa nepodarilo uložiť"))
         }
     }
 

@@ -249,7 +249,7 @@ extension FigureLibraryItem {
                 ("Feather Step", "Slow, Quick, Quick"),
                 ("Three Step", "Slow, Quick, Quick"),
                 ("Natural Turn", "Slow, Quick, Quick"),
-                ("Reverse Turn so zakončením Feather Finish", "Slow, Quick, Quick, Slow, Quick, Quick"),
+                (String(localized: "Reverse Turn so zakončením Feather Finish"), "Slow, Quick, Quick, Slow, Quick, Quick"),
                 ("Closed Impetus", "Slow, Quick, Quick"),
                 ("Change of Direction", "Slow, Slow"),
                 ("Open Telemark", "Slow, Quick, Quick"),

@@ -105,7 +105,7 @@ struct FigureDetailCard: View {
                             videoSection(width: geo.size.width - 32, screenHeight: geo.size.height)
                                 .transition(.opacity.combined(with: .scale(scale: 0.97)))
                         }
-                        HomeSectionHeader(title: "POZNÁMKY", systemImage: "note.text")
+                        HomeSectionHeader(title: String(localized: "POZNÁMKY"), systemImage: "note.text")
                             .padding(.horizontal, 4)
                             .padding(.top, 4)
                         notesSheet
@@ -198,7 +198,7 @@ struct FigureDetailCard: View {
             if isShowing { stopPlayer() } else { setupPlayer(for: node.displayVideoPath) }
         }
         .fullScreenCover(isPresented: $showCamera) {
-            DanceCameraView(ghostVideoPath: node.activeTargetVideoPath, savesToPhotos: true, saveTitle: "Uložiť k figúre") { localPath in
+            DanceCameraView(ghostVideoPath: node.activeTargetVideoPath, savesToPhotos: true, saveTitle: String(localized: "Uložiť k figúre")) { localPath in
                 replaceVideo(with: localPath)
                 showCamera = false
                 routineDidChange()
@@ -209,7 +209,7 @@ struct FigureDetailCard: View {
         }
         .sheet(isPresented: $showMediaPicker) {
             UniversalMediaPickerSheet(
-                slotTitle: "Video figúry",
+                slotTitle: String(localized: "Video figúry"),
                 currentPath: node.videoPath,
                 onSelectMedia: { path in
                     replaceVideo(with: path)
@@ -220,7 +220,7 @@ struct FigureDetailCard: View {
         }
         .sheet(isPresented: $showModelPicker) {
             UniversalMediaPickerSheet(
-                slotTitle: "Vzor figúry",
+                slotTitle: String(localized: "Vzor figúry"),
                 currentPath: node.activeTargetVideoPath,
                 onSelectMedia: { path in
                     node.activeTargetVideoPath = path
@@ -362,9 +362,9 @@ struct FigureDetailCard: View {
 
             GlassEffectContainer(spacing: 8) {
                 HStack(spacing: 8) {
-                    LiquidGlassCircleButton(icon: "book.pages", label: "Denník") { showJournal = true }
+                    LiquidGlassCircleButton(icon: "book.pages", label: String(localized: "Denník")) { showJournal = true }
 
-                    LiquidGlassCircleButton(icon: "person.line.dotted.person", label: isDuel ? "Jedno video" : "Duel: ja a vzor",
+                    LiquidGlassCircleButton(icon: "person.line.dotted.person", label: isDuel ? String(localized: "Jedno video") : String(localized: "Duel: ja a vzor"),
                                             isActive: isDuel) {
                         withAnimation(reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.85)) { isDuel.toggle() }
                     }
@@ -487,12 +487,12 @@ struct FigureDetailCard: View {
     private func unavailableMessage(for path: String) -> String {
         if PhotoLibraryVideoStore.isReference(path) {
             return PhotoLibraryVideoStore.hasAccess
-                ? "Video bolo zmazané z Fotiek. Pridaj ho znova."
-                : "Povoľ Encore prístup k Fotkám v Nastaveniach iPhonu."
+                ? String(localized: "Video bolo zmazané z Fotiek. Pridaj ho znova.")
+                : String(localized: "Povoľ Encore prístup k Fotkám v Nastaveniach iPhonu.")
         }
         return node.videoPath == nil
-            ? "Zdieľané video sa nepodarilo načítať. Skontroluj pripojenie."
-            : "Video sa nenašlo. Pridaj ho znova."
+            ? String(localized: "Zdieľané video sa nepodarilo načítať. Skontroluj pripojenie.")
+            : String(localized: "Video sa nenašlo. Pridaj ho znova.")
     }
 
     private var emptyVideo: some View {
@@ -552,7 +552,7 @@ struct FigureDetailCard: View {
         .padding(10)
     }
 
-    /// "Zdieľané", the progress of a running share, or a short confirmation.
+    /// String(localized: "Zdieľané"), the progress of a running share, or a short confirmation.
     @ViewBuilder
     private var shareBadge: some View {
         if let text = shareBadgeText {
@@ -579,20 +579,20 @@ struct FigureDetailCard: View {
 
     private var shareBadgeText: String? {
         switch shareStage {
-        case .compressing: return "Pripravujem video…"
-        case .uploading: return "Nahrávam…"
+        case .compressing: return String(localized: "Pripravujem video…")
+        case .uploading: return String(localized: "Nahrávam…")
         case nil: break
         }
         if let videoNotice { return videoNotice }
         guard node.sharedVideoPath != nil else { return nil }
-        return node.videoPath == nil ? "Zdieľané s tebou" : "Zdieľané"
+        return node.videoPath == nil ? String(localized: "Zdieľané s tebou") : String(localized: "Zdieľané")
     }
 
     private var deleteVideoMessage: String {
         var parts = [node.videoPath.map(PhotoLibraryVideoStore.isReference) == true
-            ? "Video sa odstráni z figúry. Vo Fotkách ti ostane."
-            : "Video sa zmaže z tejto figúry aj z telefónu."]
-        if node.sharedVideoPath != nil { parts.append("Zruší sa aj zdieľanie s partnerom a trénerom.") }
+            ? String(localized: "Video sa odstráni z figúry. Vo Fotkách ti ostane.")
+            : String(localized: "Video sa zmaže z tejto figúry aj z telefónu.")]
+        if node.sharedVideoPath != nil { parts.append(String(localized: "Zruší sa aj zdieľanie s partnerom a trénerom.")) }
         return parts.joined(separator: " ")
     }
 
@@ -606,7 +606,7 @@ struct FigureDetailCard: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: hasPremium ? "clock.arrow.circlepath" : "lock.fill")
-                Text(takes > 1 ? "Časová os · \(slovakCount(takes, one: "záber", few: "zábery", many: "záberov"))" : "Časová os figúry")
+                Text(takes > 1 ? String(localized: "Časová os · \(takes) záberov") : String(localized: "Časová os figúry"))
                 if !hasPremium {
                     Text("PREMIUM")
                         .font(.system(.caption2, design: .rounded).weight(.black))
@@ -863,7 +863,7 @@ struct FigureDetailCard: View {
             }
             node.replaceSharedVideoPath(result.videoPath)
             routineDidChange()
-            videoNotice = "Zdieľané · \(result.usage.text)"
+            videoNotice = String(localized: "Zdieľané · \(result.usage.text)")
             successCount += 1
         } catch {
             videoError = error.localizedDescription
@@ -876,7 +876,7 @@ struct FigureDetailCard: View {
             try await SharedVideoStore.stopSharing(shared)
             node.replaceSharedVideoPath(nil)
             routineDidChange()
-            videoNotice = "Zdieľanie zrušené"
+            videoNotice = String(localized: "Zdieľanie zrušené")
             successCount += 1
         } catch {
             videoError = error.localizedDescription
@@ -887,22 +887,22 @@ struct FigureDetailCard: View {
     private func saveSharedCopyToPhotos() async {
         guard let shared = node.sharedVideoPath else { return }
         guard await PhotoLibraryVideoStore.requestAccess() else {
-            videoError = "Povoľ Encore prístup k Fotkám v Nastaveniach iPhonu."
+            videoError = String(localized: "Povoľ Encore prístup k Fotkám v Nastaveniach iPhonu.")
             return
         }
         guard let cached = await SharedVideoStore.localURL(for: shared) else {
-            videoError = "Video sa nepodarilo stiahnuť. Skontroluj pripojenie."
+            videoError = String(localized: "Video sa nepodarilo stiahnuť. Skontroluj pripojenie.")
             return
         }
         let copy = FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString).mp4")
         do {
             try FileManager.default.copyItem(at: cached, to: copy)
             _ = try await PhotoLibraryVideoStore.save(videoAt: copy)
-            videoNotice = "Uložené do Fotiek"
+            videoNotice = String(localized: "Uložené do Fotiek")
             successCount += 1
         } catch {
             try? FileManager.default.removeItem(at: copy)
-            videoError = "Video sa nepodarilo uložiť do Fotiek."
+            videoError = String(localized: "Video sa nepodarilo uložiť do Fotiek.")
         }
     }
 
@@ -1071,10 +1071,10 @@ struct LoopingVideoPlayer: View {
     }
 
     private var missingMessage: String {
-        guard PhotoLibraryVideoStore.isReference(videoPath) else { return "Video sa nenašlo." }
+        guard PhotoLibraryVideoStore.isReference(videoPath) else { return String(localized: "Video sa nenašlo.") }
         return PhotoLibraryVideoStore.hasAccess
-            ? "Video bolo zmazané z Fotiek."
-            : "Povoľ Encore prístup k Fotkám v Nastaveniach iPhonu."
+            ? String(localized: "Video bolo zmazané z Fotiek.")
+            : String(localized: "Povoľ Encore prístup k Fotkám v Nastaveniach iPhonu.")
     }
 }
 
@@ -1103,7 +1103,7 @@ struct LoopingPlayback: View {
             .overlay(alignment: .bottomLeading) {
                 LiquidGlassCircleButton(
                     icon: isPaused ? "play.fill" : "pause.fill",
-                    label: isPaused ? "Prehrať video" : "Pozastaviť video",
+                    label: isPaused ? String(localized: "Prehrať video") : String(localized: "Pozastaviť video"),
                     size: 36
                 ) { isPaused.toggle() }
                 .padding(10)
@@ -1176,7 +1176,7 @@ class SpeechRecognizerHelper: ObservableObject {
             SFSpeechRecognizer.requestAuthorization { continuation.resume(returning: $0) }
         }
         guard speechStatus == .authorized else {
-            errorMessage = "Povoľ rozpoznávanie reči v Nastaveniach iPhonu (Encore → Rozpoznávanie reči)."
+            errorMessage = String(localized: "Povoľ rozpoznávanie reči v Nastaveniach iPhonu (Encore → Rozpoznávanie reči).")
             return false
         }
         let micGranted = await AVAudioApplication.requestRecordPermission()
@@ -1185,7 +1185,7 @@ class SpeechRecognizerHelper: ObservableObject {
             return false
         }
         guard let recognizer, recognizer.isAvailable else {
-            errorMessage = "Rozpoznávanie reči teraz nie je dostupné. Skontroluj pripojenie na internet."
+            errorMessage = String(localized: "Rozpoznávanie reči teraz nie je dostupné. Skontroluj pripojenie na internet.")
             return false
         }
         return true
@@ -1225,7 +1225,7 @@ class SpeechRecognizerHelper: ObservableObject {
             // No microphone (a call in progress, no input) gives a format of 0 Hz, and tapping it raises an exception that
             // cannot be caught and stops the app.
             guard recordingFormat.sampleRate > 0, recordingFormat.channelCount > 0 else {
-                errorMessage = "Mikrofón teraz nie je dostupný. Skús to znova."
+                errorMessage = String(localized: "Mikrofón teraz nie je dostupný. Skús to znova.")
                 self.audioEngine = nil
                 self.request = nil
                 await AudioSessionCoordinator.shared.deactivate(.speech)
@@ -1258,7 +1258,7 @@ class SpeechRecognizerHelper: ObservableObject {
             do {
                 try audioEngine.start()
             } catch {
-                errorMessage = "Mikrofón sa nepodarilo spustiť. Skús to znova."
+                errorMessage = String(localized: "Mikrofón sa nepodarilo spustiť. Skús to znova.")
                 inputNode.removeTap(onBus: 0)
                 self.audioEngine = nil
                 self.request = nil
@@ -1394,13 +1394,13 @@ struct InstantNotesInboxSection: View {
 
             HStack(spacing: 8) {
                 if !note.text.isEmpty {
-                    chip("Vložiť text", icon: "text.quote") {
+                    chip(String(localized: "Vložiť text"), icon: "text.quote") {
                         onImportText(note.text)
                         markImported(note)
                     }
                 }
                 if let videoPath = note.videoPath {
-                    chip("Použiť video", icon: "video.badge.plus") {
+                    chip(String(localized: "Použiť video"), icon: "video.badge.plus") {
                         onImportVideo(videoPath)
                         markImported(note)
                     }

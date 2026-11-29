@@ -127,16 +127,16 @@ struct EncoreApp: App {
     private static func populateDefaultData(context: ModelContext) {
         // Standard Dances
         let dances: [(String, String, String)] = [
-            ("Waltz",          "Standard", "Sústreď sa na Rise & Fall. Klesanie prebieha na konci doby 3, zdvih začína na 1. Dôležitý je aj Sway."),
-            ("Tango",          "Standard", "Tango nemá Rise & Fall. Pohyb je ostrý, staccato. Držanie je kompaktnejšie a kolená sú neustále mierne pokrčené."),
-            ("Viennese Waltz", "Standard", "Pri tej rýchlosti je kľúčová rotácia a plynulosť. Sústreď sa na čisté otáčky a prechodové kroky."),
-            ("Slowfoxtrot",    "Standard", "Najťažší tanec na techniku. Vyžaduje lineárny pohyb a extrémne tiché dopady. Rytmizácia je väčšinou Slow, Quick, Quick."),
-            ("Quickstep",      "Standard", "Vyhýbaj sa skákaniu. Pruženie vychádza z členkov a kolien, zatiaľ čo vrchná časť tela zostáva pokojná."),
-            ("Samba",          "Latin",    "Základom je Samba Bounce. Nejde o skákanie, ale o prácu s panvou v rytme 1 a 2."),
-            ("Cha-Cha-Cha",    "Latin",    "Akcent je na dobu 1. Kroky musia byť ostré, nohy prepnuté a váha musí byť vpredu na bruškách chodidiel."),
-            ("Rumba",          "Latin",    "Tanec lásky. Veď pohyb z centra tela a doťahuj každý krok. Jednotka sa netancuje."),
-            ("Paso Doble",     "Latin",    "Muž je toreador, žena muleta. Vysoké držanie, podsadená panva a silný očný kontakt."),
-            ("Jive",           "Latin",    "Vyžaduje kondíciu. Odraz z brušiek a swingový charakter. Jive nie je len o nohách.")
+            ("Waltz",          "Standard", String(localized: "Sústreď sa na Rise & Fall. Klesanie prebieha na konci doby 3, zdvih začína na 1. Dôležitý je aj Sway.")),
+            ("Tango",          "Standard", String(localized: "Tango nemá Rise & Fall. Pohyb je ostrý, staccato. Držanie je kompaktnejšie a kolená sú neustále mierne pokrčené.")),
+            ("Viennese Waltz", "Standard", String(localized: "Pri tej rýchlosti je kľúčová rotácia a plynulosť. Sústreď sa na čisté otáčky a prechodové kroky.")),
+            ("Slowfoxtrot",    "Standard", String(localized: "Najťažší tanec na techniku. Vyžaduje lineárny pohyb a extrémne tiché dopady. Rytmizácia je väčšinou Slow, Quick, Quick.")),
+            ("Quickstep",      "Standard", String(localized: "Vyhýbaj sa skákaniu. Pruženie vychádza z členkov a kolien, zatiaľ čo vrchná časť tela zostáva pokojná.")),
+            ("Samba",          "Latin",    String(localized: "Základom je Samba Bounce. Nejde o skákanie, ale o prácu s panvou v rytme 1 a 2.")),
+            ("Cha-Cha-Cha",    "Latin",    String(localized: "Akcent je na dobu 1. Kroky musia byť ostré, nohy prepnuté a váha musí byť vpredu na bruškách chodidiel.")),
+            ("Rumba",          "Latin",    String(localized: "Tanec lásky. Veď pohyb z centra tela a doťahuj každý krok. Jednotka sa netancuje.")),
+            ("Paso Doble",     "Latin",    String(localized: "Muž je toreador, žena muleta. Vysoké držanie, podsadená panva a silný očný kontakt.")),
+            ("Jive",           "Latin",    String(localized: "Vyžaduje kondíciu. Odraz z brušiek a swingový charakter. Jive nie je len o nohách."))
         ]
         // The tempo of each dance is the one SZTŠ prescribes, from the metronome's table.
         for (name, cat, info) in dances {

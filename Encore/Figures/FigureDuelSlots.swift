@@ -22,8 +22,8 @@ struct FigureDuelSlots: View {
     var body: some View {
         VStack(spacing: 10) {
             HStack(spacing: 8) {
-                DuelSlot(side: .mine, title: "Ja", path: myPath, addTitle: "Pridať moje", duel: duel, onAdd: onAddMine)
-                DuelSlot(side: .model, title: "Vzor", path: modelPath, addTitle: "Pridať vzor", duel: duel, onAdd: onAddModel)
+                DuelSlot(side: .mine, title: String(localized: "Ja"), path: myPath, addTitle: String(localized: "Pridať moje"), duel: duel, onAdd: onAddMine)
+                DuelSlot(side: .model, title: String(localized: "Vzor"), path: modelPath, addTitle: String(localized: "Pridať vzor"), duel: duel, onAdd: onAddModel)
             }
             .frame(height: height)
 
@@ -88,7 +88,7 @@ struct FigureDuelSlots: View {
 
             Spacer(minLength: 0)
 
-            LiquidGlassCircleButton(icon: "arrow.up.left.and.arrow.down.right", label: "Porovnať naplno") {
+            LiquidGlassCircleButton(icon: "arrow.up.left.and.arrow.down.right", label: String(localized: "Porovnať naplno")) {
                 duel.stopAll()
                 onCompare()
             }

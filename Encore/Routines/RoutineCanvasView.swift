@@ -13,6 +13,14 @@ enum CanvasCardScaleMode: String, CaseIterable, Identifiable {
     case large   = "Detail (120%)"
     
     var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .compact: return String(localized: "Kompakt (70%)")
+        case .normal: return String(localized: "Štandard (100%)")
+        case .large: return String(localized: "Detail (120%)")
+        }
+    }
     
     var scale: CGFloat {
         switch self {
@@ -353,7 +361,7 @@ struct RoutineCanvasView: View {
 
                             LiquidGlassCircleButton(
                                 icon: isDrawingMode ? "pencil.line" : "pencil",
-                                label: isDrawingMode ? "Ukončiť kreslenie" : "Kresliť po parkete",
+                                label: isDrawingMode ? String(localized: "Ukončiť kreslenie") : String(localized: "Kresliť po parkete"),
                                 isActive: isDrawingMode,
                                 activeColor: LuxuryTheme.latinCrimson
                             ) {
@@ -362,12 +370,12 @@ struct RoutineCanvasView: View {
                             .accessibilityIdentifier("canvas.draw")
 
                             if isDrawingMode && !sketch.isEmpty {
-                                LiquidGlassCircleButton(icon: "arrow.uturn.backward", label: "Vrátiť ťah", size: 38) {
+                                LiquidGlassCircleButton(icon: "arrow.uturn.backward", label: String(localized: "Vrátiť ťah"), size: 38) {
                                     withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { _ = sketch.popLast() }
                                     saveSketch()
                                 }
                                 .transition(.scale.combined(with: .opacity))
-                                LiquidGlassCircleButton(icon: "trash", label: "Zmazať kresbu", size: 38) {
+                                LiquidGlassCircleButton(icon: "trash", label: String(localized: "Zmazať kresbu"), size: 38) {
                                     confirmClearSketch = true
                                 }
                                 .transition(.scale.combined(with: .opacity))
@@ -388,7 +396,7 @@ struct RoutineCanvasView: View {
                         Spacer()
 
                         VStack(spacing: 12) {
-                            LiquidGlassCircleButton(icon: "scope", label: "Vycentrovať figúry") {
+                            LiquidGlassCircleButton(icon: "scope", label: String(localized: "Vycentrovať figúry")) {
                                 fitAllNodes()
                             }
                             .accessibilityIdentifier("canvas.fit")
@@ -407,7 +415,7 @@ struct RoutineCanvasView: View {
                     // Buttons sit on the edges; the title is laid over the middle, so it is centred on the
                     // screen (and with the status pill) no matter how many buttons each side has.
                     HStack(alignment: .center, spacing: 10) {
-                        LiquidGlassCircleButton(icon: "chevron.left", label: "Späť") {
+                        LiquidGlassCircleButton(icon: "chevron.left", label: String(localized: "Späť")) {
                             if let onBack { onBack() } else { dismiss() }
                         }
                         .accessibilityIdentifier("canvas.back")
@@ -534,7 +542,7 @@ struct RoutineCanvasView: View {
             if needs {
                 realtimeManager.needsRefreshAfterReconnect = false
                 Task { await refreshFromDB() }
-                showToastNotification(message: "Spojenie obnovené, sťahujú sa zmeny...")
+                showToastNotification(message: String(localized: "Spojenie obnovené, sťahujú sa zmeny..."))
             }
         }
         .sheet(isPresented: $showDuelSheet) {
@@ -645,7 +653,7 @@ struct RoutineCanvasView: View {
                     node.routine = routine
                     modelContext.insert(node)
                     try? modelContext.save()
-                    showToastNotification(message: "\(senderName) pridal figúru \(node.figureName)")
+                    showToastNotification(message: String(localized: "\(senderName) pridal figúru \(node.figureName)"))
                 }
             }
             
@@ -655,7 +663,7 @@ struct RoutineCanvasView: View {
                     FigureVideoPlayback.shared.stop(nodeId: nodeId)
                     modelContext.delete(node)
                     try? modelContext.save()
-                    showToastNotification(message: "\(senderName) vymazal figúru \(figureName)")
+                    showToastNotification(message: String(localized: "\(senderName) vymazal figúru \(figureName)"))
                 }
             }
             
@@ -666,7 +674,7 @@ struct RoutineCanvasView: View {
                     node.bars = updatedNode.bars
                     node.replaceSharedVideoPath(updatedNode.sharedVideoPath)
                     try? modelContext.save()
-                    showToastNotification(message: "\(senderName) upravil detaily \(node.figureName)")
+                    showToastNotification(message: String(localized: "\(senderName) upravil detaily \(node.figureName)"))
                 }
             }
             
@@ -675,7 +683,7 @@ struct RoutineCanvasView: View {
                 if let node = routine.canvasNodes.first(where: { $0.id == nodeId }) {
                     node.transitionNotes = transitionNotes
                     try? modelContext.save()
-                    showToastNotification(message: "\(senderName) upravil prechod")
+                    showToastNotification(message: String(localized: "\(senderName) upravil prechod"))
                 }
             }
 
@@ -765,7 +773,7 @@ struct RoutineCanvasView: View {
         await MainActor.run {
             reconcileNodes(with: dbNodes)
             if userInitiated {
-                showToastNotification(message: "Zostava obnovená ✓")
+                showToastNotification(message: String(localized: "Zostava obnovená ✓"))
             }
         }
     }
@@ -904,7 +912,7 @@ struct RoutineCanvasView: View {
         Menu {
             Picker("Veľkosť figúr", selection: $cardScaleMode) {
                 ForEach(CanvasCardScaleMode.allCases) { mode in
-                    Label(mode.rawValue, systemImage: mode.icon).tag(mode)
+                    Label(mode.title, systemImage: mode.icon).tag(mode)
                 }
             }
         } label: {
@@ -1147,7 +1155,7 @@ struct RoutineCanvasView: View {
         )
         
         let sortedNodes = routine.canvasNodes.sorted(by: { $0.orderIndex < $1.orderIndex })
-        let currentName = sortedNodes.first?.figureName ?? "Spustenie zostavy"
+        let currentName = sortedNodes.first?.figureName ?? String(localized: "Spustenie zostavy")
         let nextName = sortedNodes.count > 1 ? sortedNodes[1].figureName : ""
         
         let initialState = EncoreAttributes.ContentState(

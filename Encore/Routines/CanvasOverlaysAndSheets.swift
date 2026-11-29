@@ -157,7 +157,7 @@ struct TransitionEditSheet: View {
                         }
 
                         VStack(alignment: .leading, spacing: 8) {
-                            HomeSectionHeader(title: "PRECHOD", systemImage: "arrow.triangle.turn.up.right.diamond") {
+                            HomeSectionHeader(title: String(localized: "PRECHOD"), systemImage: "arrow.triangle.turn.up.right.diamond") {
                                 if isAutoSaved {
                                     Label("Uložené", systemImage: "checkmark.circle.fill")
                                         .font(.caption.weight(.bold))

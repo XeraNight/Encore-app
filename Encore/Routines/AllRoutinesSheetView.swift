@@ -15,7 +15,7 @@ struct AllRoutinesSheetView: View {
 
                 ScrollView {
                     LazyVStack(alignment: .leading, spacing: 14) {
-                        HomeSectionHeader(title: "ZOSTAVY", systemImage: "square.grid.2x2.fill", count: routines.count) {
+                        HomeSectionHeader(title: String(localized: "ZOSTAVY"), systemImage: "square.grid.2x2.fill", count: routines.count) {
                             Button(action: onNewRoutine) {
                                 Label("Nová", systemImage: "plus")
                                     .font(.footnote.weight(.bold))
@@ -26,7 +26,7 @@ struct AllRoutinesSheetView: View {
                         .padding(.horizontal, 4)
 
                         if routines.isEmpty {
-                            ProfileEmptyState(icon: "rectangle.dashed", text: "Zatiaľ nemáš žiadne zostavy.")
+                            ProfileEmptyState(icon: "rectangle.dashed", text: String(localized: "Zatiaľ nemáš žiadne zostavy."))
                         }
                         ForEach(routines) { routine in
                             RoutineCard(routine: routine) { onSelectRoutine(routine) }

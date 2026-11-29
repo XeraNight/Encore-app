@@ -22,13 +22,13 @@ struct EditDanceSheet: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         VStack(alignment: .leading, spacing: 8) {
-                            HomeSectionHeader(title: "TEMPO")
+                            HomeSectionHeader(title: String(localized: "TEMPO"))
                             TextField("", text: $tempoText, prompt: Text("napr. 28–30 taktov za minútu").foregroundColor(Color.textPlaceholder))
                                 .authFieldChrome()
                         }
 
                         VStack(alignment: .leading, spacing: 8) {
-                            HomeSectionHeader(title: "NA ČO SI DAŤ POZOR", systemImage: "text.alignleft")
+                            HomeSectionHeader(title: String(localized: "NA ČO SI DAŤ POZOR"), systemImage: "text.alignleft")
                             TextEditor(text: $infoText)
                                 .scrollContentBackground(.hidden)
                                 .font(.callout)

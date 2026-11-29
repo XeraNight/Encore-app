@@ -12,6 +12,18 @@ enum CorrectionTag: String, CaseIterable, Identifiable {
     case timing = "Načasovanie"
 
     var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .bodyBack: return String(localized: "Telo dozadu")
+        case .frameDrops: return String(localized: "Rám padá")
+        case .leftElbow: return String(localized: "Ľavý lakeť")
+        case .head: return String(localized: "Hlava")
+        case .knees: return String(localized: "Kolená")
+        case .feet: return String(localized: "Chodidlá")
+        case .timing: return String(localized: "Načasovanie")
+        }
+    }
 }
 
 /// One correction found in the comparison. It is added to the figure's notes as a single line, so it
@@ -30,11 +42,11 @@ struct FigureCorrection: Equatable {
     var noteLine: String {
         var parts: [String] = []
         let ordered = CorrectionTag.allCases.filter(tags.contains)
-        if !ordered.isEmpty { parts.append(ordered.map(\.rawValue).joined(separator: ", ")) }
-        if let tilt, tilt > 0 { parts.append("sklon \(tilt)°") }
+        if !ordered.isEmpty { parts.append(ordered.map(\.title).joined(separator: ", ")) }
+        if let tilt, tilt > 0 { parts.append(String(localized: "sklon \(tilt)°")) }
         if !trimmedNote.isEmpty { parts.append(trimmedNote) }
         let day = Calendar.current.dateComponents([.day, .month], from: date)
-        return "Korekcia \(day.day ?? 0). \(day.month ?? 0).: " + parts.joined(separator: " · ")
+        return String(localized: "Korekcia \(day.day ?? 0). \(day.month ?? 0).: \(parts.joined(separator: " · "))")
     }
 }
 
@@ -85,7 +97,7 @@ struct FigureCorrectionSheet: View {
                         }
 
                         VStack(alignment: .leading, spacing: 12) {
-                            HomeSectionHeader(title: "ČO OPRAVIŤ", systemImage: "tag.fill", count: correction.tags.count)
+                            HomeSectionHeader(title: String(localized: "ČO OPRAVIŤ"), systemImage: "tag.fill", count: correction.tags.count)
                             FlowLayout(spacing: 8) {
                                 ForEach(CorrectionTag.allCases) { tag in
                                     tagChip(tag)
@@ -99,7 +111,7 @@ struct FigureCorrectionSheet: View {
                         }
 
                         VStack(alignment: .leading, spacing: 12) {
-                            HomeSectionHeader(title: "POZNÁMKA", systemImage: "text.bubble.fill")
+                            HomeSectionHeader(title: String(localized: "POZNÁMKA"), systemImage: "text.bubble.fill")
                             TextField("", text: $correction.note,
                                       prompt: Text("Napríklad: pomalšie do otočky").foregroundColor(.white.opacity(0.4)),
                                       axis: .vertical)
@@ -120,8 +132,8 @@ struct FigureCorrectionSheet: View {
                         .disabled(snapshot == nil)
 
                         Text(AppFeatures.coachTools
-                         ? "Korekcia sa pridá do poznámok figúry. Uvidia ju aj partner a tréner, s ktorými máš zostavu zdieľanú."
-                         : "Korekcia sa pridá do poznámok figúry. Uvidí ju aj partner, s ktorým máš zostavu zdieľanú.")
+                         ? String(localized: "Korekcia sa pridá do poznámok figúry. Uvidia ju aj partner a tréner, s ktorými máš zostavu zdieľanú.")
+                         : String(localized: "Korekcia sa pridá do poznámok figúry. Uvidí ju aj partner, s ktorým máš zostavu zdieľanú."))
                             .font(.footnote)
                             .foregroundColor(Color.textSecondary)
                     }
@@ -134,7 +146,7 @@ struct FigureCorrectionSheet: View {
 
                 VStack {
                     Spacer()
-                    PrimarySheetButton(title: "Uložiť k figúre", isLoading: false, isEnabled: !correction.isEmpty) {
+                    PrimarySheetButton(title: String(localized: "Uložiť k figúre"), isLoading: false, isEnabled: !correction.isEmpty) {
                         correction.tilt = tilt
                         correction.date = Date()
                         onSave(correction, alsoToPhotos && snapshot != nil)
@@ -164,7 +176,7 @@ struct FigureCorrectionSheet: View {
             }
             tagTaps += 1
         } label: {
-            Text(tag.rawValue)
+            Text(tag.title)
                 .font(.subheadline.weight(.semibold))
                 .foregroundColor(isOn ? Color.obsidian900 : .white)
                 .padding(.horizontal, 14)

@@ -175,8 +175,8 @@ public struct RealtimeStatusPill: View {
     }
 
     private var statusText: String {
-        if isSyncing { return "Obnovujem…" }
-        guard isConnected else { return "Offline · ťukni" }
-        return partnerName.map { "Naživo · \($0)" } ?? "Naživo"
+        if isSyncing { return String(localized: "Obnovujem…") }
+        guard isConnected else { return String(localized: "Offline · ťukni") }
+        return partnerName.map { String(localized: "Naživo · \($0)") } ?? String(localized: "Naživo")
     }
 }

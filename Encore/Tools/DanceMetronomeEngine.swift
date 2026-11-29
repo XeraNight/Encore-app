@@ -102,7 +102,7 @@ public enum DanceMetronomePreset: String, CaseIterable, Identifiable {
     public var tempoText: String? {
         guard let range = competitionMeasures else { return nil }
         let beats = beatsPerMeasure
-        return "\(range.lowerBound)–\(range.upperBound) taktov za minútu (\(range.lowerBound * beats)–\(range.upperBound * beats) úderov)"
+        return String(localized: "\(range.lowerBound)–\(range.upperBound) taktov za minútu (\(range.lowerBound * beats)–\(range.upperBound * beats) úderov)")
     }
 
     /// The preset of a dance as the library names it ("Slowfoxtrot", "Cha-Cha-Cha"); nil for any other name.
