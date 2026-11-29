@@ -23,14 +23,12 @@ struct ContentView: View {
 
     // Sheets opened from the hub or the palette
     @State private var showNewRoutineCategorySheet = false
-    @State private var showDanceMirrorModal = false
     @State private var showMetronomeSheet = false
-    @State private var showCompareModeSheet = false
+    /// KSIS opened from the logo, on the page the button asked for.
+    @State private var ksisBrowser: KSISBrowserTarget?
     @State private var showGlobalLibrarySheet = false
     @State private var showAllRoutinesSheet = false
     @State private var selectedRoutineForNavigation: Routine?
-    @State private var compareSlotAPath: String?
-    @State private var compareSlotBPath: String?
 
     // A guest coach key opened from a link (FriendManager.handleScanned)
     @ObservedObject private var guestService = GuestCoachService.shared
@@ -138,15 +136,6 @@ struct ContentView: View {
                     DanceCategorySelectionSheet(isPresented: $showNewRoutineCategorySheet)
                 }
             }
-            .sheet(isPresented: $showCompareModeSheet) {
-                NavigationStack {
-                    CompareHubView(
-                        pathA: $compareSlotAPath,
-                        pathB: $compareSlotBPath,
-                        isPresented: $showCompareModeSheet
-                    )
-                }
-            }
             .sheet(isPresented: $showGlobalLibrarySheet) {
                 GlobalLibraryView()
             }
@@ -163,10 +152,7 @@ struct ContentView: View {
                     }
                 )
             }
-            .fullScreenCover(isPresented: $showDanceMirrorModal) {
-                DanceMirrorView()
-                    .ignoresSafeArea()
-            }
+            .fullScreenCover(item: $ksisBrowser) { KSISBrowserView(startURL: $0.url) }
             .sheet(isPresented: $showMetronomeSheet) {
                 DanceMetronomeView()
             }
@@ -217,13 +203,12 @@ struct ContentView: View {
         switch action {
         case .newRoutine:
             showNewRoutineCategorySheet = true
-        case .mirror:
-            showDanceMirrorModal = true
-            AnalyticsManager.shared.mirrorOpened(source: "radial_hub")
+        case .ksisCalendar:
+            if let url = KSISEvent.calendarURL() { ksisBrowser = KSISBrowserTarget(url: url) }
         case .metronome:
             showMetronomeSheet = true
-        case .compare:
-            showCompareModeSheet = true
+        case .ksisResults:
+            if let url = KSISBrowserView.page("menu.php?akcia=S") { ksisBrowser = KSISBrowserTarget(url: url) }
         }
     }
 }

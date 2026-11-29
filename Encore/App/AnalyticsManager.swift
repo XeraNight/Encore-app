@@ -29,14 +29,9 @@ final class AnalyticsManager {
 // MARK: - Typed Event Helpers
 //
 // Add a typed function for every event so call-sites are clean and typo-safe.
-// Usage: AnalyticsManager.shared.mirrorOpened()
+// Usage: AnalyticsManager.shared.metronomeStarted(bpm: 90, dance: "Waltz")
 
 extension AnalyticsManager {
-
-    // ── Zrkadlo (Dance Mirror) ──────────────────────────────────────────────
-    func mirrorOpened(source: String = "radial_hub") {
-        capture("mirror_opened", properties: ["source": source])
-    }
 
     // ── Metronóm ─────────────────────────────────────────────────────────────
     func metronomeStarted(bpm: Int, dance: String) {

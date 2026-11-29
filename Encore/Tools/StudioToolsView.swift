@@ -10,6 +10,10 @@ struct StudioToolsView: View {
     @State private var showSeminarSplitter = false
     @State private var showDanceMirror = false
     @State private var showDanceMetronome = false
+    @State private var showCompare = false
+    /// The two videos picked for a comparison outside any routine.
+    @State private var compareMine: String?
+    @State private var compareReference: String?
     @State private var showPaywall = false
 
     /// Strih lekcie is part of Plus (docs/V1_PAYWALL_FEATURES_PLAN.md).
@@ -39,6 +43,9 @@ struct StudioToolsView: View {
                         HomeRowDivider()
                         toolRow(icon: "metronome.fill", title: "Metronóm a tempo",
                                 subtitle: "Klik pre všetkých 10 tancov, hrá aj popri hudbe") { showDanceMetronome = true }
+                        HomeRowDivider()
+                        toolRow(icon: "person.line.dotted.person.fill", title: String(localized: "Porovnanie videí"),
+                                subtitle: String(localized: "Svoje video vedľa vzoru, v tom istom momente")) { showCompare = true }
                         HomeRowDivider()
                         toolRow(icon: "scissors", title: "Strih lekcie na figúry",
                                 subtitle: "Dlhé video z lekcie rozdelíš na jednotlivé figúry",
@@ -89,6 +96,11 @@ struct StudioToolsView: View {
             NavigationStack { StudioCoachRosterView() }
         }
         .sheet(isPresented: $showDanceMetronome) { DanceMetronomeView() }
+        .sheet(isPresented: $showCompare) {
+            NavigationStack {
+                CompareHubView(pathA: $compareMine, pathB: $compareReference, isPresented: $showCompare)
+            }
+        }
         .fullScreenCover(isPresented: $showDanceMirror) {
             DanceMirrorView()
                 .ignoresSafeArea()

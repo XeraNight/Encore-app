@@ -1115,6 +1115,38 @@
         }
       }
     },
+    "Kalendár KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS calendar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalendár KSIS"
+          }
+        }
+      }
+    },
+    "Kalendár súťaží v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS competition calendar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalendár súťaží v KSIS"
+          }
+        }
+      }
+    },
     "Kalendár, reflexie a Top 3" : {
       "localizations" : {
         "en" : {
@@ -3499,6 +3531,22 @@
         }
       }
     },
+    "Svoje video vedľa vzoru, v tom istom momente" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your video next to the reference, at the same moment"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svoje video vedľa vzoru, v tom istom momente"
+          }
+        }
+      }
+    },
     "Súčasné heslo nie je správne." : {
       "localizations" : {
         "en" : {
@@ -4391,6 +4439,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vítaj v"
+          }
+        }
+      }
+    },
+    "Výsledky KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS results"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledky KSIS"
+          }
+        }
+      }
+    },
+    "Výsledky v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results in KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledky v KSIS"
           }
         }
       }

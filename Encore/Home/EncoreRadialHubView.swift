@@ -3,36 +3,36 @@ import SwiftUI
 // MARK: - Radial Hub Actions
 public enum RadialHubAction: String, CaseIterable, Identifiable {
     case newRoutine
-    case mirror
+    case ksisCalendar
     case metronome
-    case compare
+    case ksisResults
 
     public var id: String { rawValue }
 
     public var title: String {
         switch self {
         case .newRoutine:    return String(localized: "Nová zostava")
-        case .mirror:        return String(localized: "Zrkadlo")
+        case .ksisCalendar:  return String(localized: "Kalendár súťaží v KSIS")
         case .metronome:     return String(localized: "Metronóm")
-        case .compare:       return String(localized: "Porovnanie videí")
+        case .ksisResults:   return String(localized: "Výsledky v KSIS")
         }
     }
 
     public var shortTitle: String {
         switch self {
         case .newRoutine:    return String(localized: "Nová zostava")
-        case .mirror:        return String(localized: "Zrkadlo")
+        case .ksisCalendar:  return String(localized: "Kalendár KSIS")
         case .metronome:     return String(localized: "Metronóm")
-        case .compare:       return String(localized: "Porovnať")
+        case .ksisResults:   return String(localized: "Výsledky KSIS")
         }
     }
 
     public var iconName: String {
         switch self {
         case .newRoutine:    return "plus"
-        case .mirror:        return "figure.stand.line.dotted.figure.stand"
+        case .ksisCalendar:  return "calendar"
         case .metronome:     return "metronome.fill"
-        case .compare:       return "person.line.dotted.person.fill"
+        case .ksisResults:   return "trophy.fill"
         }
     }
 
@@ -43,9 +43,9 @@ public enum RadialHubAction: String, CaseIterable, Identifiable {
     public var offset: CGSize {
         switch self {
         case .newRoutine:    return CGSize(width: -86, height: -82)
-        case .mirror:        return CGSize(width: 86,  height: -82)
+        case .ksisCalendar:  return CGSize(width: 86,  height: -82)
         case .metronome:     return CGSize(width: -86, height: 82)
-        case .compare:       return CGSize(width: 86,  height: 82)
+        case .ksisResults:   return CGSize(width: 86,  height: 82)
         }
     }
 
@@ -54,8 +54,8 @@ public enum RadialHubAction: String, CaseIterable, Identifiable {
         switch self {
         case .newRoutine:    return 0
         case .metronome:     return 1
-        case .compare:       return 2
-        case .mirror:        return 3
+        case .ksisResults:   return 2
+        case .ksisCalendar:  return 3
         }
     }
 }
@@ -440,9 +440,9 @@ public struct EncoreRadialHubView: View {
         let dx = translation.width
         let dy = translation.height
         if dx < 0 && dy < 0 { return .newRoutine }
-        if dx >= 0 && dy < 0 { return .mirror }
+        if dx >= 0 && dy < 0 { return .ksisCalendar }
         if dx < 0 { return .metronome }
-        return .compare
+        return .ksisResults
     }
 
     private func handleDragEnded(_ value: DragGesture.Value) {
