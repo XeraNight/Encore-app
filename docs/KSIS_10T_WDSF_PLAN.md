@@ -1,6 +1,6 @@
 # Desaťtance (10T) a WDSF v appke: plán
 
-Stav z 18. 11. 2026. Čítanie a ukladanie je **nasadené 18. 11.** (server `ksis-page` v14, appka v builde 360 v TestFlighte). Čaká len rozhodnutie o WDSF obrazovkách (sekcia 6): dovtedy sa WDSF výsledok ukáže ako obyčajný (s „+0 b“, v grafoch umiestnení, s názvom z KSIS).
+Stav z 29. 11. 2026. Čítanie a ukladanie je nasadené od 18. 11. **Rozhodnuté a v kóde (29. 11.):** WDSF sa neráta do grafu umiestnení, „najlepšieho miesta“ ani priemerov vo finále, v počte a pódiách áno; bez „+0 b“; súťaž bez KSIS čísla sa volá „WDSF · mesto“; každá kategória sa počíta zvlášť. Chip „WDSF“ vo filtri a odznak v riadku sa nerobili.
 
 ## 1. Čo to je v KSIS
 

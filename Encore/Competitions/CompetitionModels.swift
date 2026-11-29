@@ -191,9 +191,23 @@ struct CompetitionResult: Identifiable, Decodable, Equatable, Sendable {
     /// it has no results page and no crosses to read, and its number is made up here (negative).
     var hasKSISPage: Bool { sutazId > 0 }
 
-    /// False in the ten-dance: KSIS gives no points for it (its "Body" is empty), so "+0 b" would claim the couple
-    /// earned nothing.
-    var givesPoints: Bool { discipline != "10T" }
+    /// A competition of the World DanceSport Federation: without a KSIS number, or one KSIS names "WDSF …" (held in
+    /// Slovakia). Its places are not comparable with the national ones, so they stay out of the place chart, the best
+    /// place and the final placings; it still counts as a competition and a podium.
+    var isWDSF: Bool { sutazId < 0 || categoryName.hasPrefix("WDSF") }
+
+    /// False in the ten-dance and at WDSF: KSIS gives no points for them, so "+0 b" would claim the couple earned
+    /// nothing.
+    var givesPoints: Bool { discipline != "10T" && !isWDSF }
+
+    /// The name to show. A WDSF result without a number has only the event's raw text ("Kosice,Slovakia"), which
+    /// reads as "WDSF · Košice".
+    var displayName: String {
+        guard sutazId < 0 else { return eventName }
+        let place = eventName.split(separator: ",").first.map { $0.trimmingCharacters(in: .whitespaces) } ?? eventName
+        let isSlovak = eventName.localizedCaseInsensitiveContains("Slovakia")
+        return "WDSF · \(isSlovak ? SlovakCity.find(in: place)?.name ?? place : place)"
+    }
 
     private static let isoDay: DateFormatter = {
         let formatter = DateFormatter()

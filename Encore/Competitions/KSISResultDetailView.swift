@@ -96,7 +96,7 @@ struct KSISResultDetailView: View {
     private var header: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(result.eventName)
+                Text(result.displayName)
                     .font(.system(.title3, design: .rounded).weight(.bold))
                     .foregroundColor(.white)
                 Text([KSISBrowserView.displayDate(result.date), result.disciplineTitle].compactMap { $0 }.joined(separator: " · "))

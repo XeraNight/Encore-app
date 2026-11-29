@@ -639,7 +639,7 @@ struct CompetitionResultRow: View {
                 Text(result.categoryName)
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(.white)
-                Text(result.eventName)
+                Text(result.displayName)
                     .font(.caption)
                     .foregroundColor(Color.textSecondary)
                     .lineLimit(1)

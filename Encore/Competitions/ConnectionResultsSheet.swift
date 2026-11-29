@@ -88,7 +88,7 @@ struct ConnectionResultsSheet: View {
     private func row(_ result: CompetitionResult) -> some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(result.eventName)
+                Text(result.displayName)
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(.white)
                     .lineLimit(1)

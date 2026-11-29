@@ -7,7 +7,8 @@ import Foundation
 struct MySeasonTests {
 
     /// One result with a crosses round (W: 2 of 3, Q: 1 of 3) and optionally a final.
-    private func result(date: String, discipline: String = "STT", place: Int = 3, withFinal: Bool = false) throws -> CompetitionResult {
+    private func result(date: String, discipline: String = "STT", place: Int = 3, withFinal: Bool = false,
+                        sutazId: Int = 1, category: String = "Dospelí D", event: String = "GP") throws -> CompetitionResult {
         let final = withFinal ? """
         ,{"round":"Finále","kind":"final","dances":[
           {"dance":"WALTZ","marks":[{"letter":"A","mark":"2"},{"letter":"B","mark":"4"}],"crosses":null},
@@ -17,7 +18,7 @@ struct MySeasonTests {
         // D judges only the final, E is a judge KSIS does not publish.
         let finalJudge = withFinal ? #",{"letter":"D","name":"Rozhodca D","city":null,"hidden":false}"# : ""
         let json = """
-        {"id":"\(UUID().uuidString)","sutaz_id":1,"couple_id":7,"event_name":"GP","category_name":"Dospelí D",
+        {"id":"\(UUID().uuidString)","sutaz_id":\(sutazId),"couple_id":7,"event_name":"\(event)","category_name":"\(category)",
          "discipline":"\(discipline)","date":"\(date)","couple_count":12,"placement_text":"\(place).","placement":\(place),
          "points_earned":0,
          "judges":[{"letter":"A","name":"Rozhodca A","city":"Košice","hidden":false},
@@ -57,6 +58,24 @@ struct MySeasonTests {
         let finals = try #require(stats.disciplines.first?.finals)
         #expect(finals.map(\.dance) == ["Waltz", "Quickstep"])
         #expect(finals.map(\.average) == [3, 2])
+    }
+
+    @Test func aWDSFResultCountsButDoesNotMixIntoPlaces() throws {
+        let national = try result(date: "2026-10-03", place: 5)
+        let hosted = try result(date: "2026-11-14", place: 1, withFinal: true, category: "WDSF Rising Stars ST")
+        let abroad = try result(date: "2026-11-21", place: 2, sutazId: -5, category: "Adult Standard", event: "Budapest,Hungary")
+        let stats = SeasonStats(results: [national, hosted, abroad], seasonStartYear: 2026)
+        #expect(stats.competitions == 3)
+        #expect(stats.bestPlaceLine == "5. z 12")
+        #expect(stats.disciplines.first?.finals.isEmpty == true)
+        #expect(national.givesPoints && !hosted.givesPoints && !abroad.givesPoints)
+        #expect(national.displayName == "GP" && hosted.displayName == "GP")
+        #expect(abroad.displayName == "WDSF · Budapest")
+    }
+
+    @Test func aSlovakWDSFWithoutANumberIsNamedByItsCity() throws {
+        let kosice = try result(date: "2026-10-03", sutazId: -7, category: "Adult Latin", event: "Kosice,Slovakia")
+        #expect(kosice.displayName == "WDSF · Košice")
     }
 
     @Test func everySeasonWhenNoneIsGiven() throws {

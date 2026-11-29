@@ -82,7 +82,7 @@ struct SeasonStats: Equatable {
         competitions = season.count
         finals = season.filter { $0.rounds?.contains(where: \.isFinal) == true }.count
         bestPlaceLine = season
-            .filter { $0.placement != nil }
+            .filter { $0.placement != nil && !$0.isWDSF }
             .min { ($0.placement ?? .max, -$0.coupleCount) < ($1.placement ?? .max, -$1.coupleCount) }?
             .placeLine
 
@@ -96,6 +96,8 @@ struct SeasonStats: Equatable {
                 for dance in round.dances {
                     let name = DanceNames.stored(fromKSIS: dance.dance)
                     if round.isFinal {
+                        // A WDSF final does not go into the national average of places.
+                        guard !result.isWDSF else { continue }
                         let places = dance.marks.compactMap { Int($0.mark) }
                         var entry = placings[result.discipline, default: [:]][name, default: (0, 0)]
                         entry.sum += places.reduce(0, +)
@@ -117,7 +119,7 @@ struct SeasonStats: Equatable {
             }
             if let date = result.dateValue {
                 timeline.append(Competition(
-                    id: result.id, date: date, name: result.eventName, discipline: result.discipline,
+                    id: result.id, date: date, name: result.displayName, discipline: result.discipline,
                     rate: resultAll > 0 ? Double(resultX) / Double(resultAll) : nil, placeLine: result.placeLine
                 ))
             }

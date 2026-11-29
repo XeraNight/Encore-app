@@ -285,7 +285,7 @@ struct DisciplineStatsView: View {
         let points: [Point] = chartShowsCrosses
             ? stats.timeline.compactMap { item in item.rate.map { Point(id: item.id, date: item.date, value: $0 * 100) } }
             : results.compactMap { result in
-                guard let date = result.dateValue, let place = result.placement else { return nil }
+                guard let date = result.dateValue, let place = result.placement, !result.isWDSF else { return nil }
                 return Point(id: result.id, date: date, value: Double(place))
             }
         let picked = results.first { $0.id == pickedId }
@@ -544,7 +544,7 @@ struct DisciplineStatsView: View {
                                     .foregroundColor(Color.textSecondary)
                                     .frame(width: 62, alignment: .leading)
                                 VStack(alignment: .leading, spacing: 1) {
-                                    Text(judged.result.eventName)
+                                    Text(judged.result.displayName)
                                         .font(.caption)
                                         .foregroundColor(.white.opacity(0.85))
                                         .lineLimit(1)
