@@ -5271,6 +5271,22 @@
         }
       }
     },
+    "Hlasová poznámka" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voice note"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hlasová poznámka"
+          }
+        }
+      }
+    },
     "Hlasová poznámka · %@" : {
       "localizations" : {
         "en" : {
@@ -5315,6 +5331,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hlavné slovo"
+          }
+        }
+      }
+    },
+    "Hneď nahráva hlasovú poznámku, napríklad čo povedal tréner." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starts a voice note straight away, for example what your coach said."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hneď nahráva hlasovú poznámku, napríklad čo povedal tréner."
           }
         }
       }
@@ -9717,6 +9749,22 @@
         }
       }
     },
+    "Natočiť video" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record video"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Natočiť video"
+          }
+        }
+      }
+    },
     "Natočiť znova" : {
       "localizations" : {
         "en" : {
@@ -11475,6 +11523,38 @@
         }
       }
     },
+    "Obrazovka" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Screen"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obrazovka"
+          }
+        }
+      }
+    },
+    "Obrazovka Encore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore screen"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obrazovka Encore"
+          }
+        }
+      }
+    },
     "Obrazovka v sále" : {
       "localizations" : {
         "en" : {
@@ -12611,6 +12691,22 @@
         }
       }
     },
+    "Otvoriť Encore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Encore"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvoriť Encore"
+          }
+        }
+      }
+    },
     "Otvoriť Nastavenia" : {
       "localizations" : {
         "en" : {
@@ -12755,6 +12851,22 @@
         }
       }
     },
+    "Otvorí Encore rovno na písanie poznámky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Encore ready to type a note."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorí Encore rovno na písanie poznámky."
+          }
+        }
+      }
+    },
     "Otvorí Nastavenia, kde povolíš mikrofón" : {
       "localizations" : {
         "en" : {
@@ -12799,6 +12911,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvorí hodnotenie"
+          }
+        }
+      }
+    },
+    "Otvorí kalendár súťaží v KSIS, s prihláškami ku každému podujatiu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the competition calendar in KSIS, with the entries for each event."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorí kalendár súťaží v KSIS, s prihláškami ku každému podujatiu."
+          }
+        }
+      }
+    },
+    "Otvorí kameru Encore. Video sa uloží do Fotiek a medzi poznámky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens the Encore camera. The video is saved to Photos and to your notes."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorí kameru Encore. Video sa uloží do Fotiek a medzi poznámky."
           }
         }
       }

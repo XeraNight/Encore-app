@@ -222,7 +222,7 @@ private struct RecordingLockScreenView: View {
         let timer = Text(timerInterval: state.startDate...Date.distantFuture, countsDown: false)
         ActivityBanner(
             icon: .symbol("video.fill"),
-            title: Text(state.sessionTitle.isEmpty ? "Nahrávam" : state.sessionTitle),
+            title: Text(state.sessionTitle.isEmpty ? String(localized: "Nahrávam") : state.sessionTitle),
             detailIcon: "record.circle",
             detail: state.measuresPerMinute > 0 ? Text("\(timer) · \(state.measuresPerMinute) taktov/min") : timer
         ) {
@@ -262,7 +262,7 @@ struct TrainingLiveActivity: Widget {
                         .frame(width: 64)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    Text(context.isStale ? "Ako to bolo? Ťukni a zapíš to." : context.attributes.title)
+                    Text(context.isStale ? String(localized: "Ako to bolo? Ťukni a zapíš to.") : context.attributes.title)
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
                 }
@@ -327,7 +327,7 @@ struct EncoreLiveActivity: Widget {
                 icon: .symbol("figure.dance"),
                 title: Text(state.currentFigureName),
                 detailIcon: state.nextFigureName.isEmpty ? "music.note" : "arrow.turn.down.right",
-                detail: Text(state.nextFigureName.isEmpty ? context.attributes.routineName : "Nasleduje: \(state.nextFigureName)")
+                detail: Text(state.nextFigureName.isEmpty ? context.attributes.routineName : String(localized: "Nasleduje: \(state.nextFigureName)"))
             ) {
                 Text("\(state.currentFigureIndex)/\(state.totalFigures)")
                     .font(.system(size: 14, weight: .heavy, design: .rounded))
