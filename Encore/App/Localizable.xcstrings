@@ -145,6 +145,22 @@
         }
       }
     },
+    "%@ odomkne appku, bez prihlasovania." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock the app with %@, no signing in again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ odomkne appku, bez prihlasovania."
+          }
+        }
+      }
+    },
     "%@ pridal figúru %@" : {
       "localizations" : {
         "en" : {
@@ -10007,22 +10023,6 @@
         }
       }
     },
-    "Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zapnutie potvrdíš %@." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stay signed in and unlock Encore with %@."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zapnutie potvrdíš %@."
-          }
-        }
-      }
-    },
     "Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zmeniť to môžeš v Profile → Nastavenia." : {
       "localizations" : {
         "en" : {
@@ -15285,6 +15285,22 @@
         }
       }
     },
+    "Spojenia uvidia triedu, body a súťaže tvojho páru z KSIS." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connections see your KSIS class, points and results."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spojenia uvidia triedu, body a súťaže tvojho páru z KSIS."
+          }
+        }
+      }
+    },
     "Spojenie obnovené, sťahujú sa zmeny..." : {
       "localizations" : {
         "en" : {
@@ -19432,7 +19448,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Videos, photos and voice notes stored in the app (not Photos)"
+            "value" : "App videos, photos and voice notes (not Photos)"
           }
         },
         "sk" : {
@@ -20915,22 +20931,6 @@
         }
       }
     },
-    "Všetko, čo o tebe Encore uchováva na serveri a v tomto iPhone, v jednom súbore." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Everything Encore keeps about you on the server and on this iPhone, in one file."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetko, čo o tebe Encore uchováva na serveri a v tomto iPhone, v jednom súbore."
-          }
-        }
-      }
-    },
     "Všetky" : {
       "localizations" : {
         "en" : {
@@ -21023,6 +21023,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Všetky tance"
+          }
+        }
+      }
+    },
+    "Všetky tvoje dáta zo servera aj z iPhonu v jednom súbore." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All your data from the server and this iPhone, in one file."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky tvoje dáta zo servera aj z iPhonu v jednom súbore."
           }
         }
       }
@@ -25493,22 +25509,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ľavý lakeť"
-          }
-        }
-      }
-    },
-    "Ľudia, s ktorými si spojený, uvidia triedu, body a uložené súťaže tvojho páru z KSIS." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Connections see your KSIS class, points and competitions."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ľudia, s ktorými si spojený, uvidia triedu, body a uložené súťaže tvojho páru z KSIS."
           }
         }
       }

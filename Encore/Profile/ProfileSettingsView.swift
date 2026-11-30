@@ -169,7 +169,7 @@ struct ProfileSettingsView: View {
             toggleRow(
                 icon: authManager.biometrySystemImage,
                 title: String(localized: "Prihlásenie cez \(authManager.biometryName)"),
-                subtitle: String(localized: "Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zapnutie potvrdíš \(authManager.biometryName)."),
+                subtitle: String(localized: "\(authManager.biometryName) odomkne appku, bez prihlasovania."),
                 isOn: Binding(
                     get: { authManager.isBiometricsEnabled },
                     set: { newValue in
@@ -268,7 +268,7 @@ struct ProfileSettingsView: View {
             toggleRow(
                 icon: "person.2.fill",
                 title: String(localized: "Ukazovať moje výsledky spojeniam"),
-                subtitle: String(localized: "Ľudia, s ktorými si spojený, uvidia triedu, body a uložené súťaže tvojho páru z KSIS."),
+                subtitle: String(localized: "Spojenia uvidia triedu, body a súťaže tvojho páru z KSIS."),
                 isOn: Binding(
                     get: { profileStore.sharesResults },
                     set: { isOn in
@@ -360,7 +360,7 @@ struct ProfileSettingsView: View {
                 HomeRow(
                     icon: "arrow.down.doc.fill",
                     title: isExporting ? String(localized: "Pripravujem súbor…") : String(localized: "Stiahnuť moje dáta"),
-                    subtitle: String(localized: "Všetko, čo o tebe Encore uchováva na serveri a v tomto iPhone, v jednom súbore.")
+                    subtitle: String(localized: "Všetky tvoje dáta zo servera aj z iPhonu v jednom súbore.")
                 )
             }
             .buttonStyle(.pressable(scale: 0.98))
