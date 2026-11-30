@@ -67,23 +67,23 @@ public struct SubscriptionPaywallView: View {
                         detail: String(localized: "Ikony appky, motívy lístka v Encore aj v Apple Peňaženke a rámiky profilovky."), place: .appearance),
                 Feature(icon: "scissors", title: String(localized: "Strih lekcie na figúry"),
                         detail: String(localized: "Hodinové video z lekcie rozdelíš na figúry a uložíš ich k zostave."), place: .lessonSplit),
-                coach ? Feature(icon: "key.fill", title: "Kľúče pre hosťujúcich trénerov",
-                                detail: "Požičaj zostavu viacerým trénerom naraz a až na 30 dní. Free má jeden kľúč na 7 dní.") : nil,
-                videos ? Feature(icon: "icloud.and.arrow.up.fill", title: "10 GB na zdieľané videá",
-                                 detail: "Pre partnera a trénera. Free má 1 GB.") : nil,
+                coach ? Feature(icon: "key.fill", title: String(localized: "Kľúče pre hosťujúcich trénerov"),
+                                detail: String(localized: "Požičaj zostavu viacerým trénerom naraz a až na 30 dní. Free má jeden kľúč na 7 dní.")) : nil,
+                videos ? Feature(icon: "icloud.and.arrow.up.fill", title: String(localized: "10 GB na zdieľané videá"),
+                                 detail: String(localized: "Pre partnera a trénera. Free má 1 GB.")) : nil,
             ].compactMap { $0 }
         case .premium:
             return [
-                Feature(icon: "checkmark.seal.fill", title: "Všetko z Plus",
-                        detail: coach ? "Zostavy, Top 3 priority, kľúče pre trénerov a ďalšie." : "Neobmedzené zostavy, Top 3 priority a strih lekcie."),
+                Feature(icon: "checkmark.seal.fill", title: String(localized: "Všetko z Plus"),
+                        detail: coach ? String(localized: "Zostavy, Top 3 priority, kľúče pre trénerov a ďalšie.") : String(localized: "Neobmedzené zostavy, Top 3 priority a strih lekcie.")),
                 Feature(icon: "square.on.square", title: String(localized: "Porovnanie so vzorom"),
                         detail: String(localized: "Vzor priesvitne cez tvoje video, olovnica, sklon ramien a korekcie uložené k figúre."), place: .videoCompare),
                 Feature(icon: "clock.arrow.circlepath", title: String(localized: "Časová os figúry"),
                         detail: String(localized: "Všetky zábery figúry podľa dátumu. Prvý a posledný vedľa seba jedným ťuknutím."), place: .figureTimeline),
-                coach ? Feature(icon: "clock.arrow.circlepath", title: "Pre trénerov: čo sme robili naposledy",
-                                detail: "Pri každom zverencovi zápis z poslednej lekcie. Vidíš ho len ty.") : nil,
-                videos ? Feature(icon: "icloud.and.arrow.up.fill", title: "50 GB na zdieľané videá",
-                                 detail: "Pre partnera a trénera.") : nil,
+                coach ? Feature(icon: "clock.arrow.circlepath", title: String(localized: "Pre trénerov: čo sme robili naposledy"),
+                                detail: String(localized: "Pri každom zverencovi zápis z poslednej lekcie. Vidíš ho len ty.")) : nil,
+                videos ? Feature(icon: "icloud.and.arrow.up.fill", title: String(localized: "50 GB na zdieľané videá"),
+                                 detail: String(localized: "Pre partnera a trénera.")) : nil,
             ].compactMap { $0 }
         case .free:
             return []
@@ -159,8 +159,8 @@ public struct SubscriptionPaywallView: View {
     // MARK: Billing
     private var billingPicker: some View {
         HStack(spacing: 4) {
-            billingOption("Mesačne", annual: false)
-            billingOption(savingsText.map { "Ročne · \($0)" } ?? "Ročne", annual: true)
+            billingOption(String(localized: "Mesačne"), annual: false)
+            billingOption(savingsText.map { String(localized: "Ročne · \($0)") } ?? String(localized: "Ročne"), annual: true)
         }
         .padding(4)
         .homeCard(cornerRadius: 16)
@@ -231,7 +231,7 @@ public struct SubscriptionPaywallView: View {
 
     private var featuresCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HomeSectionHeader(title: "ČO DOSTANEŠ S \(selectedTier.rawValue.uppercased())", systemImage: "sparkles")
+            HomeSectionHeader(title: String(localized: "ČO DOSTANEŠ S \(selectedTier.rawValue.uppercased())"), systemImage: "sparkles")
             ForEach(Self.features(for: selectedTier)) { feature in
                 HStack(alignment: .top, spacing: 12) {
                     Image(systemName: feature.icon)
@@ -279,7 +279,7 @@ public struct SubscriptionPaywallView: View {
                     .homeCard(cornerRadius: 16)
             case .buy:
                 PrimarySheetButton(
-                    title: "Pokračovať s \(selectedTier.rawValue)",
+                    title: String(localized: "Pokračovať s \(selectedTier.rawValue)"),
                     isLoading: subscriptionManager.isPurchasing,
                     isEnabled: true,
                     action: purchase

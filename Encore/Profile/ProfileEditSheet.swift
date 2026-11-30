@@ -30,7 +30,7 @@ struct ProfileEditSheet: View {
                         photoSection
 
                         VStack(alignment: .leading, spacing: 10) {
-                            HomeSectionHeader(title: "MENO")
+                            HomeSectionHeader(title: String(localized: "MENO"))
                             TextField("", text: $name, prompt: Text("Tvoje meno").foregroundColor(Color.textPlaceholder))
                                 .textContentType(.name)
                                 .focused($focusedField, equals: .name)
@@ -43,7 +43,7 @@ struct ProfileEditSheet: View {
                         }
 
                         VStack(alignment: .leading, spacing: 10) {
-                            HomeSectionHeader(title: "TANEČNÝ KLUB")
+                            HomeSectionHeader(title: String(localized: "TANEČNÝ KLUB"))
                             TextField("", text: $club, prompt: Text("Názov klubu").foregroundColor(Color.textPlaceholder))
                                 .textContentType(.organizationName)
                                 .focused($focusedField, equals: .club)
@@ -136,14 +136,14 @@ struct ProfileEditSheet: View {
             // From Fotky or a photo right now; either goes through the cropper.
             HStack(spacing: 10) {
                 PhotosPicker(selection: $selectedPhotoItem, matching: .images) {
-                    photoAction(isSavingPhoto ? "Ukladám…" : "Z Fotiek", icon: "photo.on.rectangle")
+                    photoAction(isSavingPhoto ? String(localized: "Ukladám…") : String(localized: "Z Fotiek"), icon: "photo.on.rectangle")
                 }
                 .buttonStyle(.pressable)
                 .disabled(isSavingPhoto)
 
                 if UIImagePickerController.isSourceTypeAvailable(.camera) {
                     Button { showCamera = true } label: {
-                        photoAction("Odfotiť", icon: "camera.fill")
+                        photoAction(String(localized: "Odfotiť"), icon: "camera.fill")
                     }
                     .buttonStyle(.pressable)
                     .disabled(isSavingPhoto)
@@ -153,7 +153,7 @@ struct ProfileEditSheet: View {
             if let path = profileStore.currentAvatarPath,
                let current = MediaResolver.resolveImage(path: path) {
                 Button { imageToCrop = current } label: {
-                    photoAction("Upraviť výrez", icon: "crop")
+                    photoAction(String(localized: "Upraviť výrez"), icon: "crop")
                 }
                 .buttonStyle(.pressable)
             }

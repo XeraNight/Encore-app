@@ -29,14 +29,14 @@ public enum SubscriptionTier: String, CaseIterable, Codable, Sendable {
         let videos = AppFeatures.sharedVideos
         switch self {
         case .free:
-            return ["Poznámky, plátno, výsledky z KSIS, 1 zostava na tanec", coach ? "1 kľúč pre trénera" : nil,
-                    videos ? "1 GB na zdieľané videá" : nil].compactMap { $0 }.joined(separator: ", ")
+            return [String(localized: "Poznámky, plátno, výsledky z KSIS, 1 zostava na tanec"), coach ? String(localized: "1 kľúč pre trénera") : nil,
+                    videos ? String(localized: "1 GB na zdieľané videá") : nil].compactMap { $0 }.joined(separator: ", ")
         case .plus:
-            return ["Neobmedzené zostavy, Top 3 priority po lekcii, Moja sezóna, vývoj tréningov, súťažný deň, strih lekcie na figúry, vzhľad", coach ? "kľúče pre trénerov až na 30 dní" : nil,
-                    videos ? "10 GB na zdieľané videá" : nil].compactMap { $0 }.joined(separator: ", ")
+            return [String(localized: "Neobmedzené zostavy, Top 3 priority po lekcii, Moja sezóna, vývoj tréningov, súťažný deň, strih lekcie na figúry, vzhľad"), coach ? String(localized: "kľúče pre trénerov až na 30 dní") : nil,
+                    videos ? String(localized: "10 GB na zdieľané videá") : nil].compactMap { $0 }.joined(separator: ", ")
         case .premium:
-            return ["Všetko z Plus, porovnanie so vzorom a korekcie, časová os figúry", coach ? "zápis lekcií pre trénerov" : nil,
-                    videos ? "50 GB na zdieľané videá" : nil].compactMap { $0 }.joined(separator: ", ")
+            return [String(localized: "Všetko z Plus, porovnanie so vzorom a korekcie, časová os figúry"), coach ? String(localized: "zápis lekcií pre trénerov") : nil,
+                    videos ? String(localized: "50 GB na zdieľané videá") : nil].compactMap { $0 }.joined(separator: ", ")
         }
     }
     

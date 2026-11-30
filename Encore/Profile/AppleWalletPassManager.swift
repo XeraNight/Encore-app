@@ -17,7 +17,7 @@ final class AppleWalletPassManager: NSObject, ObservableObject {
     @Published var isLoadingPass = false
     @Published private(set) var isPassInWallet = false
     @Published var showErrorAlert = false
-    @Published var alertTitle = "Apple Peňaženka"
+    @Published var alertTitle = String(localized: "Apple Peňaženka")
     @Published var alertMessage = ""
 
     private let passTypeIdentifier = "pass.com.jakub.encore"
@@ -55,8 +55,8 @@ final class AppleWalletPassManager: NSObject, ObservableObject {
     /// Requests the .pkpass bundle from the Encore server endpoint and presents the native iOS Apple Wallet dialog
     func addCardToAppleWallet() async {
         guard isPassLibraryAvailable else {
-            alertTitle = "Apple Peňaženka nie je dostupná"
-            alertMessage = "Tvoje zariadenie nepodporuje Apple Wallet."
+            alertTitle = String(localized: "Apple Peňaženka nie je dostupná")
+            alertMessage = String(localized: "Tvoje zariadenie nepodporuje Apple Wallet.")
             showErrorAlert = true
             HapticFeedback.error()
             return
@@ -81,7 +81,7 @@ final class AppleWalletPassManager: NSObject, ObservableObject {
         } else {
             Logger.general.error("Wallet pass replace refused")
             if userInitiated {
-                showProblem("Lístok v Peňaženke sa nepodarilo aktualizovať. Vymaž ho v Peňaženke a pridaj znova.")
+                showProblem(String(localized: "Lístok v Peňaženke sa nepodarilo aktualizovať. Vymaž ho v Peňaženke a pridaj znova."))
             }
         }
     }
@@ -130,21 +130,21 @@ final class AppleWalletPassManager: NSObject, ObservableObject {
             } catch {
                 Logger.general.error("Wallet pass rejected by iOS: \(error.localizedDescription, privacy: .public)")
                 if reportProblems {
-                    showProblem("Server lístok vytvoril, ale iOS ho neprijal (podpis alebo obrázky lístka). Chyba: \(error.localizedDescription)")
+                    showProblem(String(localized: "Server lístok vytvoril, ale iOS ho neprijal (podpis alebo obrázky lístka). Chyba: \(error.localizedDescription)"))
                 }
                 return nil
             }
         } catch {
             Logger.general.error("Wallet pass fetch failed: \(error.localizedDescription, privacy: .public)")
             if reportProblems {
-                showProblem("Lístok sa nepodarilo stiahnuť. Skontroluj pripojenie a skús to znova.")
+                showProblem(String(localized: "Lístok sa nepodarilo stiahnuť. Skontroluj pripojenie a skús to znova."))
             }
             return nil
         }
     }
 
     private func showProblem(_ message: String) {
-        alertTitle = "Lístok sa nepodarilo pridať"
+        alertTitle = String(localized: "Lístok sa nepodarilo pridať")
         alertMessage = message
         showErrorAlert = true
         HapticFeedback.warning()
@@ -154,19 +154,19 @@ final class AppleWalletPassManager: NSObject, ObservableObject {
     static func message(for status: Int, code: String, serverMessage: String?) -> String {
         switch (status, code) {
         case (401, _):
-            return "Server ťa neoveril (\(code)). Odhlás sa a prihlás znova, potom to skús ešte raz."
+            return String(localized: "Server ťa neoveril (\(code)). Odhlás sa a prihlás znova, potom to skús ešte raz.")
         case (503, _):
-            return "Na serveri ešte nie sú certifikáty pre Apple Peňaženku."
+            return String(localized: "Na serveri ešte nie sú certifikáty pre Apple Peňaženku.")
         default:
             let reason = serverMessage.map { " \($0)" } ?? ""
-            return "Server lístok nevytvoril (\(status), \(code)).\(reason)"
+            return String(localized: "Server lístok nevytvoril (\(status), \(code)).\(reason)")
         }
     }
 
     /// Shown over whatever is on top (the card screen can sit in a sheet or a navigation stack).
     private func presentPassViewController(pass: PKPass) {
         guard let top = UIViewController.topMost(), let passVC = PKAddPassesViewController(pass: pass) else {
-            showProblem("Apple Peňaženku sa nepodarilo otvoriť.")
+            showProblem(String(localized: "Apple Peňaženku sa nepodarilo otvoriť."))
             return
         }
         passVC.delegate = self

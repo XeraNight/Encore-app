@@ -16,11 +16,11 @@ enum CardTheme: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .carmine: return "Karmín"
-        case .obsidian: return "Obsidián"
-        case .midnight: return "Polnoc"
-        case .emerald: return "Smaragd"
-        case .mahogany: return "Mahagón"
+        case .carmine: return String(localized: "Karmín")
+        case .obsidian: return String(localized: "Obsidián")
+        case .midnight: return String(localized: "Polnoc")
+        case .emerald: return String(localized: "Smaragd")
+        case .mahogany: return String(localized: "Mahagón")
         }
     }
 
@@ -59,10 +59,10 @@ enum AvatarFrame: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .none: return "Bez rámika"
-        case .gold: return "Zlatý"
+        case .none: return String(localized: "Bez rámika")
+        case .gold: return String(localized: "Zlatý")
         case .deco: return "Art Deco"
-        case .carmine: return "Karmínový"
+        case .carmine: return String(localized: "Karmínový")
         }
     }
 }
@@ -77,11 +77,11 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .carmine: return "Karmín"
-        case .obsidian: return "Obsidián"
-        case .gold: return "Zlato"
-        case .champagne: return "Šampanské"
-        case .midnight: return "Polnoc"
+        case .carmine: return String(localized: "Karmín")
+        case .obsidian: return String(localized: "Obsidián")
+        case .gold: return String(localized: "Zlato")
+        case .champagne: return String(localized: "Šampanské")
+        case .midnight: return String(localized: "Polnoc")
         }
     }
 

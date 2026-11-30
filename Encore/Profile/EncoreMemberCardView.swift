@@ -32,7 +32,7 @@ struct EncoreMemberCardView: View {
 
     private var classesText: String? {
         guard let couple = competitions.activeCouple else { return nil }
-        let parts = [("ŠTT", couple.stt.className), ("LAT", couple.lat.className)].compactMap { label, name in name.map { "\(label) \($0)" } }
+        let parts = [(String(localized: "ŠTT"), couple.stt.className), (String(localized: "LAT"), couple.lat.className)].compactMap { label, name in name.map { "\(label) \($0)" } }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
@@ -73,20 +73,20 @@ struct EncoreMemberCardView: View {
                 .foregroundColor(Self.ink)
                 Spacer()
                 if !dancerCode.isEmpty {
-                    field("ID TANEČNÍKA", dancerCode, alignment: .trailing, mono: true)
+                    field(String(localized: "ID TANEČNÍKA"), dancerCode, alignment: .trailing, mono: true)
                 }
             }
 
-            field("TANEČNÍK", name.isEmpty ? "Tanečník" : name, large: true)
+            field(String(localized: "TANEČNÍK"), UserProfileStore.shown(name: name), large: true)
 
             HStack(alignment: .top, spacing: 16) {
-                field("KLUB", club.isEmpty ? "Individuálny" : club)
+                field(String(localized: "KLUB"), club.isEmpty ? String(localized: "Individuálny") : club)
                 if let ksisNumber {
-                    field("KSIS Č.", ksisNumber, mono: true)
+                    field(String(localized: "KSIS Č."), ksisNumber, mono: true)
                 }
             }
             if let classesText {
-                field("TRIEDY", classesText)
+                field(String(localized: "TRIEDY"), classesText)
             }
 
             qrBox
@@ -196,18 +196,22 @@ struct EncoreMemberCardView: View {
             }
 
             HStack(spacing: 8) {
-                action("Poslať", icon: "square.and.arrow.up") { share() }
-                action("Kopírovať ID", icon: "doc.on.doc") {
+                action(String(localized: "Poslať"), icon: "square.and.arrow.up") { share() }
+                action(String(localized: "Kopírovať ID"), icon: "doc.on.doc") {
                     UIPasteboard.general.string = dancerCode
                     HapticFeedback.light()
                 }
                 .disabled(dancerCode.isEmpty)
-                action("Nový QR", icon: "arrow.clockwise", isBusy: friendManager.isRefreshingToken) {
+                action(String(localized: "Nový QR"), icon: "arrow.clockwise", isBusy: friendManager.isRefreshingToken) {
                     Task { await FriendManager.shared.refreshInviteToken() }
                 }
             }
 
-            Text("\(AppFeatures.coachTools ? "Partner alebo tréner" : "Partner") naskenuje QR kód a pošle ti žiadosť o prepojenie. Kód platí 30 dní, nový zneplatní ten starý\(walletManager.isPassInWallet ? " a lístok v Peňaženke ho dostane sám" : "").")
+            // Whole sentences per case, so each language can word them its own way.
+            let inWallet = walletManager.isPassInWallet ? String(localized: " a lístok v Peňaženke ho dostane sám") : ""
+            Text(AppFeatures.coachTools
+                 ? String(localized: "Partner alebo tréner naskenuje QR kód a pošle ti žiadosť o prepojenie. Kód platí 30 dní, nový zneplatní ten starý\(inWallet).")
+                 : String(localized: "Partner naskenuje QR kód a pošle ti žiadosť o prepojenie. Kód platí 30 dní, nový zneplatní ten starý\(inWallet)."))
                 .font(.footnote)
                 .foregroundColor(.white.opacity(0.65))
                 .fixedSize(horizontal: false, vertical: true)
@@ -244,7 +248,7 @@ struct EncoreMemberCardView: View {
     // MARK: Share
     private func share() {
         HapticFeedback.medium()
-        let text = "Tanečné spojenie v Encore: \(name.isEmpty ? "Tanečník" : name)"
+        let text = String(localized: "Tanečné spojenie v Encore: \(UserProfileStore.shown(name: name))")
         let items: [Any] = URL(string: qrString).map { [text, $0] } ?? [text, qrString]
         let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
         if let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene,

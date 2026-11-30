@@ -36,14 +36,14 @@ struct ProfileView: View {
                         accountCard
                         danceWorldSection
                         membershipSection
-                        HomeRowGroup(title: "MÔJ LÍSTOK") {
+                        HomeRowGroup(title: String(localized: "MÔJ LÍSTOK")) {
                             NavigationLink { MemberCardScreen() } label: {
-                                HomeRow(icon: "wallet.pass.fill", title: "Členský lístok", subtitle: "QR na prepojenie a Apple Peňaženka")
+                                HomeRow(icon: "wallet.pass.fill", title: String(localized: "Členský lístok"), subtitle: String(localized: "QR na prepojenie a Apple Peňaženka"))
                             }
                             .buttonStyle(.pressable(scale: 0.98))
                             HomeRowDivider()
                             NavigationLink { AppearanceView() } label: {
-                                HomeRow(icon: "paintpalette.fill", title: "Vzhľad", subtitle: "Ikona appky, motív lístka a rámik profilovky",
+                                HomeRow(icon: "paintpalette.fill", title: String(localized: "Vzhľad"), subtitle: String(localized: "Ikona appky, motív lístka a rámik profilovky"),
                                         badge: subscriptionManager.currentTier >= .plus ? nil : "PLUS")
                             }
                             .buttonStyle(.pressable(scale: 0.98))
@@ -57,7 +57,7 @@ struct ProfileView: View {
                             .buttonStyle(.pressable(scale: 0.98))
                             HomeRowDivider()
                             NavigationLink { ProfileSettingsView() } label: {
-                                HomeRow(icon: "gearshape.fill", title: "Nastavenia", subtitle: "Účet, prihlásenie, upozornenia, dáta a pomoc")
+                                HomeRow(icon: "gearshape.fill", title: String(localized: "Nastavenia"), subtitle: String(localized: "Účet, prihlásenie, upozornenia, dáta a pomoc"))
                             }
                             .buttonStyle(.pressable(scale: 0.98))
                         }
@@ -93,7 +93,7 @@ struct ProfileView: View {
         VStack(spacing: 12) {
             Button { showEditProfile = true } label: {
                 ProfileAvatarView(
-                    name: profileStore.currentName,
+                    name: UserProfileStore.shown(name: profileStore.currentName),
                     imagePath: profileStore.currentAvatarPath,
                     avatarURL: authManager.userAvatarURL,
                     size: 96
@@ -112,11 +112,11 @@ struct ProfileView: View {
             .accessibilityLabel("Upraviť profil")
 
             VStack(spacing: 4) {
-                Text(profileStore.currentName)
+                Text(UserProfileStore.shown(name: profileStore.currentName))
                     .font(.system(.title2, design: .rounded).weight(.bold))
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
-                Text(profileStore.currentClub.isEmpty ? "Klub zatiaľ nenastavený" : profileStore.currentClub)
+                Text(profileStore.currentClub.isEmpty ? String(localized: "Klub zatiaľ nenastavený") : profileStore.currentClub)
                     .font(.footnote.weight(.medium))
                     .foregroundColor(Color.white.opacity(profileStore.currentClub.isEmpty ? 0.55 : 0.75))
             }
@@ -137,7 +137,7 @@ struct ProfileView: View {
                     UIPasteboard.general.string = profileStore.dancerCode
                     copyCount += 1
                 } label: {
-                    Label(showCopied ? "Skopírované" : profileStore.dancerCode,
+                    Label(showCopied ? String(localized: "Skopírované") : profileStore.dancerCode,
                           systemImage: showCopied ? "checkmark" : "doc.on.doc")
                         .font(.caption.monospaced().weight(.bold))
                         .foregroundColor(Color.gold400)
@@ -184,16 +184,16 @@ struct ProfileView: View {
     private var connectionsSubtitle: String {
         let parts = [
             connectionManager.activePartners.count > 0
-                ? slovakCount(connectionManager.activePartners.count, one: "partner", few: "partneri", many: "partnerov") : nil,
+                ? String(localized: "\(connectionManager.activePartners.count) partnerov") : nil,
             connectionManager.activeConnections.count > 0
-                ? slovakCount(connectionManager.activeConnections.count, one: "spojenie", few: "spojenia", many: "spojení") : nil,
+                ? String(localized: "\(connectionManager.activeConnections.count) spojení") : nil,
             AppFeatures.coachTools && connectionManager.activeCoaches.count > 0
-                ? slovakCount(connectionManager.activeCoaches.count, one: "tréner", few: "tréneri", many: "trénerov") : nil,
+                ? String(localized: "\(connectionManager.activeCoaches.count) trénerov") : nil,
             AppFeatures.coachTools && connectionManager.activeStudents.count > 0
-                ? slovakCount(connectionManager.activeStudents.count, one: "žiak", few: "žiaci", many: "žiakov") : nil
+                ? String(localized: "\(connectionManager.activeStudents.count) žiakov") : nil
         ].compactMap { $0 }
         if parts.isEmpty {
-            return "Spoj sa s kamarátmi z tanca cez QR kód alebo ID tanečníka"
+            return String(localized: "Spoj sa s kamarátmi z tanca cez QR kód alebo ID tanečníka")
         }
         return parts.joined(separator: " · ")
     }
@@ -201,20 +201,20 @@ struct ProfileView: View {
     /// Only numbers KSIS shows; nothing about how far the next class is.
     private var competitionsSubtitle: String {
         guard let couple = competitionManager.activeCouple else {
-            return "Prepoj pár s KSIS: trieda, body a výsledky"
+            return String(localized: "Prepoj pár s KSIS: trieda, body a výsledky")
         }
         let line = couple.standingsLine
         return line.isEmpty ? couple.title : line
     }
 
     private var danceWorldSection: some View {
-        HomeRowGroup(title: "TANEČNÝ SVET") {
+        HomeRowGroup(title: String(localized: "TANEČNÝ SVET")) {
             NavigationLink { FriendsListView() } label: {
                 HomeRow(
                     icon: "person.2.fill",
-                    title: "Prepojenia",
+                    title: String(localized: "Prepojenia"),
                     subtitle: connectionsSubtitle,
-                    badge: connectionManager.incomingRequests.isEmpty ? nil : "\(connectionManager.incomingRequests.count) nové"
+                    badge: connectionManager.incomingRequests.isEmpty ? nil : String(localized: "\(connectionManager.incomingRequests.count) nové")
                 )
             }
             .buttonStyle(.pressable(scale: 0.98))
@@ -222,7 +222,7 @@ struct ProfileView: View {
             HomeRowDivider()
 
             NavigationLink { CompetitionTrackerView() } label: {
-                HomeRow(icon: "trophy.fill", title: "Súťaže a body", subtitle: competitionsSubtitle)
+                HomeRow(icon: "trophy.fill", title: String(localized: "Súťaže a body"), subtitle: competitionsSubtitle)
             }
             .buttonStyle(.pressable(scale: 0.98))
             .tourTarget(.profileCompetitions)
@@ -233,10 +233,10 @@ struct ProfileView: View {
             NavigationLink { StudioToolsView() } label: {
                 HomeRow(
                     icon: "wrench.and.screwdriver.fill",
-                    title: "Nástroje",
+                    title: String(localized: "Nástroje"),
                     subtitle: profileStore.isCoach
-                        ? "Zverenci, zrkadlo, metronóm a strih lekcie"
-                        : "Zrkadlo, metronóm a strih lekcie"
+                        ? String(localized: "Zverenci, zrkadlo, metronóm a strih lekcie")
+                        : String(localized: "Zrkadlo, metronóm a strih lekcie")
                 )
             }
             .buttonStyle(.pressable(scale: 0.98))
@@ -248,7 +248,7 @@ struct ProfileView: View {
     private var membershipSection: some View {
         let tier = subscriptionManager.currentTier
         return VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "ČLENSTVO")
+            HomeSectionHeader(title: String(localized: "ČLENSTVO"))
 
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
@@ -305,11 +305,11 @@ struct ProfileView: View {
 
     // MARK: Library
     private var librarySection: some View {
-        HomeRowGroup(title: "MOJA KNIŽNICA") {
+        HomeRowGroup(title: String(localized: "MOJA KNIŽNICA")) {
             NavigationLink {
                 ProfileRoutinesListView(routines: routines)
             } label: {
-                HomeRow(icon: "figure.dance", title: "Zostavy", detail: "\(routines.count)")
+                HomeRow(icon: "figure.dance", title: String(localized: "Zostavy"), detail: "\(routines.count)")
             }
             .buttonStyle(.pressable(scale: 0.98))
 
@@ -318,7 +318,7 @@ struct ProfileView: View {
             NavigationLink {
                 ProfileFiguresListView()
             } label: {
-                HomeRow(icon: "book.closed.fill", title: "Knižnica figúr", detail: "\(libraryCounts.figures)")
+                HomeRow(icon: "book.closed.fill", title: String(localized: "Knižnica figúr"), detail: "\(libraryCounts.figures)")
             }
             .buttonStyle(.pressable(scale: 0.98))
 
@@ -327,7 +327,7 @@ struct ProfileView: View {
             NavigationLink {
                 ProfileMediaListView()
             } label: {
-                HomeRow(icon: "video.fill", title: "Videá a poznámky", detail: "\(libraryCounts.media)")
+                HomeRow(icon: "video.fill", title: String(localized: "Videá a poznámky"), detail: "\(libraryCounts.media)")
             }
             .buttonStyle(.pressable(scale: 0.98))
         }

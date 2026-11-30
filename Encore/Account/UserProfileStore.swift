@@ -254,6 +254,11 @@ final class UserProfileStore: ObservableObject {
         asksBirthYear = false
     }
 
+    /// Without a name the stored placeholder is "Tanečník" (code compares with it): shown in the app's language.
+    static func shown(name: String) -> String {
+        name.isEmpty || name == "Tanečník" ? String(localized: "Tanečník") : name
+    }
+
     /// Saves name and club on this phone and on the server (card, friends search, coach lists).
     func saveProfile(name: String, club: String) {
         let uid = activeUserId

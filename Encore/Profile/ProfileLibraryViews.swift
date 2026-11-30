@@ -14,7 +14,7 @@ struct ProfileRoutinesListView: View {
             ScrollView {
                 LazyVStack(spacing: 14) {
                     if routines.isEmpty {
-                        ProfileEmptyState(icon: "rectangle.dashed", text: "Zatiaľ nemáš žiadne zostavy.")
+                        ProfileEmptyState(icon: "rectangle.dashed", text: String(localized: "Zatiaľ nemáš žiadne zostavy."))
                     }
                     ForEach(routines) { routine in
                         RoutineCard(routine: routine) { routineToOpen = routine }
@@ -64,9 +64,9 @@ struct ProfileFiguresListView: View {
                     .padding(.bottom, 6)
 
                     if figures.isEmpty {
-                        ProfileEmptyState(icon: "book.closed", text: "Knižnica je zatiaľ prázdna.")
+                        ProfileEmptyState(icon: "book.closed", text: String(localized: "Knižnica je zatiaľ prázdna."))
                     } else if groups.isEmpty {
-                        ProfileEmptyState(icon: "magnifyingglass", text: "Žiadna figúra s týmto názvom.")
+                        ProfileEmptyState(icon: "magnifyingglass", text: String(localized: "Žiadna figúra s týmto názvom."))
                     }
 
                     ForEach(groups, id: \.dance) { group in
@@ -223,21 +223,21 @@ struct ProfileMediaListView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     if nodesWithMedia.isEmpty && figuresWithMedia.isEmpty && dances.isEmpty {
-                        ProfileEmptyState(icon: "tray", text: "Zatiaľ tu nie sú videá ani poznámky.")
+                        ProfileEmptyState(icon: "tray", text: String(localized: "Zatiaľ tu nie sú videá ani poznámky."))
                     }
                     if !nodesWithMedia.isEmpty {
-                        HomeRowGroup(title: "Z MOJICH ZOSTÁV") {
+                        HomeRowGroup(title: String(localized: "Z MOJICH ZOSTÁV")) {
                             ForEach(Array(nodesWithMedia.enumerated()), id: \.element.id) { index, node in
                                 if index > 0 { HomeRowDivider() }
                                 Button { selectedNode = node } label: {
-                                    mediaRow(node.figureName, node.routine?.name ?? "Zostava", video: node.videoPath != nil, note: hasText(node.notes))
+                                    mediaRow(node.figureName, node.routine?.name ?? String(localized: "Zostava"), video: node.videoPath != nil, note: hasText(node.notes))
                                 }
                                 .buttonStyle(.pressable(scale: 0.98))
                             }
                         }
                     }
                     if !figuresWithMedia.isEmpty {
-                        HomeRowGroup(title: "FIGÚRY") {
+                        HomeRowGroup(title: String(localized: "FIGÚRY")) {
                             ForEach(Array(figuresWithMedia.enumerated()), id: \.element.id) { index, figure in
                                 if index > 0 { HomeRowDivider() }
                                 Button { selectedFigure = figure } label: {
@@ -248,11 +248,11 @@ struct ProfileMediaListView: View {
                         }
                     }
                     if !dances.isEmpty {
-                        HomeRowGroup(title: "TANCE") {
+                        HomeRowGroup(title: String(localized: "TANCE")) {
                             ForEach(Array(dances.enumerated()), id: \.element.id) { index, dance in
                                 if index > 0 { HomeRowDivider() }
                                 Button { selectedDance = dance } label: {
-                                    mediaRow(dance.name, dance.category == "Standard" ? "Štandard" : "Latina", video: dance.videoPath != nil, note: hasText(dance.info))
+                                    mediaRow(dance.name, dance.category == "Standard" ? String(localized: "Štandard") : String(localized: "Latina"), video: dance.videoPath != nil, note: hasText(dance.info))
                                 }
                                 .buttonStyle(.pressable(scale: 0.98))
                             }
@@ -275,7 +275,7 @@ struct ProfileMediaListView: View {
             icon: video ? "video.fill" : "text.alignleft",
             title: title,
             subtitle: subtitle,
-            detail: [video ? "video" : nil, note ? "poznámka" : nil].compactMap { $0 }.joined(separator: " + ")
+            detail: [video ? String(localized: "video") : nil, note ? String(localized: "poznámka") : nil].compactMap { $0 }.joined(separator: " + ")
         )
     }
 }

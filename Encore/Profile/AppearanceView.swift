@@ -47,7 +47,7 @@ struct AppearanceView: View {
     // MARK: App icon
     private var iconSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "IKONA APPKY", systemImage: "app.fill")
+            HomeSectionHeader(title: String(localized: "IKONA APPKY"), systemImage: "app.fill")
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 14) {
                     ForEach(AppIconChoice.available) { icon in
@@ -94,7 +94,7 @@ struct AppearanceView: View {
     // MARK: Card
     private var themeSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "MOTÍV LÍSTKA", systemImage: "wallet.pass.fill")
+            HomeSectionHeader(title: String(localized: "MOTÍV LÍSTKA"), systemImage: "wallet.pass.fill")
             Text("Platí pre lístok v Encore aj v Apple Peňaženke.")
                 .font(.footnote)
                 .foregroundColor(Color.textSecondary)
@@ -150,7 +150,7 @@ struct AppearanceView: View {
     // MARK: Frame
     private var frameSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "RÁMIK PROFILOVKY", systemImage: "person.crop.circle")
+            HomeSectionHeader(title: String(localized: "RÁMIK PROFILOVKY"), systemImage: "person.crop.circle")
             HStack(spacing: 12) {
                 ForEach(AvatarFrame.allCases) { frame in
                     frameTile(frame)
@@ -168,7 +168,7 @@ struct AppearanceView: View {
             }
         } label: {
             VStack(spacing: 8) {
-                ProfileAvatarView(name: profileStore.currentName, imagePath: profileStore.currentAvatarPath,
+                ProfileAvatarView(name: UserProfileStore.shown(name: profileStore.currentName), imagePath: profileStore.currentAvatarPath,
                                   avatarURL: authManager.userAvatarURL, size: 60)
                     .avatarFrame(frame, size: 60)
                     .padding(4)

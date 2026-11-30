@@ -13,8 +13,8 @@ enum MyDataExport {
 
         var errorDescription: String? {
             switch self {
-            case .server: return "Dáta zo servera sa nepodarilo načítať. Skontroluj pripojenie a skús to znova."
-            case .file: return "Súbor sa nepodarilo vytvoriť. Skús to znova."
+            case .server: return String(localized: "Dáta zo servera sa nepodarilo načítať. Skontroluj pripojenie a skús to znova.")
+            case .file: return String(localized: "Súbor sa nepodarilo vytvoriť. Skús to znova.")
             }
         }
     }
@@ -47,7 +47,7 @@ enum MyDataExport {
         encoder.dateEncodingStrategy = .iso8601
 
         let root: [String: Any] = [
-            "about": "Encore – kópia tvojich údajov (GDPR čl. 15 a 20)",
+            "about": String(localized: "Encore – kópia tvojich údajov (GDPR čl. 15 a 20)"),
             "exported_at": ISO8601DateFormatter().string(from: .now),
             "server": try JSONSerialization.jsonObject(with: server),
             "this_iphone": try JSONSerialization.jsonObject(with: encoder.encode(device))
@@ -55,7 +55,7 @@ enum MyDataExport {
         let data = try JSONSerialization.data(withJSONObject: root, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
 
         let day = Date.now.formatted(.iso8601.year().month().day())
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Encore-moje-data-\(day).json")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(String(localized: "Encore-moje-data-\(day).json"))
         try data.write(to: url, options: [.atomic, .completeFileProtection])
         return url
     }

@@ -104,10 +104,10 @@ struct ProfileSettingsView: View {
 
     // MARK: Account
     private var accountSection: some View {
-        HomeRowGroup(title: "ÚČET") {
-            HomeRow(icon: "envelope.fill", title: "E-mail",
+        HomeRowGroup(title: String(localized: "ÚČET")) {
+            HomeRow(icon: "envelope.fill", title: String(localized: "E-mail"),
                     // The address first, on its own line, so it is read whole.
-                    subtitle: authManager.signInMethod == "email" ? "\(authManager.userEmail)\nTeraz prihlásený heslom" : authManager.userEmail,
+                    subtitle: authManager.signInMethod == "email" ? String(localized: "\(authManager.userEmail)\nTeraz prihlásený heslom") : authManager.userEmail,
                     showsChevron: false)
 
             if AppFeatures.coachTools {
@@ -116,8 +116,8 @@ struct ProfileSettingsView: View {
                 HStack(spacing: 0) {
                     HomeRow(
                         icon: profileStore.isCoach ? "person.badge.shield.checkmark.fill" : "figure.dance",
-                        title: "Moja rola",
-                        subtitle: "Tréneri vidia Trénerské štúdio. Práva k žiakom dáva až prijaté prepojenie.",
+                        title: String(localized: "Moja rola"),
+                        subtitle: String(localized: "Tréneri vidia Trénerské štúdio. Práva k žiakom dáva až prijaté prepojenie."),
                         showsChevron: false
                     )
                     Picker("Moja rola", selection: Binding(
@@ -137,7 +137,7 @@ struct ProfileSettingsView: View {
             if authManager.canChangePassword {
                 HomeRowDivider()
                 Button { showChangePassword = true } label: {
-                    HomeRow(icon: "lock.rotation", title: "Zmeniť heslo")
+                    HomeRow(icon: "lock.rotation", title: String(localized: "Zmeniť heslo"))
                 }
                 .buttonStyle(.pressable(scale: 0.98))
             }
@@ -157,7 +157,7 @@ struct ProfileSettingsView: View {
             HomeRowDivider()
 
             Button { confirmSignOut = true } label: {
-                HomeRow(icon: "rectangle.portrait.and.arrow.right", title: "Odhlásiť sa", isDestructive: true, showsChevron: false)
+                HomeRow(icon: "rectangle.portrait.and.arrow.right", title: String(localized: "Odhlásiť sa"), isDestructive: true, showsChevron: false)
             }
             .buttonStyle(.pressable(scale: 0.98))
         }
@@ -165,11 +165,11 @@ struct ProfileSettingsView: View {
 
     // MARK: Sign-in
     private var signInSection: some View {
-        HomeRowGroup(title: "PRIHLÁSENIE") {
+        HomeRowGroup(title: String(localized: "PRIHLÁSENIE")) {
             toggleRow(
                 icon: authManager.biometrySystemImage,
-                title: "Prihlásenie cez \(authManager.biometryName)",
-                subtitle: "Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zapnutie potvrdíš \(authManager.biometryName).",
+                title: String(localized: "Prihlásenie cez \(authManager.biometryName)"),
+                subtitle: String(localized: "Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zapnutie potvrdíš \(authManager.biometryName)."),
                 isOn: Binding(
                     get: { authManager.isBiometricsEnabled },
                     set: { newValue in
@@ -217,8 +217,8 @@ struct ProfileSettingsView: View {
             HStack(spacing: 0) {
                 HomeRow(
                     icon: icon,
-                    title: isLinked ? "Prihlásenie cez \(title)" : "Pridať prihlásenie cez \(title)",
-                    subtitle: isLinked ? linkedSubtitle(provider) : "Potom sa prihlásiš aj ním, do toho istého účtu.",
+                    title: isLinked ? String(localized: "Prihlásenie cez \(title)") : String(localized: "Pridať prihlásenie cez \(title)"),
+                    subtitle: isLinked ? linkedSubtitle(provider) : String(localized: "Potom sa prihlásiš aj ním, do toho istého účtu."),
                     showsChevron: !isLinked
                 )
                 if isLinked {
@@ -238,9 +238,9 @@ struct ProfileSettingsView: View {
 
     /// The linked account's e-mail (Apple may hide it), and whether this iPhone signed in with it.
     private func linkedSubtitle(_ provider: String) -> String {
-        let email = authManager.signInEmail(provider).map { $0.hasSuffix("privaterelay.appleid.com") ? "skrytý e-mail Apple" : $0 }
-        let parts = [authManager.signInMethod == provider ? "Teraz prihlásený" : nil, email].compactMap { $0 }
-        return parts.isEmpty ? "Prepojené s týmto účtom." : parts.joined(separator: " · ")
+        let email = authManager.signInEmail(provider).map { $0.hasSuffix("privaterelay.appleid.com") ? String(localized: "skrytý e-mail Apple") : $0 }
+        let parts = [authManager.signInMethod == provider ? String(localized: "Teraz prihlásený") : nil, email].compactMap { $0 }
+        return parts.isEmpty ? String(localized: "Prepojené s týmto účtom.") : parts.joined(separator: " · ")
     }
 
     private func addSignIn(_ provider: String) {
@@ -264,11 +264,11 @@ struct ProfileSettingsView: View {
 
     // MARK: Sharing results
     private var sharingSection: some View {
-        HomeRowGroup(title: "SPOJENIA") {
+        HomeRowGroup(title: String(localized: "SPOJENIA")) {
             toggleRow(
                 icon: "person.2.fill",
-                title: "Ukazovať moje výsledky spojeniam",
-                subtitle: "Ľudia, s ktorými si spojený, uvidia triedu, body a uložené súťaže tvojho páru z KSIS.",
+                title: String(localized: "Ukazovať moje výsledky spojeniam"),
+                subtitle: String(localized: "Ľudia, s ktorými si spojený, uvidia triedu, body a uložené súťaže tvojho páru z KSIS."),
                 isOn: Binding(
                     get: { profileStore.sharesResults },
                     set: { isOn in
@@ -277,7 +277,7 @@ struct ProfileSettingsView: View {
                                 try await profileStore.setSharesResults(isOn)
                                 changeCount += 1
                             } catch {
-                                sharingError = "Nastavenie sa nepodarilo uložiť. Skontroluj pripojenie a skús to znova."
+                                sharingError = String(localized: "Nastavenie sa nepodarilo uložiť. Skontroluj pripojenie a skús to znova.")
                             }
                         }
                     }
@@ -293,11 +293,11 @@ struct ProfileSettingsView: View {
 
     // MARK: Notifications
     private var notificationsSection: some View {
-        HomeRowGroup(title: "UPOZORNENIA") {
+        HomeRowGroup(title: String(localized: "UPOZORNENIA")) {
             toggleRow(
                 icon: "bell.badge.fill",
-                title: "Upozornenia na tréningy",
-                subtitle: "Hodinu pred tréningom, po tréningu a pred súťažou.",
+                title: String(localized: "Upozornenia na tréningy"),
+                subtitle: String(localized: "Hodinu pred tréningom, po tréningu a pred súťažou."),
                 isOn: Binding(
                     get: { notificationManager.notificationsEnabled },
                     set: { isOn in
@@ -314,22 +314,22 @@ struct ProfileSettingsView: View {
 
     // MARK: Data
     private var dataSection: some View {
-        HomeRowGroup(title: "DÁTA") {
+        HomeRowGroup(title: String(localized: "DÁTA")) {
             HomeRow(
                 icon: "internaldrive.fill",
-                title: "Encore v tomto iPhone",
-                subtitle: "Videá, fotky a hlasovky uložené v appke (bez Fotiek)",
+                title: String(localized: "Encore v tomto iPhone"),
+                subtitle: String(localized: "Videá, fotky a hlasovky uložené v appke (bez Fotiek)"),
                 detail: storageBytes.map { ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) } ?? "…",
                 showsChevron: false
             )
             HomeRowDivider()
             Button { confirmResetLibrary = true } label: {
-                HomeRow(icon: "arrow.counterclockwise.circle.fill", title: "Obnoviť predvolenú knižnicu figúr")
+                HomeRow(icon: "arrow.counterclockwise.circle.fill", title: String(localized: "Obnoviť predvolenú knižnicu figúr"))
             }
             .buttonStyle(.pressable(scale: 0.98))
             HomeRowDivider()
             Button { confirmClearVideos = true } label: {
-                HomeRow(icon: "video.slash.fill", title: "Vymazať videá z Encore", isDestructive: true, showsChevron: false)
+                HomeRow(icon: "video.slash.fill", title: String(localized: "Vymazať videá z Encore"), isDestructive: true, showsChevron: false)
             }
             .buttonStyle(.pressable(scale: 0.98))
         }
@@ -337,21 +337,21 @@ struct ProfileSettingsView: View {
 
     // MARK: Help
     private var helpSection: some View {
-        HomeRowGroup(title: "POMOC A PRÁVNE") {
+        HomeRowGroup(title: String(localized: "POMOC A PRÁVNE")) {
             NavigationLink { VideoGuideView() } label: {
-                HomeRow(icon: "play.rectangle.on.rectangle.fill", title: "Ako fungujú videá", subtitle: AppFeatures.sharedVideos
-                         ? "Fotky, zdieľanie s partnerom a miesto v pláne."
-                         : "Kde sú tvoje videá a ako ich poslať partnerovi.")
+                HomeRow(icon: "play.rectangle.on.rectangle.fill", title: String(localized: "Ako fungujú videá"), subtitle: AppFeatures.sharedVideos
+                         ? String(localized: "Fotky, zdieľanie s partnerom a miesto v pláne.")
+                         : String(localized: "Kde sú tvoje videá a ako ich poslať partnerovi."))
             }
             .buttonStyle(.pressable(scale: 0.98))
             HomeRowDivider()
             Button(action: openFeedbackEmail) {
-                HomeRow(icon: "envelope.badge.fill", title: "Spätná väzba a nahlásenie chyby")
+                HomeRow(icon: "envelope.badge.fill", title: String(localized: "Spätná väzba a nahlásenie chyby"))
             }
             .buttonStyle(.pressable(scale: 0.98))
             HomeRowDivider()
             Button { showLegal = true } label: {
-                HomeRow(icon: "hand.raised.fill", title: "Ochrana súkromia a podmienky")
+                HomeRow(icon: "hand.raised.fill", title: String(localized: "Ochrana súkromia a podmienky"))
             }
             .buttonStyle(.pressable(scale: 0.98))
             HomeRowDivider()
@@ -359,8 +359,8 @@ struct ProfileSettingsView: View {
             Button { Task { await exportMyData() } } label: {
                 HomeRow(
                     icon: "arrow.down.doc.fill",
-                    title: isExporting ? "Pripravujem súbor…" : "Stiahnuť moje dáta",
-                    subtitle: "Všetko, čo o tebe Encore uchováva na serveri a v tomto iPhone, v jednom súbore."
+                    title: isExporting ? String(localized: "Pripravujem súbor…") : String(localized: "Stiahnuť moje dáta"),
+                    subtitle: String(localized: "Všetko, čo o tebe Encore uchováva na serveri a v tomto iPhone, v jednom súbore.")
                 )
             }
             .buttonStyle(.pressable(scale: 0.98))
@@ -370,9 +370,9 @@ struct ProfileSettingsView: View {
 
     // MARK: Owner
     private var ownerSection: some View {
-        HomeRowGroup(title: "MAJITEĽ") {
+        HomeRowGroup(title: String(localized: "MAJITEĽ")) {
             Button { showOwnerConsole = true } label: {
-                HomeRow(icon: "crown.fill", title: "Majiteľská konzola", subtitle: "Plány, granty a blokovanie účtov.")
+                HomeRow(icon: "crown.fill", title: String(localized: "Majiteľská konzola"), subtitle: String(localized: "Plány, granty a blokovanie účtov."))
             }
             .buttonStyle(.pressable(scale: 0.98))
         }
@@ -381,12 +381,12 @@ struct ProfileSettingsView: View {
 
     // MARK: Delete account
     private var deleteSection: some View {
-        HomeRowGroup(title: "ZMAZANIE ÚČTU") {
+        HomeRowGroup(title: String(localized: "ZMAZANIE ÚČTU")) {
             Button { confirmDeleteAccount = true } label: {
                 HomeRow(
                     icon: "person.crop.circle.badge.xmark",
-                    title: isDeletingAccount ? "Mažem účet…" : "Zmazať účet a osobné dáta",
-                    subtitle: "Pred zmazaním potvrdíš svoju totožnosť cez \(authManager.biometryName) alebo kód.",
+                    title: isDeletingAccount ? String(localized: "Mažem účet…") : String(localized: "Zmazať účet a osobné dáta"),
+                    subtitle: String(localized: "Pred zmazaním potvrdíš svoju totožnosť cez \(authManager.biometryName) alebo kód."),
                     isDestructive: true,
                     showsChevron: false
                 )
@@ -415,7 +415,7 @@ struct ProfileSettingsView: View {
 
     /// A stolen, unlocked iPhone must not be enough: the owner confirms with Face ID or the passcode.
     private func deleteAccount() async {
-        guard await authManager.confirmDeviceOwner(reason: "Potvrď zmazanie účtu Encore") else { return }
+        guard await authManager.confirmDeviceOwner(reason: String(localized: "Potvrď zmazanie účtu Encore")) else { return }
         isDeletingAccount = true
         deleteAccountError = await authManager.deleteAccount()
         isDeletingAccount = false
@@ -463,7 +463,7 @@ struct ProfileSettingsView: View {
         let build = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "?"
         let ios = UIDevice.current.systemVersion
         let url = AppContact.mailURL(
-            subject: "Encore – spätná väzba (\(version) [\(build)] / iOS \(ios))",
+            subject: String(localized: "Encore – spätná väzba (\(version) [\(build)] / iOS \(ios))"),
             body: "\n\n---\nEncore \(version) (\(build)), iOS \(ios)"
         )
         if let url { UIApplication.shared.open(url) }

@@ -14,22 +14,22 @@ struct VideoGuideView: View {
 
     private var topics: [Topic] {
         let photos = Topic(
-            title: "TVOJE VIDEÁ SÚ VO FOTKÁCH",
+            title: String(localized: "TVOJE VIDEÁ SÚ VO FOTKÁCH"),
             icon: "photo.on.rectangle.angled",
-            text: "Čo natočíš v Encore, uloží sa do Fotiek do albumu Encore. Encore si pamätá len odkaz, takže video nemáš v telefóne dvakrát a zálohuje ho tvoj iCloud. Keď ho vo Fotkách zmažeš, zmizne aj z Encore."
+            text: String(localized: "Čo natočíš v Encore, uloží sa do Fotiek do albumu Encore. Encore si pamätá len odkaz, takže video nemáš v telefóne dvakrát a zálohuje ho tvoj iCloud. Keď ho vo Fotkách zmažeš, zmizne aj z Encore.")
         )
         let voice = Topic(
-            title: "HLASOVÉ NAHRÁVKY",
+            title: String(localized: "HLASOVÉ NAHRÁVKY"),
             icon: "waveform",
-            text: "Fotky zvuk neukladajú, preto hlasové poznámky ostávajú v Encore v tvojom iPhone. Ich kópiu ukladáme do súkromného úložiska Encore, takže na novom iPhone sa ti vrátia."
+            text: String(localized: "Fotky zvuk neukladajú, preto hlasové poznámky ostávajú v Encore v tvojom iPhone. Ich kópiu ukladáme do súkromného úložiska Encore, takže na novom iPhone sa ti vrátia.")
         )
         guard AppFeatures.sharedVideos else {
             return [
                 photos,
                 Topic(
-                    title: "VIDEO PRE PARTNERA",
+                    title: String(localized: "VIDEO PRE PARTNERA"),
                     icon: "paperplane.fill",
-                    text: "Video nájdeš vo Fotkách v albume Encore. Partnerovi alebo trénerovi ho pošleš cez AirDrop alebo Správy, v plnej kvalite."
+                    text: String(localized: "Video nájdeš vo Fotkách v albume Encore. Partnerovi alebo trénerovi ho pošleš cez AirDrop alebo Správy, v plnej kvalite.")
                 ),
                 voice,
             ]
@@ -38,19 +38,19 @@ struct VideoGuideView: View {
         return [
             photos,
             Topic(
-                title: "ZDIEĽANIE S PARTNEROM A TRÉNEROM",
+                title: String(localized: "ZDIEĽANIE S PARTNEROM A TRÉNEROM"),
                 icon: "person.2.fill",
-                text: "V detaile figúry ťukni na ⋯ a vyber Zdieľať s partnerom a trénerom. Uvidia zmenšenú kópiu (720p) priamo pri figúre. Tvoj originál ostáva u teba. Keď natočíš novú verziu, zdieľaná sa sama vymení."
+                text: String(localized: "V detaile figúry ťukni na ⋯ a vyber Zdieľať s partnerom a trénerom. Uvidia zmenšenú kópiu (720p) priamo pri figúre. Tvoj originál ostáva u teba. Keď natočíš novú verziu, zdieľaná sa sama vymení.")
             ),
             Topic(
-                title: "MIESTO NA ZDIEĽANÉ VIDEÁ",
+                title: String(localized: "MIESTO NA ZDIEĽANÉ VIDEÁ"),
                 icon: "externaldrive.fill",
-                text: "Zdieľané videá zaberajú miesto z tvojho plánu (\(limits)). Tvoj plán \(subscriptionManager.currentTier.rawValue) má \(subscriptionManager.currentTier.sharedVideoStorage). Polminútové video má asi 10 MB. Keď video už netreba, zruš zdieľanie a miesto sa uvoľní."
+                text: String(localized: "Zdieľané videá zaberajú miesto z tvojho plánu (\(limits)). Tvoj plán \(subscriptionManager.currentTier.rawValue) má \(subscriptionManager.currentTier.sharedVideoStorage). Polminútové video má asi 10 MB. Keď video už netreba, zruš zdieľanie a miesto sa uvoľní.")
             ),
             Topic(
-                title: "TIP: ULOŽ SI VIDEO OD PARTNERA",
+                title: String(localized: "TIP: ULOŽ SI VIDEO OD PARTNERA"),
                 icon: "square.and.arrow.down.fill",
-                text: "Video, ktoré ti niekto zdieľal, si ulož cez ⋯ → Uložiť do mojich Fotiek. Budeš ho mať natrvalo a aj bez internetu. Partner potom môže zdieľanie zrušiť a uvoľniť si miesto."
+                text: String(localized: "Video, ktoré ti niekto zdieľal, si ulož cez ⋯ → Uložiť do mojich Fotiek. Budeš ho mať natrvalo a aj bez internetu. Partner potom môže zdieľanie zrušiť a uvoľniť si miesto.")
             ),
             voice,
         ]
