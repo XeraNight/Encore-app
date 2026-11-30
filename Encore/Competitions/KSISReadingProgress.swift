@@ -7,11 +7,11 @@ struct KSISReadingProgress: Equatable {
 
         var title: String {
             switch self {
-            case .couples: return "Páry"
-            case .history: return "História"
-            case .marks: return "Krížiky"
-            case .cup: return "Pohár"
-            case .calendar: return "Kalendár"
+            case .couples: return String(localized: "Páry")
+            case .history: return String(localized: "História")
+            case .marks: return String(localized: "Krížiky")
+            case .cup: return String(localized: "Pohár")
+            case .calendar: return String(localized: "Kalendár")
             }
         }
     }
@@ -37,9 +37,9 @@ struct KSISReadingProgress: Equatable {
 
     /// "pár sekúnd", "asi 40 s", "asi 2 min": rounded, because an exact countdown would promise too much.
     static func waitText(_ seconds: TimeInterval) -> String {
-        if seconds < 10 { return "pár sekúnd" }
-        if seconds < 50 { return "asi \(Int((seconds / 5).rounded()) * 5) s" }
-        return "asi \(max(1, Int((seconds / 60).rounded()))) min"
+        if seconds < 10 { return String(localized: "pár sekúnd") }
+        if seconds < 50 { return String(localized: "asi \(Int((seconds / 5).rounded()) * 5) s") }
+        return String(localized: "asi \(max(1, Int((seconds / 60).rounded()))) min")
     }
 
     /// The steps an update of this kind goes through, in order.

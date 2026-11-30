@@ -67,7 +67,7 @@ struct UserCouple: Identifiable, Decodable, Equatable, Sendable {
 
     /// "Tanečný Adam & Tanečná Eva"
     var title: String {
-        guard let partnerNames, !partnerNames.isEmpty else { return pairNumber.map { "Pár \($0)" } ?? "Pár" }
+        guard let partnerNames, !partnerNames.isEmpty else { return pairNumber.map { String(localized: "Pár \(String($0))") } ?? String(localized: "Pár") }
         return partnerNames.replacingOccurrences(of: " - ", with: " & ")
     }
 
@@ -91,11 +91,11 @@ struct UserCouple: Identifiable, Decodable, Equatable, Sendable {
 
     /// "ŠTT D · 89 b · 5 F · LAT D · 91 b · 5 F", only what KSIS shows.
     var standingsLine: String {
-        [("ŠTT", stt), ("LAT", lat)]
+        [(String(localized: "ŠTT"), stt), (String(localized: "LAT"), lat)]
             .filter { !$0.1.isEmpty }
             .map { label, standing in
                 var parts = ["\(label) \(standing.className ?? "–")"]
-                if let points = standing.points { parts.append("\(points) b") }
+                if let points = standing.points { parts.append(String(localized: "\(points) b")) }
                 if let finals = standing.finals { parts.append("\(finals) F") }
                 return parts.joined(separator: " · ")
             }
@@ -172,8 +172,8 @@ struct CompetitionResult: Identifiable, Decodable, Equatable, Sendable {
 
     /// "3. z 13", "12. – 13. z 16"
     var placeLine: String {
-        let place = placementText.isEmpty ? placement.map { "\($0)." } ?? "–" : placementText
-        return coupleCount > 0 ? "\(place) z \(coupleCount)" : place
+        let place = placementText.isEmpty ? placement.map(KSISPlace.ordinal) ?? "–" : KSISPlace.localized(placementText)
+        return coupleCount > 0 ? String(localized: "\(place) z \(coupleCount)") : place
     }
 
     var disciplineTitle: String { Self.disciplineTitle(of: discipline) }
@@ -181,9 +181,9 @@ struct CompetitionResult: Identifiable, Decodable, Equatable, Sendable {
     /// "STT", "LAT" or "10T" (the ten-dance of the Slovak championship).
     static func disciplineTitle(of code: String) -> String {
         switch code {
-        case "LAT": return "Latina"
-        case "10T": return "Desaťtance"
-        default: return "Štandard"
+        case "LAT": return String(localized: "Latina")
+        case "10T": return String(localized: "Desaťtance")
+        default: return String(localized: "Štandard")
         }
     }
 
@@ -278,8 +278,23 @@ nonisolated struct KSISPlace: Codable, Equatable, Sendable {
     let to: Int
     let text: String
 
-    /// "3." or "1. – 2." for a shared place.
-    var display: String { from == to ? "\(from)." : "\(from). – \(to)." }
+    /// "3." or "1. – 2." for a shared place; "3rd" or "1st – 2nd" in English.
+    var display: String { from == to ? Self.ordinal(from) : "\(Self.ordinal(from)) – \(Self.ordinal(to))" }
+
+    /// A place as an ordinal in the language the app is shown in.
+    static func ordinal(_ number: Int) -> String { ordinals.string(from: NSNumber(value: number)) ?? "\(number)." }
+
+    /// KSIS's own place text ("3." or "12. – 13.") with its ordinals in the app's language.
+    static func localized(_ text: String) -> String {
+        text.replacing(#/(\d+)\./#) { match in Int(match.1).map(ordinal) ?? String(match.0) }
+    }
+
+    private static let ordinals: NumberFormatter = {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .ordinal
+        formatter.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "sk")
+        return formatter
+    }()
 }
 
 struct KSISJudgeMark: Codable, Equatable, Sendable {
@@ -314,6 +329,15 @@ struct KSISRound: Codable, Equatable, Sendable, Identifiable {
     let hiddenCrosses: Int?
 
     var id: String { round }
+    /// The round's name in the app's language: KSIS writes it in Slovak ("2.kolo"); unknown names stay as written.
+    var title: String {
+        if let number = round.wholeMatch(of: #/(\d+)\.kolo/#).flatMap({ Int($0.1) }) { return String(localized: "\(number).kolo") }
+        switch round {
+        case "Semifinále": return String(localized: "Semifinále")
+        case "Finále": return String(localized: "Finále")
+        default: return round
+        }
+    }
     var isFinal: Bool { kind == "final" }
     var isScores: Bool { kind == "scores" }
 

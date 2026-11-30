@@ -69,8 +69,8 @@ nonisolated enum SlovakCup {
 
     static func targets(for group: Group) -> [(place: Int, title: String)] {
         switch group {
-        case .juniors: return [(3, "právo na triedu A"), (6, "právo na triedu B"), (24, "Superpohár, po 6. kole")]
-        case .adults: return [(8, "právo na triedu S"), (12, "právo na triedu A"), (20, "Superpohár, po 6. kole")]
+        case .juniors: return [(3, String(localized: "právo na triedu A")), (6, String(localized: "právo na triedu B")), (24, String(localized: "Superpohár, po 6. kole"))]
+        case .adults: return [(8, String(localized: "právo na triedu S")), (12, String(localized: "právo na triedu A")), (20, String(localized: "Superpohár, po 6. kole"))]
         }
     }
 
@@ -145,7 +145,7 @@ final class SlovakCupStore: ObservableObject {
     func places(ofCouple parId: Int) -> [String] {
         SlovakCup.Discipline.allCases.flatMap { discipline in
             saved.filter { $0.key.hasSuffix(".\(discipline.rawValue)") }.values.compactMap { table in
-                table.standings.entries.first { $0.parId == parId }?.place.map { "\($0.display) v pohári \(discipline.title)" }
+                table.standings.entries.first { $0.parId == parId }?.place.map { String(localized: "\($0.display) v pohári \(discipline.title)") }
             }
         }
     }
@@ -183,19 +183,21 @@ struct SlovakCupStatusView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 8) {
-                fact(status.place?.display ?? "–", "miesto")
-                fact("\(status.total)", "bodov")
-                fact("\(status.danced) z \(status.held)", "kôl")
+                fact(status.place?.display ?? "–", String(localized: "miesto"))
+                fact("\(status.total)", String(localized: "bodov"))
+                fact(String(localized: "\(status.danced) z \(status.held)"), String(localized: "kôl"))
             }
             ForEach(status.targets) { target in
                 line(target.reached ? "checkmark.circle.fill" : "arrow.up.circle",
                      target.reached ? Color.syncEmerald : Color.gold400,
-                     "\(target.place). miesto (\(target.title)): " + (target.reached ? "máš ho" : "chýba \(target.missing) b"))
+                     target.reached
+                         ? String(localized: "\(KSISPlace.ordinal(target.place)) miesto (\(target.title)): máš ho")
+                         : String(localized: "\(KSISPlace.ordinal(target.place)) miesto (\(target.title)): chýba \(target.missing) b"))
             }
             if showsChampionship {
                 let enough = status.danced >= SlovakCup.roundsForChampionship
                 line(enough ? "checkmark.circle.fill" : "exclamationmark.circle", enough ? Color.syncEmerald : Color.latinRed,
-                     "Na MSR budúci rok treba \(SlovakCup.roundsForChampionship) kolá: máš \(status.danced)")
+                     String(localized: "Na MSR budúci rok treba \(SlovakCup.roundsForChampionship) kolá: máš \(status.danced)"))
             }
             Text(footnote)
                 .font(.caption)
@@ -205,8 +207,8 @@ struct SlovakCupStatusView: View {
     }
 
     private var footnote: String {
-        let counted = status.counted.map { "Rátajú sa \($0) najlepšie kolá. " } ?? ""
-        return counted + "Ostáva \(max(0, SlovakCup.roundsPerYear - status.held)) z \(SlovakCup.roundsPerYear) kôl. Právo na triedu platí podľa poradia po poslednom kole."
+        let counted = status.counted.map { String(localized: "Rátajú sa \($0) najlepšie kolá.") + " " } ?? ""
+        return counted + String(localized: "Ostáva \(max(0, SlovakCup.roundsPerYear - status.held)) z \(SlovakCup.roundsPerYear) kôl. Právo na triedu platí podľa poradia po poslednom kole.")
     }
 
     private func fact(_ value: String, _ caption: String) -> some View {

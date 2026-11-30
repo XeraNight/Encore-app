@@ -19,7 +19,7 @@ final class KSISPageWaiter {
         var errorDescription: String? {
             switch self {
             case .network: return CompetitionManager.ActionError.network.localizedDescription
-            case .timedOut: return "KSIS neodpovedá. Skús to o chvíľu znova."
+            case .timedOut: return String(localized: "KSIS neodpovedá. Skús to o chvíľu znova.")
             }
         }
     }

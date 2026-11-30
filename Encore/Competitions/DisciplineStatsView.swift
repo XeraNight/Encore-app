@@ -35,9 +35,9 @@ struct DisciplineStatsView: View {
 
         var title: String {
             switch self {
-            case .all: return "Celkovo"
-            case .season: return "Táto sezóna"
-            case .previous: return "Minulá sezóna"
+            case .all: return String(localized: "Celkovo")
+            case .season: return String(localized: "Táto sezóna")
+            case .previous: return String(localized: "Minulá sezóna")
             }
         }
     }
@@ -56,8 +56,13 @@ struct DisciplineStatsView: View {
 
     private var title: String { CompetitionResult.disciplineTitle(of: discipline) }
     private var isTenDance: Bool { discipline == "10T" }
-    /// The discipline as the "in …" of a sentence.
-    private var inDiscipline: String { isTenDance ? "desaťtancoch" : discipline == "LAT" ? "latine" : "štandarde" }
+    /// Nothing saved in this period: a whole sentence per discipline, because Slovak declines its name.
+    private var emptyPeriod: String {
+        if isTenDance { return String(localized: "V tomto období nemáte v desaťtancoch uloženú žiadnu súťaž.") }
+        return discipline == "LAT"
+            ? String(localized: "V tomto období nemáte v latine uloženú žiadnu súťaž.")
+            : String(localized: "V tomto období nemáte v štandarde uloženú žiadnu súťaž.")
+    }
     private var standing: UserCouple.Standing { discipline == "LAT" ? couple.lat : couple.stt }
     private var hasPlus: Bool { subscriptionManager.currentTier >= .plus }
     private var spring: Animation? { reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.85) }
@@ -91,7 +96,7 @@ struct DisciplineStatsView: View {
                     tiles(results, stats)
                     if !isTenDance { cupSection }
                     if results.isEmpty {
-                        note("V tomto období nemáte v \(inDiscipline) uloženú žiadnu súťaž.")
+                        note(emptyPeriod)
                     } else if hasPlus {
                         chartCard(results, stats)
                         dancesSection(stats)
@@ -146,7 +151,7 @@ struct DisciplineStatsView: View {
                     .foregroundColor(.white)
                     .lineLimit(2)
                 HStack(spacing: 12) {
-                    Label(standing.points.map { slovakCount($0, one: "bod", few: "body", many: "bodov") } ?? "– bodov",
+                    Label(standing.points.map { String(localized: "\($0) bodov") } ?? String(localized: "– bodov"),
                           systemImage: "star.fill")
                     Label("\(standing.finals.map(String.init) ?? "–") finále", systemImage: "rosette")
                 }
@@ -177,9 +182,9 @@ struct DisciplineStatsView: View {
 
     private func tiles(_ results: [CompetitionResult], _ stats: SeasonStats) -> some View {
         HStack(spacing: 10) {
-            tile("\(results.count)", "súťaží")
-            tile("\(results.filter { ($0.placement ?? .max) <= 3 }.count)", "na pódiu")
-            tile(stats.bestPlaceLine ?? "–", "najlepšie")
+            tile("\(results.count)", String(localized: "súťaží"))
+            tile("\(results.filter { ($0.placement ?? .max) <= 3 }.count)", String(localized: "na pódiu"))
+            tile(stats.bestPlaceLine ?? "–", String(localized: "najlepšie"))
         }
         .padding(14)
         .homeCard(cornerRadius: 20)
@@ -291,7 +296,7 @@ struct DisciplineStatsView: View {
         let picked = results.first { $0.id == pickedId }
         return VStack(alignment: .leading, spacing: 10) {
             HomeSectionHeader(title: (chartShowsCrosses ? String(localized: "KRÍŽIKY") : String(localized: "UMIESTNENIA")) + scopeSuffix, systemImage: "chart.xyaxis.line") {
-                GoldModeSwitch(isSecond: $chartShowsCrosses, first: ("list.number", "Miesto"), second: ("xmark.square", "Krížiky"))
+                GoldModeSwitch(isSecond: $chartShowsCrosses, first: ("list.number", String(localized: "Miesto")), second: ("xmark.square", String(localized: "Krížiky")))
             }
             VStack(alignment: .leading, spacing: 10) {
                 if points.isEmpty {
@@ -595,7 +600,7 @@ struct DisciplineStatsView: View {
     private func competitionsSection(_ all: [CompetitionResult]) -> some View {
         let results = pickedTown.map { town in all.filter { ResultPlacesMap.town(of: $0) == town } } ?? all
         return VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: (pickedTown.map { "SÚŤAŽE · \($0.uppercased())" } ?? "SÚŤAŽE") + scopeSuffix,
+            HomeSectionHeader(title: (pickedTown.map { String(localized: "SÚŤAŽE · \($0.uppercased())") } ?? String(localized: "SÚŤAŽE")) + scopeSuffix,
                               systemImage: "list.bullet", count: results.count)
             VStack(spacing: 0) {
                 ForEach(results) { result in
@@ -612,9 +617,9 @@ struct DisciplineStatsView: View {
 
     private func footnote(_ results: [CompetitionResult]) -> some View {
         let missing = results.filter(manager.isMissingMarks).count
-        var text = "Počítané len z toho, čo KSIS zverejňuje. Skrytí porotcovia sa nerátajú."
+        var text = String(localized: "Počítané len z toho, čo KSIS zverejňuje. Skrytí porotcovia sa nerátajú.")
         if missing > 0 {
-            text += " Krížiky chýbajú pri \(slovakCount(missing, one: "súťaži", few: "súťažiach", many: "súťažiach")), dočítaš ich cez Aktualizovať z KSIS."
+            text += " " + String(localized: "Krížiky chýbajú pri \(missing) súťažiach, dočítaš ich cez Aktualizovať z KSIS.")
         }
         return Text(text)
             .font(.caption)

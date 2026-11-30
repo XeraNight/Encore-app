@@ -161,15 +161,15 @@ struct MyResultsView: View {
     /// How many are shown, and the switch between list, calendar and map, on a row of their own.
     private var modeRow: some View {
         HStack(spacing: 10) {
-            Text(slovakCount(shown.count, one: "súťaž", few: "súťaže", many: "súťaží"))
+            Text("\(shown.count) súťaží")
                 .font(.footnote.weight(.semibold))
                 .foregroundColor(.white.opacity(0.8))
                 .contentTransition(.numericText())
             Spacer(minLength: 8)
             GoldModePicker(selection: $mode, options: [
-                (.list, "list.bullet", "Zoznam"),
-                (.calendar, "calendar", "Kalendár"),
-                (.map, "map", "Mapa"),
+                (.list, "list.bullet", String(localized: "Zoznam")),
+                (.calendar, "calendar", String(localized: "Kalendár")),
+                (.map, "map", String(localized: "Mapa")),
             ])
         }
     }
@@ -196,7 +196,7 @@ struct MyResultsView: View {
                         .font(.caption2.weight(.black))
                         .tracking(1)
                         .foregroundColor(Color.gold400)
-                    Text(pickedCouple.map(name(of:)) ?? "Všetky páry")
+                    Text(pickedCouple.map(name(of:)) ?? String(localized: "Všetky páry"))
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(.white)
                         .lineLimit(1)
@@ -213,14 +213,14 @@ struct MyResultsView: View {
             .homeCard(cornerRadius: 20)
             .contentShape(Rectangle())
         }
-        .accessibilityLabel("Pár: \(pickedCouple.map(name(of:)) ?? "Všetky páry")")
+        .accessibilityLabel("Pár: \(pickedCouple.map(name(of:)) ?? String(localized: "Všetky páry"))")
     }
 
     private var pickedTitle: String {
         switch choice {
-        case .current: return "AKTUÁLNY PÁR"
-        case .couple: return "BÝVALÝ PÁR"
-        case .all: return "VŠETKY PÁRY"
+        case .current: return String(localized: "AKTUÁLNY PÁR")
+        case .couple: return String(localized: "BÝVALÝ PÁR")
+        case .all: return String(localized: "VŠETKY PÁRY")
         }
     }
 

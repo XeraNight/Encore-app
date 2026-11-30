@@ -76,11 +76,11 @@ struct KSISReadingPanel: View {
     private func caption(now: Date) -> String {
         var parts: [String] = []
         if stages.count > 1, let index = stages.firstIndex(of: progress.stage) {
-            parts.append("Krok \(index + 1) z \(stages.count)")
+            parts.append(String(localized: "Krok \(index + 1) z \(stages.count)"))
         }
         parts.append(progress.stage.title)
         if let left = progress.secondsLeft(now: now) {
-            parts.append("zostáva \(KSISReadingProgress.waitText(left))")
+            parts.append(String(localized: "zostáva \(KSISReadingProgress.waitText(left))"))
         }
         return parts.joined(separator: " · ")
     }

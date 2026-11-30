@@ -137,7 +137,7 @@ struct KSISResultDetailView: View {
     // MARK: Rounds
     private func roundCard(_ round: KSISRound) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: round.round.uppercased(), systemImage: round.isFinal || round.isScores ? "crown.fill" : "xmark.square.fill") {
+            HomeSectionHeader(title: round.title.uppercased(), systemImage: round.isFinal || round.isScores ? "crown.fill" : "xmark.square.fill") {
                 if let advanced = round.advanced {
                     Label(advanced ? "Postup" : "Bez postupu", systemImage: advanced ? "checkmark.circle.fill" : "xmark.circle.fill")
                         .font(.caption.weight(.bold))
@@ -147,10 +147,10 @@ struct KSISResultDetailView: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 16) {
-                    fact(round.isFinal || round.isScores ? "Suma" : "Krížiky", round.sumText)
-                    if let place = round.place { fact(round.isFinal || round.isScores ? "Miesto" : "Poradie v kole", place.display) }
+                    fact(round.isFinal || round.isScores ? String(localized: "Suma") : String(localized: "Krížiky"), round.sumText)
+                    if let place = round.place { fact(round.isFinal || round.isScores ? String(localized: "Miesto") : String(localized: "Poradie v kole"), place.display) }
                     if let advancedCount = round.advancedCount, !round.isFinal {
-                        fact(String(localized: "Postúpilo"), "\(advancedCount) z \(round.couplesInRound)")
+                        fact(String(localized: "Postúpilo"), String(localized: "\(advancedCount) z \(round.couplesInRound)"))
                     }
                 }
 
@@ -230,9 +230,9 @@ struct KSISResultDetailView: View {
     }
 
     private func markLabel(_ mark: KSISJudgeMark, isFinal: Bool) -> String {
-        let judge = mark.name.map { "Porotca \(mark.letter ?? ""), \($0)" } ?? "Porotca \(mark.letter ?? "")"
-        if isFinal { return "\(judge): \(mark.mark). miesto" }
-        return "\(judge): \(mark.mark == "X" ? "krížik" : "bez krížika")"
+        let judge = mark.name.map { String(localized: "Porotca \(mark.letter ?? ""), \($0)") } ?? String(localized: "Porotca \(mark.letter ?? "")")
+        if isFinal { return String(localized: "\(judge): \(mark.mark). miesto") }
+        return mark.mark == "X" ? String(localized: "\(judge): krížik") : String(localized: "\(judge): bez krížika")
     }
 
     private func hiddenNote(for round: KSISRound) -> String? {
@@ -240,12 +240,12 @@ struct KSISResultDetailView: View {
         guard !hiddenJudges.isEmpty, !round.isScores else { return nil }
         let letters = hiddenJudges.map(\.letter).joined(separator: ", ")
         if round.isFinal {
-            return "Porotca \(letters) je započítaný vo výsledku finále, KSIS jeho umiestnenia nezverejňuje."
+            return String(localized: "Porotca \(letters) je započítaný vo výsledku finále, KSIS jeho umiestnenia nezverejňuje.")
         }
         if let hidden = round.hiddenCrosses {
-            return "Porotca \(letters): KSIS jeho krížiky nezverejňuje. V Sume je od neho \(hidden) z \(round.dances.count * hiddenJudges.count)."
+            return String(localized: "Porotca \(letters): KSIS jeho krížiky nezverejňuje. V Sume je od neho \(hidden) z \(round.dances.count * hiddenJudges.count).")
         }
-        return "Porotca \(letters): KSIS jeho krížiky nezverejňuje, Suma ich obsahuje."
+        return String(localized: "Porotca \(letters): KSIS jeho krížiky nezverejňuje, Suma ich obsahuje.")
     }
 
     // MARK: Judges and empty state
@@ -288,7 +288,7 @@ struct KSISResultDetailView: View {
                 .frame(width: 24, height: 24)
                 .background(isMuted ? Color.white.opacity(0.3) : Color.gold400, in: Circle())
             Text(judge.hidden
-                 ? "KSIS meno nezverejňuje"
+                 ? String(localized: "KSIS meno nezverejňuje")
                  : [judge.name, judge.city.map { "(\($0))" }].compactMap { $0 }.joined(separator: " "))
                 .font(.footnote)
                 .foregroundColor(.white.opacity(isMuted ? 0.5 : 0.85))

@@ -118,7 +118,7 @@ struct KSISCalendarView: View {
                     .frame(minHeight: 34)
             }
             .buttonStyle(.pressable)
-            GoldModeSwitch(isSecond: $showsMap, first: ("list.bullet", "Zoznam"), second: ("map", "Mapa"))
+            GoldModeSwitch(isSecond: $showsMap, first: ("list.bullet", String(localized: "Zoznam")), second: ("map", String(localized: "Mapa")))
         }
     }
 
@@ -137,7 +137,7 @@ struct KSISCalendarView: View {
                 menu(String(localized: "Vek"), selection: $filter.age, options: KSISCalendarFilter.ages.map { ($0, $0) })
                 menu(String(localized: "Trieda"), selection: $filter.className, options: KSISCalendarFilter.classes.map { ($0, $0) })
                 menu(String(localized: "ŠTT / LAT"), selection: $filter.discipline, options: KSISCalendarFilter.disciplines.map { ($0, $0) })
-                menu(String(localized: "Typ"), selection: kindFilter, options: [(.slovakCup, "Slovenský pohár"), (.championship, "MSR"), (.wdsf, "WDSF")])
+                menu(String(localized: "Typ"), selection: kindFilter, options: [(.slovakCup, String(localized: "Slovenský pohár")), (.championship, String(localized: "MSR")), (.wdsf, "WDSF")])
                 // On the map a town is picked on the map itself.
                 if !showsMap {
                     menu(String(localized: "Mesto"), selection: $filter.city, options: cityCounts.keys.sorted { $0.compare($1, locale: Locale(identifier: "sk")) == .orderedAscending }.map { ($0, $0) })
@@ -151,7 +151,7 @@ struct KSISCalendarView: View {
     /// How many competitions the filters leave, and the way back.
     private var resultLine: some View {
         HStack(spacing: 8) {
-            Text(slovakCount(shown.count, one: "súťaž", few: "súťaže", many: "súťaží"))
+            Text("\(shown.count) súťaží")
                 .font(.footnote.weight(.semibold))
                 .foregroundColor(.white.opacity(0.8))
                 .contentTransition(.numericText())
@@ -535,14 +535,14 @@ struct KSISEventLinks: View {
     var body: some View {
         LazyVGrid(columns: [GridItem(.flexible(), spacing: 8), GridItem(.flexible())], spacing: 8) {
             if let propId {
-                link("Propozície", icon: "doc.text", url: KSISEvent.propositionsURL(propId))
-                link(registered.map { "Prihlásení (\($0))" } ?? "Prihlásení", icon: "person.3", url: KSISEvent.entriesURL(propId))
+                link(String(localized: "Propozície"), icon: "doc.text", url: KSISEvent.propositionsURL(propId))
+                link(registered.map { String(localized: "Prihlásení (\($0))") } ?? String(localized: "Prihlásení"), icon: "person.3", url: KSISEvent.entriesURL(propId))
                 if hasTimetable {
-                    link("Harmonogram", icon: "clock", url: KSISEvent.timetableURL(propId))
+                    link(String(localized: "Harmonogram"), icon: "clock", url: KSISEvent.timetableURL(propId))
                 }
             }
             if !venue.isEmpty, let maps = KSISEvent.mapsURL(venue: venue) {
-                Button { openURL(maps) } label: { KSISLinkChip(title: "Mapa", icon: "map", fills: true) }
+                Button { openURL(maps) } label: { KSISLinkChip(title: String(localized: "Mapa"), icon: "map", fills: true) }
                     .buttonStyle(.pressable)
             }
         }

@@ -66,8 +66,8 @@ struct ConnectionResultsSheet: View {
                 .font(.headline)
                 .foregroundColor(.white)
             HStack(spacing: 8) {
-                standing("ŠTT", couple.stt)
-                standing("LAT", couple.lat)
+                standing(String(localized: "ŠTT"), couple.stt)
+                standing(String(localized: "LAT"), couple.lat)
             }
         }
         .padding(14)
@@ -76,7 +76,7 @@ struct ConnectionResultsSheet: View {
     }
 
     private func standing(_ label: String, _ value: UserCouple.Standing) -> some View {
-        let parts = ["\(label) \(value.className ?? "–")", value.points.map { "\($0) b" }, value.finals.map { "\($0) F" }]
+        let parts = ["\(label) \(value.className ?? "–")", value.points.map { String(localized: "\($0) b") }, value.finals.map { "\($0) F" }]
         return Text(parts.compactMap { $0 }.joined(separator: " · "))
             .font(.caption.weight(.bold))
             .foregroundColor(Color.gold300)

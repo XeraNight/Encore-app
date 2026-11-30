@@ -45,7 +45,7 @@ final class KSISUpdateRun {
     /// and the crosses and places still missing from its results. Nothing of the other couples, the cup or the calendar.
     let onlyCouple: UserCouple?
     let web = KSISWebController()
-    private(set) var phase: Phase = .reading("Otváram KSIS…")
+    private(set) var phase: Phase = .reading(String(localized: "Otváram KSIS…"))
     /// Which step the update is on and how far, for the panel.
     private(set) var progress: KSISReadingProgress
     /// The page being read is taking long (KSIS is slow, or the network is weak).
@@ -59,7 +59,7 @@ final class KSISUpdateRun {
     private var foundWaiter: CheckedContinuation<[Int]?, Never>?
     /// The found couples the dancer keeps ticked.
     var ticked: Set<Int> = []
-    private var lastLabel = "Otváram KSIS…"
+    private var lastLabel = String(localized: "Otváram KSIS…")
     /// What could not be read or saved, for the last line.
     private var problems = KSISUpdateProblems()
     private var isClosed = false
@@ -71,7 +71,7 @@ final class KSISUpdateRun {
         self.progress = KSISReadingProgress(stage: Self.stages(for: job, couple: scoped).first ?? .couples)
         // Without a dancer there is no first page; saying so beats a spinner that never ends.
         waiter.isPaused = { [weak self] in self?.isWaitingForCheck ?? false }
-        if startURL == nil { phase = .failed("Najprv sa nájdi v KSIS: v zozname členov ťukni Som to ja pri svojom mene.") }
+        if startURL == nil { phase = .failed(String(localized: "Najprv sa nájdi v KSIS: v zozname členov ťukni Som to ja pri svojom mene.")) }
     }
 
     // MARK: One couple or everyone
@@ -189,7 +189,7 @@ final class KSISUpdateRun {
             switch job {
             case .calendar:
                 try rememberCalendar(first)
-                phase = .finished("Kalendár je aktuálny.", marksLeft: 0)
+                phase = .finished(String(localized: "Kalendár je aktuálny."), marksLeft: 0)
             case .marks:
                 try await readMarks()
             case .everything:
@@ -202,7 +202,7 @@ final class KSISUpdateRun {
         } catch is CancellationError {
             // Closed by the dancer.
         } catch KSISCalendarPage.Failure.layoutChanged {
-            phase = .failed("KSIS zmenil stránku kalendára. Ostáva posledný načítaný.")
+            phase = .failed(String(localized: "KSIS zmenil stránku kalendára. Ostáva posledný načítaný."))
         } catch {
             phase = .failed(error.localizedDescription)
         }
@@ -225,7 +225,7 @@ final class KSISUpdateRun {
         do {
             if let url = KSISEvent.calendarURL() { try rememberCalendar(try await open(url)) }
         } catch KSISCalendarPage.Failure.layoutChanged {
-            problems.note("KSIS zmenil stránku kalendára, ostáva posledný načítaný.")
+            problems.note(String(localized: "KSIS zmenil stránku kalendára, ostáva posledný načítaný."))
         }
 
         let newResults = manager.results.count - resultsBefore
@@ -332,7 +332,7 @@ final class KSISUpdateRun {
         }
         let histories = manager.couples.compactMap(\.coupleId)
         for (index, coupleId) in histories.enumerated() {
-            say(histories.count == 1 ? "História súťaží…" : "História súťaží, pár \(index + 1) z \(histories.count)…",
+            say(histories.count == 1 ? String(localized: "História súťaží…") : String(localized: "História súťaží, pár \(index + 1) z \(histories.count)…"),
                 stage: .history, done: index, of: histories.count)
             if let url = KSISBrowserView.page("par.php?id=\(coupleId)") {
                 try await save(try await open(url))
@@ -383,7 +383,7 @@ final class KSISUpdateRun {
             // A redirect or a check page in place of the one asked for says nothing about the competition: it is not
             // remembered as one KSIS has no crosses or place for, the next update asks again.
             guard reply.kind == kind else {
-                problems.note("KSIS poslal inú stránku, než sa žiadala. Skús to o chvíľu znova.")
+                problems.note(String(localized: "KSIS poslal inú stránku, než sa žiadala. Skús to o chvíľu znova."))
                 return .failed
             }
             return .saved(venue: reply.competition?.venue)
@@ -470,13 +470,13 @@ final class KSISUpdateRun {
 
     private func summary(newResults: Int, newMarks: Int, marksLeft: Int) -> String {
         var lines: [String] = []
-        if newResults > 0 { lines.append(slovakCount(newResults, one: "nová súťaž", few: "nové súťaže", many: "nových súťaží")) }
-        if newMarks > 0 { lines.append("krížiky k \(slovakCount(newMarks, one: "súťaži", few: "súťažiam", many: "súťažiam"))") }
+        if newResults > 0 { lines.append(String(localized: "\(newResults) nových súťaží")) }
+        if newMarks > 0 { lines.append(String(localized: "krížiky k \(newMarks) súťažiam")) }
         let withoutHistory = manager.couples.filter { $0.coupleId == nil }.count
         let nothingToSay = withoutHistory > 0 || marksLeft > 0 || problems.sentence != nil
-        var text = lines.isEmpty ? (nothingToSay ? "" : "Všetko je aktuálne.") : "Uložené: \(lines.joined(separator: ", ")). "
+        var text = lines.isEmpty ? (nothingToSay ? "" : String(localized: "Všetko je aktuálne.")) : String(localized: "Uložené: \(lines.joined(separator: ", ")).") + " "
         if withoutHistory > 0 {
-            text += "História chýba pri \(slovakCount(withoutHistory, one: "páre", few: "pároch", many: "pároch")), pozri Moje výsledky."
+            text += String(localized: "História chýba pri \(withoutHistory) pároch, pozri Moje výsledky.")
         }
         if let sentence = problems.sentence { text += " \(sentence)" }
         return text.trimmingCharacters(in: .whitespaces)
@@ -584,7 +584,7 @@ struct KSISUpdateSheet: View {
         .onAppear { UIApplication.shared.isIdleTimerDisabled = isWorking }
         .onChange(of: isWorking) { _, working in UIApplication.shared.isIdleTimerDisabled = working }
         .onChange(of: run.progress.stage) { _, stage in
-            AccessibilityNotification.Announcement("Sťahujem z KSIS: \(stage.title)").post()
+            AccessibilityNotification.Announcement(String(localized: "Sťahujem z KSIS: \(stage.title)")).post()
         }
         .onDisappear {
             run.cancel()
@@ -616,9 +616,9 @@ struct KSISUpdateSheet: View {
 
     private var title: String {
         switch run.job {
-        case .calendar: return "Kalendár z KSIS"
-        case .marks: return "Krížiky z KSIS"
-        case .everything: return run.onlyCouple == nil ? "Aktualizovať z KSIS" : "Výsledky páru z KSIS"
+        case .calendar: return String(localized: "Kalendár z KSIS")
+        case .marks: return String(localized: "Krížiky z KSIS")
+        case .everything: return run.onlyCouple == nil ? String(localized: "Aktualizovať z KSIS") : String(localized: "Výsledky páru z KSIS")
         }
     }
 
@@ -682,7 +682,7 @@ struct KSISUpdateSheet: View {
                 if marksLeft > 0 {
                     marksLeftNote(marksLeft)
                     PrimarySheetButton(title: String(localized: "Čítať ďalej"), isLoading: false, isEnabled: true) { run.readMoreMarks() }
-                    secondaryButton("Neskôr") { dismiss() }
+                    secondaryButton(String(localized: "Neskôr")) { dismiss() }
                 } else {
                     PrimarySheetButton(title: String(localized: "Hotovo"), isLoading: false, isEnabled: true) { dismiss() }
                 }
@@ -693,7 +693,7 @@ struct KSISUpdateSheet: View {
                     .fixedSize(horizontal: false, vertical: true)
                 if run.startURL != nil {
                     PrimarySheetButton(title: String(localized: "Skúsiť znova"), isLoading: false, isEnabled: true) { retry() }
-                    secondaryButton("Zavrieť") { dismiss() }
+                    secondaryButton(String(localized: "Zavrieť")) { dismiss() }
                 } else {
                     PrimarySheetButton(title: String(localized: "Zavrieť"), isLoading: false, isEnabled: true) { dismiss() }
                 }
@@ -709,7 +709,7 @@ struct KSISUpdateSheet: View {
             .font(.subheadline.weight(.bold))
             .foregroundColor(.white)
         ForEach(couples) { couple in
-            Text("\(couple.partner) & \(couple.partnerka)\(couple.isActive ? " · aktuálny" : "")")
+            Text("\(couple.partner) & \(couple.partnerka)\(couple.isActive ? " · " + String(localized: "aktuálny") : "")")
                 .font(.footnote.weight(.semibold))
                 .foregroundColor(Color.gold300)
         }
@@ -719,7 +719,7 @@ struct KSISUpdateSheet: View {
             // The yes was for these couples; the ones found next are asked about on their own.
             consent = false
         }
-        secondaryButton("Preskočiť") {
+        secondaryButton(String(localized: "Preskočiť")) {
             run.answerNewCouples(save: false)
             consent = false
         }
@@ -748,7 +748,7 @@ struct KSISUpdateSheet: View {
             // The yes was for these couples; the next ones are asked about on their own.
             consent = false
         }
-        secondaryButton("Preskočiť") {
+        secondaryButton(String(localized: "Preskočiť")) {
             run.answerFoundCouples(save: false)
             consent = false
         }
@@ -763,7 +763,7 @@ struct KSISUpdateSheet: View {
                             .font(.footnote.weight(.semibold))
                             .foregroundColor(Color.gold300)
                             .lineLimit(2)
-                        Text([couple.club, slovakCount(couple.competitions, one: "súťaž", few: "súťaže", many: "súťaží")]
+                        Text([couple.club, String(localized: "\(couple.competitions) súťaží")]
                             .filter { !$0.isEmpty }.joined(separator: " · "))
                             .font(.caption)
                             .foregroundColor(Color.textSecondary)
@@ -787,10 +787,10 @@ struct KSISUpdateSheet: View {
     private func marksLeftNote(_ count: Int) -> some View {
         let rounds = (count + 29) / 30
         return VStack(alignment: .leading, spacing: 3) {
-            Text("Zostáva dočítať \(slovakCount(count, one: "súťaž", few: "súťaže", many: "súťaží"))")
+            Text("Zostáva dočítať \(String(localized: "\(count) súťaží"))")
                 .font(.subheadline.weight(.bold))
                 .foregroundColor(.white)
-            Text("Číta sa po 30 súťaží, ešte \(slovakCount(rounds, one: "kolo", few: "kolá", many: "kôl")).")
+            Text("Číta sa po 30 súťaží, ešte \(String(localized: "\(rounds) kôl")).")
                 .font(.footnote)
                 .foregroundColor(Color.gold300)
         }

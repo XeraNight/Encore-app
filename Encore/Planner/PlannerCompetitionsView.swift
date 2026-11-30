@@ -286,7 +286,7 @@ struct KSISChangeNotice: View {
             lines.append(String(localized: "KSIS súťaž zrušil."))
         } else {
             let gone = event.missing(from: competition.targetCategories)
-            if !gone.isEmpty { lines.append("V KSIS už nie je tvoja kategória: \(gone.joined(separator: ", ")).") }
+            if !gone.isEmpty { lines.append(String(localized: "V KSIS už nie je tvoja kategória: \(gone.joined(separator: ", ")).")) }
         }
         if let note = event.note { lines.append(note) }
         return lines

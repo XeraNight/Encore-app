@@ -28,9 +28,9 @@ struct CompetitionCalendarView: View {
                 selectedDay: $selectedDay,
                 mark: { CompetitionResult.calendarMark(for: byDay[$0] ?? []) },
                 legend: [
-                    (CalendarDayMark(ring: .filled), "Pódium"),
-                    (CalendarDayMark(dots: [.standardBlue]), "Štandard"),
-                    (CalendarDayMark(dots: [.latinPink]), "Latina"),
+                    (CalendarDayMark(ring: .filled), String(localized: "Pódium")),
+                    (CalendarDayMark(dots: [.standardBlue]), String(localized: "Štandard")),
+                    (CalendarDayMark(dots: [.latinPink]), String(localized: "Latina")),
                 ],
                 accessibilityLabel: { day in
                     let date = day.formatted(.dateTime.day().month(.wide))
@@ -73,11 +73,11 @@ struct CompetitionCalendarView: View {
             return selectedDay.formatted(.dateTime.weekday(.wide).day().month(.wide))
         }
         let count = monthResults.count
-        guard count > 0 else { return "V tomto mesiaci žiadna súťaž" }
-        let total = slovakCount(count, one: "súťaž", few: "súťaže", many: "súťaží")
+        guard count > 0 else { return String(localized: "V tomto mesiaci žiadna súťaž") }
+        let total = String(localized: "\(count) súťaží")
         // The ten-dance gives no points, so a month of only that has none to add up.
         guard monthResults.contains(where: \.givesPoints) else { return total }
-        return "\(total) · +\(monthResults.reduce(0) { $0 + $1.pointsEarned }) b"
+        return "\(total) · " + String(localized: "+\(monthResults.reduce(0) { $0 + $1.pointsEarned }) b")
     }
 
     @ViewBuilder

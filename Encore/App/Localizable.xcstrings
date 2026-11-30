@@ -17,6 +17,86 @@
         }
       }
     },
+    "%@ ešte nie je uložená" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is not saved yet"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ešte nie je uložená"
+          }
+        }
+      }
+    },
+    "%@ finále" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ finals"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ finále"
+          }
+        }
+      }
+    },
+    "%@ krížikov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ crosses"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ krížikov"
+          }
+        }
+      }
+    },
+    "%@ miesto (%@): chýba %lld b" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ place (%@): %lld pts short"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ miesto (%@): chýba %lld b"
+          }
+        }
+      }
+    },
+    "%@ miesto (%@): máš ho" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ place (%@): you have it"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ miesto (%@): máš ho"
+          }
+        }
+      }
+    },
     "%@ nie je na tomto zariadení povolené. Povoľ ho v Nastaveniach iPhonu." : {
       "localizations" : {
         "en" : {
@@ -81,6 +161,22 @@
         }
       }
     },
+    "%@ v pohári %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ in the %@ cup"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ v pohári %@"
+          }
+        }
+      }
+    },
     "%@ vymazal figúru %@" : {
       "localizations" : {
         "en" : {
@@ -93,6 +189,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ vymazal figúru %@"
+          }
+        }
+      }
+    },
+    "%@ z %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ z %lld"
           }
         }
       }
@@ -161,6 +273,22 @@
         }
       }
     },
+    "%@, súťaží: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, competitions: %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, súťaží: %lld"
+          }
+        }
+      }
+    },
     "%@. Držíme palce!" : {
       "localizations" : {
         "en" : {
@@ -225,6 +353,70 @@
         }
       }
     },
+    "%@: %@. miesto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: place %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %@. miesto"
+          }
+        }
+      }
+    },
+    "%@: %lld percent krížikov, %lld z %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %lld percent crosses, %lld of %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %lld percent krížikov, %lld z %lld"
+          }
+        }
+      }
+    },
+    "%@: bez krížika" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: no cross"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: bez krížika"
+          }
+        }
+      }
+    },
+    "%@: krížik" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: cross"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: krížik"
+          }
+        }
+      }
+    },
     "%@: výsledok a krížiky porotcov si uložíš v Súťažiach." : {
       "localizations" : {
         "en" : {
@@ -253,6 +445,68 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: čo ste riešili? Zapíš to za 20 sekúnd."
+          }
+        }
+      }
+    },
+    "%lld b" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pts"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld b"
+          }
+        }
+      }
+    },
+    "%lld bodov" : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld bod"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld body"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld bodov"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld point"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld points"
+                }
+              }
+            }
           }
         }
       }
@@ -319,6 +573,52 @@
         }
       }
     },
+    "%lld kôl" : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld kolo"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld kolá"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld kôl"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld round"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld rounds"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld minút" : {
       "localizations" : {
         "sk" : {
@@ -358,6 +658,52 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld minutes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld nových súťaží" : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nová súťaž"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nové súťaže"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld nových súťaží"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new competition"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld new competitions"
                 }
               }
             }
@@ -473,6 +819,98 @@
         }
       }
     },
+    "%lld súťaží" : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld súťaž"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld súťaže"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld súťaží"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld competition"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld competitions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld súťaží je ešte bez miesta: doplní ho Aktualizovať z KSIS." : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld súťaž je ešte bez miesta: doplní ho Aktualizovať z KSIS."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld súťaže sú ešte bez miesta: doplní ho Aktualizovať z KSIS."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld súťaží je ešte bez miesta: doplní ho Aktualizovať z KSIS."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld competition has no venue yet: Update from KSIS adds it."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld competitions have no venue yet: Update from KSIS adds it."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld taktov" : {
       "localizations" : {
         "sk" : {
@@ -565,6 +1003,54 @@
         }
       }
     },
+    "%lld z %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld z %lld"
+          }
+        }
+      }
+    },
+    "%lld z %lld krížikov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld crosses"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld z %lld krížikov"
+          }
+        }
+      }
+    },
+    "%lld z %lld ✕" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld ✕"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld z %lld ✕"
+          }
+        }
+      }
+    },
     "%lld zostáv" : {
       "localizations" : {
         "sk" : {
@@ -643,6 +1129,22 @@
         }
       }
     },
+    "%lld.kolo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld.kolo"
+          }
+        }
+      }
+    },
     "%lld–%lld taktov za minútu (%lld–%lld úderov)" : {
       "localizations" : {
         "en" : {
@@ -655,6 +1157,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld–%lld taktov za minútu (%lld–%lld úderov)"
+          }
+        }
+      }
+    },
+    "+%lld b" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld pts"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+%lld b"
           }
         }
       }
@@ -707,6 +1225,22 @@
         }
       }
     },
+    "AKTUÁLNY PÁR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CURRENT COUPLE"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AKTUÁLNY PÁR"
+          }
+        }
+      }
+    },
     "AirPlay na televízor" : {
       "localizations" : {
         "en" : {
@@ -751,6 +1285,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ak si tancoval, Encore ich vie prečítať z KSIS: miesto, body aj hodnotenie rozhodcov."
+          }
+        }
+      }
+    },
+    "Ak si v KSIS súťažil(a) aj pod iným priezviskom, Aktualizovať z KSIS nájde aj tie páry. Prázdne pole ho zmaže." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you also competed in KSIS under another surname, Update from KSIS finds those couples too. An empty field removes it."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ak si v KSIS súťažil(a) aj pod iným priezviskom, Aktualizovať z KSIS nájde aj tie páry. Prázdne pole ho zmaže."
           }
         }
       }
@@ -819,6 +1369,70 @@
         }
       }
     },
+    "Aktualizovať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizovať"
+          }
+        }
+      }
+    },
+    "Aktualizovať triedu a body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update class and points"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizovať triedu a body"
+          }
+        }
+      }
+    },
+    "Aktualizovať z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizovať z KSIS"
+          }
+        }
+      }
+    },
+    "Aktualizovať · čakajú ďalšie: %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update · %lld more waiting"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktualizovať · čakajú ďalšie: %lld"
+          }
+        }
+      }
+    },
     "Aktuálne" : {
       "localizations" : {
         "en" : {
@@ -831,6 +1445,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktuálne"
+          }
+        }
+      }
+    },
+    "Aktuálny pár: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current couple: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuálny pár: %@"
+          }
+        }
+      }
+    },
+    "Ani jeden nie je môj" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None of these is mine"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ani jeden nie je môj"
+          }
+        }
+      }
+    },
+    "Appka otvára stránky KSIS jednu po druhej, tak ako by ich otvoril človek. Preto to chvíľu trvá. Nechaj túto obrazovku otvorenú." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app opens KSIS pages one by one, as a person would, so it takes a while. Keep this screen open."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appka otvára stránky KSIS jednu po druhej, tak ako by ich otvoril človek. Preto to chvíľu trvá. Nechaj túto obrazovku otvorenú."
+          }
+        }
+      }
+    },
+    "BEZ DÁTUMU" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NO DATE"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BEZ DÁTUMU"
           }
         }
       }
@@ -899,6 +1577,38 @@
         }
       }
     },
+    "Bez postupu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not through"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez postupu"
+          }
+        }
+      }
+    },
+    "Bez priorít: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No priorities: %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez priorít: %@."
+          }
+        }
+      }
+    },
     "Bez tanca" : {
       "localizations" : {
         "en" : {
@@ -963,6 +1673,38 @@
         }
       }
     },
+    "BÝVALÝ PÁR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAST COUPLE"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BÝVALÝ PÁR"
+          }
+        }
+      }
+    },
+    "Bývalé páry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Past couples"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bývalé páry"
+          }
+        }
+      }
+    },
     "CHOREOGRAFIE" : {
       "localizations" : {
         "en" : {
@@ -995,6 +1737,22 @@
         }
       }
     },
+    "Celkovo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All time"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celkovo"
+          }
+        }
+      }
+    },
     "Celodenná udalosť s pripomienkou deň vopred." : {
       "localizations" : {
         "en" : {
@@ -1023,6 +1781,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Celý denník"
+          }
+        }
+      }
+    },
+    "Celý mesiac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Whole month"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celý mesiac"
           }
         }
       }
@@ -1107,6 +1881,22 @@
         }
       }
     },
+    "Chýba história: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No history yet: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chýba história: %@"
+          }
+        }
+      }
+    },
     "Chýba prístup ku kalendáru. Povoľ ho v Nastaveniach iPhonu." : {
       "localizations" : {
         "en" : {
@@ -1187,6 +1977,22 @@
         }
       }
     },
+    "DESAŤTANCE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TEN DANCE"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DESAŤTANCE"
+          }
+        }
+      }
+    },
     "DLHÁ STENA" : {
       "localizations" : {
         "en" : {
@@ -1215,6 +2021,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DNES"
+          }
+        }
+      }
+    },
+    "DNES SÚŤAŽÍTE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YOU COMPETE TODAY"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DNES SÚŤAŽÍTE"
           }
         }
       }
@@ -1251,6 +2073,22 @@
         }
       }
     },
+    "Desaťtance" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ten Dance"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desaťtance"
+          }
+        }
+      }
+    },
     "Detail (120%)" : {
       "localizations" : {
         "en" : {
@@ -1263,6 +2101,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Detail (120%)"
+          }
+        }
+      }
+    },
+    "Detail páru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple details"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detail páru"
           }
         }
       }
@@ -1379,6 +2233,38 @@
         }
       }
     },
+    "Dokonči overenie na stránke vyššie, potom sa ukladanie samo rozbehne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish the check on the page above; saving then continues by itself."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokonči overenie na stránke vyššie, potom sa ukladanie samo rozbehne."
+          }
+        }
+      }
+    },
+    "Dokonči overenie na stránke vyššie. Potom sa panel sám obnoví." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finish the check on the page above. The panel then updates itself."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dokonči overenie na stránke vyššie. Potom sa panel sám obnoví."
+          }
+        }
+      }
+    },
     "Domov" : {
       "localizations" : {
         "en" : {
@@ -1411,6 +2297,22 @@
         }
       }
     },
+    "Doplň miesta súťaží z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add competition venues from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doplň miesta súťaží z KSIS"
+          }
+        }
+      }
+    },
     "Doplň názov súťaže." : {
       "localizations" : {
         "en" : {
@@ -1439,6 +2341,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dopíš k hlasovke (nepovinné)"
+          }
+        }
+      }
+    },
+    "Dočítaj krížiky z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get the remaining crosses from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dočítaj krížiky z KSIS"
           }
         }
       }
@@ -1683,6 +2601,22 @@
         }
       }
     },
+    "Encore číta stránky KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore reads KSIS pages"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore číta stránky KSIS"
+          }
+        }
+      }
+    },
     "Encore, rýchle akcie" : {
       "localizations" : {
         "en" : {
@@ -1859,6 +2793,22 @@
         }
       }
     },
+    "Finále" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Final"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finále"
+          }
+        }
+      }
+    },
     "Fotka" : {
       "localizations" : {
         "en" : {
@@ -1939,6 +2889,22 @@
         }
       }
     },
+    "Grafy, krížiky a porotcovia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charts, crosses and judges"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grafy, krížiky a porotcovia"
+          }
+        }
+      }
+    },
     "HODINY ZA %lld TÝŽDŇOV" : {
       "localizations" : {
         "en" : {
@@ -1951,6 +2917,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "HODINY ZA %lld TÝŽDŇOV"
+          }
+        }
+      }
+    },
+    "Harmonogram" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timetable"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Harmonogram"
           }
         }
       }
@@ -2115,6 +3097,146 @@
         }
       }
     },
+    "História" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "History"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "História"
+          }
+        }
+      }
+    },
+    "História chýba pri %lld pároch, pozri Moje výsledky." : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "História chýba pri %lld páre, pozri Moje výsledky."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "História chýba pri %lld pároch, pozri Moje výsledky."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "História chýba pri %lld pároch, pozri Moje výsledky."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld couple has no history yet, see My results."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld couples have no history yet, see My results."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "História je uložená: %lld súťaží." : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "História je uložená: %lld súťaž."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "História je uložená: %lld súťaže."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "História je uložená: %lld súťaží."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "History saved: %lld competition."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "History saved: %lld competitions."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "História súťaží, pár %lld z %lld…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competition history, couple %lld of %lld…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "História súťaží, pár %lld z %lld…"
+          }
+        }
+      }
+    },
+    "História súťaží…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competition history…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "História súťaží…"
+          }
+        }
+      }
+    },
     "Hlas" : {
       "localizations" : {
         "en" : {
@@ -2227,6 +3349,70 @@
         }
       }
     },
+    "Hodnota" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Value"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodnota"
+          }
+        }
+      }
+    },
+    "Hodnotenie porotcov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judges’ marks"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodnotenie porotcov"
+          }
+        }
+      }
+    },
+    "Hodnotenie v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judges’ marks in KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodnotenie v KSIS"
+          }
+        }
+      }
+    },
+    "Hodnotil vás %lld×" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judged you %lld×"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodnotil vás %lld×"
+          }
+        }
+      }
+    },
     "Hosťujúci tréner" : {
       "localizations" : {
         "en" : {
@@ -2307,6 +3493,22 @@
         }
       }
     },
+    "Hľadať v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hľadať v KSIS"
+          }
+        }
+      }
+    },
     "Hľadať v denníku" : {
       "localizations" : {
         "en" : {
@@ -2339,6 +3541,38 @@
         }
       }
     },
+    "Hľadám vaše páry…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for your couples…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hľadám vaše páry…"
+          }
+        }
+      }
+    },
+    "Hľadám všetky vaše páry…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking for all your couples…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hľadám všetky vaše páry…"
+          }
+        }
+      }
+    },
     "Idem" : {
       "localizations" : {
         "en" : {
@@ -2351,6 +3585,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Idem"
+          }
+        }
+      }
+    },
+    "Iné priezvisko v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another surname in KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iné priezvisko v KSIS"
           }
         }
       }
@@ -2451,6 +3701,22 @@
         }
       }
     },
+    "Jedno ťuknutie nájde tvoje páry, aj tie skončené, a uloží ich súťaže s krížikmi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One tap finds your couples, past ones too, and saves their competitions with crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedno ťuknutie nájde tvoje páry, aj tie skončené, a uloží ich súťaže s krížikmi."
+          }
+        }
+      }
+    },
     "K figúre" : {
       "localizations" : {
         "en" : {
@@ -2483,6 +3749,22 @@
         }
       }
     },
+    "KATEGÓRIE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CATEGORIES"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KATEGÓRIE"
+          }
+        }
+      }
+    },
     "KAŽDÝ TÝŽDEŇ" : {
       "localizations" : {
         "en" : {
@@ -2495,6 +3777,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "KAŽDÝ TÝŽDEŇ"
+          }
+        }
+      }
+    },
+    "KDE STE TANCOVALI" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHERE YOU DANCED"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KDE STE TANCOVALI"
           }
         }
       }
@@ -2563,6 +3861,166 @@
         }
       }
     },
+    "KRÍŽIKY" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CROSSES"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KRÍŽIKY"
+          }
+        }
+      }
+    },
+    "KRÍŽIKY PODĽA TANCOV" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CROSSES BY DANCE"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KRÍŽIKY PODĽA TANCOV"
+          }
+        }
+      }
+    },
+    "KSIS ich známky nezverejňuje a v Sume nie sú." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS does not publish their marks, and they are not in the Total."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS ich známky nezverejňuje a v Sume nie sú."
+          }
+        }
+      }
+    },
+    "KSIS meno nezverejňuje" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS does not publish the name"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS meno nezverejňuje"
+          }
+        }
+      }
+    },
+    "KSIS neodpovedá. Skús to o chvíľu znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS is not responding. Try again in a moment."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS neodpovedá. Skús to o chvíľu znova."
+          }
+        }
+      }
+    },
+    "KSIS o nej ukazuje len umiestnenie a počet párov. Výsledková listina ani krížiky tam nie sú." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS shows only the place and the number of couples. There is no results list and no crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS o nej ukazuje len umiestnenie a počet párov. Výsledková listina ani krížiky tam nie sú."
+          }
+        }
+      }
+    },
+    "KSIS odpovedá pomaly. Čakám ďalej, nič sa nestratí." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS is slow. Still waiting; nothing gets lost."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS odpovedá pomaly. Čakám ďalej, nič sa nestratí."
+          }
+        }
+      }
+    },
+    "KSIS overuje, že si človek" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS is checking you are human"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS overuje, že si človek"
+          }
+        }
+      }
+    },
+    "KSIS poslal inú stránku, než sa žiadala. Skús to o chvíľu znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS sent a different page than requested. Try again in a moment."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS poslal inú stránku, než sa žiadala. Skús to o chvíľu znova."
+          }
+        }
+      }
+    },
+    "KSIS sa nedá otvoriť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS cannot be opened"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS sa nedá otvoriť"
+          }
+        }
+      }
+    },
     "KSIS súťaž zrušil." : {
       "localizations" : {
         "en" : {
@@ -2575,6 +4033,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "KSIS súťaž zrušil."
+          }
+        }
+      }
+    },
+    "KSIS tu neuvádza dátum súťaže. Pridaj ju v Kalendári s dátumom ručne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS gives no date here. Add the competition in Calendar with its date yourself."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS tu neuvádza dátum súťaže. Pridaj ju v Kalendári s dátumom ručne."
+          }
+        }
+      }
+    },
+    "KSIS zmenil stránku kalendára, ostáva posledný načítaný." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS changed the calendar page; the last one read stays."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS zmenil stránku kalendára, ostáva posledný načítaný."
+          }
+        }
+      }
+    },
+    "KSIS zmenil stránku kalendára. Ostáva posledný načítaný." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS changed the calendar page. The last one read stays."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS zmenil stránku kalendára. Ostáva posledný načítaný."
           }
         }
       }
@@ -2611,6 +4117,38 @@
         }
       }
     },
+    "Kalendár je aktuálny." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calendar is up to date."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalendár je aktuálny."
+          }
+        }
+      }
+    },
+    "Kalendár súťaží" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competition calendar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalendár súťaží"
+          }
+        }
+      }
+    },
     "Kalendár súťaží v KSIS" : {
       "localizations" : {
         "en" : {
@@ -2623,6 +4161,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kalendár súťaží v KSIS"
+          }
+        }
+      }
+    },
+    "Kalendár súťaží…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competition calendar…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalendár súťaží…"
+          }
+        }
+      }
+    },
+    "Kalendár z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendar from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalendár z KSIS"
           }
         }
       }
@@ -2655,6 +4225,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kamera"
+          }
+        }
+      }
+    },
+    "Kategórie: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Categories: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kategórie: %@"
+          }
+        }
+      }
+    },
+    "Každý porotca, ktorý vás hodnotil, podľa toho, koľkokrát. Ťukni a uvidíš kde a ako, ako to KSIS zverejňuje." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every judge who has marked you, by how often. Tap to see where and how, as KSIS publishes it."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Každý porotca, ktorý vás hodnotil, podľa toho, koľkokrát. Ťukni a uvidíš kde a ako, ako to KSIS zverejňuje."
           }
         }
       }
@@ -2947,6 +4549,180 @@
         }
       }
     },
+    "Krok %lld z %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Step %lld of %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krok %lld z %lld"
+          }
+        }
+      }
+    },
+    "Krížiky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crosses"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krížiky"
+          }
+        }
+      }
+    },
+    "Krížiky a miesta %lld z %lld…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crosses and venues %lld of %lld…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krížiky a miesta %lld z %lld…"
+          }
+        }
+      }
+    },
+    "Krížiky chýbajú" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crosses missing"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krížiky chýbajú"
+          }
+        }
+      }
+    },
+    "Krížiky chýbajú pri %lld súťažiach, dočítaš ich cez Aktualizovať z KSIS." : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Krížiky chýbajú pri %lld súťaži, dočítaš ich cez Aktualizovať z KSIS."
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Krížiky chýbajú pri %lld súťažiach, dočítaš ich cez Aktualizovať z KSIS."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Krížiky chýbajú pri %lld súťažiach, dočítaš ich cez Aktualizovať z KSIS."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Crosses are missing for %lld competition; get them with Update from KSIS."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Crosses are missing for %lld competitions; get them with Update from KSIS."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Krížiky od porotcov ešte nie sú uložené." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The judges’ crosses are not saved yet."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krížiky od porotcov ešte nie sú uložené."
+          }
+        }
+      }
+    },
+    "Krížiky uložené" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crosses saved"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krížiky uložené"
+          }
+        }
+      }
+    },
+    "Krížiky z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crosses from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krížiky z KSIS"
+          }
+        }
+      }
+    },
+    "Krížiky zatiaľ nie sú uložené." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No crosses saved yet."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krížiky zatiaľ nie sú uložené."
+          }
+        }
+      }
+    },
     "Kto som" : {
       "localizations" : {
         "en" : {
@@ -2959,6 +4735,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kto som"
+          }
+        }
+      }
+    },
+    "Kto z nich si? Ťukni Som to ja pri svojom mene a appka spozná tvoje páry." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which one is you? Tap That’s me next to your name and the app finds your couples."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kto z nich si? Ťukni Som to ja pri svojom mene a appka spozná tvoje páry."
           }
         }
       }
@@ -3139,6 +4931,54 @@
         }
       }
     },
+    "MSR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slovak Champs"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MSR"
+          }
+        }
+      }
+    },
+    "Mapa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa"
+          }
+        }
+      }
+    },
+    "Mapa súťaží na Slovensku" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map of competitions in Slovakia"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapa súťaží na Slovensku"
+          }
+        }
+      }
+    },
     "Menej" : {
       "localizations" : {
         "en" : {
@@ -3235,6 +5075,22 @@
         }
       }
     },
+    "Miesto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Miesto"
+          }
+        }
+      }
+    },
     "Miesto (napr. Sála 1)" : {
       "localizations" : {
         "en" : {
@@ -3299,6 +5155,38 @@
         }
       }
     },
+    "Mimo mapy: %lld, v zahraničí alebo bez miesta v KSIS." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off the map: %lld, abroad or without a venue in KSIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mimo mapy: %lld, v zahraničí alebo bez miesta v KSIS."
+          }
+        }
+      }
+    },
+    "Minulá sezóna" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last season"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minulá sezóna"
+          }
+        }
+      }
+    },
     "Modrá" : {
       "localizations" : {
         "en" : {
@@ -3327,6 +5215,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moja"
+          }
+        }
+      }
+    },
+    "Moja kategória" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My category"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moja kategória"
+          }
+        }
+      }
+    },
+    "Moje páry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My couples"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moje páry"
+          }
+        }
+      }
+    },
+    "Moje páry v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My couples in KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moje páry v KSIS"
           }
         }
       }
@@ -3395,6 +5331,22 @@
         }
       }
     },
+    "Možnosti" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Možnosti"
+          }
+        }
+      }
+    },
     "Možnosti fotky" : {
       "localizations" : {
         "en" : {
@@ -3407,6 +5359,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Možnosti fotky"
+          }
+        }
+      }
+    },
+    "Možnosti páru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple options"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Možnosti páru"
           }
         }
       }
@@ -3583,6 +5551,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NOVÁ POZNÁMKA"
+          }
+        }
+      }
+    },
+    "Na MSR budúci rok treba %lld kolá: máš %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next year’s Slovak Championship needs %lld rounds: you have %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na MSR budúci rok treba %lld kolá: máš %lld"
           }
         }
       }
@@ -3827,6 +5811,22 @@
         }
       }
     },
+    "Najprv sa nájdi v KSIS na obrazovke Súťaže. Potom sa tu uložia všetky tvoje výsledky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First find yourself in KSIS on the Competitions screen. All your results are then saved here."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv sa nájdi v KSIS na obrazovke Súťaže. Potom sa tu uložia všetky tvoje výsledky."
+          }
+        }
+      }
+    },
     "Najprv sa nájdi v KSIS. Potom ti Encore vie prečítať výsledky: miesto, body aj hodnotenie rozhodcov." : {
       "localizations" : {
         "en" : {
@@ -3843,6 +5843,70 @@
         }
       }
     },
+    "Najprv sa nájdi v KSIS: v zozname členov ťukni Som to ja pri svojom mene." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First find yourself in KSIS: in the members list, tap That’s me next to your name."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv sa nájdi v KSIS: v zozname členov ťukni Som to ja pri svojom mene."
+          }
+        }
+      }
+    },
+    "Najprv sa nájdi v zozname členov, potom appka spozná svoje páry." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First find yourself in the members list, then the app knows your couples."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv sa nájdi v zozname členov, potom appka spozná svoje páry."
+          }
+        }
+      }
+    },
+    "Najprv sa nájdi v zozname členov. Potom appka spozná, ktoré páry sú tvoje." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First find yourself in the members list. The app then knows which couples are yours."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv sa nájdi v zozname členov. Potom appka spozná, ktoré páry sú tvoje."
+          }
+        }
+      }
+    },
+    "Najprv sa nájdi: v zozname členov vyhľadaj svoje priezvisko alebo číslo z preukazu a ťukni Som to ja." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First find yourself: search the members list for your surname or licence number and tap That’s me."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv sa nájdi: v zozname členov vyhľadaj svoje priezvisko alebo číslo z preukazu a ťukni Som to ja."
+          }
+        }
+      }
+    },
     "Najprv sa zaregistruj alebo prihlás." : {
       "localizations" : {
         "en" : {
@@ -3855,6 +5919,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Najprv sa zaregistruj alebo prihlás."
+          }
+        }
+      }
+    },
+    "Najprv ulož svoje páry, potom appka nájde vaše krížiky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your couples first, then the app finds your crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv ulož svoje páry, potom appka nájde vaše krížiky."
+          }
+        }
+      }
+    },
+    "Najprv ulož svoje páry, potom appka nájde váš výsledok." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your couples first, then the app finds your result."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv ulož svoje páry, potom appka nájde váš výsledok."
+          }
+        }
+      }
+    },
+    "Najprv ulož svoje páry: nájdi sa v zozname členov a potom v zozname párov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "First save your couples: find yourself in the members list, then in the couples list."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv ulož svoje páry: nájdi sa v zozname členov a potom v zozname párov."
           }
         }
       }
@@ -3887,6 +5999,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Najprv vyber tanec."
+          }
+        }
+      }
+    },
+    "Najviac rezerv: %@. Tu dostávate najmenej krížikov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Most room to grow: %@. You get the fewest crosses here."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najviac rezerv: %@. Tu dostávate najmenej krížikov."
           }
         }
       }
@@ -3951,6 +6079,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Napr. Udržuj stály kontakt v ráme a klesaj až na konci doby 3."
+          }
+        }
+      }
+    },
+    "Napríklad rodné priezvisko" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For example your birth surname"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napríklad rodné priezvisko"
           }
         }
       }
@@ -4227,6 +6371,86 @@
         }
       }
     },
+    "Načítané %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítané %@"
+          }
+        }
+      }
+    },
+    "Načítať históriu súťaží" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load competition history"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítať históriu súťaží"
+          }
+        }
+      }
+    },
+    "Načítať kalendár z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load calendar from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítať kalendár z KSIS"
+          }
+        }
+      }
+    },
+    "Načítať páry a výsledky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load couples and results"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítať páry a výsledky"
+          }
+        }
+      }
+    },
+    "Načítať výsledky tohto páru z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load this couple’s results from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítať výsledky tohto páru z KSIS"
+          }
+        }
+      }
+    },
     "Načítať výsledky z KSIS" : {
       "localizations" : {
         "en" : {
@@ -4239,6 +6463,86 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Načítať výsledky z KSIS"
+          }
+        }
+      }
+    },
+    "Načítať všetky výsledky z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load all results from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Načítať všetky výsledky z KSIS"
+          }
+        }
+      }
+    },
+    "Našiel som nové páry (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found new couples (%lld)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Našiel som nové páry (%lld)"
+          }
+        }
+      }
+    },
+    "Našiel som nový pár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found a new couple"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Našiel som nový pár"
+          }
+        }
+      }
+    },
+    "Našiel som ďalšie páry (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found more couples (%lld)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Našiel som ďalšie páry (%lld)"
+          }
+        }
+      }
+    },
+    "Našiel som ďalší pár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Found another couple"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Našiel som ďalší pár"
           }
         }
       }
@@ -4271,6 +6575,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naživo · %@"
+          }
+        }
+      }
+    },
+    "Nechať tak" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave it"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nechať tak"
           }
         }
       }
@@ -4339,6 +6659,22 @@
         }
       }
     },
+    "Nepodarilo sa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That did not work"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepodarilo sa"
+          }
+        }
+      }
+    },
     "Nepodarilo sa odoslať e-mail s kódom. Skús to o chvíľu alebo napíš na podporu." : {
       "localizations" : {
         "en" : {
@@ -4355,6 +6691,22 @@
         }
       }
     },
+    "Nepodarilo sa spojiť so serverom. Skontroluj internet a skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Could not connect to the server. Check your internet and try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepodarilo sa spojiť so serverom. Skontroluj internet a skús to znova."
+          }
+        }
+      }
+    },
     "Nepodarilo sa spojiť so serverom. Skontroluj pripojenie." : {
       "localizations" : {
         "en" : {
@@ -4367,6 +6719,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nepodarilo sa spojiť so serverom. Skontroluj pripojenie."
+          }
+        }
+      }
+    },
+    "Nepodarilo sa to. Skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That did not work. Try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepodarilo sa to. Skús to znova."
           }
         }
       }
@@ -4451,6 +6819,22 @@
         }
       }
     },
+    "Neuložené páry pridáš cez Aktualizovať z KSIS v Súťažiach." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add unsaved couples with Update from KSIS in Competitions."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuložené páry pridáš cez Aktualizovať z KSIS v Súťažiach."
+          }
+        }
+      }
+    },
     "Nie je v tomto iPhone alebo sa nedá prehrať." : {
       "localizations" : {
         "en" : {
@@ -4479,6 +6863,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nie si pripojený na internet. Skontroluj pripojenie a skús to znova."
+          }
+        }
+      }
+    },
+    "Nie som to ja" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That is not me"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie som to ja"
+          }
+        }
+      }
+    },
+    "Nikoho som nenašiel. Skús priezvisko bez diakritiky alebo číslo z preukazu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nobody found. Try the surname without accents or the licence number."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nikoho som nenašiel. Skús priezvisko bez diakritiky alebo číslo z preukazu."
           }
         }
       }
@@ -4707,6 +7123,22 @@
         }
       }
     },
+    "NÁJDI SA V KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIND YOURSELF IN KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NÁJDI SA V KSIS"
+          }
+        }
+      }
+    },
     "NÁZOV" : {
       "localizations" : {
         "en" : {
@@ -4735,6 +7167,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NÁZOV ZOSTAVY"
+          }
+        }
+      }
+    },
+    "NÁŠ PÁR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OUR COUPLE"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NÁŠ PÁR"
+          }
+        }
+      }
+    },
+    "Nájsť moje páry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find my couples"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nájsť moje páry"
           }
         }
       }
@@ -4973,6 +7437,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obnova hesla"
+          }
+        }
+      }
+    },
+    "Obnoviť stránku" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload page"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obnoviť stránku"
           }
         }
       }
@@ -5249,6 +7729,38 @@
         }
       }
     },
+    "Odstrániť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť"
+          }
+        }
+      }
+    },
+    "Odstrániť aj s výsledkami" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove with results"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť aj s výsledkami"
+          }
+        }
+      }
+    },
     "Odstrániť figúru" : {
       "localizations" : {
         "en" : {
@@ -5293,6 +7805,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Odstrániť figúru z knižnice?"
+          }
+        }
+      }
+    },
+    "Odstrániť pár z Encore?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the couple from Encore?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť pár z Encore?"
+          }
+        }
+      }
+    },
+    "Odstrániť tento pár z Encore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this couple from Encore"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť tento pár z Encore"
           }
         }
       }
@@ -5361,6 +7905,22 @@
         }
       }
     },
+    "Odstrániť výsledok z denníka?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the result from the journal?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť výsledok z denníka?"
+          }
+        }
+      }
+    },
     "Odstrániť všetky budúce tréningy" : {
       "localizations" : {
         "en" : {
@@ -5373,6 +7933,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Odstrániť všetky budúce tréningy"
+          }
+        }
+      }
+    },
+    "Odstrániť z Encore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from Encore"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť z Encore"
+          }
+        }
+      }
+    },
+    "Odstrániť z Kalendára?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from Calendar?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť z Kalendára?"
+          }
+        }
+      }
+    },
+    "Odstrániť z denníka" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from the journal"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstrániť z denníka"
           }
         }
       }
@@ -5569,6 +8177,22 @@
         }
       }
     },
+    "Ostáva %lld z %lld kôl. Právo na triedu platí podľa poradia po poslednom kole." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of %lld rounds left. The right to a class follows the standings after the last round."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostáva %lld z %lld kôl. Právo na triedu platí podľa poradia po poslednom kole."
+          }
+        }
+      }
+    },
     "Otočiť video" : {
       "localizations" : {
         "en" : {
@@ -5581,6 +8205,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otočiť video"
+          }
+        }
+      }
+    },
+    "Otvor hodnotenie tejto súťaže v KSIS a ťukni Uložiť krížiky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open this competition’s marks in KSIS and tap Save crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvor hodnotenie tejto súťaže v KSIS a ťukni Uložiť krížiky."
+          }
+        }
+      }
+    },
+    "Otvor v KSIS hodnotenie svojej kategórie a potiahni stránku nadol. Encore ukáže, či postupujete, a krížiky od každého porotcu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open your category’s marks in KSIS and pull the page down. Encore shows whether you are through, with every judge’s crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvor v KSIS hodnotenie svojej kategórie a potiahni stránku nadol. Encore ukáže, či postupujete, a krížiky od každého porotcu."
+          }
+        }
+      }
+    },
+    "Otvor výsledky súťaže, prihlášky alebo poradie pohára. Appka ich rozpozná sama." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a competition’s results, entries or the cup standings. The app recognises them."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvor výsledky súťaže, prihlášky alebo poradie pohára. Appka ich rozpozná sama."
           }
         }
       }
@@ -5617,6 +8289,22 @@
         }
       }
     },
+    "Otvoriť hodnotenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open marks"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvoriť hodnotenie"
+          }
+        }
+      }
+    },
     "Otvoriť kameru" : {
       "localizations" : {
         "en" : {
@@ -5645,6 +8333,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvoriť plátno"
+          }
+        }
+      }
+    },
+    "Otvoriť v Safari" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open in Safari"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvoriť v Safari"
           }
         }
       }
@@ -5709,6 +8413,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvorí zostavu na plátne"
+          }
+        }
+      }
+    },
+    "Otváram KSIS…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opening KSIS…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otváram KSIS…"
           }
         }
       }
@@ -5841,6 +8561,22 @@
         }
       }
     },
+    "POROTCOVIA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "JUDGES"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "POROTCOVIA"
+          }
+        }
+      }
+    },
     "POZNÁMKA" : {
       "localizations" : {
         "en" : {
@@ -5937,6 +8673,22 @@
         }
       }
     },
+    "Partner(ka) súhlasí, aby sme v Encore videli naše spoločné výsledky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My partner agrees that our shared results are shown in Encore."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partner(ka) súhlasí, aby sme v Encore videli naše spoločné výsledky."
+          }
+        }
+      }
+    },
     "Paso doble" : {
       "localizations" : {
         "en" : {
@@ -6013,6 +8765,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Po lekcii si zapíš 3 hlavné korekcie"
+          }
+        }
+      }
+    },
+    "Po lekcii si zapíš Top 3 korekcie pre tanec. V deň súťaže ich tu uvidíš pri každom tanci v poradí, v akom sa tancujú." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a lesson, write down the Top 3 corrections for a dance. On competition day you see them here at each dance, in the order they are danced."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po lekcii si zapíš Top 3 korekcie pre tanec. V deň súťaže ich tu uvidíš pri každom tanci v poradí, v akom sa tancujú."
           }
         }
       }
@@ -6113,6 +8881,38 @@
         }
       }
     },
+    "Podiel krížikov v čase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share of crosses over time"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podiel krížikov v čase"
+          }
+        }
+      }
+    },
+    "Podiel krížikov zo všetkých tancov a kôl. Ťukni na bod a uvidíš súťaž." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share of crosses across all dances and rounds. Tap a point to see the competition."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podiel krížikov zo všetkých tancov a kôl. Ťukni na bod a uvidíš súťaž."
+          }
+        }
+      }
+    },
     "Podrž figúru za úchyt vpravo a presuň ju na miesto. Poradie uvidí aj partner." : {
       "localizations" : {
         "en" : {
@@ -6177,6 +8977,38 @@
         }
       }
     },
+    "Pohár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cup"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pohár"
+          }
+        }
+      }
+    },
+    "Pohár %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cup: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pohár %@"
+          }
+        }
+      }
+    },
     "Pokračovaním súhlasíš s [Podmienkami používania](encore-legal://terms) a [Zásadami ochrany súkromia](encore-legal://privacy)." : {
       "localizations" : {
         "en" : {
@@ -6225,6 +9057,22 @@
         }
       }
     },
+    "Poradie Slovenského pohára" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slovak Cup standings"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poradie Slovenského pohára"
+          }
+        }
+      }
+    },
     "Poradie figúr" : {
       "localizations" : {
         "en" : {
@@ -6237,6 +9085,134 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Poradie figúr"
+          }
+        }
+      }
+    },
+    "Poradie sa načíta pri Aktualizovať z KSIS." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The standings load with Update from KSIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poradie sa načíta pri Aktualizovať z KSIS."
+          }
+        }
+      }
+    },
+    "Poradie v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standings in KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poradie v KSIS"
+          }
+        }
+      }
+    },
+    "Poradie v kole" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Place in round"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poradie v kole"
+          }
+        }
+      }
+    },
+    "Porotca %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judge %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porotca %@"
+          }
+        }
+      }
+    },
+    "Porotca %@ je započítaný vo výsledku finále, KSIS jeho umiestnenia nezverejňuje." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judge %@ counts in the final result; KSIS does not publish their placings."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porotca %@ je započítaný vo výsledku finále, KSIS jeho umiestnenia nezverejňuje."
+          }
+        }
+      }
+    },
+    "Porotca %@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judge %@, %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porotca %@, %@"
+          }
+        }
+      }
+    },
+    "Porotca %@: KSIS jeho krížiky nezverejňuje, Suma ich obsahuje." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judge %@: KSIS does not publish their crosses; the Total includes them."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porotca %@: KSIS jeho krížiky nezverejňuje, Suma ich obsahuje."
+          }
+        }
+      }
+    },
+    "Porotca %@: KSIS jeho krížiky nezverejňuje. V Sume je od neho %lld z %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Judge %@: KSIS does not publish their crosses. The Total includes %lld of %lld from them."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porotca %@: KSIS jeho krížiky nezverejňuje. V Sume je od neho %lld z %lld."
           }
         }
       }
@@ -6417,6 +9393,70 @@
         }
       }
     },
+    "Postup" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Through"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postup"
+          }
+        }
+      }
+    },
+    "Postupujete ďalej po kole %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are through after %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postupujete ďalej po kole %@"
+          }
+        }
+      }
+    },
+    "Postupujete? %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Are you through? %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postupujete? %@"
+          }
+        }
+      }
+    },
+    "Postúpilo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Postúpilo"
+          }
+        }
+      }
+    },
     "Potiahni fotku medzi odseky" : {
       "localizations" : {
         "en" : {
@@ -6445,6 +9485,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Potiahni hlasovku na miesto v texte"
+          }
+        }
+      }
+    },
+    "Potiahni stránku nadol a poradie sa obnoví." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pull the page down to refresh the standings."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potiahni stránku nadol a poradie sa obnoví."
           }
         }
       }
@@ -6769,6 +9825,22 @@
         }
       }
     },
+    "Pozrieť páry v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View couples in KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozrieť páry v KSIS"
+          }
+        }
+      }
+    },
     "Pozrieť v KSIS" : {
       "localizations" : {
         "en" : {
@@ -6781,6 +9853,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pozrieť v KSIS"
+          }
+        }
+      }
+    },
+    "Počas súťaže potiahni stránku nadol. Keď KSIS zverejní ďalšie kolo, uvidíš ho tu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "During the competition, pull the page down. When KSIS publishes the next round, you see it here."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počas súťaže potiahni stránku nadol. Keď KSIS zverejní ďalšie kolo, uvidíš ho tu."
+          }
+        }
+      }
+    },
+    "Počítané len z toho, čo KSIS zverejňuje. Skrytí porotcovia sa nerátajú." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counted only from what KSIS publishes. Hidden judges are not counted."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počítané len z toho, čo KSIS zverejňuje. Skrytí porotcovia sa nerátajú."
           }
         }
       }
@@ -6829,6 +9933,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pre každý tanec. Budeš ich mať tu a v Kalendári, kým ich nezvládneš."
+          }
+        }
+      }
+    },
+    "Pre tento výber KSIS nemá žiadnu súťaž." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS has no competition for this selection."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pre tento výber KSIS nemá žiadnu súťaž."
           }
         }
       }
@@ -7167,6 +10287,22 @@
         }
       }
     },
+    "Preskočiť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preskočiť"
+          }
+        }
+      }
+    },
     "Pri Neidem súťaž v Apple Kalendári nebude." : {
       "localizations" : {
         "en" : {
@@ -7231,6 +10367,22 @@
         }
       }
     },
+    "Pri týchto súťažiach chýba umiestnenie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These competitions have no placing."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pri týchto súťažiach chýba umiestnenie."
+          }
+        }
+      }
+    },
     "Pridaj súťaž ručne alebo z Kalendára KSIS a potom vyber, či ideš. Ak ideš, appka ti pripomenie deň pred súťažou." : {
       "localizations" : {
         "en" : {
@@ -7279,6 +10431,22 @@
         }
       }
     },
+    "Pridané do Kalendára" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Added to Calendar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pridané do Kalendára"
+          }
+        }
+      }
+    },
     "Pridané k figúre" : {
       "localizations" : {
         "en" : {
@@ -7323,6 +10491,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pridať"
+          }
+        }
+      }
+    },
+    "Pridať do kalendára" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to calendar"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pridať do kalendára"
           }
         }
       }
@@ -7519,6 +10703,38 @@
         }
       }
     },
+    "Priemerné miesto, na ktoré vás porotcovia vo finále dali. Menej je lepšie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The average place judges gave you in finals. Lower is better."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priemerné miesto, na ktoré vás porotcovia vo finále dali. Menej je lepšie."
+          }
+        }
+      }
+    },
+    "Priezvisko alebo číslo z preukazu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surname or licence number"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priezvisko alebo číslo z preukazu"
+          }
+        }
+      }
+    },
     "Prihlasovať sa cez %@?" : {
       "localizations" : {
         "en" : {
@@ -7647,6 +10863,38 @@
         }
       }
     },
+    "Prihlásení" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entries"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásení"
+          }
+        }
+      }
+    },
+    "Prihlásení (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entries (%lld)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásení (%lld)"
+          }
+        }
+      }
+    },
     "Prihlásiť sa" : {
       "localizations" : {
         "en" : {
@@ -7691,6 +10939,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prihlásiť sa do Encore pomocou %@"
+          }
+        }
+      }
+    },
+    "Prihlášky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entries"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlášky"
           }
         }
       }
@@ -7823,6 +11087,22 @@
         }
       }
     },
+    "Propozície" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info sheet"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Propozície"
+          }
+        }
+      }
+    },
     "Prvý a posledný záber" : {
       "localizations" : {
         "en" : {
@@ -7903,6 +11183,166 @@
         }
       }
     },
+    "Pár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pár"
+          }
+        }
+      }
+    },
+    "Pár %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pár %@"
+          }
+        }
+      }
+    },
+    "Pár: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pár: %@"
+          }
+        }
+      }
+    },
+    "Páry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couples"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páry"
+          }
+        }
+      }
+    },
+    "Páry a súťaže predošlého tanečníka sa z Encore zmažú." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The previous dancer’s couples and competitions are removed from Encore."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páry a súťaže predošlého tanečníka sa z Encore zmažú."
+          }
+        }
+      }
+    },
+    "Páry s tvojím menom, aj skončené. Odškrtni tie, ktoré nie sú tvoje, napríklad menovca z inej krajiny. Appka si to zapamätá." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couples with your name, past ones too. Untick the ones that are not yours, such as a namesake abroad. The app remembers."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páry s tvojím menom, aj skončené. Odškrtni tie, ktoré nie sú tvoje, napríklad menovca z inej krajiny. Appka si to zapamätá."
+          }
+        }
+      }
+    },
+    "Páry sú uložené. Trieda a body aktuálneho páru sú v jeho detaile." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couples saved. The current couple’s class and points are on its detail page."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páry sú uložené. Trieda a body aktuálneho páru sú v jeho detaile."
+          }
+        }
+      }
+    },
+    "Páry sú uložené. Ulož si súťaže: otvor výsledky súťaže, kde ste tancovali." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couples saved. Now save competitions: open the results of one you danced."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páry sú uložené. Ulož si súťaže: otvor výsledky súťaže, kde ste tancovali."
+          }
+        }
+      }
+    },
+    "Páry sú uložené: %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couples saved: %lld."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páry sú uložené: %lld."
+          }
+        }
+      }
+    },
+    "Páry v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couples in KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páry v KSIS"
+          }
+        }
+      }
+    },
     "Pätkový" : {
       "localizations" : {
         "en" : {
@@ -7931,6 +11371,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Písať ďalej"
+          }
+        }
+      }
+    },
+    "Pódium" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podium"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pódium"
           }
         }
       }
@@ -8175,6 +11631,22 @@
         }
       }
     },
+    "Rozbaliť panel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expand panel"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rozbaliť panel"
+          }
+        }
+      }
+    },
     "Rozloženie" : {
       "localizations" : {
         "en" : {
@@ -8271,6 +11743,22 @@
         }
       }
     },
+    "Rátajú sa %lld najlepšie kolá." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The best %lld rounds count."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rátajú sa %lld najlepšie kolá."
+          }
+        }
+      }
+    },
     "Rýchlosť" : {
       "localizations" : {
         "en" : {
@@ -8319,6 +11807,38 @@
         }
       }
     },
+    "SEZÓNA %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SEASON %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SEZÓNA %@"
+          }
+        }
+      }
+    },
+    "SLOVENSKÝ POHÁR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SLOVAK CUP"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SLOVENSKÝ POHÁR"
+          }
+        }
+      }
+    },
     "SMER TANCA" : {
       "localizations" : {
         "en" : {
@@ -8351,6 +11871,22 @@
         }
       }
     },
+    "Semifinále" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semifinal"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Semifinále"
+          }
+        }
+      }
+    },
     "Server má momentálne problém. Skús to o chvíľu." : {
       "localizations" : {
         "en" : {
@@ -8379,6 +11915,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Server neodpovedá. Skús to o chvíľu."
+          }
+        }
+      }
+    },
+    "Si %@. Teraz nájdi svoje páry." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are %@. Now find your couples."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si %@. Teraz nájdi svoje páry."
+          }
+        }
+      }
+    },
+    "Si uložený. Teraz nájdi svoje páry." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are saved. Now find your couples."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si uložený. Teraz nájdi svoje páry."
           }
         }
       }
@@ -8511,6 +12079,22 @@
         }
       }
     },
+    "Skryť súťaže" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide competitions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skryť súťaže"
+          }
+        }
+      }
+    },
     "Skvelé pocity a prelomy oproti únave, z poznámok Ako to bolo." : {
       "localizations" : {
         "en" : {
@@ -8575,6 +12159,22 @@
         }
       }
     },
+    "Skúsiť znova" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skúsiť znova"
+          }
+        }
+      }
+    },
     "Slabé" : {
       "localizations" : {
         "en" : {
@@ -8587,6 +12187,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Slabé"
+          }
+        }
+      }
+    },
+    "Slovenský pohár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slovak Cup"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slovenský pohár"
+          }
+        }
+      }
+    },
+    "Slovenský pohár %@…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slovak Cup %@…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slovenský pohár %@…"
           }
         }
       }
@@ -8667,6 +12299,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Snímku sa nepodarilo uložiť"
+          }
+        }
+      }
+    },
+    "Som %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I am %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Som %@"
+          }
+        }
+      }
+    },
+    "Som to ja" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That’s me"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Som to ja"
           }
         }
       }
@@ -8767,6 +12431,22 @@
         }
       }
     },
+    "Ste prihlásení: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are entered: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ste prihlásení: %@"
+          }
+        }
+      }
+    },
     "Strojopis" : {
       "localizations" : {
         "en" : {
@@ -8779,6 +12459,118 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Strojopis"
+          }
+        }
+      }
+    },
+    "Stránka páru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple page"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stránka páru"
+          }
+        }
+      }
+    },
+    "Stránka páru v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple page in KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stránka páru v KSIS"
+          }
+        }
+      }
+    },
+    "Stránku sa nepodarilo prečítať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The page could not be read"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stránku sa nepodarilo prečítať"
+          }
+        }
+      }
+    },
+    "Stránky KSIS potrebujú pripojenie. Tvoje uložené páry a výsledky sú v Súťažiach aj bez neho." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS pages need a connection. Your saved couples and results are in Competitions without one."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stránky KSIS potrebujú pripojenie. Tvoje uložené páry a výsledky sú v Súťažiach aj bez neho."
+          }
+        }
+      }
+    },
+    "Suma" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suma"
+          }
+        }
+      }
+    },
+    "Suma %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suma %@"
+          }
+        }
+      }
+    },
+    "Superpohár, po 6. kole" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supercup, after round 6"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Superpohár, po 6. kole"
           }
         }
       }
@@ -8811,6 +12603,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SÚŤAŽ"
+          }
+        }
+      }
+    },
+    "SÚŤAŽE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COMPETITIONS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SÚŤAŽE"
+          }
+        }
+      }
+    },
+    "SÚŤAŽE · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COMPETITIONS · %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SÚŤAŽE · %@"
           }
         }
       }
@@ -8879,6 +12703,38 @@
         }
       }
     },
+    "Súťaž WDSF" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WDSF competition"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súťaž WDSF"
+          }
+        }
+      }
+    },
+    "Súťaž je v kalendári aj s vašimi kategóriami." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The competition is in the calendar with your categories."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súťaž je v kalendári aj s vašimi kategóriami."
+          }
+        }
+      }
+    },
     "Súťaže" : {
       "localizations" : {
         "en" : {
@@ -8891,6 +12747,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Súťaže"
+          }
+        }
+      }
+    },
+    "Súťaže sa načítajú z KSIS. Ostanú v iPhone, takže kalendár potom otvoríš hneď a aj bez internetu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competitions are read from KSIS and stay on your iPhone, so the calendar then opens at once, even offline."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súťaže sa načítajú z KSIS. Ostanú v iPhone, takže kalendár potom otvoríš hneď a aj bez internetu."
+          }
+        }
+      }
+    },
+    "Súťaže sa nepodarilo načítať. Skontroluj pripojenie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competitions could not be loaded. Check your connection."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súťaže sa nepodarilo načítať. Skontroluj pripojenie."
+          }
+        }
+      }
+    },
+    "Súťažný deň" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competition day"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súťažný deň"
           }
         }
       }
@@ -8911,6 +12815,38 @@
         }
       }
     },
+    "Sťahujem z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sťahujem z KSIS"
+          }
+        }
+      }
+    },
+    "Sťahujem z KSIS: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading from KSIS: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sťahujem z KSIS: %@"
+          }
+        }
+      }
+    },
     "TANEC" : {
       "localizations" : {
         "en" : {
@@ -8923,6 +12859,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TANEC"
+          }
+        }
+      }
+    },
+    "TANEČNÍK V KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DANCER IN KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TANEČNÍK V KSIS"
           }
         }
       }
@@ -9051,6 +13003,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Takty"
+          }
+        }
+      }
+    },
+    "Tam vyberieš, či ideš, a nájdeš Propozície aj Mapu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There you choose whether you are going, and find the Info sheet and Map."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tam vyberieš, či ideš, a nájdeš Propozície aj Mapu."
           }
         }
       }
@@ -9279,6 +13247,38 @@
         }
       }
     },
+    "Tieňová porota" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shadow judges"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieňová porota"
+          }
+        }
+      }
+    },
+    "To si ty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That’s you"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To si ty"
+          }
+        }
+      }
+    },
     "Top 3 od trénera" : {
       "localizations" : {
         "en" : {
@@ -9323,6 +13323,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Toto heslo je príliš časté. Zvoľ iné."
+          }
+        }
+      }
+    },
+    "Toto nie je stránka tvojho páru." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is not your couple’s page."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto nie je stránka tvojho páru."
+          }
+        }
+      }
+    },
+    "Toto nie je tvoj pár." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is not your couple."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto nie je tvoj pár."
+          }
+        }
+      }
+    },
+    "Toto zobrazenie appka nečíta. Prepni na základné hodnotenie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app does not read this view. Switch to the basic marks."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto zobrazenie appka nečíta. Prepni na základné hodnotenie."
           }
         }
       }
@@ -9387,6 +13435,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tri najdôležitejšie veci, ktoré ti tréner dnes povedal. Budeš ich mať na očiach, kým ich nezvládneš."
+          }
+        }
+      }
+    },
+    "Trieda" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Class"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trieda"
+          }
+        }
+      }
+    },
+    "Trieda a body aktuálneho páru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current couple’s class and points"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trieda a body aktuálneho páru"
+          }
+        }
+      }
+    },
+    "Trieda a body sú aktuálne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Class and points are up to date."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trieda a body sú aktuálne."
+          }
+        }
+      }
+    },
+    "Triedy a body…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classes and points…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triedy a body…"
           }
         }
       }
@@ -9519,6 +13631,22 @@
         }
       }
     },
+    "Tu prihlásení nie ste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are not entered here."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu prihlásení nie ste."
+          }
+        }
+      }
+    },
     "Tu si píš poznámky k figúre…" : {
       "localizations" : {
         "en" : {
@@ -9567,6 +13695,86 @@
         }
       }
     },
+    "Tvoj pár tu nie je. Hľadaj svoje priezvisko." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your couple is not here. Search your surname."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoj pár tu nie je. Hľadaj svoje priezvisko."
+          }
+        }
+      }
+    },
+    "Tvoj pár tu nie je. Vyhľadaj svoje priezvisko a odškrtni Aktívne, nech sa ukážu aj skončené páry." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your couple is not here. Search your surname and untick Aktívne to show past couples too."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoj pár tu nie je. Vyhľadaj svoje priezvisko a odškrtni Aktívne, nech sa ukážu aj skončené páry."
+          }
+        }
+      }
+    },
+    "Tvoj pár v tejto súťaži nie je. Ťukni Späť a vyber inú kategóriu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your couple is not in this competition. Tap Back and pick another category."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoj pár v tejto súťaži nie je. Ťukni Späť a vyber inú kategóriu."
+          }
+        }
+      }
+    },
+    "Tvoj pár v tomto hodnotení zatiaľ nie je. Počas súťaže potiahni stránku nadol a skús znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your couple is not in these marks yet. During the competition, pull the page down and try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoj pár v tomto hodnotení zatiaľ nie je. Počas súťaže potiahni stránku nadol a skús znova."
+          }
+        }
+      }
+    },
+    "Tvoj pár v tomto poradí zatiaľ nie je." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your couple is not in these standings yet."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoj pár v tomto poradí zatiaľ nie je."
+          }
+        }
+      }
+    },
     "Tvoj tréningový denník" : {
       "localizations" : {
         "en" : {
@@ -9599,6 +13807,22 @@
         }
       }
     },
+    "Typ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Typ"
+          }
+        }
+      }
+    },
     "TÁTO SEZÓNA" : {
       "localizations" : {
         "en" : {
@@ -9611,6 +13835,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TÁTO SEZÓNA"
+          }
+        }
+      }
+    },
+    "Táto sezóna" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This season"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Táto sezóna"
           }
         }
       }
@@ -9643,6 +13883,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Týždeň"
+          }
+        }
+      }
+    },
+    "UMIESTNENIA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PLACINGS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UMIESTNENIA"
           }
         }
       }
@@ -9695,6 +13951,22 @@
         }
       }
     },
+    "Ukázať súťaže" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show competitions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukázať súťaže"
+          }
+        }
+      }
+    },
     "Ukáže Top 3" : {
       "localizations" : {
         "en" : {
@@ -9711,6 +13983,22 @@
         }
       }
     },
+    "Ukážu sa, keď ich uloží vlastník výsledkov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "They appear once the owner of the results saves them."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukážu sa, keď ich uloží vlastník výsledkov."
+          }
+        }
+      }
+    },
     "Ulož si výsledok" : {
       "localizations" : {
         "en" : {
@@ -9723,6 +14011,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ulož si výsledok"
+          }
+        }
+      }
+    },
+    "Ulož svoje páry a appka tu nájde vaše kategórie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your couples and the app finds your categories here."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulož svoje páry a appka tu nájde vaše kategórie."
+          }
+        }
+      }
+    },
+    "Ulož svoje páry a appka tu ukáže vaše miesto a čo vám chýba." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your couples and the app shows your place here and what you still need."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ulož svoje páry a appka tu ukáže vaše miesto a čo vám chýba."
           }
         }
       }
@@ -9771,6 +14091,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uložené výsledky, páry a zoznam priateľov"
+          }
+        }
+      }
+    },
+    "Uložené." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložené."
+          }
+        }
+      }
+    },
+    "Uložené: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved: %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložené: %@."
           }
         }
       }
@@ -9855,6 +14207,22 @@
         }
       }
     },
+    "Uložiť do histórie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save to history"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložiť do histórie"
+          }
+        }
+      }
+    },
     "Uložiť do knižnice" : {
       "localizations" : {
         "en" : {
@@ -9887,6 +14255,52 @@
         }
       }
     },
+    "Uložiť históriu (%lld súťaží)" : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Uložiť históriu (%lld súťaž)"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Uložiť históriu (%lld súťaže)"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Uložiť históriu (%lld súťaží)"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Save history (%lld competition)"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Save history (%lld competitions)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Uložiť k figúre" : {
       "localizations" : {
         "en" : {
@@ -9915,6 +14329,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uložiť korekciu"
+          }
+        }
+      }
+    },
+    "Uložiť krížiky do denníka" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save crosses to the journal"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložiť krížiky do denníka"
+          }
+        }
+      }
+    },
+    "Uložiť moje páry (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save my couples (%lld)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložiť moje páry (%lld)"
+          }
+        }
+      }
+    },
+    "Uložiť môj pár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save my couple"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložiť môj pár"
           }
         }
       }
@@ -9963,6 +14425,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uložiť poznámku"
+          }
+        }
+      }
+    },
+    "Uložiť pár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save couple"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložiť pár"
           }
         }
       }
@@ -10031,6 +14509,22 @@
         }
       }
     },
+    "Uložiť všetky súťaže páru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save all the couple’s competitions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložiť všetky súťaže páru"
+          }
+        }
+      }
+    },
     "Uložíš si vlastnú kópiu do albumu Encore. Ostane ti, aj keď partner zdieľanie zruší, a pozrieš si ju aj bez internetu." : {
       "localizations" : {
         "en" : {
@@ -10043,6 +14537,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uložíš si vlastnú kópiu do albumu Encore. Ostane ti, aj keď partner zdieľanie zruší, a pozrieš si ju aj bez internetu."
+          }
+        }
+      }
+    },
+    "Umiestnenia v čase" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placings over time"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umiestnenia v čase"
+          }
+        }
+      }
+    },
+    "Umiestnenia v čase, krížiky podľa tancov a kto vás hodnotil." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Placings over time, crosses by dance and who judged you."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umiestnenia v čase, krížiky podľa tancov a kto vás hodnotil."
           }
         }
       }
@@ -10239,6 +14765,38 @@
         }
       }
     },
+    "V KSIS sa nič nezmení. Kedykoľvek ho uložíš znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing changes in KSIS. You can save it again any time."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V KSIS sa nič nezmení. Kedykoľvek ho uložíš znova."
+          }
+        }
+      }
+    },
+    "V KSIS už nie je tvoja kategória: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your category is no longer in KSIS: %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V KSIS už nie je tvoja kategória: %@."
+          }
+        }
+      }
+    },
     "V Súťažiach ulož krížiky porotcov zo súťaží tejto sezóny." : {
       "localizations" : {
         "en" : {
@@ -10351,6 +14909,118 @@
         }
       }
     },
+    "V tomto mesiaci žiadna súťaž" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No competition this month"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto mesiaci žiadna súťaž"
+          }
+        }
+      }
+    },
+    "V tomto období nemáte v desaťtancoch uloženú žiadnu súťaž." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Ten Dance competition is saved for this period."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto období nemáte v desaťtancoch uloženú žiadnu súťaž."
+          }
+        }
+      }
+    },
+    "V tomto období nemáte v latine uloženú žiadnu súťaž." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Latin competition is saved for this period."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto období nemáte v latine uloženú žiadnu súťaž."
+          }
+        }
+      }
+    },
+    "V tomto období nemáte v štandarde uloženú žiadnu súťaž." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Standard competition is saved for this period."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto období nemáte v štandarde uloženú žiadnu súťaž."
+          }
+        }
+      }
+    },
+    "V tomto poradí zatiaľ nie ste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are not in these standings yet."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto poradí zatiaľ nie ste."
+          }
+        }
+      }
+    },
+    "V tomto tanci dostávaš v sezóne najmenej krížikov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You get the fewest crosses in this dance this season"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto tanci dostávaš v sezóne najmenej krížikov"
+          }
+        }
+      }
+    },
+    "V tomto výbere pár nemá žiadnu súťaž." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The couple has no competition in this selection."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V tomto výbere pár nemá žiadnu súťaž."
+          }
+        }
+      }
+    },
     "VIDEO" : {
       "localizations" : {
         "en" : {
@@ -10363,6 +15033,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VIDEO"
+          }
+        }
+      }
+    },
+    "VO FINÁLE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IN THE FINAL"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VO FINÁLE"
           }
         }
       }
@@ -10411,6 +15097,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vedľa seba"
+          }
+        }
+      }
+    },
+    "Vek" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Age"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vek"
           }
         }
       }
@@ -11391,6 +16093,38 @@
         }
       }
     },
+    "Vyhľadaj sa v zozname členov KSIS a ťukni Som to ja. Appka potom spozná tvoje páry, aj tie skončené, a uvidíš triedu, body, finále a výsledky s krížikmi od každého porotcu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look yourself up in the KSIS members list and tap That’s me. The app then knows your couples, past ones too, and you see your class, points, finals and results with every judge’s crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyhľadaj sa v zozname členov KSIS a ťukni Som to ja. Appka potom spozná tvoje páry, aj tie skončené, a uvidíš triedu, body, finále a výsledky s krížikmi od každého porotcu."
+          }
+        }
+      }
+    },
+    "Vyhľadávanie v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS search"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyhľadávanie v KSIS"
+          }
+        }
+      }
+    },
     "Vymazať" : {
       "localizations" : {
         "en" : {
@@ -11711,6 +16445,54 @@
         }
       }
     },
+    "Výsledková listina" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results list"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledková listina"
+          }
+        }
+      }
+    },
+    "Výsledková listina v KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results list in KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledková listina v KSIS"
+          }
+        }
+      }
+    },
+    "Výsledky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledky"
+          }
+        }
+      }
+    },
     "Výsledky KSIS" : {
       "localizations" : {
         "en" : {
@@ -11723,6 +16505,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Výsledky KSIS"
+          }
+        }
+      }
+    },
+    "Výsledky Slovenského pohára a MSR. Živé poradie otvoríš zeleným tlačidlom Priebežné poradie SLP." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slovak Cup and Championship results. The green button Priebežné poradie SLP opens the live standings."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledky Slovenského pohára a MSR. Živé poradie otvoríš zeleným tlačidlom Priebežné poradie SLP."
+          }
+        }
+      }
+    },
+    "Výsledky pohára a MSR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cup and Championship results"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledky pohára a MSR"
+          }
+        }
+      }
+    },
+    "Výsledky páru z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple results from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledky páru z KSIS"
+          }
+        }
+      }
+    },
+    "Výsledky sa nepodarilo načítať. Potiahni obrazovku nadol a skús znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The results could not be loaded. Pull the screen down and try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledky sa nepodarilo načítať. Potiahni obrazovku nadol a skús znova."
           }
         }
       }
@@ -11771,6 +16617,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Výsledok"
+          }
+        }
+      }
+    },
+    "Výsledok aj krížiky sú v histórii." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The result and crosses are in history."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledok aj krížiky sú v histórii."
+          }
+        }
+      }
+    },
+    "Výsledok je v histórii, načítavam krížiky…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Result saved, reading the crosses…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledok je v histórii, načítavam krížiky…"
+          }
+        }
+      }
+    },
+    "Výsledok je v histórii. Krížiky KSIS zatiaľ nezverejnil." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The result is in history. KSIS has not published the crosses yet."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledok je v histórii. Krížiky KSIS zatiaľ nezverejnil."
           }
         }
       }
@@ -11839,6 +16733,38 @@
         }
       }
     },
+    "VŠETKY PÁRY" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ALL COUPLES"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VŠETKY PÁRY"
+          }
+        }
+      }
+    },
+    "Všetci porotcovia (%lld)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All judges (%lld)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetci porotcovia (%lld)"
+          }
+        }
+      }
+    },
     "Všetko" : {
       "localizations" : {
         "en" : {
@@ -11851,6 +16777,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Všetko"
+          }
+        }
+      }
+    },
+    "Všetko je aktuálne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything is up to date."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetko je aktuálne."
           }
         }
       }
@@ -11871,6 +16813,38 @@
         }
       }
     },
+    "Všetky %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky %lld"
+          }
+        }
+      }
+    },
+    "Všetky mestá" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All towns"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky mestá"
+          }
+        }
+      }
+    },
     "Všetky poznámky z Domova sú už pri figúrach." : {
       "localizations" : {
         "en" : {
@@ -11883,6 +16857,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Všetky poznámky z Domova sú už pri figúrach."
+          }
+        }
+      }
+    },
+    "Všetky páry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All couples"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky páry"
           }
         }
       }
@@ -11903,6 +16893,22 @@
         }
       }
     },
+    "Z Encore zmizne tento pár aj jeho uložené výsledky. Ostatné páry ostanú. V KSIS sa nič nezmení." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This couple and its saved results disappear from Encore. Other couples stay. Nothing changes in KSIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z Encore zmizne tento pár aj jeho uložené výsledky. Ostatné páry ostanú. V KSIS sa nič nezmení."
+          }
+        }
+      }
+    },
     "Z Fotiek" : {
       "localizations" : {
         "en" : {
@@ -11915,6 +16921,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Z Fotiek"
+          }
+        }
+      }
+    },
+    "Z KSIS %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From KSIS %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z KSIS %@"
           }
         }
       }
@@ -12365,6 +17387,22 @@
         }
       }
     },
+    "Zameraj sa na: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Focus on: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zameraj sa na: %@"
+          }
+        }
+      }
+    },
     "Zaoblený" : {
       "localizations" : {
         "en" : {
@@ -12377,6 +17415,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zaoblený"
+          }
+        }
+      }
+    },
+    "Zapni Wi-Fi alebo dáta. Appka pokračuje sama, čo je uložené, ostáva." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on Wi-Fi or mobile data. The app carries on by itself; what is saved stays."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapni Wi-Fi alebo dáta. Appka pokračuje sama, čo je uložené, ostáva."
           }
         }
       }
@@ -12637,6 +17691,22 @@
         }
       }
     },
+    "Zatiaľ nemá uložené žiadne súťaže." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No saved competitions yet."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatiaľ nemá uložené žiadne súťaže."
+          }
+        }
+      }
+    },
     "Zatiaľ nemáš žiadne zostavy." : {
       "localizations" : {
         "en" : {
@@ -12669,6 +17739,22 @@
         }
       }
     },
+    "Zatiaľ tu nič nie je" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing here yet"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatiaľ tu nič nie je"
+          }
+        }
+      }
+    },
     "Zatiaľ tu nič nie je. Pridaj tréningy, ktoré máš každý týždeň, a appka ti v daný deň ponúkne Idem / Nejdem a po tréningu reflexiu." : {
       "localizations" : {
         "en" : {
@@ -12681,6 +17767,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zatiaľ tu nič nie je. Pridaj tréningy, ktoré máš každý týždeň, a appka ti v daný deň ponúkne Idem / Nejdem a po tréningu reflexiu."
+          }
+        }
+      }
+    },
+    "Zatiaľ žiadne. Načítaj ich z KSIS: nájdu sa všetky tvoje páry a uložia sa ich súťaže s krížikmi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None yet. Load them from KSIS: all your couples are found and their competitions saved with crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatiaľ žiadne. Načítaj ich z KSIS: nájdu sa všetky tvoje páry a uložia sa ich súťaže s krížikmi."
+          }
+        }
+      }
+    },
+    "Zatiaľ žiadne. Načítaj ich z KSIS: uložia sa súťaže tohto páru s krížikmi." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None yet. Load them from KSIS: this couple’s competitions are saved with crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatiaľ žiadne. Načítaj ich z KSIS: uložia sa súťaže tohto páru s krížikmi."
+          }
+        }
+      }
+    },
+    "Zatiaľ žiadne. Ťukni šípku v pravom hornom rohu a uložia sa všetky vaše súťaže." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "None yet. Tap the arrow at the top right to save all your competitions."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatiaľ žiadne. Ťukni šípku v pravom hornom rohu a uložia sa všetky vaše súťaže."
           }
         }
       }
@@ -12745,6 +17879,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Začiatok sezóny"
+          }
+        }
+      }
+    },
+    "Zbaliť panel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collapse panel"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zbaliť panel"
           }
         }
       }
@@ -12889,6 +18039,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zdieľať video s partnerom a trénerom?"
+          }
+        }
+      }
+    },
+    "Zdroj výsledkov: SZTŠ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results source: SZTŠ"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdroj výsledkov: SZTŠ"
+          }
+        }
+      }
+    },
+    "Zdroj: KSIS (szts.ksis.eu). Oficiálne výsledky a body eviduje Slovenský zväz tanečného športu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source: KSIS (szts.ksis.eu). Official results and points are kept by the Slovak Dance Sport Federation."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdroj: KSIS (szts.ksis.eu). Oficiálne výsledky a body eviduje Slovenský zväz tanečného športu."
+          }
+        }
+      }
+    },
+    "Zdroj: KSIS (szts.ksis.eu). Propozície, prihlášky a termíny vždy over v KSIS." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source: KSIS (szts.ksis.eu). Always check info sheets, entries and dates in KSIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zdroj: KSIS (szts.ksis.eu). Propozície, prihlášky a termíny vždy over v KSIS."
           }
         }
       }
@@ -13371,6 +18569,22 @@
         }
       }
     },
+    "Zmena %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changed %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmena %@"
+          }
+        }
+      }
+    },
     "Zmena hesla" : {
       "localizations" : {
         "en" : {
@@ -13419,6 +18633,22 @@
         }
       }
     },
+    "Zmena triedy alebo bodov %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Class or points changed %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmena triedy alebo bodov %@"
+          }
+        }
+      }
+    },
     "Zmeniť" : {
       "localizations" : {
         "en" : {
@@ -13447,6 +18677,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zmeniť e-mail"
+          }
+        }
+      }
+    },
+    "Zmeniť tanečníka?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change dancer?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmeniť tanečníka?"
           }
         }
       }
@@ -13627,6 +18873,22 @@
         }
       }
     },
+    "Zobraziť všetky súťaže" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all competitions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zobraziť všetky súťaže"
+          }
+        }
+      }
+    },
     "Zopakuj nové heslo" : {
       "localizations" : {
         "en" : {
@@ -13723,6 +18985,70 @@
         }
       }
     },
+    "Zostáva %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ left"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zostáva %@"
+          }
+        }
+      }
+    },
+    "Zostáva dočítať %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Still to read: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zostáva dočítať %@"
+          }
+        }
+      }
+    },
+    "Zoznam" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoznam"
+          }
+        }
+      }
+    },
+    "Zoznam členov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Members list"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoznam členov"
+          }
+        }
+      }
+    },
     "Zrkadliť vzor" : {
       "localizations" : {
         "en" : {
@@ -13783,6 +19109,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zrušiť"
+          }
+        }
+      }
+    },
+    "Zrušiť filtre" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear filters"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušiť filtre"
           }
         }
       }
@@ -14011,6 +19353,22 @@
         }
       }
     },
+    "Základné hodnotenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basic marks"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Základné hodnotenie"
+          }
+        }
+      }
+    },
     "Základom je Samba Bounce. Nejde o skákanie, ale o prácu s panvou v rytme 1 a 2." : {
       "localizations" : {
         "en" : {
@@ -14023,6 +19381,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Základom je Samba Bounce. Nejde o skákanie, ale o prácu s panvou v rytme 1 a 2."
+          }
+        }
+      }
+    },
+    "aktuálny" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "current"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "aktuálny"
           }
         }
       }
@@ -14043,6 +19417,38 @@
         }
       }
     },
+    "asi %lld min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "about %lld min"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "asi %lld min"
+          }
+        }
+      }
+    },
+    "asi %lld s" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "about %lld s"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "asi %lld s"
+          }
+        }
+      }
+    },
     "bez údajov" : {
       "localizations" : {
         "en" : {
@@ -14059,6 +19465,54 @@
         }
       }
     },
+    "bodov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "points"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "bodov"
+          }
+        }
+      }
+    },
+    "body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "points"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "body"
+          }
+        }
+      }
+    },
+    "body do pohára" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cup points"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "body do pohára"
+          }
+        }
+      }
+    },
     "dĺžka %@" : {
       "localizations" : {
         "en" : {
@@ -14071,6 +19525,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "dĺžka %@"
+          }
+        }
+      }
+    },
+    "finále Ø %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "final Ø %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "finále Ø %@"
+          }
+        }
+      }
+    },
+    "krížiky k %lld súťažiam" : {
+      "localizations" : {
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "krížiky k %lld súťaži"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "krížiky k %lld súťažiam"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "krížiky k %lld súťažiam"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "crosses for %lld competition"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "crosses for %lld competitions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "kôl" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "rounds"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "kôl"
+          }
+        }
+      }
+    },
+    "miesto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "place"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "miesto"
+          }
+        }
+      }
+    },
+    "na pódiu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "podiums"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "na pódiu"
+          }
+        }
+      }
+    },
+    "najlepšie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "best"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "najlepšie"
+          }
+        }
+      }
+    },
+    "najmenej krížikov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fewest crosses"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "najmenej krížikov"
           }
         }
       }
@@ -14187,6 +19783,22 @@
         }
       }
     },
+    "neaktívny" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "inactive"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "neaktívny"
+          }
+        }
+      }
+    },
     "nedostupná" : {
       "localizations" : {
         "en" : {
@@ -14199,6 +19811,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "nedostupná"
+          }
+        }
+      }
+    },
+    "neuložený" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not saved"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "neuložený"
           }
         }
       }
@@ -14267,6 +19895,70 @@
         }
       }
     },
+    "právo na triedu A" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "right to class A"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "právo na triedu A"
+          }
+        }
+      }
+    },
+    "právo na triedu B" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "right to class B"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "právo na triedu B"
+          }
+        }
+      }
+    },
+    "právo na triedu S" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "right to class S"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "právo na triedu S"
+          }
+        }
+      }
+    },
+    "pár sekúnd" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a few seconds"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pár sekúnd"
+          }
+        }
+      }
+    },
     "s reflexiou" : {
       "localizations" : {
         "en" : {
@@ -14295,6 +19987,102 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "sklon %lld°"
+          }
+        }
+      }
+    },
+    "skončený" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "past"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "skončený"
+          }
+        }
+      }
+    },
+    "spolu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "total"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "spolu"
+          }
+        }
+      }
+    },
+    "spolu po súťaži" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "total after the competition"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "spolu po súťaži"
+          }
+        }
+      }
+    },
+    "súťaží" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "competitions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "súťaží"
+          }
+        }
+      }
+    },
+    "v Encore" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in Encore"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "v Encore"
+          }
+        }
+      }
+    },
+    "v pohári" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in the cup"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "v pohári"
           }
         }
       }
@@ -14341,6 +20129,38 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "zostáva %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ left"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zostáva %@"
+          }
+        }
+      }
+    },
+    "získané body" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "points earned"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "získané body"
           }
         }
       }
@@ -14453,6 +20273,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ČO OPRAVIŤ"
+          }
+        }
+      }
+    },
+    "Čakám na overenie KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for the KSIS check"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čakám na overenie KSIS"
+          }
+        }
+      }
+    },
+    "Čakám na pripojenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for a connection"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čakám na pripojenie"
           }
         }
       }
@@ -14711,6 +20563,54 @@
         }
       }
     },
+    "Číta sa po 30 súťaží, ešte %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read 30 competitions at a time, %@ to go."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Číta sa po 30 súťaží, ešte %@."
+          }
+        }
+      }
+    },
+    "Čítam stránku…" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading the page…"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čítam stránku…"
+          }
+        }
+      }
+    },
+    "Čítaš príliš rýchlo. Počkaj chvíľu a skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are reading too fast. Wait a moment and try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čítaš príliš rýchlo. Počkaj chvíľu a skús to znova."
+          }
+        }
+      }
+    },
     "Čítať" : {
       "localizations" : {
         "en" : {
@@ -14723,6 +20623,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Čítať"
+          }
+        }
+      }
+    },
+    "Čítať ďalej" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep reading"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čítať ďalej"
+          }
+        }
+      }
+    },
+    "č. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no. %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "č. %@"
+          }
+        }
+      }
+    },
+    "Ďalej: otvor výsledky súťaže, kde ste tancovali, a ulož ju do histórie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next: open the results of a competition you danced and save it to history."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalej: otvor výsledky súťaže, kde ste tancovali, a ulož ju do histórie."
           }
         }
       }
@@ -14823,6 +20771,38 @@
         }
       }
     },
+    "ŠTT %@ · LAT %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STD %@ · LAT %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ŠTT %@ · LAT %@"
+          }
+        }
+      }
+    },
+    "ŠTT / LAT" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STD / LAT"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ŠTT / LAT"
+          }
+        }
+      }
+    },
     "Štandard" : {
       "localizations" : {
         "en" : {
@@ -14871,6 +20851,22 @@
         }
       }
     },
+    "Štartové číslo %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start number %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Štartové číslo %@"
+          }
+        }
+      }
+    },
     "Ťukni na + Figúra a poskladaj zostavu." : {
       "localizations" : {
         "en" : {
@@ -14899,6 +20895,102 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ťukni na Hlas alebo Text a zapíš, čo si chceš z tréningu zapamätať, alebo pridaj video z Fotiek. Poznámky sa tu zoradia podľa dní."
+          }
+        }
+      }
+    },
+    "Ťukni na bod a uvidíš súťaž." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a point to see the competition."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni na bod a uvidíš súťaž."
+          }
+        }
+      }
+    },
+    "Ťukni na mesto a zoznam ukáže jeho súťaže." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a town to list its competitions."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni na mesto a zoznam ukáže jeho súťaže."
+          }
+        }
+      }
+    },
+    "Ťukni na mesto a zoznam ukáže jeho súťaže. Bez miesta na mape: %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a town to list its competitions. Not on the map: %lld."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni na mesto a zoznam ukáže jeho súťaže. Bez miesta na mape: %lld."
+          }
+        }
+      }
+    },
+    "Ťukni na podujatie a potom na Prihlášky. Ukážem, či ste prihlásení, a pridáš si súťaž do kalendára." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap an event, then Entries. You will see whether you are entered and can add the competition to your calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni na podujatie a potom na Prihlášky. Ukážem, či ste prihlásení, a pridáš si súťaž do kalendára."
+          }
+        }
+      }
+    },
+    "Ťukni na súťaž, kde ste tancovali. Ukážem vaše miesto a uložíš ho do histórie jedným ťuknutím." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a competition you danced. Your place is shown, and one tap saves it to history."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni na súťaž, kde ste tancovali. Ukážem vaše miesto a uložíš ho do histórie jedným ťuknutím."
+          }
+        }
+      }
+    },
+    "Ťukni sem: Aktualizovať z KSIS nájde páry podľa mena. Ak pár nenájde, otvor v KSIS jednu jeho súťaž a ulož ju." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap here: Update from KSIS finds couples by name. If it misses one, open one of its competitions in KSIS and save it."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni sem: Aktualizovať z KSIS nájde páry podľa mena. Ak pár nenájde, otvor v KSIS jednu jeho súťaž a ulož ju."
           }
         }
       }
@@ -15027,6 +21119,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Žiadna figúra s týmto názvom."
+          }
+        }
+      }
+    },
+    "– bodov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "– points"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "– bodov"
           }
         }
       }

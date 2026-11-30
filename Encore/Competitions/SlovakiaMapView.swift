@@ -342,11 +342,11 @@ extension ResultPlacesMap {
     /// What the map cannot show: competitions still without a place (Aktualizovať reads it) and those outside the map.
     private func placesNote(elsewhere: Int) -> String {
         let unread = results.filter { CompetitionManager.shared.isMissingVenue($0) }.count
-        var text = "Ťukni na mesto a zoznam ukáže jeho súťaže."
+        var text = String(localized: "Ťukni na mesto a zoznam ukáže jeho súťaže.")
         if unread > 0 {
-            text += " \(slovakCount(unread, one: "súťaž je", few: "súťaže sú", many: "súťaží je")) ešte bez miesta: doplní ho Aktualizovať z KSIS."
+            text += " " + String(localized: "\(unread) súťaží je ešte bez miesta: doplní ho Aktualizovať z KSIS.")
         }
-        if elsewhere - unread > 0 { text += " Mimo mapy: \(elsewhere - unread), v zahraničí alebo bez miesta v KSIS." }
+        if elsewhere - unread > 0 { text += " " + String(localized: "Mimo mapy: \(elsewhere - unread), v zahraničí alebo bez miesta v KSIS.") }
         return text
     }
 }
@@ -362,7 +362,7 @@ struct TownPickedRow: View {
             Image(systemName: "mappin.and.ellipse")
                 .foregroundColor(Color.gold400)
                 .accessibilityHidden(true)
-            Text("\(town) · \(slovakCount(count, one: "súťaž", few: "súťaže", many: "súťaží"))")
+            Text("\(town) · \(String(localized: "\(count) súťaží"))")
                 .font(.subheadline.weight(.bold))
                 .foregroundColor(.white)
                 .contentTransition(.numericText())

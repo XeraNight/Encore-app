@@ -82,7 +82,7 @@ final class CompetitionManager: ObservableObject {
         var errorDescription: String? {
             switch self {
             case .server(let message), .notFound(let message), .needsDancer(let message), .rateLimited(let message): return message
-            case .network: return "Nepodarilo sa spojiť so serverom. Skontroluj internet a skús to znova."
+            case .network: return String(localized: "Nepodarilo sa spojiť so serverom. Skontroluj internet a skús to znova.")
             }
         }
     }
@@ -341,7 +341,7 @@ final class CompetitionManager: ObservableObject {
         do {
             return try await EdgeFunctionClient.call("ksis-page", request)
         } catch EdgeFunctionClient.Failure.server(let code, let message) {
-            let text = message ?? (code == "rate_limited" ? "Čítaš príliš rýchlo. Počkaj chvíľu a skús to znova." : "Nepodarilo sa to. Skús to znova.")
+            let text = message ?? (code == "rate_limited" ? String(localized: "Čítaš príliš rýchlo. Počkaj chvíľu a skús to znova.") : String(localized: "Nepodarilo sa to. Skús to znova."))
             switch code {
             case "needs_dancer": throw ActionError.needsDancer(text)
             case "not_found": throw ActionError.notFound(text)

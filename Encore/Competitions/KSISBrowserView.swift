@@ -236,22 +236,22 @@ struct KSISBrowserView: View {
 
     private var panelTitle: String {
         switch state {
-        case .idle: return "Encore číta stránky KSIS"
-        case .reading: return "Čítam stránku…"
-        case .failed: return "Stránku sa nepodarilo prečítať"
+        case .idle: return String(localized: "Encore číta stránky KSIS")
+        case .reading: return String(localized: "Čítam stránku…")
+        case .failed: return String(localized: "Stránku sa nepodarilo prečítať")
         case .reply(let reply, _, _):
             switch reply.kind {
-            case .membersList: return "Zoznam členov"
-            case .couplesList: return "Páry v KSIS"
-            case .search: return "Vyhľadávanie v KSIS"
-            case .coupleDetail: return "Detail páru"
-            case .couplePage: return "Stránka páru"
-            case .results: return "Výsledková listina"
-            case .marks: return "Hodnotenie porotcov"
-            case .registrations: return "Prihlášky"
-            case .slpStandings: return "Slovenský pohár"
-            case .blocked: return "KSIS overuje, že si človek"
-            case .unsupported: return "Encore číta stránky KSIS"
+            case .membersList: return String(localized: "Zoznam členov")
+            case .couplesList: return String(localized: "Páry v KSIS")
+            case .search: return String(localized: "Vyhľadávanie v KSIS")
+            case .coupleDetail: return String(localized: "Detail páru")
+            case .couplePage: return String(localized: "Stránka páru")
+            case .results: return String(localized: "Výsledková listina")
+            case .marks: return String(localized: "Hodnotenie porotcov")
+            case .registrations: return String(localized: "Prihlášky")
+            case .slpStandings: return String(localized: "Slovenský pohár")
+            case .blocked: return String(localized: "KSIS overuje, že si človek")
+            case .unsupported: return String(localized: "Encore číta stránky KSIS")
             }
         }
     }
@@ -324,8 +324,8 @@ struct KSISBrowserView: View {
     }
 
     private func memberLine(_ member: KSISPageReply.ListedMember) -> String {
-        let classes = [("ŠTT", member.sttClass), ("LAT", member.latClass)].filter { !$0.1.isEmpty }.map { "\($0.0) \($0.1)" }
-        return ([member.club] + classes + (member.active ? [] : ["neaktívny"])).filter { !$0.isEmpty }.joined(separator: " · ")
+        let classes = [(String(localized: "ŠTT"), member.sttClass), (String(localized: "LAT"), member.latClass)].filter { !$0.1.isEmpty }.map { "\($0.0) \($0.1)" }
+        return ([member.club] + classes + (member.active ? [] : [String(localized: "neaktívny")])).filter { !$0.isEmpty }.joined(separator: " · ")
     }
 
     /// The dancer's couples on the search, read only: Aktualizovať z KSIS saves them, asking about new ones there.
@@ -343,8 +343,8 @@ struct KSISBrowserView: View {
                     Text("\(couple.partner) & \(couple.partnerka)")
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(.white)
-                    Text([couple.club, slovakCount(couple.competitions, one: "súťaž", few: "súťaže", many: "súťaží"),
-                          couple.isNew ? "neuložený" : "v Encore"].filter { !$0.isEmpty }.joined(separator: " · "))
+                    Text([couple.club, String(localized: "\(couple.competitions) súťaží"),
+                          couple.isNew ? String(localized: "neuložený") : String(localized: "v Encore")].filter { !$0.isEmpty }.joined(separator: " · "))
                         .font(.caption)
                         .foregroundColor(Color.textSecondary)
                 }
@@ -371,7 +371,7 @@ struct KSISBrowserView: View {
             }
             if mine.contains(where: { !$0.isLinked }) {
                 consentToggle
-                primaryButton(mine.count == 1 ? "Uložiť môj pár" : "Uložiť moje páry (\(mine.count))", isEnabled: consent, action: { save() })
+                primaryButton(mine.count == 1 ? String(localized: "Uložiť môj pár") : String(localized: "Uložiť moje páry (\(mine.count))"), isEnabled: consent, action: { save() })
             } else if let current = mine.first(where: \.isActive), let url = Self.coupleDetail(current.pairNumber) {
                 hint(String(localized: "Páry sú uložené. Trieda a body aktuálneho páru sú v jeho detaile."))
                 primaryButton(String(localized: "Trieda a body aktuálneho páru")) { web.load(url) }
@@ -395,7 +395,7 @@ struct KSISBrowserView: View {
                     .padding(.vertical, 3)
                     .background(couple.isActive ? Color.gold400 : Color.white.opacity(0.1), in: Capsule())
             }
-            Text([couple.club, couple.ageCategory, couple.isActive ? "ŠTT \(couple.sttClass) · LAT \(couple.latClass)" : ""]
+            Text([couple.club, couple.ageCategory, couple.isActive ? String(localized: "ŠTT \(couple.sttClass) · LAT \(couple.latClass)") : ""]
                 .filter { !$0.isEmpty }.joined(separator: " · "))
                 .font(.caption)
                 .foregroundColor(Color.textSecondary)
@@ -445,7 +445,7 @@ struct KSISBrowserView: View {
             competitionHeader(competition)
             if let own = reply.own {
                 HStack(spacing: 8) {
-                    statPill(own.place.map { "\($0.display) z \(competition.couples ?? 0)" } ?? "–", caption: String(localized: "miesto"))
+                    statPill(own.place.map { String(localized: "\($0.display) z \(competition.couples ?? 0)") } ?? "–", caption: String(localized: "miesto"))
                     if let slp = own.slp {
                         statPill(slp.place?.display ?? "–", caption: String(localized: "v pohári"))
                         statPill(slp.points.map { "+\($0)" } ?? "–", caption: String(localized: "body do pohára"))
@@ -455,14 +455,14 @@ struct KSISBrowserView: View {
                     }
                 }
                 primaryButton(String(localized: "Uložiť do histórie"), action: saveResultAndMarks)
-                secondaryButton("Uložiť všetky súťaže páru") { saveHistory(parId: own.parId) }
+                secondaryButton(String(localized: "Uložiť všetky súťaže páru")) { saveHistory(parId: own.parId) }
                 if own.slp != nil, let url = cupURL(for: competition.category) {
-                    secondaryButton("Poradie Slovenského pohára") { web.load(url) }
+                    secondaryButton(String(localized: "Poradie Slovenského pohára")) { web.load(url) }
                 }
             } else {
                 hint(manager.couples.isEmpty
-                     ? "Najprv ulož svoje páry, potom appka nájde váš výsledok."
-                     : "Tvoj pár v tejto súťaži nie je. Ťukni Späť a vyber inú kategóriu.")
+                     ? String(localized: "Najprv ulož svoje páry, potom appka nájde váš výsledok.")
+                     : String(localized: "Tvoj pár v tejto súťaži nie je. Ťukni Späť a vyber inú kategóriu."))
             }
         }
     }
@@ -476,7 +476,7 @@ struct KSISBrowserView: View {
             competitionHeader(competition)
             if let rounds = reply.rounds, !rounds.isEmpty {
                 if let latest = rounds.last, latest.advanced == true {
-                    Label("Postupujete ďalej po kole \(latest.round)", systemImage: "checkmark.circle.fill")
+                    Label("Postupujete ďalej po kole \(latest.title)", systemImage: "checkmark.circle.fill")
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(Color.syncEmerald)
                 }
@@ -487,8 +487,8 @@ struct KSISBrowserView: View {
                 hint(String(localized: "Počas súťaže potiahni stránku nadol. Keď KSIS zverejní ďalšie kolo, uvidíš ho tu."))
             } else {
                 hint(manager.couples.isEmpty
-                     ? "Najprv ulož svoje páry, potom appka nájde vaše krížiky."
-                     : "Tvoj pár v tomto hodnotení zatiaľ nie je. Počas súťaže potiahni stránku nadol a skús znova.")
+                     ? String(localized: "Najprv ulož svoje páry, potom appka nájde vaše krížiky.")
+                     : String(localized: "Tvoj pár v tomto hodnotení zatiaľ nie je. Počas súťaže potiahni stránku nadol a skús znova."))
             }
         }
     }
@@ -506,8 +506,8 @@ struct KSISBrowserView: View {
                                     showsChampionship: group == .adults || (couple.ageCategory ?? "").contains("II"))
             } else {
                 hint(manager.couples.isEmpty
-                     ? "Ulož svoje páry a appka tu ukáže vaše miesto a čo vám chýba."
-                     : "Tvoj pár v tomto poradí zatiaľ nie je.")
+                     ? String(localized: "Ulož svoje páry a appka tu ukáže vaše miesto a čo vám chýba.")
+                     : String(localized: "Tvoj pár v tomto poradí zatiaľ nie je."))
             }
             if cupLinks.count > 1 {
                 HStack(spacing: 8) {
@@ -523,7 +523,7 @@ struct KSISBrowserView: View {
             }
             hint(String(localized: "Potiahni stránku nadol a poradie sa obnoví."))
             if let url = SlovakCup.resultsURL {
-                secondaryButton("Výsledky pohára a MSR") { web.load(url) }
+                secondaryButton(String(localized: "Výsledky pohára a MSR")) { web.load(url) }
             }
         }
     }
@@ -548,8 +548,8 @@ struct KSISBrowserView: View {
                 }
             } else {
                 hint(reply.isLinked == true
-                     ? "Tu prihlásení nie ste."
-                     : "Ulož svoje páry a appka tu nájde vaše kategórie.")
+                     ? String(localized: "Tu prihlásení nie ste.")
+                     : String(localized: "Ulož svoje páry a appka tu nájde vaše kategórie."))
             }
         }
     }
@@ -577,7 +577,7 @@ struct KSISBrowserView: View {
     private var cupLinks: [(title: String, url: URL?)] {
         guard let couple = manager.activeCouple, let group = SlovakCup.Group(ageCategory: couple.ageCategory) else { return [] }
         return SlovakCup.disciplines(for: couple).map {
-            ("Pohár \($0.title)", SlovakCup.standingsURL(group: group, discipline: $0))
+            (String(localized: "Pohár \($0.title)"), SlovakCup.standingsURL(group: group, discipline: $0))
         }
     }
 
@@ -598,8 +598,8 @@ struct KSISBrowserView: View {
                 .font(.caption)
                 .foregroundColor(Color.textSecondary)
             HStack(spacing: 8) {
-                standingPill("ŠTT", couple.stt)
-                standingPill("LAT", couple.lat)
+                standingPill(String(localized: "ŠTT"), couple.stt)
+                standingPill(String(localized: "LAT"), couple.lat)
             }
         }
         .padding(12)
@@ -609,7 +609,7 @@ struct KSISBrowserView: View {
 
     private func standingPill(_ label: String, _ standing: KSISPageReply.PageStanding?) -> some View {
         var parts = ["\(label) \(standing?.className ?? "–")"]
-        if let points = standing?.resolvedPoints { parts.append("\(points) b") }
+        if let points = standing?.resolvedPoints { parts.append(String(localized: "\(points) b")) }
         if let finals = standing?.resolvedFinals { parts.append("\(finals) F") }
         return Text(parts.joined(separator: " · "))
             .font(.caption.weight(.bold))
@@ -741,7 +741,7 @@ struct KSISBrowserView: View {
         if reply.rounds?.isEmpty == false {
             save()
         } else {
-            notice = "Výsledok je v histórii. Krížiky KSIS zatiaľ nezverejnil."
+            notice = String(localized: "Výsledok je v histórii. Krížiky KSIS zatiaľ nezverejnil.")
         }
     }
 
@@ -761,13 +761,14 @@ struct KSISBrowserView: View {
     private func savedMessage(_ reply: KSISPageReply) -> String {
         switch reply.kind {
         case .membersList:
-            return "Si \(manager.dancer?.name ?? "uložený"). Teraz nájdi svoje páry."
-        case .couplesList: return "Páry sú uložené: \(reply.saved ?? 0)."
-        case .coupleDetail: return "Trieda a body sú aktuálne."
-        case .couplePage: return "História je uložená: \(reply.saved ?? 0) súťaží."
-        case .results: return "Výsledok je v histórii, načítavam krížiky…"
-        case .marks: return "Výsledok aj krížiky sú v histórii."
-        default: return "Uložené."
+            guard let name = manager.dancer?.name else { return String(localized: "Si uložený. Teraz nájdi svoje páry.") }
+            return String(localized: "Si \(name). Teraz nájdi svoje páry.")
+        case .couplesList: return String(localized: "Páry sú uložené: \(reply.saved ?? 0).")
+        case .coupleDetail: return String(localized: "Trieda a body sú aktuálne.")
+        case .couplePage: return String(localized: "História je uložená: \(reply.saved ?? 0) súťaží.")
+        case .results: return String(localized: "Výsledok je v histórii, načítavam krížiky…")
+        case .marks: return String(localized: "Výsledok aj krížiky sú v histórii.")
+        default: return String(localized: "Uložené.")
         }
     }
 
@@ -783,7 +784,7 @@ struct KSISBrowserView: View {
         PlannedCompetition.addFromKSIS(name: event.name, venue: event.venue ?? "", date: date, categories: categories,
                                        propId: propId, intent: .going, context: modelContext)
         successTick += 1
-        notice = "Súťaž je v kalendári aj s vašimi kategóriami."
+        notice = String(localized: "Súťaž je v kalendári aj s vašimi kategóriami.")
     }
 
     // MARK: Dates
@@ -907,10 +908,10 @@ enum KSISTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .results: return "Výsledky"
-        case .calendar: return "Kalendár"
-        case .cup: return "Pohár"
-        case .couples: return "Moje páry"
+        case .results: return String(localized: "Výsledky")
+        case .calendar: return String(localized: "Kalendár")
+        case .cup: return String(localized: "Pohár")
+        case .couples: return String(localized: "Moje páry")
         }
     }
 
@@ -952,7 +953,7 @@ struct KSISRoundSummaryRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
-                Text(round.round)
+                Text(round.title)
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(.white)
                 Spacer(minLength: 4)

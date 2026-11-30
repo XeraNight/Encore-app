@@ -268,7 +268,7 @@ enum PlannerNotifications {
             .sorted { ($0.createdAt, -$0.rank) > ($1.createdAt, -$1.rank) }
             .prefix(3)
             .map(\.text)
-        return texts.isEmpty ? "" : "Zameraj sa na: " + texts.joined(separator: " · ")
+        return texts.isEmpty ? "" : String(localized: "Zameraj sa na: \(texts.joined(separator: " · "))")
     }
 
     /// "Standard" and "Latin" trainings remind only their dances; a mixed one all of them.
@@ -510,7 +510,7 @@ final class CalendarExporter {
         event.endDate = event.startDate
         var notes = [Self.competitionMarker]
         if !competition.targetCategories.isEmpty {
-            notes.append("Kategórie: " + competition.targetCategories.joined(separator: ", "))
+            notes.append(String(localized: "Kategórie: \(competition.targetCategories.joined(separator: ", "))"))
         }
         event.notes = notes.joined(separator: "\n")
         event.addAlarm(EKAlarm(relativeOffset: -24 * 60 * 60))

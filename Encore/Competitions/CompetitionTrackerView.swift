@@ -139,7 +139,7 @@ struct CompetitionTrackerView: View {
                             Text(dancer.name)
                                 .font(.subheadline.weight(.bold))
                                 .foregroundColor(.white)
-                            Text("č. \(dancer.personNumber)")
+                            Text("č. \(String(dancer.personNumber))")
                                 .font(.caption)
                                 .foregroundColor(Color.textSecondary)
                         }
@@ -176,7 +176,7 @@ struct CompetitionTrackerView: View {
                     Text(dancer.name)
                         .font(.system(.title3, design: .rounded).weight(.bold))
                         .foregroundColor(.white)
-                    Text([dancer.club, "č. \(dancer.personNumber)"].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
+                    Text([dancer.club, String(localized: "č. \(String(dancer.personNumber))")].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · "))
                         .font(.footnote)
                         .foregroundColor(Color.textSecondary)
                 }
@@ -321,7 +321,7 @@ struct CompetitionTrackerView: View {
         NavigationLink {
             DisciplineStatsView(couple: couple, discipline: discipline)
         } label: {
-            standingTile(discipline == "LAT" ? "LATINA" : "ŠTANDARD",
+            standingTile(discipline == "LAT" ? String(localized: "LATINA") : String(localized: "ŠTANDARD"),
                          discipline == "LAT" ? couple.lat : couple.stt,
                          cupPlace: cupPlace(couple, discipline == "LAT" ? .latin : .standard))
         }
@@ -344,7 +344,7 @@ struct CompetitionTrackerView: View {
                         .tracking(1.2)
                         .foregroundColor(Color.gold400)
                     Spacer(minLength: 4)
-                    Text(slovakCount(results.count, one: "súťaž", few: "súťaže", many: "súťaží"))
+                    Text("\(results.count) súťaží")
                         .font(.caption.weight(.bold))
                         .foregroundColor(.white.opacity(0.8))
                     Image(systemName: "chevron.right")
@@ -365,7 +365,7 @@ struct CompetitionTrackerView: View {
               SlovakCup.disciplines(for: couple).contains(discipline),
               let saved = cupStore.standings(group: group, discipline: discipline),
               let entry = SlovakCup.entry(in: saved.standings, for: couple) else { return nil }
-        return "Pohár \(entry.place?.display ?? "–")"
+        return String(localized: "Pohár \(entry.place?.display ?? "–")")
     }
 
     private func standingTile(_ title: String, _ standing: UserCouple.Standing, cupPlace: String?) -> some View {
@@ -385,7 +385,7 @@ struct CompetitionTrackerView: View {
                 .foregroundColor(.white)
                 .contentTransition(.numericText())
             VStack(alignment: .leading, spacing: 4) {
-                Label(standing.points.map { slovakCount($0, one: "bod", few: "body", many: "bodov") } ?? "– bodov",
+                Label(standing.points.map { String(localized: "\($0) bodov") } ?? String(localized: "– bodov"),
                       systemImage: "star.fill")
                 Label("\(standing.finals.map(String.init) ?? "–") finále", systemImage: "rosette")
             }
@@ -510,7 +510,7 @@ struct CompetitionTrackerView: View {
                         Text(withoutMarks > 0 ? "Dočítaj krížiky z KSIS" : "Doplň miesta súťaží z KSIS")
                             .font(.subheadline.weight(.bold))
                             .foregroundColor(.white)
-                        Text("Zostáva \(slovakCount(missing, one: "súťaž", few: "súťaže", many: "súťaží"))")
+                        Text("Zostáva \(String(localized: "\(missing) súťaží"))")
                             .font(.caption)
                             .foregroundColor(Color.textSecondary)
                             .contentTransition(.numericText())
