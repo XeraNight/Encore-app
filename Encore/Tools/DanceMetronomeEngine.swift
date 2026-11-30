@@ -30,11 +30,11 @@ public enum DanceMetronomePreset: String, CaseIterable, Identifiable {
     
     public var shortCode: String {
         switch self {
-        case .off: return "Vypnuté"
+        case .off: return String(localized: "Vypnuté")
         case .waltz: return "Waltz"
         case .tango: return "Tango"
-        case .vienneseWaltz: return "V. valčík"
-        case .slowfox: return "Slowfox"
+        case .vienneseWaltz: return String(localized: "V. valčík")
+        case .slowfox: return String(localized: "Slowfox")
         case .quickstep: return "Quickstep"
         case .samba: return "Samba"
         case .chacha: return "Cha-cha-cha"
@@ -47,7 +47,7 @@ public enum DanceMetronomePreset: String, CaseIterable, Identifiable {
     /// The name on a dance chip: full, as dancers say it.
     public var chipName: String {
         switch self {
-        case .vienneseWaltz: return "Viedenský valčík"
+        case .vienneseWaltz: return String(localized: "Viedenský valčík")
         default: return shortCode
         }
     }

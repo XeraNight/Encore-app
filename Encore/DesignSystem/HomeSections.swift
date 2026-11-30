@@ -225,16 +225,6 @@ struct DanceMenuCapsule: View {
     }
 }
 
-// MARK: - Slovak counts
-/// Slovak plural: 1 zostava, 2–4 zostavy, 0 and 5+ zostáv.
-func slovakCount(_ n: Int, one: String, few: String, many: String) -> String {
-    switch n {
-    case 1: return "1 \(one)"
-    case 2...4: return "\(n) \(few)"
-    default: return "\(n) \(many)"
-    }
-}
-
 // MARK: - Two views of the same thing
 /// A small gold switch between two icons, such as a list and a calendar.
 struct GoldModeSwitch: View {

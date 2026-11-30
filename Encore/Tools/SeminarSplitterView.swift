@@ -205,16 +205,16 @@ struct SeminarSplitterView: View {
     // MARK: Marks
     private var marksSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "FIGÚRA", systemImage: "scissors")
+            HomeSectionHeader(title: String(localized: "FIGÚRA"), systemImage: "scissors")
                 .padding(.horizontal, 4)
 
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 10) {
-                    markButton("Začiatok", time: clipStart, color: Color.syncEmerald) {
+                    markButton(String(localized: "Začiatok"), time: clipStart, color: Color.syncEmerald) {
                         clipStart = min(currentTime, max(duration - 0.5, 0))
                         if clipEnd <= clipStart + 0.5 { clipEnd = min(duration, clipStart + 30) }
                     }
-                    markButton("Koniec", time: clipEnd, color: Color.latinRed) {
+                    markButton(String(localized: "Koniec"), time: clipEnd, color: Color.latinRed) {
                         clipEnd = max(currentTime, clipStart + 0.5)
                     }
                 }
@@ -235,7 +235,7 @@ struct SeminarSplitterView: View {
                     .disabled(clipLength < 0.5)
                 }
 
-                PlannerTextField(placeholder: "Názov figúry (napr. Natural Turn)", text: $figureName, systemImage: "textformat")
+                PlannerTextField(placeholder: String(localized: "Názov figúry (napr. Natural Turn)"), text: $figureName, systemImage: "textformat")
 
                 if !routines.isEmpty {
                     Menu {
@@ -248,7 +248,7 @@ struct SeminarSplitterView: View {
                             Image(systemName: "square.stack.3d.up.fill")
                                 .foregroundColor(Color.gold400)
                                 .frame(width: 22)
-                            Text(routine.map { "\($0.name) · \(DanceNames.display($0.danceName))" } ?? "Pridať k zostave (nepovinné)")
+                            Text(routine.map { "\($0.name) · \(DanceNames.display($0.danceName))" } ?? String(localized: "Pridať k zostave (nepovinné)"))
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundColor(routine == nil ? .white.opacity(0.6) : .white)
                                 .lineLimit(1)
@@ -263,7 +263,7 @@ struct SeminarSplitterView: View {
                     }
                 }
 
-                PrimarySheetButton(title: "Uložiť figúru", isLoading: isSaving, isEnabled: canSave, action: save)
+                PrimarySheetButton(title: String(localized: "Uložiť figúru"), isLoading: isSaving, isEnabled: canSave, action: save)
             }
             .padding(14)
             .homeCard(cornerRadius: 22)
@@ -304,7 +304,7 @@ struct SeminarSplitterView: View {
     // MARK: Saved
     private var savedSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "ULOŽENÉ FIGÚRY", systemImage: "checkmark.seal.fill", count: savedClips.count)
+            HomeSectionHeader(title: String(localized: "ULOŽENÉ FIGÚRY"), systemImage: "checkmark.seal.fill", count: savedClips.count)
                 .padding(.horizontal, 4)
             VStack(spacing: 0) {
                 ForEach(savedClips) { clip in
@@ -430,7 +430,7 @@ struct SeminarSplitterView: View {
         isSaving = true
         let start = clipStart, end = clipEnd
         let title = figureName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            ? "Figúra \(savedClips.count + 1)"
+            ? String(localized: "Figúra \(savedClips.count + 1)")
             : figureName.trimmingCharacters(in: .whitespacesAndNewlines)
         let target = routine
 
@@ -459,7 +459,7 @@ struct SeminarSplitterView: View {
                 seek(to: end)
             } catch {
                 Logger.camera.error("Lesson clip save failed: \(error.localizedDescription, privacy: .public)")
-                saveError = "Skús to znova. Ak to nepomôže, uvoľni miesto v iPhone."
+                saveError = String(localized: "Skús to znova. Ak to nepomôže, uvoľni miesto v iPhone.")
             }
         }
     }
@@ -479,13 +479,13 @@ struct SeminarSplitterView: View {
         return output
     }
 
-    /// "12:05" or with tenths "12:05,3"; hours when the video is that long.
+    /// "12:05" or with tenths "12:05,3" ("12:05.3" where the region writes a point); hours when the video is that long.
     static func time(_ seconds: Double, tenths: Bool = false) -> String {
         let total = max(seconds, 0)
         let whole = Int(total)
         let h = whole / 3600, m = (whole % 3600) / 60, s = whole % 60
         var text = h > 0 ? String(format: "%d:%02d:%02d", h, m, s) : String(format: "%02d:%02d", m, s)
-        if tenths { text += ",\(Int((total - Double(whole)) * 10))" }
+        if tenths { text += "\(Locale.current.decimalSeparator ?? ",")\(Int((total - Double(whole)) * 10))" }
         return text
     }
 }

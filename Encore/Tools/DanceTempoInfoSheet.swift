@@ -40,7 +40,7 @@ struct DanceTempoInfoSheet: View {
         .preferredColorScheme(.dark)
     }
 
-    private func paragraph(_ text: String) -> some View {
+    private func paragraph(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(.subheadline)
             .foregroundColor(.white.opacity(0.88))
@@ -49,7 +49,7 @@ struct DanceTempoInfoSheet: View {
 
     private var table: some View {
         VStack(spacing: 0) {
-            row("Tanec", "Takty", "Doby", "Údery", isHeader: true)
+            row(String(localized: "Tanec"), String(localized: "Takty"), String(localized: "Doby"), String(localized: "Údery"), isHeader: true)
             ForEach(Self.dances) { dance in
                 if let range = dance.competitionMeasures {
                     Divider().overlay(Color.white.opacity(0.08))

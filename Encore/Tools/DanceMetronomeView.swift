@@ -28,8 +28,8 @@ public struct DanceMetronomeView: View {
                         beatRow
                         playButton
                         speedCard
-                        danceSection("ŠTANDARD", Self.standard)
-                        danceSection("LATINA", Self.latin)
+                        danceSection(String(localized: "ŠTANDARD"), Self.standard)
+                        danceSection(String(localized: "LATINA"), Self.latin)
                         settingsCard
                     }
                     .padding(.horizontal, 20)
@@ -116,11 +116,11 @@ public struct DanceMetronomeView: View {
     }
 
     private func competitionText(_ range: ClosedRange<Int>, _ state: CompetitionTempo?) -> String {
-        let rule = "Súťaž \(range.lowerBound)–\(range.upperBound)"
+        let rule = String(localized: "Súťaž \(range.lowerBound)–\(range.upperBound)")
         switch state {
-        case .within: return "\(rule) · v tempe súťaže"
-        case .slower(let by): return "\(rule) · o \(slovakCount(by, one: "takt", few: "takty", many: "taktov")) pomalšie"
-        case .faster(let by): return "\(rule) · o \(slovakCount(by, one: "takt", few: "takty", many: "taktov")) rýchlejšie"
+        case .within: return String(localized: "\(rule) · v tempe súťaže")
+        case .slower(let by): return "\(rule) · " + String(localized: "o \(by) taktov pomalšie")
+        case .faster(let by): return "\(rule) · " + String(localized: "o \(by) taktov rýchlejšie")
         case nil: return rule
         }
     }
@@ -178,10 +178,10 @@ public struct DanceMetronomeView: View {
     // MARK: Speed
     private var speedCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            HomeSectionHeader(title: "RÝCHLOSŤ", systemImage: "gauge.with.dots.needle.67percent")
+            HomeSectionHeader(title: String(localized: "RÝCHLOSŤ"), systemImage: "gauge.with.dots.needle.67percent")
 
             HStack(spacing: 16) {
-                LiquidGlassCircleButton(icon: "minus", label: "Pomalšie o 1 takt", size: 44) { nudge(by: -1) }
+                LiquidGlassCircleButton(icon: "minus", label: String(localized: "Pomalšie o 1 takt"), size: 44) { nudge(by: -1) }
                 VStack(spacing: 2) {
                     Text("\(Int((engine.tempoMultiplier * 100).rounded())) %")
                         .font(.system(.title2, design: .rounded).weight(.heavy))
@@ -193,7 +193,7 @@ public struct DanceMetronomeView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .animation(.spring(response: 0.3, dampingFraction: 0.8), value: engine.tempoMultiplier)
-                LiquidGlassCircleButton(icon: "plus", label: "Rýchlejšie o 1 takt", size: 44) { nudge(by: 1) }
+                LiquidGlassCircleButton(icon: "plus", label: String(localized: "Rýchlejšie o 1 takt"), size: 44) { nudge(by: 1) }
             }
 
             HStack(spacing: 8) {

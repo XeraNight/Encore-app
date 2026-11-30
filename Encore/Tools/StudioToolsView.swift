@@ -37,18 +37,18 @@ struct StudioToolsView: View {
                         .transition(.opacity)
                     }
 
-                    HomeRowGroup(title: "TRÉNING") {
-                        toolRow(icon: "person.crop.rectangle.fill", title: "Zrkadlo",
-                                subtitle: "Predná kamera na celú obrazovku, aj s prisvietením") { showDanceMirror = true }
+                    HomeRowGroup(title: String(localized: "TRÉNING")) {
+                        toolRow(icon: "person.crop.rectangle.fill", title: String(localized: "Zrkadlo"),
+                                subtitle: String(localized: "Predná kamera na celú obrazovku, aj s prisvietením")) { showDanceMirror = true }
                         HomeRowDivider()
-                        toolRow(icon: "metronome.fill", title: "Metronóm a tempo",
-                                subtitle: "Klik pre všetkých 10 tancov, hrá aj popri hudbe") { showDanceMetronome = true }
+                        toolRow(icon: "metronome.fill", title: String(localized: "Metronóm a tempo"),
+                                subtitle: String(localized: "Klik pre všetkých 10 tancov, hrá aj popri hudbe")) { showDanceMetronome = true }
                         HomeRowDivider()
                         toolRow(icon: "person.line.dotted.person.fill", title: String(localized: "Porovnanie videí"),
                                 subtitle: String(localized: "Svoje video vedľa vzoru, v tom istom momente")) { showCompare = true }
                         HomeRowDivider()
-                        toolRow(icon: "scissors", title: "Strih lekcie na figúry",
-                                subtitle: "Dlhé video z lekcie rozdelíš na jednotlivé figúry",
+                        toolRow(icon: "scissors", title: String(localized: "Strih lekcie na figúry"),
+                                subtitle: String(localized: "Dlhé video z lekcie rozdelíš na jednotlivé figúry"),
                                 badge: hasPlus ? nil : "PLUS") {
                             if hasPlus { showSeminarSplitter = true } else { showPaywall = true }
                         }
@@ -66,12 +66,12 @@ struct StudioToolsView: View {
                         }
                     }
 
-                    HomeRowGroup(title: "SÁLA") {
+                    HomeRowGroup(title: String(localized: "SÁLA")) {
                         HStack(spacing: 0) {
                             HomeRow(
                                 icon: "tv.fill",
-                                title: "Obrazovka v sále",
-                                subtitle: "Videá pošleš cez AirPlay. Celý parket ukážeš cez Zrkadlenie obrazovky v Ovládacom centre.",
+                                title: String(localized: "Obrazovka v sále"),
+                                subtitle: String(localized: "AirPlay pošle videá, parket zrkadlíš z Ovládacieho centra."),
                                 showsChevron: false
                             )
                             AirPlayRoutePickerRepresentable(tintColor: UIColor(Color.gold400))
