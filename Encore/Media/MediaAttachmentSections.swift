@@ -55,9 +55,9 @@ struct AttachedVideoSection: View {
                 .sensoryFeedback(.selection, trigger: rate)
             } else {
                 HStack(spacing: 10) {
-                    Button { showCamera = true } label: { AttachmentTile(title: "Natočiť", icon: "record.circle") }
+                    Button { showCamera = true } label: { AttachmentTile(title: String(localized: "Natočiť"), icon: "record.circle") }
                         .buttonStyle(.pressable)
-                    Button { showMediaPicker = true } label: { AttachmentTile(title: "Z Fotiek", icon: "photo.on.rectangle") }
+                    Button { showMediaPicker = true } label: { AttachmentTile(title: String(localized: "Z Fotiek"), icon: "photo.on.rectangle") }
                         .buttonStyle(.pressable)
                 }
             }
@@ -72,7 +72,7 @@ struct AttachedVideoSection: View {
         }
         .sheet(isPresented: $showMediaPicker) {
             UniversalMediaPickerSheet(
-                slotTitle: "Video",
+                slotTitle: String(localized: "Video"),
                 currentPath: videoPath,
                 onSelectMedia: { path in
                     videoPath = path
@@ -114,7 +114,7 @@ struct AttachedPhotoSection: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: "FOTKA", systemImage: "photo") {
+            HomeSectionHeader(title: String(localized: "FOTKA"), systemImage: "photo") {
                 if imagePath != nil {
                     Button { confirmDelete = true } label: {
                         Label("Odstrániť", systemImage: "trash")
@@ -134,7 +134,7 @@ struct AttachedPhotoSection: View {
                     .transition(.scale(scale: 0.97).combined(with: .opacity))
             } else {
                 PhotosPicker(selection: $selectedItem, matching: .images) {
-                    AttachmentTile(title: "Vybrať fotku", icon: "photo.badge.plus")
+                    AttachmentTile(title: String(localized: "Vybrať fotku"), icon: "photo.badge.plus")
                 }
                 .buttonStyle(.pressable)
             }

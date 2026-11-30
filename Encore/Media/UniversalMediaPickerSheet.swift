@@ -29,14 +29,20 @@ struct UniversalMediaPickerSheet: View {
     @State private var isImporting = false
     @State private var importFailed = false
 
-    enum MediaFilter: String, CaseIterable, Identifiable {
-        case all = "Všetko"
-        case videos = "Videá"
-        case photos = "Fotky"
-        case models = "Vzory"
-        case mine = "Moje"
+    enum MediaFilter: CaseIterable, Identifiable {
+        case all, videos, photos, models, mine
 
-        var id: String { rawValue }
+        var id: Self { self }
+
+        var title: String {
+            switch self {
+            case .all: return String(localized: "Všetko")
+            case .videos: return String(localized: "Videá")
+            case .photos: return String(localized: "Fotky")
+            case .models: return String(localized: "Vzory")
+            case .mine: return String(localized: "Moje")
+            }
+        }
     }
 
     struct MediaItemRecord: Identifiable {
@@ -58,24 +64,24 @@ struct UniversalMediaPickerSheet: View {
         }
 
         for entry in allVaultEntries {
-            add(entry.id.uuidString, entry.title.isEmpty ? "Záznam" : entry.title, entry.filePath, entry.role.displayName,
+            add(entry.id.uuidString, entry.title.isEmpty ? String(localized: "Záznam") : entry.title, entry.filePath, entry.role.displayName,
                 isImage: MediaResolver.isImagePath(path: entry.filePath), isModel: entry.role == .targetIdol)
         }
         for routine in allRoutines {
-            add("rt_v_\(routine.id)", routine.name, routine.videoPath, "Zostava",
+            add("rt_v_\(routine.id)", routine.name, routine.videoPath, String(localized: "Zostava"),
                 isImage: routine.videoPath.map { MediaResolver.isImagePath(path: $0) } ?? false, isModel: false)
-            add("rt_tgt_\(routine.id)", routine.name, routine.activeTargetVideoPath, "Vzor zostavy",
+            add("rt_tgt_\(routine.id)", routine.name, routine.activeTargetVideoPath, String(localized: "Vzor zostavy"),
                 isImage: routine.activeTargetVideoPath.map { MediaResolver.isImagePath(path: $0) } ?? false, isModel: true)
         }
         for note in allNotes {
-            add("note_v_\(note.id)", note.text.isEmpty ? "Video z poznámky" : note.text, note.videoPath, "Poznámka",
+            add("note_v_\(note.id)", note.text.isEmpty ? String(localized: "Video z poznámky") : note.text, note.videoPath, String(localized: "Poznámka"),
                 isImage: false, isModel: false)
-            add("note_img_\(note.id)", note.text.isEmpty ? "Fotka z poznámky" : note.text, note.imagePath, "Poznámka",
+            add("note_img_\(note.id)", note.text.isEmpty ? String(localized: "Fotka z poznámky") : note.text, note.imagePath, String(localized: "Poznámka"),
                 isImage: true, isModel: false)
         }
         for dance in allDances {
-            add("dance_v_\(dance.id)", dance.name, dance.videoPath, "Vzor tanca", isImage: false, isModel: true)
-            add("dance_img_\(dance.id)", dance.name, dance.imagePath, "Fotka tanca", isImage: true, isModel: true)
+            add("dance_v_\(dance.id)", DanceNames.display(dance.name), dance.videoPath, String(localized: "Vzor tanca"), isImage: false, isModel: true)
+            add("dance_img_\(dance.id)", DanceNames.display(dance.name), dance.imagePath, String(localized: "Fotka tanca"), isImage: true, isModel: true)
         }
         return items
     }
@@ -233,7 +239,7 @@ struct UniversalMediaPickerSheet: View {
                     Button {
                         withAnimation(.spring(response: 0.28, dampingFraction: 0.75)) { filter = option }
                     } label: {
-                        Text(option.rawValue)
+                        Text(option.title)
                             .font(.subheadline.weight(.semibold))
                             .foregroundColor(isOn ? Color.obsidian900 : .white.opacity(0.85))
                             .padding(.horizontal, 14)

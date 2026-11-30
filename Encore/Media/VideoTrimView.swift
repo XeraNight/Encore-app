@@ -372,7 +372,7 @@ struct VideoTrimView: View {
         
         guard let session = exportSession else {
             self.isExporting = false
-            self.exportErrorMessage = "Nepodarilo sa vytvoriť exportnú reláciu."
+            self.exportErrorMessage = String(localized: "Nepodarilo sa vytvoriť exportnú reláciu.")
             return
         }
         
@@ -393,7 +393,7 @@ struct VideoTrimView: View {
                     self.onTrimCompleted(outputURL)
                     self.dismiss()
                 } else {
-                    self.exportErrorMessage = "Nepodarilo sa vytvoriť orezané video. Pôvodné ostalo, ako bolo."
+                    self.exportErrorMessage = String(localized: "Nepodarilo sa vytvoriť orezané video. Pôvodné ostalo, ako bolo.")
                 }
             }
         }

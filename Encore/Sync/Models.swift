@@ -12,10 +12,10 @@ enum VideoMediaRole: String, Codable, CaseIterable, Identifiable {
     
     var displayName: String {
         switch self {
-        case .myTake: return "Moje video"
-        case .targetIdol: return "Vzor"
-        case .coach: return "Od trénera"
-        case .draft: return "Návrh"
+        case .myTake: return String(localized: "Moje video")
+        case .targetIdol: return String(localized: "Vzor")
+        case .coach: return String(localized: "Od trénera")
+        case .draft: return String(localized: "Návrh")
         }
     }
     

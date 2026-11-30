@@ -2,14 +2,20 @@ import SwiftUI
 import SwiftData
 import UniformTypeIdentifiers
 
-enum VaultFilter: String, CaseIterable, Identifiable {
-    case all = "Všetky"
-    case myTake = "Moje"
-    case targetIdol = "Vzory"
-    case coach = "Od trénera"
-    case favorites = "Obľúbené"
+enum VaultFilter: CaseIterable, Identifiable {
+    case all, myTake, targetIdol, coach, favorites
 
-    var id: String { rawValue }
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .all: return String(localized: "Všetky")
+        case .myTake: return String(localized: "Moje")
+        case .targetIdol: return String(localized: "Vzory")
+        case .coach: return String(localized: "Od trénera")
+        case .favorites: return String(localized: "Obľúbené")
+        }
+    }
 }
 
 struct IdentifiableURL: Identifiable, Sendable {
@@ -120,18 +126,18 @@ struct VideoVaultView: View {
             }
             .fullScreenCover(isPresented: $showCamera) {
                 DanceCameraView(ghostVideoPath: activeSlotBPath, savesToPhotos: true) { localPath in
-                    addNewVideoEntry(filePath: localPath, defaultRole: .myTake, defaultTitle: "Záznam z tréningu")
+                    addNewVideoEntry(filePath: localPath, defaultRole: .myTake, defaultTitle: String(localized: "Záznam z tréningu"))
                     showCamera = false
                 }
                 .ignoresSafeArea()
             }
             .sheet(isPresented: $showMediaPicker) {
                 UniversalMediaPickerSheet(
-                    slotTitle: "Pridať do videí zostavy",
+                    slotTitle: String(localized: "Pridať do videí zostavy"),
                     currentPath: nil,
                     onSelectMedia: { path in
                         addNewVideoEntry(filePath: path, defaultRole: .targetIdol,
-                                         defaultTitle: MediaResolver.isImagePath(path: path) ? "Fotka" : "Vzor")
+                                         defaultTitle: MediaResolver.isImagePath(path: path) ? String(localized: "Fotka") : String(localized: "Vzor"))
                     },
                     onClearMedia: {}
                 )
@@ -183,12 +189,12 @@ struct VideoVaultView: View {
     // MARK: - Comparison
     private var comparisonCard: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "POROVNANIE", systemImage: "person.line.dotted.person")
+            HomeSectionHeader(title: String(localized: "POROVNANIE"), systemImage: "person.line.dotted.person")
             HStack(spacing: 10) {
-                slotPill("Ja", path: activeSlotAPath) { activeSlotAPath = nil; saveChanges() }
-                slotPill("Vzor", path: activeSlotBPath) { activeSlotBPath = nil; saveChanges() }
+                slotPill(String(localized: "Ja"), path: activeSlotAPath) { activeSlotAPath = nil; saveChanges() }
+                slotPill(String(localized: "Vzor"), path: activeSlotBPath) { activeSlotBPath = nil; saveChanges() }
             }
-            PrimarySheetButton(title: "Porovnať", isLoading: false,
+            PrimarySheetButton(title: String(localized: "Porovnať"), isLoading: false,
                                isEnabled: activeSlotAPath != nil || activeSlotBPath != nil) {
                 showComparison = true
             }
@@ -209,7 +215,7 @@ struct VideoVaultView: View {
                     .font(.system(.caption2, design: .rounded).weight(.black))
                     .tracking(1.2)
                     .foregroundColor(Color.gold400)
-                Text(titleForPath(path) ?? "Nevybrané")
+                Text(titleForPath(path) ?? String(localized: "Nevybrané"))
                     .font(.footnote.weight(.semibold))
                     .foregroundColor(path == nil ? .white.opacity(0.5) : .white)
                     .lineLimit(1)
@@ -240,7 +246,7 @@ struct VideoVaultView: View {
                     Button {
                         withAnimation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.78)) { selectedFilter = filter }
                     } label: {
-                        Text(filter.rawValue)
+                        Text(filter.title)
                             .font(.footnote.weight(isSelected ? .bold : .medium))
                             .foregroundColor(isSelected ? .white : .white.opacity(0.75))
                             .padding(.horizontal, 14)
@@ -436,12 +442,12 @@ struct VideoVaultView: View {
                 EllegancePageBackground()
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 8) {
-                        HomeSectionHeader(title: "NÁZOV")
+                        HomeSectionHeader(title: String(localized: "NÁZOV"))
                         TextField("", text: $editTitle, prompt: Text("napr. Tréning 21. 8.").foregroundColor(Color.textPlaceholder))
                             .authFieldChrome()
                     }
                     VStack(alignment: .leading, spacing: 8) {
-                        HomeSectionHeader(title: "DRUH")
+                        HomeSectionHeader(title: String(localized: "DRUH"))
                         FlowLayout(spacing: 8) {
                             ForEach(VideoMediaRole.allCases) { role in
                                 let isSelected = editRole == role
@@ -472,7 +478,7 @@ struct VideoVaultView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Uložiť") {
                         let trimmed = editTitle.trimmingCharacters(in: .whitespacesAndNewlines)
-                        entry.title = trimmed.isEmpty ? "Záznam" : trimmed
+                        entry.title = trimmed.isEmpty ? String(localized: "Záznam") : trimmed
                         entry.role = editRole
                         saveChanges()
                         editingEntry = nil
@@ -554,7 +560,7 @@ struct VideoVaultView: View {
 
     private func titleForPath(_ path: String?) -> String? {
         guard let path else { return nil }
-        return mediaItems.first { $0.filePath == path }?.title ?? "Video figúry"
+        return mediaItems.first { $0.filePath == path }?.title ?? String(localized: "Video figúry")
     }
 
     private func saveChanges() {
