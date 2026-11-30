@@ -33,11 +33,11 @@ struct FriendInviteSheetView: View {
     // MARK: Invite
     private var inviteContent: some View {
         VStack(spacing: 22) {
-            HomeSectionHeader(title: "NOVÉ SPOJENIE", systemImage: "person.2.fill")
+            HomeSectionHeader(title: String(localized: "NOVÉ SPOJENIE"), systemImage: "person.2.fill")
 
             VStack(spacing: 10) {
-                ProfileAvatarView(name: invite.name, imagePath: nil, avatarURL: invite.avatarURL, size: 76)
-                Text(invite.name)
+                ProfileAvatarView(name: UserProfileStore.shown(name: invite.name), imagePath: nil, avatarURL: invite.avatarURL, size: 76)
+                Text(UserProfileStore.shown(name: invite.name))
                     .font(.title2.weight(.bold))
                     .foregroundColor(.white)
                     .multilineTextAlignment(.center)
@@ -81,7 +81,7 @@ struct FriendInviteSheetView: View {
             if let error = friendManager.inviteErrorMessage {
                 SheetBanner(text: error, isError: true)
             }
-            PrimarySheetButton(title: "Poslať žiadosť o spojenie", isLoading: friendManager.isProcessingInvite, isEnabled: true) {
+            PrimarySheetButton(title: String(localized: "Poslať žiadosť o spojenie"), isLoading: friendManager.isProcessingInvite, isEnabled: true) {
                 Task {
                     if await friendManager.respondToIncomingInvite(accept: true) {
                         withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { isSent = true }
@@ -110,13 +110,13 @@ struct FriendInviteSheetView: View {
             Text("Žiadosť odoslaná")
                 .font(.title2.weight(.bold))
                 .foregroundColor(.white)
-            Text("Keď ju \(invite.name) potvrdí, budete spojení.")
+            Text("Keď ju \(UserProfileStore.shown(name: invite.name)) potvrdí, budete spojení.")
                 .font(.subheadline)
                 .foregroundColor(Color.textSecondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
-            PrimarySheetButton(title: "Hotovo", isLoading: false, isEnabled: true, action: onDismiss)
+            PrimarySheetButton(title: String(localized: "Hotovo"), isLoading: false, isEnabled: true, action: onDismiss)
         }
     }
 }

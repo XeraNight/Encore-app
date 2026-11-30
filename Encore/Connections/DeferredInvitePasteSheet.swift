@@ -80,7 +80,7 @@ struct DeferredInvitePasteSheet: View {
                 
                 // Manual Invite Code Entry
                 HStack(spacing: 10) {
-                    TextField("Kód tanečníka (napr. DNC-4821)", text: $manualCode)
+                    TextField("Kód, napr. DNC-4821", text: $manualCode)
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
                         .font(.system(size: 14, weight: .bold, design: .monospaced))

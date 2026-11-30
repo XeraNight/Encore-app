@@ -109,7 +109,7 @@ final class FriendManager: ObservableObject {
         } else if let url = URL(string: clean), handleIncomingURL(url) {
             return true
         }
-        if inviteErrorMessage == nil { inviteErrorMessage = "Tento QR kód Encore nepozná." }
+        if inviteErrorMessage == nil { inviteErrorMessage = String(localized: "Tento QR kód Encore nepozná.") }
         HapticFeedback.warning()
         return false
     }
@@ -170,7 +170,7 @@ final class FriendManager: ObservableObject {
         }
         
         if cleanCode == UserProfileStore.shared.dancerCode {
-            inviteErrorMessage = "Nemôžeš poslať pozvánku sám sebe."
+            inviteErrorMessage = String(localized: "Nemôžeš poslať pozvánku sám sebe.")
             return false
         }
         
@@ -253,36 +253,36 @@ final class FriendManager: ObservableObject {
             
             if !res.success {
                 if res.error_code == "REVOKED" {
-                    self.inviteErrorMessage = "Tento QR kód bol zrušený a obnovený novým."
+                    self.inviteErrorMessage = String(localized: "Tento QR kód bol zrušený a obnovený novým.")
                 } else if res.error_code == "EXPIRED" {
-                    self.inviteErrorMessage = "Platnosť tohto QR kódu vypršala."
+                    self.inviteErrorMessage = String(localized: "Platnosť tohto QR kódu vypršala.")
                 } else {
-                    self.inviteErrorMessage = "Pozvánka neexistuje alebo bola odstránená."
+                    self.inviteErrorMessage = String(localized: "Pozvánka neexistuje alebo bola odstránená.")
                 }
                 HapticFeedback.warning()
                 return
             }
             
             if res.is_self == true {
-                self.inviteErrorMessage = "Nemôžeš poslať pozvánku sám sebe."
+                self.inviteErrorMessage = String(localized: "Nemôžeš poslať pozvánku sám sebe.")
                 HapticFeedback.warning()
                 return
             }
             
             if res.already_connected == true {
-                self.inviteErrorMessage = "Tento tanečník už je vo vašich spojeniach."
+                self.inviteErrorMessage = String(localized: "Tento tanečník už je vo vašich spojeniach.")
                 HapticFeedback.warning()
                 return
             }
             
             if res.is_pending == true {
-                self.inviteErrorMessage = "Pozvánka tomuto tanečníkovi už bola odoslaná."
+                self.inviteErrorMessage = String(localized: "Pozvánka tomuto tanečníkovi už bola odoslaná.")
                 HapticFeedback.warning()
                 return
             }
             
             guard let inviter = res.inviter else {
-                self.inviteErrorMessage = "Dáta pozvánky nie sú dostupné."
+                self.inviteErrorMessage = String(localized: "Dáta pozvánky nie sú dostupné.")
                 return
             }
             
@@ -299,7 +299,7 @@ final class FriendManager: ObservableObject {
             )
             presentPayload(payload)
         } catch {
-            self.inviteErrorMessage = "Nepodarilo sa overiť pozvánku: \(error.localizedDescription)"
+            self.inviteErrorMessage = String(localized: "Nepodarilo sa overiť pozvánku: \(error.localizedDescription)")
             HapticFeedback.error()
         }
     }
@@ -336,21 +336,21 @@ final class FriendManager: ObservableObject {
                     params: RPCParams(p_token: token, p_accept: true)
                 ).execute().value
                 guard res.success else {
-                    inviteErrorMessage = res.message ?? "Žiadosť sa nepodarilo odoslať."
+                    inviteErrorMessage = res.message ?? String(localized: "Žiadosť sa nepodarilo odoslať.")
                     HapticFeedback.error()
                     return false
                 }
             } else if let code = invite.dancerCode {
                 try await ConnectionManager.shared.sendRequestByDancerCode(code: code, type: .connection)
             } else {
-                inviteErrorMessage = "Pozvánka nie je platná."
+                inviteErrorMessage = String(localized: "Pozvánka nie je platná.")
                 return false
             }
             await ConnectionManager.shared.fetchAllConnections()
             HapticFeedback.success()
             return true
         } catch {
-            inviteErrorMessage = "Žiadosť sa nepodarilo odoslať: \(error.localizedDescription)"
+            inviteErrorMessage = String(localized: "Žiadosť sa nepodarilo odoslať: \(error.localizedDescription)")
             HapticFeedback.error()
             return false
         }
@@ -361,7 +361,7 @@ final class FriendManager: ObservableObject {
         defer { isProcessingInvite = false }
         let dancers = await ConnectionManager.shared.searchDancers(query: code)
         guard let dancer = dancers.first(where: { $0.dancerCode.uppercased() == code }) else {
-            inviteErrorMessage = "Tanečník s kódom \(code) sa nenašiel."
+            inviteErrorMessage = String(localized: "Tanečník s kódom \(code) sa nenašiel.")
             HapticFeedback.warning()
             return
         }

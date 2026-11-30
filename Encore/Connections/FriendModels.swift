@@ -36,11 +36,11 @@ struct FriendInvitePayload: Codable, Equatable {
     
     var displayId: String {
         if let ksis = ksisId, !ksis.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            return "KSIS ID: \(ksis)"
+            return String(localized: "KSIS ID: \(ksis)")
         }
         if let dCode = dancerCode, !dCode.isEmpty {
-            return "ID TANEČNÍKA: \(dCode)"
+            return String(localized: "ID TANEČNÍKA: \(dCode)")
         }
-        return "ENCORE DANCER"
+        return String(localized: "ENCORE DANCER")
     }
 }

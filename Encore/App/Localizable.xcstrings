@@ -2379,6 +2379,22 @@
         }
       }
     },
+    "Ako tréner vidíš zostavy svojich zverencov, píšeš im poznámky k figúram a zapisuješ, čo ste robili na lekcii. Je to súčasť Premium." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As a coach you see your students’ routines, write notes on their figures and record what you worked on in the lesson. It’s part of Premium."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako tréner vidíš zostavy svojich zverencov, píšeš im poznámky k figúram a zapisuješ, čo ste robili na lekcii. Je to súčasť Premium."
+          }
+        }
+      }
+    },
     "Ako vzor" : {
       "localizations" : {
         "en" : {
@@ -2923,6 +2939,22 @@
         }
       }
     },
+    "CHCÚ SA PREPOJIŤ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WANT TO CONNECT"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHCÚ SA PREPOJIŤ"
+          }
+        }
+      }
+    },
     "CHOREOGRAFIE" : {
       "localizations" : {
         "en" : {
@@ -3063,6 +3095,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cha-cha-cha"
+          }
+        }
+      }
+    },
+    "Chce sa prepojiť ako tréner" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wants to connect as your coach"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chce sa prepojiť ako tréner"
+          }
+        }
+      }
+    },
+    "Chce sa s tebou spojiť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wants to connect with you"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chce sa s tebou spojiť"
+          }
+        }
+      }
+    },
+    "Chce si ťa označiť ako svoj tanečný pár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wants to mark you as their dance partner"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chce si ťa označiť ako svoj tanečný pár"
           }
         }
       }
@@ -3803,6 +3883,22 @@
         }
       }
     },
+    "Dáta pozvánky nie sú dostupné." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The invite’s details aren’t available."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáta pozvánky nie sú dostupné."
+          }
+        }
+      }
+    },
     "Dáta sa nepodarilo stiahnuť" : {
       "localizations" : {
         "en" : {
@@ -4039,6 +4135,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ENCORE %@"
+          }
+        }
+      }
+    },
+    "ENCORE DANCER" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENCORE DANCER"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENCORE DANCER"
           }
         }
       }
@@ -5495,6 +5607,22 @@
         }
       }
     },
+    "ID TANEČNÍKA: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DANCER ID: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID TANEČNÍKA: %@"
+          }
+        }
+      }
+    },
     "ID tanečníka %@" : {
       "localizations" : {
         "en" : {
@@ -5507,6 +5635,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ID tanečníka %@"
+          }
+        }
+      }
+    },
+    "ID tanečníka alebo meno" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dancer ID or name"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID tanečníka alebo meno"
+          }
+        }
+      }
+    },
+    "ID tanečníka: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dancer ID: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ID tanečníka: %@"
           }
         }
       }
@@ -5987,6 +6147,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "KRÍŽIKY PODĽA TANCOV"
+          }
+        }
+      }
+    },
+    "KSIS ID: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS ID: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS ID: %@"
           }
         }
       }
@@ -6499,6 +6675,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keď budeš mať za sebou pár tréningov, uvidíš tu hodiny po týždňoch, mesiace sezóny a tance, ktoré riešiš najviac."
+          }
+        }
+      }
+    },
+    "Keď ju %@ potvrdí, budete spojení." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once %@ confirms it, you’re connected."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keď ju %@ potvrdí, budete spojení."
+          }
+        }
+      }
+    },
+    "Keď ti niekto pošle žiadosť o spojenie, uvidíš ju tu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When someone sends you a connection request, you’ll see it here."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keď ti niekto pošle žiadosť o spojenie, uvidíš ju tu."
           }
         }
       }
@@ -7109,6 +7317,22 @@
         }
       }
     },
+    "Kód, napr. DNC-4821" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "e.g. DNC-4821"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kód, napr. DNC-4821"
+          }
+        }
+      }
+    },
     "Kópia sa zmaže zo servera aj z Encore u partnera a trénera. Tvoj originál vo Fotkách ostane. Kto si video uložil do svojich Fotiek, tomu ostane." : {
       "localizations" : {
         "en" : {
@@ -7573,6 +7797,22 @@
         }
       }
     },
+    "Meno, klub alebo ID tanečníka" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name, club or dancer ID"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meno, klub alebo ID tanečníka"
+          }
+        }
+      }
+    },
     "Mesačne" : {
       "localizations" : {
         "en" : {
@@ -7989,6 +8229,22 @@
         }
       }
     },
+    "Moji zverenci" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My students"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moji zverenci"
+          }
+        }
+      }
+    },
     "Možnosti" : {
       "localizations" : {
         "en" : {
@@ -8017,6 +8273,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Možnosti fotky"
+          }
+        }
+      }
+    },
+    "Možnosti pre %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Options for %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Možnosti pre %@"
           }
         }
       }
@@ -8065,6 +8337,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mriežka"
+          }
+        }
+      }
+    },
+    "Musíš byť prihlásený." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You need to be signed in."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Musíš byť prihlásený."
           }
         }
       }
@@ -8145,6 +8433,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mám kód z e-mailu"
+          }
+        }
+      }
+    },
+    "Môj QR kód" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My QR code"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Môj QR kód"
           }
         }
       }
@@ -8273,6 +8577,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NOVÁ POZNÁMKA"
+          }
+        }
+      }
+    },
+    "NOVÉ SPOJENIE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NEW CONNECTION"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOVÉ SPOJENIE"
           }
         }
       }
@@ -8417,6 +8737,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nad sebou"
+          }
+        }
+      }
+    },
+    "Nahlasujem používateľa:\nMeno: %@\nID tanečníka: %@\n\nČo sa stalo:\n" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I am reporting a user:\nName: %@\nDancer ID: %@\n\nWhat happened:\n"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahlasujem používateľa:\nMeno: %@\nID tanečníka: %@\n\nČo sa stalo:\n"
+          }
+        }
+      }
+    },
+    "Nahlásenie používateľa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report a user"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahlásenie používateľa"
+          }
+        }
+      }
+    },
+    "Nahlásiť používateľa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Report user"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahlásiť používateľa"
           }
         }
       }
@@ -9061,6 +9429,22 @@
         }
       }
     },
+    "Naskenovať QR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan QR"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naskenovať QR"
+          }
+        }
+      }
+    },
     "Naskenuj a prepoj sa v Encore" : {
       "localizations" : {
         "en" : {
@@ -9605,6 +9989,22 @@
         }
       }
     },
+    "Nedá sa spojiť so serverom. Ukazujem, čo je uložené v iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t reach the server. Showing what is saved on this iPhone."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nedá sa spojiť so serverom. Ukazujem, čo je uložené v iPhone."
+          }
+        }
+      }
+    },
     "Nedá sa to vrátiť." : {
       "localizations" : {
         "en" : {
@@ -9665,6 +10065,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nemusíš mať plán. Cieľ môžeš doplniť aj po tréningu a v reflexii napísať, čo ste nakoniec riešili."
+          }
+        }
+      }
+    },
+    "Nemôžeš poslať pozvánku sám sebe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can’t invite yourself."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemôžeš poslať pozvánku sám sebe."
+          }
+        }
+      }
+    },
+    "Nemôžeš sa prepojiť sám so sebou." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can’t connect with yourself."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemôžeš sa prepojiť sám so sebou."
           }
         }
       }
@@ -9761,6 +10193,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nepodarilo sa odoslať e-mail s kódom. Skús to o chvíľu alebo napíš na podporu."
+          }
+        }
+      }
+    },
+    "Nepodarilo sa overiť pozvánku: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t check the invite: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nepodarilo sa overiť pozvánku: %@"
           }
         }
       }
@@ -10021,6 +10469,22 @@
         }
       }
     },
+    "Nikoho s týmto ID tanečníka ani menom sme nenašli." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No one found with that dancer ID or name."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nikoho s týmto ID tanečníka ani menom sme nenašli."
+          }
+        }
+      }
+    },
     "Nikoho som nenašiel. Skús priezvisko bez diakritiky alebo číslo z preukazu." : {
       "localizations" : {
         "en" : {
@@ -10225,6 +10689,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nové heslo musí byť iné ako súčasné."
+          }
+        }
+      }
+    },
+    "Nové spojenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New connection"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nové spojenie"
           }
         }
       }
@@ -10979,6 +11459,22 @@
         }
       }
     },
+    "Odblokovať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unblock"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odblokovať"
+          }
+        }
+      }
+    },
     "Odfotiť" : {
       "localizations" : {
         "en" : {
@@ -11103,6 +11599,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Odkaz už nie je platný. Vyžiadaj si nový alebo použi kód z e-mailu."
+          }
+        }
+      }
+    },
+    "Odmietnuť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decline"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odmietnuť"
           }
         }
       }
@@ -11807,6 +12319,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Orezať začiatok a koniec"
+          }
+        }
+      }
+    },
+    "Ostanete spojení, len už nebudete označení ako pár." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You stay connected, you just won’t be marked as a couple any more."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostanete spojení, len už nebudete označení ako pár."
           }
         }
       }
@@ -12547,6 +13075,22 @@
         }
       }
     },
+    "Partner môže byť len jeden. Ostatných zmeň na spojenie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can have only one partner. Change the others to connections."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partner môže byť len jeden. Ostatných zmeň na spojenie."
+          }
+        }
+      }
+    },
     "Partner naskenuje QR kód a pošle ti žiadosť o prepojenie. Kód platí 30 dní, nový zneplatní ten starý%@." : {
       "localizations" : {
         "en" : {
@@ -12639,6 +13183,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Platnosť prihlásenia pre %@ vypršala. Prihlás sa heslom (môžeš použiť automatické dopĺňanie) alebo cez Google."
+          }
+        }
+      }
+    },
+    "Platnosť tohto QR kódu vypršala." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This QR code has expired."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platnosť tohto QR kódu vypršala."
           }
         }
       }
@@ -13587,6 +14147,22 @@
         }
       }
     },
+    "Poslať žiadosť o spojenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send connection request"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poslať žiadosť o spojenie"
+          }
+        }
+      }
+    },
     "Posledný ťah vrátiš aj šípkou späť, bez mazania celej kresby." : {
       "localizations" : {
         "en" : {
@@ -14179,6 +14755,54 @@
         }
       }
     },
+    "Pozvánka neexistuje alebo bola odstránená." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The invite doesn’t exist or was removed."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozvánka neexistuje alebo bola odstránená."
+          }
+        }
+      }
+    },
+    "Pozvánka nie je platná." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The invite isn’t valid."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozvánka nie je platná."
+          }
+        }
+      }
+    },
+    "Pozvánka tomuto tanečníkovi už bola odoslaná." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An invite to this dancer was already sent."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozvánka tomuto tanečníkovi už bola odoslaná."
+          }
+        }
+      }
+    },
     "Počas súťaže potiahni stránku nadol. Keď KSIS zverejní ďalšie kolo, uvidíš ho tu." : {
       "localizations" : {
         "en" : {
@@ -14223,6 +14847,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Počúvať"
+          }
+        }
+      }
+    },
+    "Pošli žiadosť o spojenie. Keď ju potvrdí, budete spojení." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send a connection request. Once they confirm it, you’re connected."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pošli žiadosť o spojenie. Keď ju potvrdí, budete spojení."
           }
         }
       }
@@ -14785,6 +15425,22 @@
         }
       }
     },
+    "Prepojenie sa zruší, nebude ti môcť poslať žiadosť a nenájdete sa vo vyhľadávaní. Nedozvie sa to. Odblokovať môžeš v časti Žiadosti." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The connection is removed, they can’t send you requests and you won’t find each other in search. They aren’t told. You can unblock them under Requests."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepojenie sa zruší, nebude ti môcť poslať žiadosť a nenájdete sa vo vyhľadávaní. Nedozvie sa to. Odblokovať môžeš v časti Žiadosti."
+          }
+        }
+      }
+    },
     "Prepojené" : {
       "localizations" : {
         "en" : {
@@ -15313,6 +15969,22 @@
         }
       }
     },
+    "Pridať spojenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add connection"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pridať spojenie"
+          }
+        }
+      }
+    },
     "Pridať súťaž" : {
       "localizations" : {
         "en" : {
@@ -15729,6 +16401,22 @@
         }
       }
     },
+    "Prijať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accept"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prijať"
+          }
+        }
+      }
+    },
     "Priorita sa v Top 3 odškrtne." : {
       "localizations" : {
         "en" : {
@@ -15869,6 +16557,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Priradiť figúru"
+          }
+        }
+      }
+    },
+    "Prišiel si cez pozvánku?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Did you come from an invite?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prišiel si cez pozvánku?"
           }
         }
       }
@@ -16093,6 +16797,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pár %@"
+          }
+        }
+      }
+    },
+    "Pár · čaká" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple · waiting"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pár · čaká"
+          }
+        }
+      }
+    },
+    "Pár · čaká na potvrdenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couple · waiting for confirmation"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pár · čaká na potvrdenie"
           }
         }
       }
@@ -17233,6 +17969,22 @@
         }
       }
     },
+    "Skopíruje ID tanečníka" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copies your dancer ID"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skopíruje ID tanečníka"
+          }
+        }
+      }
+    },
     "Skopíruje ID tanečníka, aby ťa partner mohol pridať" : {
       "localizations" : {
         "en" : {
@@ -17697,6 +18449,38 @@
         }
       }
     },
+    "Spoj sa s kamarátmi z tanca cez QR kód alebo ID tanečníka. Svoj tanečný pár potom označíš v spojeniach." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect with dance friends by QR code or dancer ID. Then mark your dance partner among your connections."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spoj sa s kamarátmi z tanca cez QR kód alebo ID tanečníka. Svoj tanečný pár potom označíš v spojeniach."
+          }
+        }
+      }
+    },
+    "Spojenia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connections"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spojenia"
+          }
+        }
+      }
+    },
     "Spojenia uvidia triedu, body a súťaže tvojho páru z KSIS." : {
       "localizations" : {
         "en" : {
@@ -17709,6 +18493,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Spojenia uvidia triedu, body a súťaže tvojho páru z KSIS."
+          }
+        }
+      }
+    },
+    "Spojenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spojenie"
+          }
+        }
+      }
+    },
+    "Spojenie aj pár sa zrušia. Spojiť sa môžete kedykoľvek znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The connection and the couple are removed. You can connect again at any time."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spojenie aj pár sa zrušia. Spojiť sa môžete kedykoľvek znova."
           }
         }
       }
@@ -18977,6 +19793,22 @@
         }
       }
     },
+    "Tanečník s kódom %@ sa nenašiel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No dancer found with code %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanečník s kódom %@ sa nenašiel."
+          }
+        }
+      }
+    },
     "Tango nemá Rise & Fall. Pohyb je ostrý, staccato. Držanie je kompaktnejšie a kolená sú neustále mierne pokrčené." : {
       "localizations" : {
         "en" : {
@@ -19041,6 +19873,38 @@
         }
       }
     },
+    "Tento QR kód Encore nepozná." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore doesn’t recognise this QR code."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento QR kód Encore nepozná."
+          }
+        }
+      }
+    },
+    "Tento QR kód bol zrušený a obnovený novým." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This QR code was cancelled and replaced by a new one."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento QR kód bol zrušený a obnovený novým."
+          }
+        }
+      }
+    },
     "Tento plán už máš" : {
       "localizations" : {
         "en" : {
@@ -19053,6 +19917,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tento plán už máš"
+          }
+        }
+      }
+    },
+    "Tento tanečník už je vo vašich spojeniach." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This dancer is already in your connections."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento tanečník už je vo vašich spojeniach."
           }
         }
       }
@@ -19565,6 +20445,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tréner"
+          }
+        }
+      }
+    },
+    "Tréneri" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coaches"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tréneri"
           }
         }
       }
@@ -21487,6 +22383,22 @@
         }
       }
     },
+    "V iPhone nie je nastavená aplikácia Mail. Napíš nám na %@ meno a ID tanečníka a čo sa stalo. Ozveme sa čo najskôr." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Mail app isn’t set up on this iPhone. Write to us at %@ with the name, the dancer ID and what happened. We’ll reply as soon as we can."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V iPhone nie je nastavená aplikácia Mail. Napíš nám na %@ meno a ID tanečníka a čo sa stalo. Ozveme sa čo najskôr."
+          }
+        }
+      }
+    },
     "V kalendári sa nenašiel žiadny tréning z Encore." : {
       "localizations" : {
         "en" : {
@@ -21531,6 +22443,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V knižnici zatiaľ nie je žiadna figúra tohto tanca."
+          }
+        }
+      }
+    },
+    "V schránke bola nájdená linka. Ťukni na Vložiť a Encore ti ukáže, kto ťa pozýva. Žiadosť o spojenie pošleš až ty." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There’s a link on your clipboard. Tap Paste and Encore shows who is inviting you. Sending a connection request is up to you."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V schránke bola nájdená linka. Ťukni na Vložiť a Encore ti ukáže, kto ťa pozýva. Žiadosť o spojenie pošleš až ty."
           }
         }
       }
@@ -21771,6 +22699,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "VYBER FIGÚRU Z KNIŽNICE"
+          }
+        }
+      }
+    },
+    "VYHĽADAŤ TANEČNÍKA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIND A DANCER"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VYHĽADAŤ TANEČNÍKA"
           }
         }
       }
@@ -23035,6 +23979,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vyber, či ideš. Pripomienky dostaneš, keď dáš Idem."
+          }
+        }
+      }
+    },
+    "Vyber, či je to tvoj tanečný pár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose whether this is your dance partner"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyber, či je to tvoj tanečný pár"
           }
         }
       }
@@ -24461,6 +25421,22 @@
         }
       }
     },
+    "ZABLOKOVANÍ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BLOCKED"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZABLOKOVANÍ"
+          }
+        }
+      }
+    },
     "ZAJTRA" : {
       "localizations" : {
         "en" : {
@@ -24589,6 +25565,54 @@
         }
       }
     },
+    "Zablokovať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokovať"
+          }
+        }
+      }
+    },
+    "Zablokovať %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokovať %@"
+          }
+        }
+      }
+    },
+    "Zablokovať?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zablokovať?"
+          }
+        }
+      }
+    },
     "Zabudnuté heslo?" : {
       "localizations" : {
         "en" : {
@@ -24681,6 +25705,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zadaj myšlienku, figúru, technickú pripomienku alebo postreh z tréningu..."
+          }
+        }
+      }
+    },
+    "Zadaj platné ID tanečníka (napr. DNC-8492)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a valid dancer ID (e.g. DNC-8492)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zadaj platné ID tanečníka (napr. DNC-8492)."
           }
         }
       }
@@ -25337,6 +26377,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zatiaľ tu nič nie je. Pridaj tréningy, ktoré máš každý týždeň, a appka ti v daný deň ponúkne Idem / Nejdem a po tréningu reflexiu."
+          }
+        }
+      }
+    },
+    "Zatiaľ žiadne spojenia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connections yet"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zatiaľ žiadne spojenia"
           }
         }
       }
@@ -26363,6 +27419,22 @@
         }
       }
     },
+    "Zmeniť %@ na spojenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change %@ to a connection"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmeniť %@ na spojenie"
+          }
+        }
+      }
+    },
     "Zmeniť alebo zrušiť" : {
       "localizations" : {
         "en" : {
@@ -26407,6 +27479,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zmeniť heslo"
+          }
+        }
+      }
+    },
+    "Zmeniť na spojenie?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change to a connection?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zmeniť na spojenie?"
           }
         }
       }
@@ -26827,6 +27915,22 @@
         }
       }
     },
+    "Zostavy, poznámky a čo ste robili naposledy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Routines, notes and what you worked on last"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zostavy, poznámky a čo ste robili naposledy"
+          }
+        }
+      }
+    },
     "Zostavy, tréningy a súťaže na jednom mieste." : {
       "localizations" : {
         "en" : {
@@ -27019,6 +28123,70 @@
         }
       }
     },
+    "Zrušiť prepojenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove connection"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušiť prepojenie"
+          }
+        }
+      }
+    },
+    "Zrušiť prepojenie s %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove connection with %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušiť prepojenie s %@"
+          }
+        }
+      }
+    },
+    "Zrušiť prepojenie?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove connection?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušiť prepojenie?"
+          }
+        }
+      }
+    },
+    "Zrušiť spojenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove connection"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušiť spojenie"
+          }
+        }
+      }
+    },
     "Zrušiť zarovnanie" : {
       "localizations" : {
         "en" : {
@@ -27083,6 +28251,22 @@
         }
       }
     },
+    "Zrušiť žiadosť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel request"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušiť žiadosť"
+          }
+        }
+      }
+    },
     "Zruší sa aj zdieľanie s partnerom a trénerom." : {
       "localizations" : {
         "en" : {
@@ -27111,6 +28295,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zvažujem"
+          }
+        }
+      }
+    },
+    "Zverenci" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Students"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zverenci"
           }
         }
       }
@@ -27383,6 +28583,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "alebo"
+          }
+        }
+      }
+    },
+    "alebo zadaj kód ručne" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "or type the code"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alebo zadaj kód ručne"
           }
         }
       }
@@ -28547,6 +29763,22 @@
         }
       }
     },
+    "ČAKÁ NA POTVRDENIE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WAITING FOR CONFIRMATION"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ČAKÁ NA POTVRDENIE"
+          }
+        }
+      }
+    },
     "ČLENSTVO" : {
       "localizations" : {
         "en" : {
@@ -29617,6 +30849,22 @@
         }
       }
     },
+    "Ťuknutím vložíš odkaz na pozvánku zo schránky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to paste the invite link from the clipboard"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťuknutím vložíš odkaz na pozvánku zo schránky"
+          }
+        }
+      }
+    },
     "Ťuknutím zastavíš" : {
       "localizations" : {
         "en" : {
@@ -29661,6 +30909,150 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Žiadna figúra s týmto názvom."
+          }
+        }
+      }
+    },
+    "Žiadne žiadosti" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No requests"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadne žiadosti"
+          }
+        }
+      }
+    },
+    "Žiadosti" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requests"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadosti"
+          }
+        }
+      }
+    },
+    "Žiadosť o partnera" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partner request"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadosť o partnera"
+          }
+        }
+      }
+    },
+    "Žiadosť o spojenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection request"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadosť o spojenie"
+          }
+        }
+      }
+    },
+    "Žiadosť odoslaná" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request sent"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadosť odoslaná"
+          }
+        }
+      }
+    },
+    "Žiadosť pre %@ je odoslaná. Keď ju potvrdí, budete spojení." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Request sent to %@. Once they confirm it, you’re connected."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadosť pre %@ je odoslaná. Keď ju potvrdí, budete spojení."
+          }
+        }
+      }
+    },
+    "Žiadosť sa nedá poslať." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The request can’t be sent."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadosť sa nedá poslať."
+          }
+        }
+      }
+    },
+    "Žiadosť sa nepodarilo odoslať." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t send the request."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadosť sa nepodarilo odoslať."
+          }
+        }
+      }
+    },
+    "Žiadosť sa nepodarilo odoslať: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t send the request: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žiadosť sa nepodarilo odoslať: %@"
           }
         }
       }

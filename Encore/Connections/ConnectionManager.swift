@@ -196,7 +196,7 @@ public final class ConnectionManager: ObservableObject {
             self.couplesByUser = Dictionary(((try? await couples) ?? []).map { ($0.userId, $0.couple) }, uniquingKeysWith: { first, _ in first })
             self.blockedDancers = blocks.map {
                 profilesDict[$0.blocked_id]
-                    ?? DancerSearchResult(id: $0.blocked_id, dancerCode: "", fullName: "Tanečník", club: "", avatarUrl: nil)
+                    ?? DancerSearchResult(id: $0.blocked_id, dancerCode: "", fullName: String(localized: "Tanečník"), club: "", avatarUrl: nil)
             }
 
             let iso = ISO8601DateFormatter()
@@ -229,7 +229,7 @@ public final class ConnectionManager: ObservableObject {
                     createdAt: createdDate,
                     updatedAt: updatedDate,
                     otherUserId: otherId,
-                    otherUserName: otherProfile?.fullName ?? "Tanečník",
+                    otherUserName: UserProfileStore.shown(name: otherProfile?.fullName ?? ""),
                     otherUserClub: otherProfile?.club ?? "",
                     otherUserDancerCode: otherProfile?.dancerCode ?? "",
                     otherUserAvatarURL: otherProfile?.avatarUrl
@@ -283,10 +283,10 @@ public final class ConnectionManager: ObservableObject {
     // MARK: - Send Connection Request
     public func sendRequest(targetUserId: UUID, type: ConnectionRelationshipType) async throws {
         guard let myId = AuthManager.shared.currentUser?.id else {
-            throw NSError(domain: "Encore", code: 401, userInfo: [NSLocalizedDescriptionKey: "Musíš byť prihlásený."])
+            throw NSError(domain: "Encore", code: 401, userInfo: [NSLocalizedDescriptionKey: String(localized: "Musíš byť prihlásený.")])
         }
         guard targetUserId != myId else {
-            throw NSError(domain: "Encore", code: 400, userInfo: [NSLocalizedDescriptionKey: "Nemôžeš sa prepojiť sám so sebou."])
+            throw NSError(domain: "Encore", code: 400, userInfo: [NSLocalizedDescriptionKey: String(localized: "Nemôžeš sa prepojiť sám so sebou.")])
         }
         
         let client = SupabaseConfig.client
@@ -344,7 +344,7 @@ public final class ConnectionManager: ObservableObject {
                 .execute()
         } catch let error as PostgrestError where error.code == "42501" {
             // Refused on the server (for example a block either way); the reason is not revealed.
-            throw NSError(domain: "Encore", code: 403, userInfo: [NSLocalizedDescriptionKey: "Žiadosť sa nedá poslať."])
+            throw NSError(domain: "Encore", code: 403, userInfo: [NSLocalizedDescriptionKey: String(localized: "Žiadosť sa nedá poslať.")])
         } catch let error as PostgrestError where error.hint == "already_has_partner" {
             throw NSError(domain: "Encore", code: 409, userInfo: [NSLocalizedDescriptionKey: error.message])
         }
@@ -356,13 +356,13 @@ public final class ConnectionManager: ObservableObject {
     public func sendRequestByDancerCode(code: String, type: ConnectionRelationshipType) async throws {
         let clean = code.trimmingCharacters(in: .whitespacesAndNewlines).uppercased()
         guard !clean.isEmpty else {
-            throw NSError(domain: "Encore", code: 400, userInfo: [NSLocalizedDescriptionKey: "Zadaj platné ID tanečníka (napr. DNC-8492)."])
+            throw NSError(domain: "Encore", code: 400, userInfo: [NSLocalizedDescriptionKey: String(localized: "Zadaj platné ID tanečníka (napr. DNC-8492).")])
         }
         
         let results = await searchDancers(query: clean)
         // Only an exact code: a partial match must never send a request to someone else.
         guard let target = results.first(where: { $0.dancerCode.uppercased() == clean }) else {
-            throw NSError(domain: "Encore", code: 404, userInfo: [NSLocalizedDescriptionKey: "Tanečník s kódom \(clean) sa nenašiel."])
+            throw NSError(domain: "Encore", code: 404, userInfo: [NSLocalizedDescriptionKey: String(localized: "Tanečník s kódom \(clean) sa nenašiel.")])
         }
         
         try await sendRequest(targetUserId: target.id, type: type)

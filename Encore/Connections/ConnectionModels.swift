@@ -26,9 +26,9 @@ public enum ConnectionRelationshipType: String, CaseIterable, Codable, Sendable 
     /// What a pending request asks for, as the invited person reads it.
     public var requestText: String {
         switch self {
-        case .connection: return "Chce sa s tebou spojiť"
-        case .partner: return "Chce si ťa označiť ako svoj tanečný pár"
-        case .coachStudent: return "Chce sa prepojiť ako tréner"
+        case .connection: return String(localized: "Chce sa s tebou spojiť")
+        case .partner: return String(localized: "Chce si ťa označiť ako svoj tanečný pár")
+        case .coachStudent: return String(localized: "Chce sa prepojiť ako tréner")
         }
     }
 }

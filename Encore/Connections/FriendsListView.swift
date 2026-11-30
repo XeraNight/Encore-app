@@ -11,13 +11,19 @@ struct FriendsListView: View {
     @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    enum ConnectionTab: String, CaseIterable, Identifiable {
-        case connections = "Spojenia"
-        case coaches = "Tréneri"
-        case students = "Zverenci"
-        case requests = "Žiadosti"
+    enum ConnectionTab: CaseIterable, Identifiable {
+        case connections, coaches, students, requests
 
-        var id: String { rawValue }
+        var id: Self { self }
+
+        var title: String {
+            switch self {
+            case .connections: return String(localized: "Spojenia")
+            case .coaches: return String(localized: "Tréneri")
+            case .students: return String(localized: "Zverenci")
+            case .requests: return String(localized: "Žiadosti")
+            }
+        }
 
         /// Coaches and students wait for the coach tools (`AppFeatures.coachTools`).
         static var visible: [ConnectionTab] {
@@ -177,8 +183,8 @@ struct FriendsListView: View {
     // MARK: Quick actions
     private var quickActions: some View {
         HStack(spacing: 10) {
-            actionTile("Môj QR kód", icon: "qrcode") { showMyCard = true }
-            actionTile("Naskenovať QR", icon: "qrcode.viewfinder") { showScanner = true }
+            actionTile(String(localized: "Môj QR kód"), icon: "qrcode") { showMyCard = true }
+            actionTile(String(localized: "Naskenovať QR"), icon: "qrcode.viewfinder") { showScanner = true }
         }
     }
 
@@ -202,7 +208,7 @@ struct FriendsListView: View {
                     withAnimation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.78)) { selectedTab = tab }
                 } label: {
                     HStack(spacing: 4) {
-                        Text(tab.rawValue)
+                        Text(tab.title)
                             .lineLimit(1)
                             .minimumScaleFactor(0.85)
                         if tab == .requests && !connectionManager.incomingRequests.isEmpty {
@@ -290,9 +296,9 @@ struct FriendsListView: View {
         if partners.isEmpty && plain.isEmpty {
             emptyStateView(
                 icon: "person.2.fill",
-                title: "Zatiaľ žiadne spojenia",
-                subtitle: "Spoj sa s kamarátmi z tanca cez QR kód alebo ID tanečníka. Svoj tanečný pár potom označíš v spojeniach.",
-                actionTitle: "Pridať spojenie"
+                title: String(localized: "Zatiaľ žiadne spojenia"),
+                subtitle: String(localized: "Spoj sa s kamarátmi z tanca cez QR kód alebo ID tanečníka. Svoj tanečný pár potom označíš v spojeniach."),
+                actionTitle: String(localized: "Pridať spojenie")
             )
         } else {
             if !partners.isEmpty {
@@ -310,7 +316,7 @@ struct FriendsListView: View {
                 }
             }
             if !plain.isEmpty {
-                HomeSectionHeader(title: "SPOJENIA", systemImage: "person.2.fill", count: plain.count)
+                HomeSectionHeader(title: String(localized: "SPOJENIA"), systemImage: "person.2.fill", count: plain.count)
                     .padding(.horizontal, 4)
                     .padding(.top, partners.isEmpty ? 0 : 8)
                 ForEach(plain) { conn in
@@ -324,8 +330,8 @@ struct FriendsListView: View {
     /// Class and points of the person's KSIS couple, and its places in the cup tables read on this iPhone.
     private func ksisLine(for conn: DancerConnection) -> String? {
         guard let couple = connectionManager.couplesByUser[conn.otherUserId] else { return nil }
-        var parts = [("ŠTT", couple.stt), ("LAT", couple.lat)].compactMap { label, standing in
-            standing.className.map { "\(label) \($0)" + (standing.points.map { " \($0) b" } ?? "") }
+        var parts = [(String(localized: "ŠTT"), couple.stt), (String(localized: "LAT"), couple.lat)].compactMap { label, standing in
+            standing.className.map { "\(label) \($0)" + (standing.points.map { " " + String(localized: "\($0) b") } ?? "") }
         }
         if let id = couple.coupleId { parts += SlovakCupStore.shared.places(ofCouple: id) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
@@ -422,7 +428,7 @@ struct FriendsListView: View {
     @ViewBuilder
     private var requestsTabContent: some View {
         if !connectionManager.incomingRequests.isEmpty {
-            HomeSectionHeader(title: "CHCÚ SA PREPOJIŤ", count: connectionManager.incomingRequests.count)
+            HomeSectionHeader(title: String(localized: "CHCÚ SA PREPOJIŤ"), count: connectionManager.incomingRequests.count)
                 .padding(.horizontal, 4)
             ForEach(connectionManager.incomingRequests) { req in
                 incomingRequestCard(req: req)
@@ -431,7 +437,7 @@ struct FriendsListView: View {
         }
 
         if !connectionManager.outgoingRequests.isEmpty {
-            HomeSectionHeader(title: "ČAKÁ NA POTVRDENIE", count: connectionManager.outgoingRequests.count)
+            HomeSectionHeader(title: String(localized: "ČAKÁ NA POTVRDENIE"), count: connectionManager.outgoingRequests.count)
                 .padding(.horizontal, 4)
                 .padding(.top, 8)
             ForEach(connectionManager.outgoingRequests) { req in
@@ -443,14 +449,14 @@ struct FriendsListView: View {
         if connectionManager.incomingRequests.isEmpty && connectionManager.outgoingRequests.isEmpty {
             emptyStateView(
                 icon: "tray",
-                title: "Žiadne žiadosti",
-                subtitle: "Keď ti niekto pošle žiadosť o spojenie, uvidíš ju tu.",
-                actionTitle: "Pridať spojenie"
+                title: String(localized: "Žiadne žiadosti"),
+                subtitle: String(localized: "Keď ti niekto pošle žiadosť o spojenie, uvidíš ju tu."),
+                actionTitle: String(localized: "Pridať spojenie")
             )
         }
 
         if !connectionManager.blockedDancers.isEmpty {
-            HomeSectionHeader(title: "ZABLOKOVANÍ", count: connectionManager.blockedDancers.count)
+            HomeSectionHeader(title: String(localized: "ZABLOKOVANÍ"), count: connectionManager.blockedDancers.count)
                 .padding(.horizontal, 4)
                 .padding(.top, 8)
             ForEach(connectionManager.blockedDancers) { dancer in
@@ -463,7 +469,7 @@ struct FriendsListView: View {
     private func blockedRow(_ dancer: DancerSearchResult) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 2) {
-                Text(dancer.fullName)
+                Text(UserProfileStore.shown(name: dancer.fullName))
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(.white)
                 if !dancer.dancerCode.isEmpty {
@@ -820,15 +826,15 @@ private extension FriendsListView {
     /// Opens an e-mail to support with the reported person's name and ID tanečníka filled in.
     /// Nothing is "sent" silently: the user sees and sends the message, so the report is real.
     func report(_ conn: DancerConnection) {
-        let body = """
+        let body = String(localized: """
         Nahlasujem používateľa:
         Meno: \(conn.otherUserName)
         ID tanečníka: \(conn.otherUserDancerCode)
 
         Čo sa stalo:
 
-        """
-        guard let url = AppContact.mailURL(subject: "Nahlásenie používateľa", body: body) else {
+        """)
+        guard let url = AppContact.mailURL(subject: String(localized: "Nahlásenie používateľa"), body: body) else {
             showReportFallback = true
             return
         }

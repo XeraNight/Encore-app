@@ -41,7 +41,7 @@ struct AddConnectionSheetView: View {
                             SheetBanner(text: error, isError: true)
                         }
                         if let target = selectedTarget {
-                            PrimarySheetButton(title: "Poslať žiadosť o spojenie", isLoading: isSending, isEnabled: successMessage == nil) {
+                            PrimarySheetButton(title: String(localized: "Poslať žiadosť o spojenie"), isLoading: isSending, isEnabled: successMessage == nil) {
                                 executeSendRequest(target: target)
                             }
                             .accessibilityIdentifier("connection.send")
@@ -127,12 +127,12 @@ struct AddConnectionSheetView: View {
     // MARK: - Search field
     private var searchFieldSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "VYHĽADAŤ TANEČNÍKA", systemImage: "magnifyingglass")
+            HomeSectionHeader(title: String(localized: "VYHĽADAŤ TANEČNÍKA"), systemImage: "magnifyingglass")
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass")
                     .foregroundColor(Color.gold400.opacity(0.8))
                 TextField("", text: $searchQuery,
-                          prompt: Text("ID tanečníka (napr. DNC-8492) alebo meno").foregroundColor(.white.opacity(0.5)))
+                          prompt: Text("ID tanečníka alebo meno").foregroundColor(.white.opacity(0.5)))
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .focused($isSearchFocused)
@@ -185,9 +185,9 @@ struct AddConnectionSheetView: View {
             withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { selectedTarget = dancer }
         } label: {
             HStack(spacing: 12) {
-                ProfileAvatarView(name: dancer.fullName, imagePath: nil, avatarURL: dancer.avatarUrl, size: 42)
+                ProfileAvatarView(name: UserProfileStore.shown(name: dancer.fullName), imagePath: nil, avatarURL: dancer.avatarUrl, size: 42)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(dancer.fullName)
+                    Text(UserProfileStore.shown(name: dancer.fullName))
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(.white)
                     HStack(spacing: 6) {
@@ -258,7 +258,7 @@ struct AddConnectionSheetView: View {
             do {
                 try await connectionManager.sendRequest(targetUserId: target.id, type: selectedType)
                 isSending = false
-                successMessage = "Žiadosť pre \(target.fullName) je odoslaná. Keď ju potvrdí, budete spojení."
+                successMessage = String(localized: "Žiadosť pre \(UserProfileStore.shown(name: target.fullName)) je odoslaná. Keď ju potvrdí, budete spojení.")
                 try? await Task.sleep(for: .seconds(1.6))
                 dismiss()
             } catch {
