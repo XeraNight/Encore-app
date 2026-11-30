@@ -166,9 +166,9 @@ final class TourGuide {
         isOnHold = true
     }
 
-    /// All tours again; what was already unlocked is not announced twice.
-    func replay() {
-        defaults.set(seen.filter { $0.hasPrefix(Self.unlockedPrefix) }, forKey: key)
+    /// All tours again. What was already unlocked is not announced twice, unless asked for (the owner, who tests it).
+    func replay(unlockedToo: Bool = false) {
+        defaults.set(unlockedToo ? [] : seen.filter { $0.hasPrefix(Self.unlockedPrefix) }, forKey: key)
         cancel()
         isOnHold = false
         replays += 1

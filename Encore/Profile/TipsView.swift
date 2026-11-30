@@ -62,7 +62,7 @@ struct TipsView: View {
                     }
 
                     Button {
-                        guide?.replay()
+                        guide?.replay(unlockedToo: SubscriptionManager.shared.isAppOwner)
                         dismiss()
                     } label: {
                         Label("Spustiť sprievodcu znova", systemImage: "play.fill")

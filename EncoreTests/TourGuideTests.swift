@@ -85,6 +85,14 @@ struct TourGuideTests {
         #expect(!guide.shouldShowUnlocked(.plus) && guide.shouldShowUnlocked(.premium))
     }
 
+    @Test func theOwnersReplayAnnouncesThePlanAgain() {
+        let guide = guide()
+        guide.markUnlockedShown(.plus)
+        guide.markUnlockedShown(.premium)
+        guide.replay(unlockedToo: true)
+        #expect(guide.shouldShowUnlocked(.premium) && !guide.hasSeenPlusUnlocked)
+    }
+
     @Test func aLockScreenButtonKeepsTheGuideAwayUntilItIsAskedFor() {
         let guide = guide()
         guide.start(.home)
