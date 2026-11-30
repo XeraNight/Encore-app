@@ -15,7 +15,7 @@ enum CountdownDuration: Int, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .off: return "Vypnuté"
+        case .off: return String(localized: "Vypnuté")
         case .threeSeconds: return "3 s"
         case .fiveSeconds: return "5 s"
         case .tenSeconds: return "10 s"
@@ -38,19 +38,11 @@ enum CameraZoomFactor: Double, CaseIterable, Identifiable {
 
     var id: Double { rawValue }
 
-    var label: String {
-        switch self {
-        case .wide: return "0,5×"
-        case .standard: return "1×"
-        case .telephoto: return "2×"
-        }
-    }
+    var label: String { Self.text(rawValue) }
 
-    /// "1,7×" during a pinch, "2×" on a whole number.
+    /// "1,7×" during a pinch, "2×" on a whole number; the decimal mark follows the region.
     static func text(_ zoom: Double) -> String {
-        let rounded = (zoom * 10).rounded() / 10
-        let number = rounded == rounded.rounded() ? String(Int(rounded)) : String(format: "%.1f", rounded).replacingOccurrences(of: ".", with: ",")
-        return number + "×"
+        zoom.formatted(.number.precision(.fractionLength(0...1))) + "×"
     }
 }
 
@@ -66,7 +58,7 @@ struct DanceCameraView: View {
     /// Without access to Fotky it stays in the app as before.
     var savesToPhotos = false
     /// The main button after a take: where the clip goes ("Uložiť do Denníka", "Uložiť k figúre").
-    var saveTitle = "Uložiť video"
+    var saveTitle = String(localized: "Uložiť video")
     var onRecordComplete: (String) -> Void
 
     @State private var camera = DanceCameraModel()
@@ -537,14 +529,14 @@ struct DanceCameraView: View {
         let metronome = DanceMetronomeEngine.shared
         let durationString = DanceCameraModel.clockText(camera.recordingDuration)
         let text = metronome.selectedPreset != .off
-            ? "Značka \(durationString) – \(metronome.selectedPreset.shortCode) tréning"
-            : "Značka v nahrávke \(durationString)"
+            ? String(localized: "Značka \(durationString) – \(metronome.selectedPreset.shortCode) tréning")
+            : String(localized: "Značka v nahrávke \(durationString)")
         modelContext.insert(InstantNote(text: text))
         try? modelContext.save()
 
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-            bookmarkToastText = "Značka \(durationString) je v Denníku"
+            bookmarkToastText = String(localized: "Značka \(durationString) je v Denníku")
         }
         Task {
             try? await Task.sleep(for: .seconds(2.2))

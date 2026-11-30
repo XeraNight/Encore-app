@@ -139,7 +139,7 @@ public struct DanceMirrorView: View {
     // MARK: Top bar
     private var topBar: some View {
         HStack {
-            LiquidGlassCircleButton(icon: "xmark", label: "Zavrieť") { dismiss() }
+            LiquidGlassCircleButton(icon: "xmark", label: String(localized: "Zavrieť")) { dismiss() }
             Spacer()
         }
         .padding(.horizontal, 20)
@@ -153,7 +153,7 @@ public struct DanceMirrorView: View {
         HStack(spacing: 14) {
             LiquidGlassCircleButton(
                 icon: isLightOn ? "sun.max.fill" : "sun.max",
-                label: isLightOn ? "Vypnúť svetlo" : "Zapnúť svetlo",
+                label: isLightOn ? String(localized: "Vypnúť svetlo") : String(localized: "Zapnúť svetlo"),
                 isActive: isLightOn
             ) {
                 setLight(!isLightOn)
@@ -162,7 +162,7 @@ public struct DanceMirrorView: View {
             if isLightOn {
                 LiquidGlassCircleButton(
                     icon: "slider.horizontal.3",
-                    label: showsLightPanel ? "Skryť nastavenie svetla" : "Nastaviť svetlo",
+                    label: showsLightPanel ? String(localized: "Skryť nastavenie svetla") : String(localized: "Nastaviť svetlo"),
                     isActive: showsLightPanel
                 ) { showsLightPanel.toggle() }
                 .transition(.scale(scale: 0.6).combined(with: .opacity))
@@ -175,16 +175,16 @@ public struct DanceMirrorView: View {
     private var lightPanel: some View {
         VStack(alignment: .leading, spacing: 14) {
             lightSlider(
-                title: "Farba svetla",
+                title: String(localized: "Farba svetla"),
                 value: $warmth,
-                left: ("Teplé", "sun.horizon.fill", MirrorEdgeLight.color(warmth: 0)),
-                right: ("Studené", "snowflake", MirrorEdgeLight.color(warmth: 1))
+                left: (String(localized: "Teplé"), "sun.horizon.fill", MirrorEdgeLight.color(warmth: 0)),
+                right: (String(localized: "Studené"), "snowflake", MirrorEdgeLight.color(warmth: 1))
             )
             lightSlider(
-                title: "Sila",
+                title: String(localized: "Sila"),
                 value: $intensity,
-                left: ("Jemné", "light.min", .white.opacity(0.7)),
-                right: ("Silné", "light.max", .white)
+                left: (String(localized: "Jemné"), "light.min", .white.opacity(0.7)),
+                right: (String(localized: "Silné"), "light.max", .white)
             )
         }
         .padding(16)
@@ -207,7 +207,7 @@ public struct DanceMirrorView: View {
                 Slider(value: value, in: 0...1)
                     .tint(Color.gold400)
                     .accessibilityLabel(title)
-                    .accessibilityValue(value.wrappedValue < 0.34 ? left.0 : value.wrappedValue > 0.66 ? right.0 : "Stredné")
+                    .accessibilityValue(value.wrappedValue < 0.34 ? left.0 : value.wrappedValue > 0.66 ? right.0 : String(localized: "Stredné"))
                 Image(systemName: right.1)
                     .foregroundStyle(right.2)
                     .accessibilityHidden(true)

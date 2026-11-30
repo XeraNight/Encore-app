@@ -114,11 +114,11 @@ private class QRScannerViewController: UIViewController, AVCaptureMetadataOutput
         case .notDetermined:
             AVCaptureDevice.requestAccess(for: .video) { [weak self] granted in
                 DispatchQueue.main.async {
-                    granted ? self?.setupCamera() : self?.showCameraMessage("Prístup ku kamere bol odmietnutý.")
+                    granted ? self?.setupCamera() : self?.showCameraMessage(String(localized: "Prístup ku kamere bol odmietnutý."))
                 }
             }
         case .denied, .restricted:
-            showCameraMessage("Prístup ku kamere je zakázaný.\nPovoľ ho v Nastavenia → Encore.")
+            showCameraMessage(String(localized: "Prístup ku kamere je zakázaný.\nPovoľ ho v Nastavenia → Encore."))
         @unknown default:
             setupCamera()
         }
@@ -136,7 +136,7 @@ private class QRScannerViewController: UIViewController, AVCaptureMetadataOutput
                   let videoInput = try? AVCaptureDeviceInput(device: videoCaptureDevice),
                   session.canAddInput(videoInput) else {
                 session.commitConfiguration()
-                DispatchQueue.main.async { self.showCameraMessage("Kamera nie je dostupná.") }
+                DispatchQueue.main.async { self.showCameraMessage(String(localized: "Kamera nie je dostupná.")) }
                 return
             }
             session.addInput(videoInput)
@@ -144,7 +144,7 @@ private class QRScannerViewController: UIViewController, AVCaptureMetadataOutput
             let metadataOutput = AVCaptureMetadataOutput()
             guard session.canAddOutput(metadataOutput) else {
                 session.commitConfiguration()
-                DispatchQueue.main.async { self.showCameraMessage("QR skener nie je dostupný.") }
+                DispatchQueue.main.async { self.showCameraMessage(String(localized: "QR skener nie je dostupný.")) }
                 return
             }
             session.addOutput(metadataOutput)
@@ -195,7 +195,7 @@ private class QRScannerViewController: UIViewController, AVCaptureMetadataOutput
     
     private func setupCancelButton() {
         let button = UIButton(type: .system)
-        button.setTitle("Zrušiť", for: .normal)
+        button.setTitle(String(localized: "Zrušiť"), for: .normal)
         button.titleLabel?.font = .systemFont(ofSize: 16, weight: .bold)
         button.setTitleColor(.white, for: .normal)
         button.frame = CGRect(x: 20, y: 50, width: 80, height: 44)

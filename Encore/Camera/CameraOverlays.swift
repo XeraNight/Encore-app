@@ -148,8 +148,8 @@ struct QuickSaveVideoSheet: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                     Button(action: onTrimRequest) {
-                        HomeRow(icon: "scissors", title: "Orezať začiatok a koniec",
-                                subtitle: "Bez príchodu k partnerke a odchodu")
+                        HomeRow(icon: "scissors", title: String(localized: "Orezať začiatok a koniec"),
+                                subtitle: String(localized: "Bez príchodu k partnerke a odchodu"))
                             .padding(.horizontal, 14)
                             .padding(.vertical, 6)
                             .homeCard(cornerRadius: 18)

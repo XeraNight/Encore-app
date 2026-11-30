@@ -522,7 +522,7 @@ private enum RecordingActivity {
             }
             do {
                 _ = try Activity.request(
-                    attributes: RecordingActivityAttributes(recordingName: "Tanečné nahrávanie"),
+                    attributes: RecordingActivityAttributes(recordingName: String(localized: "Tanečné nahrávanie")),
                     content: .init(state: state, staleDate: nil, relevanceScore: 100),
                     pushType: nil
                 )
@@ -555,7 +555,7 @@ private enum RecordingActivity {
         return RecordingActivityAttributes.ContentState(
             startDate: Date().addingTimeInterval(-Double(elapsed)),
             // Empty: the Lock Screen says "Nahrávam".
-            sessionTitle: on ? "\(metronome.selectedPreset.shortCode) tréning" : "",
+            sessionTitle: on ? String(localized: "\(metronome.selectedPreset.shortCode) tréning") : "",
             metronomeName: on ? metronome.selectedPreset.shortCode : "",
             measuresPerMinute: metronome.effectiveMpm,
             beatsPerMeasure: on ? metronome.beatsPerMeasure : 0

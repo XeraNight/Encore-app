@@ -177,6 +177,22 @@
         }
       }
     },
+    "%@ tréning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ practice"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ tréning"
+          }
+        }
+      }
+    },
     "%@ upravil detaily %@" : {
       "localizations" : {
         "en" : {
@@ -333,6 +349,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ – %@"
+          }
+        }
+      }
+    },
+    "%@ • %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ • %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ • %lld"
+          }
+        }
+      }
+    },
+    "%@ • %lld taktov/min • Doba %lld/%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ • %lld bars/min • Beat %lld/%lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ • %lld taktov/min • Doba %lld/%lld"
           }
         }
       }
@@ -557,6 +605,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld %%"
+          }
+        }
+      }
+    },
+    "%lld %% tempa" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%% tempo"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld %% tempa"
           }
         }
       }
@@ -1299,6 +1363,22 @@
         }
       }
     },
+    "%lld taktov/min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld bars/min"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld taktov/min"
+          }
+        }
+      }
+    },
     "%lld trénerov" : {
       "localizations" : {
         "sk" : {
@@ -1559,6 +1639,22 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "%lld%%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld%%"
           }
         }
       }
@@ -2651,6 +2747,22 @@
         }
       }
     },
+    "Bez príchodu k partnerke a odchodu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without walking to your partner and back"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez príchodu k partnerke a odchodu"
+          }
+        }
+      }
+    },
     "Bez rámika" : {
       "localizations" : {
         "en" : {
@@ -2711,6 +2823,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bez zvuku"
+          }
+        }
+      }
+    },
+    "Bez zvuku · povoliť mikrofón" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No sound · allow microphone"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez zvuku · povoliť mikrofón"
           }
         }
       }
@@ -2871,6 +2999,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Celý mesiac"
+          }
+        }
+      }
+    },
+    "Celý metronóm a zvuky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full metronome and sounds"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celý metronóm a zvuky"
           }
         }
       }
@@ -3867,6 +4011,22 @@
         }
       }
     },
+    "Encore nemá prístup ku kamere" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore can’t use the camera"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore nemá prístup ku kamere"
+          }
+        }
+      }
+    },
     "Encore v tomto iPhone" : {
       "localizations" : {
         "en" : {
@@ -3963,6 +4123,22 @@
         }
       }
     },
+    "Ešte nie je uložené, nedá sa vrátiť." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It isn’t saved yet and can’t be brought back."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ešte nie je uložené, nedá sa vrátiť."
+          }
+        }
+      }
+    },
     "FIGÚRA" : {
       "localizations" : {
         "en" : {
@@ -4039,6 +4215,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Face ID"
+          }
+        }
+      }
+    },
+    "Farba svetla" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light colour"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Farba svetla"
           }
         }
       }
@@ -5431,6 +5623,22 @@
         }
       }
     },
+    "Jemné" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soft"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jemné"
+          }
+        }
+      }
+    },
     "K figúre" : {
       "localizations" : {
         "en" : {
@@ -5971,6 +6179,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kamera"
+          }
+        }
+      }
+    },
+    "Kamera nie je dostupná." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The camera isn’t available."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kamera nie je dostupná."
           }
         }
       }
@@ -7269,6 +7493,22 @@
         }
       }
     },
+    "Metronóm, %@, %lld taktov za minútu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metronome, %@, %lld bars per minute"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metronóm, %@, %lld taktov za minútu"
+          }
+        }
+      }
+    },
     "Metronóm, zrkadlo, kamera a porovnanie videí" : {
       "localizations" : {
         "en" : {
@@ -7633,6 +7873,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Možnosti videa"
+          }
+        }
+      }
+    },
+    "Mriežka" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grid"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mriežka"
           }
         }
       }
@@ -8113,6 +8369,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nahrávanie sa nepodarilo spustiť. Skús to znova."
+          }
+        }
+      }
+    },
+    "Nahrávanie sa prerušilo (hovor, budík alebo plné úložisko) skôr, než sa z neho dalo niečo zachrániť. Skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The recording was interrupted (a call, an alarm or full storage) before anything could be saved from it. Try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrávanie sa prerušilo (hovor, budík alebo plné úložisko) skôr, než sa z neho dalo niečo zachrániť. Skús to znova."
+          }
+        }
+      }
+    },
+    "Nahrávať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahrávať"
           }
         }
       }
@@ -8693,6 +8981,22 @@
         }
       }
     },
+    "Nastaviť svetlo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light settings"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nastaviť svetlo"
+          }
+        }
+      }
+    },
     "Nastaví sa na aktuálny čas vo videu" : {
       "localizations" : {
         "en" : {
@@ -9041,6 +9345,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Naživo · %@"
+          }
+        }
+      }
+    },
+    "Nechať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nechať"
           }
         }
       }
@@ -9601,6 +9921,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nové heslo musí byť iné ako súčasné."
+          }
+        }
+      }
+    },
+    "Nové video" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New video"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nové video"
           }
         }
       }
@@ -11043,6 +11379,22 @@
         }
       }
     },
+    "Orezať začiatok a koniec" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trim the start and end"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orezať začiatok a koniec"
+          }
+        }
+      }
+    },
     "Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zmeniť to môžeš v Profile → Nastavenia." : {
       "localizations" : {
         "en" : {
@@ -11071,6 +11423,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ostáva %lld z %lld kôl. Právo na triedu platí podľa poradia po poslednom kole."
+          }
+        }
+      }
+    },
+    "Otočiť kameru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flip camera"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otočiť kameru"
           }
         }
       }
@@ -11183,6 +11551,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvor zostavu a pridaj figúry. Potiahnutím ich presunieš na miesto."
+          }
+        }
+      }
+    },
+    "Otvoriť Nastavenia" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvoriť Nastavenia"
           }
         }
       }
@@ -11311,6 +11695,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvoriť účet Google"
+          }
+        }
+      }
+    },
+    "Otvorí Nastavenia, kde povolíš mikrofón" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens Settings, where you can allow the microphone"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorí Nastavenia, kde povolíš mikrofón"
           }
         }
       }
@@ -12339,6 +12739,22 @@
         }
       }
     },
+    "Pomalšie o 5 %" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5% slower"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pomalšie o 5 %"
+          }
+        }
+      }
+    },
     "Ponechať" : {
       "localizations" : {
         "en" : {
@@ -13091,6 +13507,22 @@
         }
       }
     },
+    "Povoľ ho v Nastaveniach iPhonu. Keď sa vrátiš, kamera sa spustí sama." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allow it in your iPhone’s Settings. When you come back, the camera starts by itself."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Povoľ ho v Nastaveniach iPhonu. Keď sa vrátiš, kamera sa spustí sama."
+          }
+        }
+      }
+    },
     "Povoľ mikrofón v Nastaveniach iPhonu (Encore → Mikrofón)." : {
       "localizations" : {
         "en" : {
@@ -13597,6 +14029,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Predná kamera na celú obrazovku, aj s prisvietením"
+          }
+        }
+      }
+    },
+    "Predná kamera nie je dostupná." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The front camera isn’t available."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Predná kamera nie je dostupná."
           }
         }
       }
@@ -14109,6 +14557,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pri týchto súťažiach chýba umiestnenie."
+          }
+        }
+      }
+    },
+    "Priblíženie %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoom %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priblíženie %@"
           }
         }
       }
@@ -15057,6 +15521,38 @@
         }
       }
     },
+    "Prístup ku kamere bol odmietnutý." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera access was denied."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prístup ku kamere bol odmietnutý."
+          }
+        }
+      }
+    },
+    "Prístup ku kamere je zakázaný.\nPovoľ ho v Nastavenia → Encore." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera access is off.\nAllow it in Settings → Encore."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prístup ku kamere je zakázaný.\nPovoľ ho v Nastavenia → Encore."
+          }
+        }
+      }
+    },
     "Pusti si svoje video vedľa vzoru, nájdi ten istý moment a uvidíš, čo robíš inak." : {
       "localizations" : {
         "en" : {
@@ -15325,6 +15821,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "QR na prepojenie a Apple Peňaženka"
+          }
+        }
+      }
+    },
+    "QR skener nie je dostupný." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The QR scanner isn’t available."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR skener nie je dostupný."
           }
         }
       }
@@ -15937,6 +16449,22 @@
         }
       }
     },
+    "Samospúšť: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Self-timer: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Samospúšť: %@"
+          }
+        }
+      }
+    },
     "Samotréning" : {
       "localizations" : {
         "en" : {
@@ -16113,6 +16641,22 @@
         }
       }
     },
+    "Sila" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strength"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sila"
+          }
+        }
+      }
+    },
     "Sila hesla: %@" : {
       "localizations" : {
         "en" : {
@@ -16241,6 +16785,38 @@
         }
       }
     },
+    "Skryť mriežku a vodováhu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide grid and level"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skryť mriežku a vodováhu"
+          }
+        }
+      }
+    },
+    "Skryť nastavenie svetla" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide light settings"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skryť nastavenie svetla"
+          }
+        }
+      }
+    },
     "Skryť náhľad" : {
       "localizations" : {
         "en" : {
@@ -16253,6 +16829,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skryť náhľad"
+          }
+        }
+      }
+    },
+    "Skryť porovnávacie video" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide comparison video"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skryť porovnávacie video"
           }
         }
       }
@@ -16721,6 +17313,22 @@
         }
       }
     },
+    "Spúšť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spúšť"
+          }
+        }
+      }
+    },
     "Staršie sezóny (%lld)" : {
       "localizations" : {
         "en" : {
@@ -16765,6 +17373,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stiahnuť moje dáta"
+          }
+        }
+      }
+    },
+    "Stredné" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medium"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stredné"
           }
         }
       }
@@ -16881,6 +17505,22 @@
         }
       }
     },
+    "Studené" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cool"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Studené"
+          }
+        }
+      }
+    },
     "Suma" : {
       "localizations" : {
         "en" : {
@@ -16925,6 +17565,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Superpohár, po 6. kole"
+          }
+        }
+      }
+    },
+    "Svižnejšie o 5 %" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5% faster"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Svižnejšie o 5 %"
           }
         }
       }
@@ -17761,6 +18417,22 @@
         }
       }
     },
+    "Tanečné nahrávanie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dance recording"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tanečné nahrávanie"
+          }
+        }
+      }
+    },
     "Tanečné spojenie v Encore: %@" : {
       "localizations" : {
         "en" : {
@@ -17901,6 +18573,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tento účet už patrí inému účtu v Encore. Prihlás sa ním a zmaž ho v Nastaveniach, potom ho sem pridáš."
+          }
+        }
+      }
+    },
+    "Teplé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teplé"
           }
         }
       }
@@ -19025,6 +19713,38 @@
         }
       }
     },
+    "Ukázať mriežku a vodováhu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show grid and level"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukázať mriežku a vodováhu"
+          }
+        }
+      }
+    },
+    "Ukázať porovnávacie video" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show comparison video"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukázať porovnávacie video"
+          }
+        }
+      }
+    },
     "Ukázať poznámky z Domova" : {
       "localizations" : {
         "en" : {
@@ -19643,6 +20363,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uložiť snímku do Fotiek"
+          }
+        }
+      }
+    },
+    "Uložiť video" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save video"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložiť video"
           }
         }
       }
@@ -20703,6 +21439,22 @@
         }
       }
     },
+    "Video bude bez zvuku" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The video will have no sound"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video bude bez zvuku"
+          }
+        }
+      }
+    },
     "Video figúry" : {
       "localizations" : {
         "en" : {
@@ -20831,6 +21583,22 @@
         }
       }
     },
+    "Video sa nepodarilo uložiť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t save the video"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video sa nepodarilo uložiť"
+          }
+        }
+      }
+    },
     "Video sa nepodarilo uložiť do Fotiek." : {
       "localizations" : {
         "en" : {
@@ -20875,6 +21643,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Video sa uloží do Denníka, k figúre ho dáš neskôr."
+          }
+        }
+      }
+    },
+    "Video sa uloží do tvojich Fotiek v plnej kvalite, v albume Encore." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The video is saved to your Photos in full quality, in the Encore album."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video sa uloží do tvojich Fotiek v plnej kvalite, v albume Encore."
+          }
+        }
+      }
+    },
+    "Video sa uloží v Encore v tomto iPhone." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The video is saved in Encore on this iPhone."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Video sa uloží v Encore v tomto iPhone."
           }
         }
       }
@@ -21487,6 +22287,22 @@
         }
       }
     },
+    "Vyber tanec a metronóm začne hrať." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick a dance and the metronome starts."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyber tanec a metronóm začne hrať."
+          }
+        }
+      }
+    },
     "Vyber tanec a založ v ňom zostavu." : {
       "localizations" : {
         "en" : {
@@ -21915,6 +22731,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vypnuté"
+          }
+        }
+      }
+    },
+    "Vypnúť svetlo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn light off"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vypnúť svetlo"
           }
         }
       }
@@ -23213,6 +24045,38 @@
         }
       }
     },
+    "Zahodiť toto video?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard this video?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zahodiť toto video?"
+          }
+        }
+      }
+    },
+    "Zahodiť video" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard video"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zahodiť video"
+          }
+        }
+      }
+    },
     "Zahodiť zmeny?" : {
       "localizations" : {
         "en" : {
@@ -23385,6 +24249,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zapnúť pripomienky"
+          }
+        }
+      }
+    },
+    "Zapnúť svetlo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn light on"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapnúť svetlo"
           }
         }
       }
@@ -23769,6 +24649,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zavrieť"
+          }
+        }
+      }
+    },
+    "Zavrieť kameru" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close camera"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zavrieť kameru"
           }
         }
       }
@@ -24891,6 +25787,54 @@
         }
       }
     },
+    "Značka %@ je v Denníku" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marker %@ is in the Journal"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Značka %@ je v Denníku"
+          }
+        }
+      }
+    },
+    "Značka %@ – %@ tréning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marker %@ – %@ practice"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Značka %@ – %@ tréning"
+          }
+        }
+      }
+    },
+    "Značka v nahrávke %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marker in the recording at %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Značka v nahrávke %@"
+          }
+        }
+      }
+    },
     "Zobrazenie figúr" : {
       "localizations" : {
         "en" : {
@@ -25275,6 +26219,22 @@
         }
       }
     },
+    "Zrušiť odpočet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel countdown"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zrušiť odpočet"
+          }
+        }
+      }
+    },
     "Zrušiť zarovnanie" : {
       "localizations" : {
         "en" : {
@@ -25511,6 +26471,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zvýrazniť žltou"
+          }
+        }
+      }
+    },
+    "ZÁMOK ZAOSTRENIA" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FOCUS LOCK"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZÁMOK ZAOSTRENIA"
           }
         }
       }
@@ -27677,6 +28653,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ťukni na súťaž, kde ste tancovali. Ukážem vaše miesto a uložíš ho do histórie jedným ťuknutím."
+          }
+        }
+      }
+    },
+    "Ťukni pre zaostrenie · roztiahni prsty alebo ťukni dvakrát pre priblíženie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap to focus · pinch or double-tap to zoom"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni pre zaostrenie · roztiahni prsty alebo ťukni dvakrát pre priblíženie"
           }
         }
       }

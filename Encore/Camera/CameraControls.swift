@@ -95,7 +95,7 @@ struct CameraMetronomeTray: View {
 
             HStack(spacing: 8) {
                 if isOn {
-                    tempoButton("minus", label: "Pomalšie o 5 %") {
+                    tempoButton("minus", label: String(localized: "Pomalšie o 5 %")) {
                         metronome.start(multiplier: max(0.7, metronome.tempoMultiplier - 0.05))
                     }
                     VStack(spacing: 1) {
@@ -109,7 +109,7 @@ struct CameraMetronomeTray: View {
                     .foregroundStyle(.white)
                     .frame(minWidth: 84)
                     .animation(.snappy, value: metronome.effectiveMpm)
-                    tempoButton("plus", label: "Svižnejšie o 5 %") {
+                    tempoButton("plus", label: String(localized: "Svižnejšie o 5 %")) {
                         metronome.start(multiplier: min(1.3, metronome.tempoMultiplier + 0.05))
                     }
                 } else {
