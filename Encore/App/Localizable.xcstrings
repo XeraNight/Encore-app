@@ -7413,6 +7413,22 @@
         }
       }
     },
+    "Latinskoamerické tance" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latin dances"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latinskoamerické tance"
+          }
+        }
+      }
+    },
     "Lekcia" : {
       "localizations" : {
         "en" : {
@@ -30525,6 +30541,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Štandard (100%)"
+          }
+        }
+      }
+    },
+    "Štandardné tance" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard dances"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Štandardné tance"
           }
         }
       }

@@ -56,7 +56,7 @@ struct FriendInviteSheetView: View {
                 if !invite.dancerGroups.isEmpty {
                     HStack(spacing: 8) {
                         ForEach(invite.dancerGroups, id: \.self) { group in
-                            Text(group)
+                            Text(Self.groupName(group))
                                 .font(.caption.weight(.semibold))
                                 .foregroundColor(.white.opacity(0.85))
                                 .padding(.horizontal, 10)
@@ -96,6 +96,15 @@ struct FriendInviteSheetView: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.pressable)
+        }
+    }
+
+    /// The groups are stored in Slovak; they show in the app's language.
+    private static func groupName(_ stored: String) -> String {
+        switch stored {
+        case "Štandardné tance": return String(localized: "Štandardné tance")
+        case "Latinskoamerické tance": return String(localized: "Latinskoamerické tance")
+        default: return stored
         }
     }
 
