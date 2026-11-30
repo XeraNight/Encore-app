@@ -1,0 +1,142 @@
+{
+  "sourceLanguage" : "sk",
+  "strings" : {
+    "NSCalendarsFullAccessUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore creates its own crimson calendar called Encore and adds your trainings and competitions to it. It works only with the events it created itself and changes no others."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore si vytvorí vlastný karmínový kalendár Encore a pridáva doň tvoje tréningy a súťaže. Pracuje iba s udalosťami, ktoré sám vytvoril, ostatné nemení."
+          }
+        }
+      }
+    },
+    "NSCalendarsWriteOnlyAccessUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore adds your trainings and competitions to the calendar only when you ask. It does not read existing events."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore pridá tvoje tréningy a súťaže do kalendára iba na tvoju žiadosť. Existujúce udalosti nečíta."
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore needs the camera to record training videos of figures and to scan QR codes."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore potrebuje prístup ku kamere na nahrávanie tréningových videí figúr a skenovanie QR kódov zostáv."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore uses Face ID to unlock the app and to confirm sensitive steps, such as deleting your account."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore používa Face ID na odomknutie aplikácie a na potvrdenie citlivých krokov, napríklad zmazania účtu."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore needs the microphone to record voice notes of what your coach says and the sound of your training videos."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore potrebuje prístup k mikrofónu na nahrávanie hlasových poznámok trénera a zachytenie zvuku k tréningovým videám."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore needs permission to save generated QR codes and training materials to your photo library."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore vyžaduje povolenie na ukladanie vygenerovaných QR kódov a tréningových materiálov do knižnice fotiek."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore saves your training videos to Photos (the Encore album) and shows them with your notes and figures. You also pick figure photos and your profile picture from Photos."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore ukladá tvoje tréningové videá do Fotiek (album Encore) a ukazuje ich pri poznámkach a figúrach. Z Fotiek si vyberáš aj fotky figúr a profilový obrázok."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore uses speech recognition to turn your coach’s spoken instructions into text right away."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore využíva rozpoznávanie reči na okamžitý automatický prepis hovorených pokynov trénera do textu."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
