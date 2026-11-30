@@ -1503,6 +1503,70 @@
         }
       }
     },
+    "1. Prevádzkovateľ a správca osobných údajov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Operator and data controller"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Prevádzkovateľ a správca osobných údajov"
+          }
+        }
+      }
+    },
+    "1. Prijatie podmienok" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Acceptance of the terms"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Prijatie podmienok"
+          }
+        }
+      }
+    },
+    "1. Zdravotné a tréningové vyhlásenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Health and training disclaimer"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Zdravotné a tréningové vyhlásenie"
+          }
+        }
+      }
+    },
+    "1. Zvukové nahrávky a metronóm" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Audio recordings and metronome"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1. Zvukové nahrávky a metronóm"
+          }
+        }
+      }
+    },
     "10 GB na zdieľané videá" : {
       "localizations" : {
         "en" : {
@@ -1519,6 +1583,182 @@
         }
       }
     },
+    "2. Aké údaje spracúvame a prečo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. What data we process and why"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Aké údaje spracúvame a prečo"
+          }
+        }
+      }
+    },
+    "2. Pravidlá používateľského obsahu (UGC)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Rules for user content (UGC)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Pravidlá používateľského obsahu (UGC)"
+          }
+        }
+      }
+    },
+    "2. Presnosť súťažných dát" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Accuracy of competition data"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Presnosť súťažných dát"
+          }
+        }
+      }
+    },
+    "2. Záznamy zo seminárov a videá vzorov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Seminar recordings and reference videos"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2. Záznamy zo seminárov a videá vzorov"
+          }
+        }
+      }
+    },
+    "3. Doba uchovávania a zmazanie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Retention and deletion"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Doba uchovávania a zmazanie"
+          }
+        }
+      }
+    },
+    "3. Duševné vlastníctvo a vlastníctvo choreografií" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Intellectual property and ownership of choreographies"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Duševné vlastníctvo a vlastníctvo choreografií"
+          }
+        }
+      }
+    },
+    "3. Informácia o systéme KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. About the KSIS system"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "3. Informácia o systéme KSIS"
+          }
+        }
+      }
+    },
+    "4. Predplatné a In-App platby" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Subscriptions and in-app payments"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Predplatné a In-App platby"
+          }
+        }
+      }
+    },
+    "4. Tvoje práva podľa GDPR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Your rights under the GDPR"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4. Tvoje práva podľa GDPR"
+          }
+        }
+      }
+    },
+    "5. Bezplatné VIP licencie a dary" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Free VIP licences and gifts"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Bezplatné VIP licencie a dary"
+          }
+        }
+      }
+    },
+    "5. Tretie strany a infraštruktúra" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Third parties and infrastructure"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "5. Tretie strany a infraštruktúra"
+          }
+        }
+      }
+    },
     "50 GB na zdieľané videá" : {
       "localizations" : {
         "en" : {
@@ -1531,6 +1771,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "50 GB na zdieľané videá"
+          }
+        }
+      }
+    },
+    "6. Moderácia a zablokovanie účtu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. Moderation and account blocking"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. Moderácia a zablokovanie účtu"
+          }
+        }
+      }
+    },
+    "6. Verejné športové dáta (SZTŠ / ksis.eu)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. Public sports data (SZTŠ / ksis.eu)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6. Verejné športové dáta (SZTŠ / ksis.eu)"
+          }
+        }
+      }
+    },
+    "7. Administrátorský a servisný prístup" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7. Administrator and service access"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7. Administrátorský a servisný prístup"
+          }
+        }
+      }
+    },
+    "7. Vekové obmedzenie a ochrana mladistvých (GDPR)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7. Age limits and protection of minors (GDPR)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7. Vekové obmedzenie a ochrana mladistvých (GDPR)"
           }
         }
       }
@@ -1659,6 +1963,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Akcent je na dobu 1. Kroky musia byť ostré, nohy prepnuté a váha musí byť vpredu na bruškách chodidiel."
+          }
+        }
+      }
+    },
+    "Ako dotknutá osoba máš právo na:\n• prístup k osobným údajom a informácie o ich spracúvaní,\n• opravu nesprávnych alebo neúplných údajov,\n• vymazanie (právo „na zabudnutie“) priamo v aplikácii,\n• prenosnosť a kópiu svojich údajov kedykoľvek (Profil → Nastavenia → Stiahnuť moje dáta),\n• podanie sťažnosti na Úrad na ochranu osobných údajov SR." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As a data subject you have the right to:\n• access your personal data and information about how it is processed,\n• correction of inaccurate or incomplete data,\n• erasure (the “right to be forgotten”) directly in the app,\n• portability and a copy of your data at any time (Profile → Settings → Download my data),\n• lodge a complaint with the Office for Personal Data Protection of the Slovak Republic."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako dotknutá osoba máš právo na:\n• prístup k osobným údajom a informácie o ich spracúvaní,\n• opravu nesprávnych alebo neúplných údajov,\n• vymazanie (právo „na zabudnutie“) priamo v aplikácii,\n• prenosnosť a kópiu svojich údajov kedykoľvek (Profil → Nastavenia → Stiahnuť moje dáta),\n• podanie sťažnosti na Úrad na ochranu osobných údajov SR."
           }
         }
       }
@@ -1867,6 +2187,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ani jeden nie je môj"
+          }
+        }
+      }
+    },
+    "Aplikácia Encore je asistenčný nástroj pre tanečníkov a trénerov. \n• Porovnanie so vzorom, čiary, sklon a tréningové záznamy majú výhradne orientačný charakter a nenahrádzajú trénera.\n• Aplikácia nenahrádza odborné vedenie certifikovaného trénera, fyzioterapeuta ani lekára.\n• Tréning a fyzické cvičenie vykonávaš na vlastné riziko. Prevádzkovateľ nenesie zodpovednosť za akékoľvek zranenia, úrazy alebo poškodenia zdravia vzniknuté v súvislosti s tréningom podľa aplikácie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Encore app is an assistance tool for dancers and coaches. \n• Comparison with a reference, lines, tilt and training records are for guidance only and do not replace a coach.\n• The app does not replace the professional guidance of a certified coach, physiotherapist or doctor.\n• You train and exercise at your own risk. The operator is not liable for any injuries, accidents or harm to health arising in connection with training based on the app."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikácia Encore je asistenčný nástroj pre tanečníkov a trénerov. \n• Porovnanie so vzorom, čiary, sklon a tréningové záznamy majú výhradne orientačný charakter a nenahrádzajú trénera.\n• Aplikácia nenahrádza odborné vedenie certifikovaného trénera, fyzioterapeuta ani lekára.\n• Tréning a fyzické cvičenie vykonávaš na vlastné riziko. Prevádzkovateľ nenesie zodpovednosť za akékoľvek zranenia, úrazy alebo poškodenia zdravia vzniknuté v súvislosti s tréningom podľa aplikácie."
+          }
+        }
+      }
+    },
+    "Aplikácia Encore je určená pre tanečníkov všetkých vekových kategórií vrátane juniorov a mládeže. Používatelia mladší ako 16 rokov môžu aplikáciu používať a zakladať si účet výhradne so súhlasom svojho zákonného zástupcu (rodiča) v súlade s článkom 8 nariadenia GDPR a zákonom č. 18/2018 Z. z. o ochrane osobných údajov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Encore app is intended for dancers of all age categories, including juniors and youth. Users under 16 may use the app and create an account only with the consent of their legal guardian (parent), in line with Article 8 of the GDPR and Act No. 18/2018 Coll. on the protection of personal data."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikácia Encore je určená pre tanečníkov všetkých vekových kategórií vrátane juniorov a mládeže. Používatelia mladší ako 16 rokov môžu aplikáciu používať a zakladať si účet výhradne so súhlasom svojho zákonného zástupcu (rodiča) v súlade s článkom 8 nariadenia GDPR a zákonom č. 18/2018 Z. z. o ochrane osobných údajov."
+          }
+        }
+      }
+    },
+    "Aplikácia Encore uplatňuje politiku nulovej tolerancie voči nevhodnému obsahu:\n• Je prísne zakázané nahrávať, synchronizovať alebo zdieľať cez QR kód obsah, ktorý je urážlivý, nezákonný, hanlivý, obťažujúci alebo porušuje autorské práva tretích strán.\n• Zdieľanie zostáv s tanečným partnerom alebo priateľom je určené výhradne na legálne športové a tréningové účely.\n• Porušenie týchto pravidiel má za následok okamžité zablokovanie účtu a vymazanie synchronizovaných zostáv." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Encore app applies a zero-tolerance policy towards objectionable content:\n• It is strictly forbidden to upload, synchronise or share by QR code content that is offensive, unlawful, defamatory or harassing, or that infringes the copyright of third parties.\n• Sharing routines with a dance partner or friend is intended solely for lawful sports and training purposes.\n• Breaking these rules leads to immediate blocking of the account and deletion of synchronised routines."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aplikácia Encore uplatňuje politiku nulovej tolerancie voči nevhodnému obsahu:\n• Je prísne zakázané nahrávať, synchronizovať alebo zdieľať cez QR kód obsah, ktorý je urážlivý, nezákonný, hanlivý, obťažujúci alebo porušuje autorské práva tretích strán.\n• Zdieľanie zostáv s tanečným partnerom alebo priateľom je určené výhradne na legálne športové a tréningové účely.\n• Porušenie týchto pravidiel má za následok okamžité zablokovanie účtu a vymazanie synchronizovaných zostáv."
           }
         }
       }
@@ -2927,6 +3295,22 @@
         }
       }
     },
+    "Dáta o bodoch a finálových umiestneniach zo systému ksis.eu majú informatívny charakter. Jediným oficiálnym a právne záväzným zdrojom súťažných výsledkov je Slovenský zväz tanečného športu (SZTŠ)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data on points and final placings from the ksis.eu system is for information only. The only official and legally binding source of competition results is the Slovak Dance Sport Federation (SZTŠ)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáta o bodoch a finálových umiestneniach zo systému ksis.eu majú informatívny charakter. Jediným oficiálnym a právne záväzným zdrojom súťažných výsledkov je Slovenský zväz tanečného športu (SZTŠ)."
+          }
+        }
+      }
+    },
     "Dáta sa nepodarilo stiahnuť" : {
       "localizations" : {
         "en" : {
@@ -2939,6 +3323,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dáta sa nepodarilo stiahnuť"
+          }
+        }
+      }
+    },
+    "Dáta sú bezpečne ukladané v databáze Supabase s platnou zmluvou o spracovaní údajov (DPA) a servermi umiestnenými v Európskej únii. Tvoje tréningové videá ostávajú v tvojich Fotkách na iPhone. Kópie hlasových poznámok ukladáme v úložisku Cloudflare R2 v Európe (so zmluvou o spracovaní údajov); dostane sa k nim len tvoj účet. Keď video zdieľaš s partnerom alebo trénerom, jeho zmenšenú kópiu ukladáme v tom istom úložisku; vidí ju len tvoj partner alebo partnerka (či tréner) a po zrušení zdieľania sa zmaže. Žiadne osobné údaje nepredávame reklamným sieťam ani nesledujeme používateľov naprieč inými aplikáciami (App Tracking Transparency = No Tracking)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data is stored securely in a Supabase database, with a valid data processing agreement (DPA) and servers located in the European Union. Your training videos stay in your Photos on your iPhone. We keep copies of voice notes in Cloudflare R2 storage in Europe (with a data processing agreement); only your account can access them. When you share a video with a partner or coach, we keep a smaller copy of it in the same storage; only your partner (or coach) can see it, and it is deleted when you stop sharing. We do not sell any personal data to advertising networks and we do not track users across other apps (App Tracking Transparency = No Tracking)."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dáta sú bezpečne ukladané v databáze Supabase s platnou zmluvou o spracovaní údajov (DPA) a servermi umiestnenými v Európskej únii. Tvoje tréningové videá ostávajú v tvojich Fotkách na iPhone. Kópie hlasových poznámok ukladáme v úložisku Cloudflare R2 v Európe (so zmluvou o spracovaní údajov); dostane sa k nim len tvoj účet. Keď video zdieľaš s partnerom alebo trénerom, jeho zmenšenú kópiu ukladáme v tom istom úložisku; vidí ju len tvoj partner alebo partnerka (či tréner) a po zrušení zdieľania sa zmaže. Žiadne osobné údaje nepredávame reklamným sieťam ani nesledujeme používateľov naprieč inými aplikáciami (App Tracking Transparency = No Tracking)."
           }
         }
       }
@@ -4219,6 +4619,38 @@
         }
       }
     },
+    "Hudba a KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Music and KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hudba a KSIS"
+          }
+        }
+      }
+    },
+    "Hudba, médiá a KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Music, media and KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hudba, médiá a KSIS"
+          }
+        }
+      }
+    },
     "Hľadať figúru" : {
       "localizations" : {
         "en" : {
@@ -5303,6 +5735,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Keď budeš mať za sebou pár tréningov, uvidíš tu hodiny po týždňoch, mesiace sezóny a tance, ktoré riešiš najviac."
+          }
+        }
+      }
+    },
+    "Keď v appke otvoríš stránku KSIS, appka ju pošle na náš server, ktorý z nej prečíta len údaje o tebe. Uloží: kto si v KSIS (osobné číslo z preukazu, meno, klub a triedy, keď sa sám vyberieš v zozname členov), tvoje páry vrátane skončených a pri tvojich súťažiach triedu, body, finále, umiestnenia a krížiky porotcov. Mená ostatných členov a párov sa neukladajú. Páry ukladáš so súhlasom partnera alebo partnerky a každý pár aj s jeho výsledkami môžeš kedykoľvek odstrániť. Ak v nastaveniach zapneš Ukazovať moje výsledky spojeniam, ľudia, s ktorými si v appke spojený, uvidia triedu, body a uložené súťaže tvojich párov. Predvolene je to vypnuté. Právny základ: oprávnený záujem (čl. 6 ods. 1 písm. f GDPR), evidencia vlastnej športovej výkonnosti. Jediným oficiálnym zdrojom výsledkov je SZTŠ." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you open a KSIS page in the app, the app sends it to our server, which reads from it only the data about you. It stores: who you are in KSIS (personal number from your licence card, name, club and classes, when you pick yourself in the member list), your couples including past ones, and for your competitions the classes, points, finals, placings and judges' crosses. The names of other members and couples are not stored. You save couples with your partner's consent, and you can remove any couple together with its results at any time. If you turn on Show my results to connections in the settings, the people you are connected with in the app will see the class, points and saved competitions of your couples. It is off by default. Legal basis: legitimate interest (Art. 6(1)(f) GDPR), keeping a record of your own sports performance. The only official source of results is SZTŠ."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keď v appke otvoríš stránku KSIS, appka ju pošle na náš server, ktorý z nej prečíta len údaje o tebe. Uloží: kto si v KSIS (osobné číslo z preukazu, meno, klub a triedy, keď sa sám vyberieš v zozname členov), tvoje páry vrátane skončených a pri tvojich súťažiach triedu, body, finále, umiestnenia a krížiky porotcov. Mená ostatných členov a párov sa neukladajú. Páry ukladáš so súhlasom partnera alebo partnerky a každý pár aj s jeho výsledkami môžeš kedykoľvek odstrániť. Ak v nastaveniach zapneš Ukazovať moje výsledky spojeniam, ľudia, s ktorými si v appke spojený, uvidia triedu, body a uložené súťaže tvojich párov. Predvolene je to vypnuté. Právny základ: oprávnený záujem (čl. 6 ods. 1 písm. f GDPR), evidencia vlastnej športovej výkonnosti. Jediným oficiálnym zdrojom výsledkov je SZTŠ."
           }
         }
       }
@@ -8921,6 +9369,22 @@
         }
       }
     },
+    "Názov KSIS a výsledkové listiny sú majetkom ich prevádzkovateľov. Encore číta len verejné stránky KSIS, ktoré si sám otvoríš v appke. Sama na KSIS nechodí ani nič neobnovuje na pozadí." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The name KSIS and the results lists are the property of their operators. Encore reads only public KSIS pages that you open in the app yourself. It does not visit KSIS on its own or refresh anything in the background."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Názov KSIS a výsledkové listiny sú majetkom ich prevádzkovateľov. Encore číta len verejné stránky KSIS, ktoré si sám otvoríš v appke. Sama na KSIS nechodí ani nič neobnovuje na pozadí."
+          }
+        }
+      }
+    },
     "Názov figúry" : {
       "localizations" : {
         "en" : {
@@ -10743,6 +11207,22 @@
         }
       }
     },
+    "Personál a správca aplikácie má prístup k systémovým údajom výlučne na účely technickej podpory, diagnostiky chýb a riešenia nahlásených bezpečnostných incidentov. Správca aplikácie neposkytuje ani nezverejňuje súkromné materiály používateľov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The staff and the administrator of the app access system data solely for technical support, diagnosing errors and resolving reported security incidents. The administrator of the app does not hand over or publish users' private materials."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personál a správca aplikácie má prístup k systémovým údajom výlučne na účely technickej podpory, diagnostiky chýb a riešenia nahlásených bezpečnostných incidentov. Správca aplikácie neposkytuje ani nezverejňuje súkromné materiály používateľov."
+          }
+        }
+      }
+    },
     "Platnosť Google prihlásenia vypršala. Ťukni na Pokračovať cez Google." : {
       "localizations" : {
         "en" : {
@@ -11031,6 +11511,22 @@
         }
       }
     },
+    "Podmienky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podmienky"
+          }
+        }
+      }
+    },
     "Podmienky používania" : {
       "localizations" : {
         "en" : {
@@ -11043,6 +11539,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Podmienky používania"
+          }
+        }
+      }
+    },
+    "Podmienky používania (EULA)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of use (EULA)"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podmienky používania (EULA)"
           }
         }
       }
@@ -11155,6 +11667,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pohár %@"
+          }
+        }
+      }
+    },
+    "Pokiaľ aplikácia ponúka platené funkcie alebo predplatné na iOS zariadeniach, platby sú spracovávané výhradne prostredníctvom Apple In-App Purchase (StoreKit) v súlade s pravidlami spoločnosti Apple. Správu predplatného a žiadosti o vrátenie peňazí je možné vykonávať cez nastavenia Apple ID." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Where the app offers paid features or subscriptions on iOS devices, payments are processed solely through Apple In-App Purchase (StoreKit) in line with Apple's rules. Subscriptions can be managed and refunds requested through your Apple ID settings."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokiaľ aplikácia ponúka platené funkcie alebo predplatné na iOS zariadeniach, platby sú spracovávané výhradne prostredníctvom Apple In-App Purchase (StoreKit) v súlade s pravidlami spoločnosti Apple. Správu predplatného a žiadosti o vrátenie peňazí je možné vykonávať cez nastavenia Apple ID."
           }
         }
       }
@@ -11939,6 +12467,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Použiť video"
+          }
+        }
+      }
+    },
+    "Používaním aplikácie Encore súhlasíš s týmito podmienkami používania (EULA). Ak s nimi nesúhlasíš, aplikáciu nepoužívaj." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "By using the Encore app you agree to these terms of use (EULA). If you do not agree with them, do not use the app."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Používaním aplikácie Encore súhlasíš s týmito podmienkami používania (EULA). Ak s nimi nesúhlasíš, aplikáciu nepoužívaj."
           }
         }
       }
@@ -12805,6 +13349,54 @@
         }
       }
     },
+    "Prevádzkovateľ aplikácie si vyhradzuje právo podľa vlastného uváženia bezplatne udeliť alebo predĺžiť plnú či čiastočnú prémiovú licenciu vybraným používateľom (VIP grant pre partnerov, trénerov, ambasádorov a testerov) bez vzniku nároku na takéto plnenie pre ostatných používateľov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The operator of the app reserves the right, at its own discretion, to grant or extend a full or partial premium licence free of charge to selected users (a VIP grant for partners, coaches, ambassadors and testers), without this giving other users any claim to the same."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prevádzkovateľ aplikácie si vyhradzuje právo podľa vlastného uváženia bezplatne udeliť alebo predĺžiť plnú či čiastočnú prémiovú licenciu vybraným používateľom (VIP grant pre partnerov, trénerov, ambasádorov a testerov) bez vzniku nároku na takéto plnenie pre ostatných používateľov."
+          }
+        }
+      }
+    },
+    "Prevádzkovateľ má právo okamžite pozastaviť alebo zablokovať účet používateľovi, ktorý závažne poruší tieto Podmienky používania, pravidlá slušnosti, pokúsi sa o neoprávnený zásah do bezpečnosti alebo obťažovanie iných používateľov. V prípade zablokovania z dôvodu porušenia pravidiel nevzniká nárok na refundáciu predplatného." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The operator has the right to immediately suspend or block the account of a user who seriously breaks these Terms of use or the rules of good conduct, or who attempts unauthorised interference with security or harasses other users. If an account is blocked for breaking the rules, there is no right to a refund of the subscription."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prevádzkovateľ má právo okamžite pozastaviť alebo zablokovať účet používateľovi, ktorý závažne poruší tieto Podmienky používania, pravidlá slušnosti, pokúsi sa o neoprávnený zásah do bezpečnosti alebo obťažovanie iných používateľov. V prípade zablokovania z dôvodu porušenia pravidiel nevzniká nárok na refundáciu predplatného."
+          }
+        }
+      }
+    },
+    "Prevádzkovateľom aplikácie Encore a správcom osobných údajov je Jakub Kalina (fyzická osoba). Kontakt pre otázky a uplatnenie práv dotknutých osôb podľa GDPR: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The operator of the Encore app and the controller of personal data is Jakub Kalina (a natural person). Contact for questions and for exercising data subject rights under the GDPR: %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prevádzkovateľom aplikácie Encore a správcom osobných údajov je Jakub Kalina (fyzická osoba). Kontakt pre otázky a uplatnenie práv dotknutých osôb podľa GDPR: %@."
+          }
+        }
+      }
+    },
     "Pri Neidem súťaž v Apple Kalendári nebude." : {
       "localizations" : {
         "en" : {
@@ -12849,6 +13441,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pri nahrávaní nastala chyba. Nahrávka sa uložila, len ak je dostatočne dlhá."
+          }
+        }
+      }
+    },
+    "Pri nahrávaní tréningových seminárov alebo importovaní vzorových videí používateľ zodpovedá za získanie súhlasu dotknutých osôb v zmysle autorského zákona a ochrany osobnosti. Tieto záznamy slúžia len na súkromné študijné účely používateľa." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When recording training seminars or importing reference videos, the user is responsible for obtaining the consent of the people concerned under copyright law and personality rights protection. These recordings serve only the user's private study."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pri nahrávaní tréningových seminárov alebo importovaní vzorových videí používateľ zodpovedá za získanie súhlasu dotknutých osôb v zmysle autorského zákona a ochrany osobnosti. Tieto záznamy slúžia len na súkromné študijné účely používateľa."
           }
         }
       }
@@ -13761,6 +14369,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prvý a posledný záber"
+          }
+        }
+      }
+    },
+    "Právne informácie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legal information"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Právne informácie"
           }
         }
       }
@@ -15685,6 +16309,22 @@
         }
       }
     },
+    "Súkromie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súkromie"
+          }
+        }
+      }
+    },
     "Sústreď sa na Rise & Fall. Klesanie prebieha na konci doby 3, zdvih začína na 1. Dôležitý je aj Sway." : {
       "localizations" : {
         "en" : {
@@ -16645,6 +17285,22 @@
         }
       }
     },
+    "Toto je preklad. Ak sa líši od slovenského znenia, platí slovenské." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is a translation. If it differs from the Slovak text, the Slovak text applies."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toto je preklad. Ak sa líši od slovenského znenia, platí slovenské."
+          }
+        }
+      }
+    },
     "Toto nie je stránka tvojho páru." : {
       "localizations" : {
         "en" : {
@@ -17281,6 +17937,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tvoje zostavy ostanú v cloude. Na ostatných zariadeniach ostaneš prihlásený."
+          }
+        }
+      }
+    },
+    "Tvoje údaje uchovávame, kým aplikáciu používaš. Kedykoľvek môžeš v Profile → Nastavenia ťuknúť na „Zmazať účet a osobné dáta“. Tým sa natrvalo zmažú všetky tvoje údaje zo serverov a zruší sa prihlásenie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We keep your data for as long as you use the app. At any time you can tap “Delete account and personal data” in Profile → Settings. This permanently deletes all your data from our servers and removes your sign-in."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoje údaje uchovávame, kým aplikáciu používaš. Kedykoľvek môžeš v Profile → Nastavenia ťuknúť na „Zmazať účet a osobné dáta“. Tým sa natrvalo zmažú všetky tvoje údaje zo serverov a zruší sa prihlásenie."
           }
         }
       }
@@ -20067,6 +20739,22 @@
         }
       }
     },
+    "Vyhlásenie o vylúčení zodpovednosti" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disclaimer"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyhlásenie o vylúčení zodpovednosti"
+          }
+        }
+      }
+    },
     "Vyhýbaj sa skákaniu. Pruženie vychádza z členkov a kolien, zatiaľ čo vrchná časť tela zostáva pokojná." : {
       "localizations" : {
         "en" : {
@@ -21023,6 +21711,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Všetky tance"
+          }
+        }
+      }
+    },
+    "Všetky tvoje choreografie, zostavy, videá a poznámky zostávajú v tvojom výlučnom vlastníctve. Prevádzkovateľovi aplikácie udeľuješ iba technickú licenciu nevyhnutnú na ich uloženie a zobrazenie na tvojich zariadeniach." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All your choreographies, routines, videos and notes remain your exclusive property. You grant the operator of the app only the technical licence needed to store them and display them on your devices."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky tvoje choreografie, zostavy, videá a poznámky zostávajú v tvojom výlučnom vlastníctve. Prevádzkovateľovi aplikácie udeľuješ iba technickú licenciu nevyhnutnú na ich uloženie a zobrazenie na tvojich zariadeniach."
           }
         }
       }
@@ -23263,6 +23967,22 @@
         }
       }
     },
+    "Zodpovednosť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disclaimer"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zodpovednosť"
+          }
+        }
+      }
+    },
     "Zopakuj nové heslo" : {
       "localizations" : {
         "en" : {
@@ -23835,6 +24555,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Základom je Samba Bounce. Nejde o skákanie, ale o prácu s panvou v rytme 1 a 2."
+          }
+        }
+      }
+    },
+    "Zásady ochrany osobných údajov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal data protection policy"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zásady ochrany osobných údajov"
           }
         }
       }
@@ -25989,6 +26725,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„%@“ zmizne zo zostavy. Hneď potom ju ešte môžeš vrátiť."
+          }
+        }
+      }
+    },
+    "• Metronóm nevyužíva žiadne chránené zvukové vzorky tretích strán — všetky rytmické signály sú generované algoritmicky v reálnom čase matematickou syntézou zvukovej vlny.\n• Nástroj Hudba prehráva len vlastné zvukové súbory používateľa. Aplikácia neobsahuje žiadne chránené hudobné diela. Používateľ zodpovedá za to, že k nahrávkam, ktoré si do aplikácie importuje, disponuje príslušnými právami." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• The metronome uses no protected third-party sound samples — all rhythm signals are generated algorithmically in real time by mathematical synthesis of the sound wave.\n• The Music tool plays only the user's own audio files. The app contains no protected musical works. The user is responsible for holding the necessary rights to the recordings they import into the app."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Metronóm nevyužíva žiadne chránené zvukové vzorky tretích strán — všetky rytmické signály sú generované algoritmicky v reálnom čase matematickou syntézou zvukovej vlny.\n• Nástroj Hudba prehráva len vlastné zvukové súbory používateľa. Aplikácia neobsahuje žiadne chránené hudobné diela. Používateľ zodpovedá za to, že k nahrávkam, ktoré si do aplikácie importuje, disponuje príslušnými právami."
+          }
+        }
+      }
+    },
+    "• Registračné údaje: meno alebo prezývka a e-mailová adresa (zadané priamo alebo cez prihlásenie Google či Apple). Právny základ: plnenie zmluvy o poskytovaní služby.\n• Rok narodenia (len rok, nie dátum): ak môžeš mať menej ako 16 rokov, pri registrácii súhlasí rodič a ostatní ťa nájdu len podľa ID tanečníka alebo QR kódu, nie podľa mena. Právny základ: plnenie zmluvy a čl. 8 GDPR.\n• Tanečné materiály: zostavy, choreografie, vlastné poznámky a nahrávky figúr. Vidíš ich len ty a ľudia, s ktorými ich sám zdieľaš.\n• Záloha denníka, plánu a poznámok: text zápisov z Denníka, Plánu a poznámok z Domova ukladáme na server, aby si ich dostal späť na novom iPhone. Z toho istého dôvodu ukladáme aj kópie tvojich hlasových poznámok, v súkromnom úložisku Encore; zmažú sa, keď zmažeš poznámku alebo účet. Videá a fotky ostávajú v iPhone. Vidíš ich len ty.\n• Tréningové videá a porovnanie so vzorom: videá sú v tvojich Fotkách. Čiary a sklon v porovnaní kreslíš sám; appka nerozpoznáva postavu ani tvár a videá nepoužíva na biometrickú identifikáciu.\n• Súťažné dáta z verejného systému KSIS (szts.ksis.eu), ktoré si uložíš zo stránky KSIS otvorenej v appke: kto si v KSIS (osobné číslo z preukazu, meno, klub, triedy), tvoje páry a pri tvojich súťažiach trieda, body, finále a výsledky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Registration data: name or nickname and e-mail address (entered directly or through Google or Apple sign-in). Legal basis: performance of the contract to provide the service.\n• Year of birth (the year only, not the date): if you may be under 16, a parent consents at registration and others can find you only by your dancer ID or QR code, not by name. Legal basis: performance of the contract and Art. 8 GDPR.\n• Dance materials: routines, choreographies, your own notes and figure recordings. Only you and the people you share them with can see them.\n• Backup of the journal, plan and notes: we store the text of your entries from the Journal, the plan and the Home notes on the server, so that you get them back on a new iPhone. For the same reason we also keep copies of your voice notes in Encore's private storage; they are deleted when you delete the note or your account. Videos and photos stay on your iPhone. Only you can see them.\n• Training videos and comparison with a reference: the videos are in your Photos. You draw the lines and the tilt in the comparison yourself; the app does not recognise your body or face and does not use the videos for biometric identification.\n• Competition data from the public KSIS system (szts.ksis.eu) that you save from a KSIS page opened in the app: who you are in KSIS (personal number from your licence card, name, club, classes), your couples, and for your competitions the class, points, finals and results."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• Registračné údaje: meno alebo prezývka a e-mailová adresa (zadané priamo alebo cez prihlásenie Google či Apple). Právny základ: plnenie zmluvy o poskytovaní služby.\n• Rok narodenia (len rok, nie dátum): ak môžeš mať menej ako 16 rokov, pri registrácii súhlasí rodič a ostatní ťa nájdu len podľa ID tanečníka alebo QR kódu, nie podľa mena. Právny základ: plnenie zmluvy a čl. 8 GDPR.\n• Tanečné materiály: zostavy, choreografie, vlastné poznámky a nahrávky figúr. Vidíš ich len ty a ľudia, s ktorými ich sám zdieľaš.\n• Záloha denníka, plánu a poznámok: text zápisov z Denníka, Plánu a poznámok z Domova ukladáme na server, aby si ich dostal späť na novom iPhone. Z toho istého dôvodu ukladáme aj kópie tvojich hlasových poznámok, v súkromnom úložisku Encore; zmažú sa, keď zmažeš poznámku alebo účet. Videá a fotky ostávajú v iPhone. Vidíš ich len ty.\n• Tréningové videá a porovnanie so vzorom: videá sú v tvojich Fotkách. Čiary a sklon v porovnaní kreslíš sám; appka nerozpoznáva postavu ani tvár a videá nepoužíva na biometrickú identifikáciu.\n• Súťažné dáta z verejného systému KSIS (szts.ksis.eu), ktoré si uložíš zo stránky KSIS otvorenej v appke: kto si v KSIS (osobné číslo z preukazu, meno, klub, triedy), tvoje páry a pri tvojich súťažiach trieda, body, finále a výsledky."
           }
         }
       }
