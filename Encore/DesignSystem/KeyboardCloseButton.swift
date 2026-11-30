@@ -52,7 +52,7 @@ enum KeyboardCloseButton {
             super.init(frame: CGRect(x: 0, y: 0, width: 0, height: 52))
             autoresizingMask = .flexibleWidth
             backgroundColor = .clear
-            button.accessibilityLabel = "Skryť klávesnicu"
+            button.accessibilityLabel = String(localized: "Skryť klávesnicu")
             button.translatesAutoresizingMaskIntoConstraints = false
             addSubview(button)
             NSLayoutConstraint.activate([

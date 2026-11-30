@@ -10,8 +10,8 @@ extension Notification.Name {
 import ActivityKit
 
 struct StopRecordingIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Stop Recording"
-    static var description = IntentDescription("Stops the active dance camera recording.")
+    static var title: LocalizedStringResource = "Zastaviť nahrávanie"
+    static var description = IntentDescription("Zastaví nahrávanie tanečnej kamery.")
 
     @MainActor
     func perform() async throws -> some IntentResult {
@@ -34,8 +34,8 @@ struct StopRecordingIntent: LiveActivityIntent {
 }
 
 struct BookmarkRecordingIntent: LiveActivityIntent {
-    static var title: LocalizedStringResource = "Bookmark Moment"
-    static var description = IntentDescription("Bookmarks a key dance moment into Instant Notes.")
+    static var title: LocalizedStringResource = "Označiť moment"
+    static var description = IntentDescription("Označí dôležitý moment nahrávky do poznámok.")
 
     @MainActor
     func perform() async throws -> some IntentResult {

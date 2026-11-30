@@ -293,7 +293,7 @@ struct UniversalMediaPickerSheet: View {
             )
         }
         .buttonStyle(.pressable(scale: 0.97))
-        .accessibilityLabel("\(item.title), \(item.role)\(isSelected ? ", vybraté" : "")")
+        .accessibilityLabel("\(item.title), \(item.role)\(isSelected ? String(localized: ", vybraté") : "")")
     }
 
     private var emptyState: some View {

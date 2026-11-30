@@ -13,7 +13,9 @@ struct UpcomingTraining {
     let open: PlannerOpenRequest
 
     /// "Dnes 18:00 · Klubový tréning"
-    var headline: String { "Dnes \(start.formatted(date: .omitted, time: .shortened)) · \(title)" }
+    var headline: String { String(localized: "Dnes \(start.formatted(date: .omitted, time: .shortened)) · \(title)") }
+    /// The line under the headline.
+    var reminderText: String { focus.isEmpty ? String(localized: "Tréning začína o hodinu.") : focus }
 }
 
 // MARK: - The next training on the Lock Screen
@@ -50,7 +52,7 @@ enum TrainingActivity {
             if appearsAt > Date() {
                 let alert = AlertConfiguration(
                     title: "\(training.headline)",
-                    body: "\(training.focus.isEmpty ? "Tréning začína o hodinu." : training.focus)",
+                    body: "\(training.reminderText)",
                     sound: .default
                 )
                 _ = try Activity.request(attributes: attributes, content: content, pushType: nil, style: .standard,

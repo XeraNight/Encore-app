@@ -258,7 +258,7 @@ enum PlannerNotifications {
         let fire = training.start.addingTimeInterval(-60 * 60)
         guard fire > now else { return }
         queue.add(id: training.reminderId, title: training.headline,
-                  body: training.focus.isEmpty ? String(localized: "Tréning začína o hodinu.") : training.focus, at: fire)
+                  body: training.reminderText, at: fire)
     }
 
     /// On Plus a reminder says what to focus on: the open Top 3 of the dances trained that day.

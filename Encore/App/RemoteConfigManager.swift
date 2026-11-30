@@ -22,7 +22,7 @@ final class RemoteConfigManager: ObservableObject {
     private let cacheKey = "encore_remote_config_cache"
 
     @Published var isMaintenanceMode: Bool = false
-    @Published var maintenanceMessage: String = "Prebieha plánovaná údržba. Tvoje tréningy v telefóne fungujú bez obmedzení."
+    @Published var maintenanceMessage: String = String(localized: "Prebieha plánovaná údržba. Tvoje tréningy v telefóne fungujú bez obmedzení.")
     @Published var needsForceUpdate: Bool = false
     @Published var appStoreURL: URL? = nil
     /// Launch and every return to the foreground both ask; once every 15 minutes is enough.
@@ -128,8 +128,8 @@ struct ForceUpdateView: View {
     let appStoreURL: URL?
 
     var body: some View {
-        ServiceNotice(icon: "arrow.down.circle.fill", title: "Dôležitá aktualizácia",
-                      message: "Táto verzia Encore už nefunguje so serverom. Stiahni si najnovšiu z App Store, tvoje dáta ostanú.") {
+        ServiceNotice(icon: "arrow.down.circle.fill", title: String(localized: "Dôležitá aktualizácia"),
+                      message: String(localized: "Táto verzia Encore už nefunguje so serverom. Stiahni si najnovšiu z App Store, tvoje dáta ostanú.")) {
             if let url = appStoreURL {
                 Link(destination: url) {
                     Label("Aktualizovať v App Store", systemImage: "arrow.down.app.fill")
@@ -150,7 +150,7 @@ struct MaintenanceNoticeView: View {
     let onContinueOffline: () -> Void
 
     var body: some View {
-        ServiceNotice(icon: "wrench.and.screwdriver.fill", title: "Prebieha údržba", message: message) {
+        ServiceNotice(icon: "wrench.and.screwdriver.fill", title: String(localized: "Prebieha údržba"), message: message) {
             Button {
                 HapticFeedback.light()
                 onContinueOffline()

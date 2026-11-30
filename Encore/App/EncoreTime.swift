@@ -29,6 +29,6 @@ nonisolated enum EncoreTime {
         var style = style
         style.timeZone = home
         let text = date.formatted(style)
-        return isAway(at: date) ? text + " (čas SR)" : text
+        return isAway(at: date) ? String(localized: "\(text) (čas SR)") : text
     }
 }

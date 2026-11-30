@@ -399,7 +399,7 @@ struct DebriefSheet: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.pressable)
-                .accessibilityLabel("Tanec pre tento pocit: \(moment.wrappedValue.danceName ?? "žiadny")")
+                .accessibilityLabel("Tanec pre tento pocit: \(moment.wrappedValue.danceName.map(DanceNames.display) ?? String(localized: "žiadny"))")
             }
             if picksDance {
                 danceChips(selected: moment.wrappedValue.danceName) { name in
