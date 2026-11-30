@@ -12355,18 +12355,18 @@
         }
       }
     },
-    "Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zmeniť to môžeš v Profile → Nastavenia." : {
+    "Ostaneš prihlásený a appku odomkneš cez %@. Zmeniť to môžeš v Profile → Nastavenia." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You stay signed in and unlock Encore with your face. You can change this in Profile → Settings."
+            "value" : "You stay signed in and unlock Encore with %@. You can change this in Profile → Settings."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zmeniť to môžeš v Profile → Nastavenia."
+            "value" : "Ostaneš prihlásený a appku odomkneš cez %@. Zmeniť to môžeš v Profile → Nastavenia."
           }
         }
       }

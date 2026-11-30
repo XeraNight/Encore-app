@@ -109,7 +109,7 @@ struct MainTabView: View {
             }
             Button("Teraz nie", role: .cancel) { authManager.markBiometricOfferShown() }
         } message: {
-            Text("Ostaneš prihlásený a pri otvorení Encore sa overíš tvárou. Zmeniť to môžeš v Profile → Nastavenia.")
+            Text("Ostaneš prihlásený a appku odomkneš cez \(authManager.biometryName). Zmeniť to môžeš v Profile → Nastavenia.")
         }
         .onAppear {
             // Transparent Navigation Bar
