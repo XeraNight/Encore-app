@@ -229,7 +229,7 @@ public struct LegalComplianceView: View {
                 title: String(localized: "1. Zvukové nahrávky a metronóm"),
                 body: String(localized: """
                 • Metronóm nevyužíva žiadne chránené zvukové vzorky tretích strán — všetky rytmické signály sú generované algoritmicky v reálnom čase matematickou syntézou zvukovej vlny.
-                • Nástroj Hudba prehráva len vlastné zvukové súbory používateľa. Aplikácia neobsahuje žiadne chránené hudobné diela. Používateľ zodpovedá za to, že k nahrávkam, ktoré si do aplikácie importuje, disponuje príslušnými právami.
+                • Aplikácia neobsahuje žiadne chránené hudobné diela. Používateľ zodpovedá za to, že k nahrávkam, ktoré si do aplikácie importuje, disponuje príslušnými právami.
                 """)
             )
 

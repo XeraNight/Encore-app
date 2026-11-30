@@ -31137,18 +31137,18 @@
         }
       }
     },
-    "• Metronóm nevyužíva žiadne chránené zvukové vzorky tretích strán — všetky rytmické signály sú generované algoritmicky v reálnom čase matematickou syntézou zvukovej vlny.\n• Nástroj Hudba prehráva len vlastné zvukové súbory používateľa. Aplikácia neobsahuje žiadne chránené hudobné diela. Používateľ zodpovedá za to, že k nahrávkam, ktoré si do aplikácie importuje, disponuje príslušnými právami." : {
+    "• Metronóm nevyužíva žiadne chránené zvukové vzorky tretích strán — všetky rytmické signály sú generované algoritmicky v reálnom čase matematickou syntézou zvukovej vlny.\n• Aplikácia neobsahuje žiadne chránené hudobné diela. Používateľ zodpovedá za to, že k nahrávkam, ktoré si do aplikácie importuje, disponuje príslušnými právami." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "• The metronome uses no protected third-party sound samples — all rhythm signals are generated algorithmically in real time by mathematical synthesis of the sound wave.\n• The Music tool plays only the user's own audio files. The app contains no protected musical works. The user is responsible for holding the necessary rights to the recordings they import into the app."
+            "value" : "• The metronome uses no protected third-party sound samples — all rhythm signals are generated algorithmically in real time by mathematical synthesis of the sound wave.\n• The app contains no protected musical works. The user is responsible for holding the necessary rights to the recordings they import into the app."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "• Metronóm nevyužíva žiadne chránené zvukové vzorky tretích strán — všetky rytmické signály sú generované algoritmicky v reálnom čase matematickou syntézou zvukovej vlny.\n• Nástroj Hudba prehráva len vlastné zvukové súbory používateľa. Aplikácia neobsahuje žiadne chránené hudobné diela. Používateľ zodpovedá za to, že k nahrávkam, ktoré si do aplikácie importuje, disponuje príslušnými právami."
+            "value" : "• Metronóm nevyužíva žiadne chránené zvukové vzorky tretích strán — všetky rytmické signály sú generované algoritmicky v reálnom čase matematickou syntézou zvukovej vlny.\n• Aplikácia neobsahuje žiadne chránené hudobné diela. Používateľ zodpovedá za to, že k nahrávkam, ktoré si do aplikácie importuje, disponuje príslušnými právami."
           }
         }
       }
