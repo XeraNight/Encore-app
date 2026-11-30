@@ -6615,22 +6615,6 @@
         }
       }
     },
-    "Kamera" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Camera"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kamera"
-          }
-        }
-      }
-    },
     "Kamera nie je dostupná." : {
       "localizations" : {
         "en" : {
@@ -26057,22 +26041,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zadaj meno (najviac %lld znakov)."
-          }
-        }
-      }
-    },
-    "Zadaj myšlienku, figúru, technickú pripomienku alebo postreh z tréningu..." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type a thought, a figure, a technique reminder or something from training..."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zadaj myšlienku, figúru, technickú pripomienku alebo postreh z tréningu..."
           }
         }
       }
