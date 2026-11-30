@@ -172,6 +172,7 @@ public struct CanvasRoutinesHubView: View {
             }
             .buttonStyle(.encorePrimary(compact: true))
             .accessibilityLabel("Nová zostava")
+            .tourTarget(.routinesNew)
         }
     }
 

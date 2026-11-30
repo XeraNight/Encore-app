@@ -445,6 +445,7 @@ struct PlannerCalendarView: View {
                 .frame(minHeight: 44)
         }
         .accessibilityIdentifier("plan.calendar.add")
+        .tourTarget(.calendarAdd)
     }
 
     @ViewBuilder

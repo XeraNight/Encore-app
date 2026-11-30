@@ -47,9 +47,15 @@ struct ProfileView: View {
                                         badge: subscriptionManager.currentTier >= .plus ? nil : "PLUS")
                             }
                             .buttonStyle(.pressable(scale: 0.98))
+                            .tourTarget(.profileAppearance)
                         }
                         librarySection
                         HomeRowGroup {
+                            NavigationLink { TipsView() } label: {
+                                HomeRow(icon: "lightbulb.fill", title: String(localized: "Tipy"), subtitle: String(localized: "Ako na to, a sprievodca znova"))
+                            }
+                            .buttonStyle(.pressable(scale: 0.98))
+                            HomeRowDivider()
                             NavigationLink { ProfileSettingsView() } label: {
                                 HomeRow(icon: "gearshape.fill", title: "Nastavenia", subtitle: "Účet, prihlásenie, upozornenia, dáta a pomoc")
                             }
@@ -219,6 +225,7 @@ struct ProfileView: View {
                 HomeRow(icon: "trophy.fill", title: "Súťaže a body", subtitle: competitionsSubtitle)
             }
             .buttonStyle(.pressable(scale: 0.98))
+            .tourTarget(.profileCompetitions)
 
             HomeRowDivider()
 
@@ -233,6 +240,7 @@ struct ProfileView: View {
                 )
             }
             .buttonStyle(.pressable(scale: 0.98))
+            .tourTarget(.profileTools)
         }
     }
 

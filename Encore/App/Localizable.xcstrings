@@ -1337,6 +1337,22 @@
         }
       }
     },
+    "Ako na to, a sprievodca znova" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How-tos, and the guide again"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ako na to, a sprievodca znova"
+          }
+        }
+      }
+    },
     "Ako sa dostaneš z jednej figúry do druhej…" : {
       "localizations" : {
         "en" : {
@@ -2569,6 +2585,22 @@
         }
       }
     },
+    "ENCORE %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENCORE %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENCORE %@"
+          }
+        }
+      }
+    },
     "Encore je zamknutá" : {
       "localizations" : {
         "en" : {
@@ -3333,6 +3365,22 @@
         }
       }
     },
+    "Hodinové video z lekcie rozdelíš na figúry a uložíš ich k zostave." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut an hour-long lesson video into figures and save them to a routine."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodinové video z lekcie rozdelíš na figúry a uložíš ich k zostave."
+          }
+        }
+      }
+    },
     "Hodiny" : {
       "localizations" : {
         "en" : {
@@ -3345,6 +3393,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hodiny"
+          }
+        }
+      }
+    },
+    "Hodiny po týždňoch, mesiace sezóny, tance, ktoré riešiš najviac, a zvládnuté priority." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekly hours, months of the season, the dances you work on most and mastered priorities."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodiny po týždňoch, mesiace sezóny, tance, ktoré riešiš najviac, a zvládnuté priority."
           }
         }
       }
@@ -3585,6 +3649,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Idem"
+          }
+        }
+      }
+    },
+    "Ikony appky, motív lístka a rámik profilovky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App icons, the card theme and your photo frame."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikony appky, motív lístka a rámik profilovky."
+          }
+        }
+      }
+    },
+    "Ikony appky, motívy lístka v Encore aj v Apple Peňaženke a rámiky profilovky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App icons, card themes in Encore and Apple Wallet, and photo frames."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ikony appky, motívy lístka v Encore aj v Apple Peňaženke a rámiky profilovky."
           }
         }
       }
@@ -4883,6 +4979,22 @@
         }
       }
     },
+    "Logo otvorí novú zostavu, kalendár súťaží, metronóm a výsledky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The logo opens a new routine, the competition calendar, the metronome and results."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Logo otvorí novú zostavu, kalendár súťaží, metronóm a výsledky."
+          }
+        }
+      }
+    },
     "MESIACE SEZÓNY" : {
       "localizations" : {
         "en" : {
@@ -5231,6 +5343,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moja kategória"
+          }
+        }
+      }
+    },
+    "Moja sezóna" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My season"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moja sezóna"
           }
         }
       }
@@ -5647,6 +5775,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nad sebou"
+          }
+        }
+      }
+    },
+    "Nahovoriť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speak"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nahovoriť"
           }
         }
       }
@@ -6147,6 +6291,22 @@
         }
       }
     },
+    "Napísať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napísať"
+          }
+        }
+      }
+    },
     "Napíš alebo nadiktuj pár viet…" : {
       "localizations" : {
         "en" : {
@@ -6207,6 +6367,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Napíš poznámku…"
+          }
+        }
+      }
+    },
+    "Napíš sem, čo ti povedal tréner. Všetko ostane v Denníku." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write down what your coach told you. It all stays in the Journal."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napíš sem, čo ti povedal tréner. Všetko ostane v Denníku."
           }
         }
       }
@@ -6655,6 +6831,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nemusíš mať plán. Cieľ môžeš doplniť aj po tréningu a v reflexii napísať, čo ste nakoniec riešili."
+          }
+        }
+      }
+    },
+    "Neobmedzené zostavy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlimited routines"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neobmedzené zostavy"
           }
         }
       }
@@ -7187,6 +7379,22 @@
         }
       }
     },
+    "Nájdi sa v KSIS a uvidíš triedu, body aj krížiky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find yourself in KSIS to see your class, points and crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nájdi sa v KSIS a uvidíš triedu, body aj krížiky."
+          }
+        }
+      }
+    },
     "Nájsť moje páry" : {
       "localizations" : {
         "en" : {
@@ -7597,6 +7805,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Odobrať z porovnania"
+          }
+        }
+      }
+    },
+    "Odomklo sa ti" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Now unlocked"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odomklo sa ti"
           }
         }
       }
@@ -8209,6 +8433,38 @@
         }
       }
     },
+    "Otvor Súťaže a body a svoj pár, grafy sezóny sú tam." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Competitions and points, then your couple: the season charts are there."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvor Súťaže a body a svoj pár, grafy sezóny sú tam."
+          }
+        }
+      }
+    },
+    "Otvor figúru na plátne, časová os je v jej detaile." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a figure on the canvas; its timeline is in the detail."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvor figúru na plátne, časová os je v jej detaile."
+          }
+        }
+      }
+    },
     "Otvor hodnotenie tejto súťaže v KSIS a ťukni Uložiť krížiky." : {
       "localizations" : {
         "en" : {
@@ -8253,6 +8509,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvor výsledky súťaže, prihlášky alebo poradie pohára. Appka ich rozpozná sama."
+          }
+        }
+      }
+    },
+    "Otvor zostavu a pridaj figúry. Potiahnutím ich presunieš na miesto." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open a routine and add figures. Drag them into place."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvor zostavu a pridaj figúry. Potiahnutím ich presunieš na miesto."
           }
         }
       }
@@ -8577,6 +8849,22 @@
         }
       }
     },
+    "POVEDZ A ULOŽ" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SAY IT, SAVE IT"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "POVEDZ A ULOŽ"
+          }
+        }
+      }
+    },
     "POZNÁMKA" : {
       "localizations" : {
         "en" : {
@@ -8653,6 +8941,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PREMIUM"
+          }
+        }
+      }
+    },
+    "PRIATELIA CEZ QR" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FRIENDS BY QR"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PRIATELIA CEZ QR"
           }
         }
       }
@@ -8801,6 +9105,38 @@
         }
       }
     },
+    "Po tréningu na Domove napíš alebo nahovor, čo povedal tréner. Všetko nájdeš v Denníku." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After training, write or speak on Home what your coach said. It is all in the Journal."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po tréningu na Domove napíš alebo nahovor, čo povedal tréner. Všetko nájdeš v Denníku."
+          }
+        }
+      }
+    },
+    "Po tréningu ťukni v Kalendári na Zapísať reflexiu a zapíš 3 korekcie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After training, tap Write a reflection in the Calendar and add 3 corrections."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po tréningu ťukni v Kalendári na Zapísať reflexiu a zapíš 3 korekcie."
+          }
+        }
+      }
+    },
     "Pocity" : {
       "localizations" : {
         "en" : {
@@ -8861,6 +9197,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pod 16 rokov to vyžaduje zákon. Podľa mena ťa nikto nenájde, len cez ID tanečníka alebo QR kód."
+          }
+        }
+      }
+    },
+    "Pod kalendárom ťukni na Vývoj za mesiac a sezónu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under the calendar, tap Development over month and season."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pod kalendárom ťukni na Vývoj za mesiac a sezónu."
           }
         }
       }
@@ -9021,6 +9373,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pokračovaním súhlasíš s [Podmienkami používania](encore-legal://terms) a [Zásadami ochrany súkromia](encore-legal://privacy)."
+          }
+        }
+      }
+    },
+    "Pokračovať" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokračovať"
           }
         }
       }
@@ -9229,6 +9597,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Porovnanie"
+          }
+        }
+      }
+    },
+    "Porovnanie so vzorom" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compare with a reference"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porovnanie so vzorom"
           }
         }
       }
@@ -10687,6 +11071,22 @@
         }
       }
     },
+    "Pridáš tréning, lekciu alebo súťaž." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a training, a lesson or a competition."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pridáš tréning, lekciu alebo súťaž."
+          }
+        }
+      }
+    },
     "Priehľadnosť vzoru" : {
       "localizations" : {
         "en" : {
@@ -11103,6 +11503,22 @@
         }
       }
     },
+    "Prvá figúra je na parkete" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first figure is on the floor"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prvá figúra je na parkete"
+          }
+        }
+      }
+    },
     "Prvý a posledný záber" : {
       "localizations" : {
         "en" : {
@@ -11419,6 +11835,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "REFLEXIA"
+          }
+        }
+      }
+    },
+    "REFLEXIA PO TRÉNINGU" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REFLECTION AFTER TRAINING"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "REFLEXIA PO TRÉNINGU"
           }
         }
       }
@@ -11759,6 +12191,22 @@
         }
       }
     },
+    "Rýchle akcie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick actions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rýchle akcie"
+          }
+        }
+      }
+    },
     "Rýchlosť" : {
       "localizations" : {
         "en" : {
@@ -11803,6 +12251,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rýchlosť prehrávania"
+          }
+        }
+      }
+    },
+    "S Plus si zapíš tri hlavné korekcie trénera. Ostanú na Domove, kým ich nezvládneš." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With Plus, write down your coach’s three main corrections. They stay on Home until you master them."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S Plus si zapíš tri hlavné korekcie trénera. Ostanú na Domove, kým ich nezvládneš."
           }
         }
       }
@@ -11867,6 +12331,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Samotréning"
+          }
+        }
+      }
+    },
+    "Sem patrí tréning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your training goes here"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sem patrí tréning"
           }
         }
       }
@@ -12399,6 +12879,22 @@
         }
       }
     },
+    "Spustiť sprievodcu znova" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show the guide again"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spustiť sprievodcu znova"
+          }
+        }
+      }
+    },
     "Späť" : {
       "localizations" : {
         "en" : {
@@ -12443,6 +12939,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ste prihlásení: %@"
+          }
+        }
+      }
+    },
+    "Strih lekcie na figúry" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesson video cut into figures"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strih lekcie na figúry"
           }
         }
       }
@@ -12619,6 +13131,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SÚŤAŽE"
+          }
+        }
+      }
+    },
+    "SÚŤAŽE Z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COMPETITIONS FROM KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SÚŤAŽE Z KSIS"
           }
         }
       }
@@ -12959,6 +13487,22 @@
         }
       }
     },
+    "TOP 3 PO LEKCII" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TOP 3 AFTER A LESSON"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TOP 3 PO LEKCII"
+          }
+        }
+      }
+    },
     "TOP 3 PRIORITY" : {
       "localizations" : {
         "en" : {
@@ -13019,6 +13563,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tam vyberieš, či ideš, a nájdeš Propozície aj Mapu."
+          }
+        }
+      }
+    },
+    "Tance v poradí a pri každom tvoje Top 3 od trénera. Pred kolom si ich prečítaš za 10 sekúnd." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dances in order, each with your coach’s Top 3. Read them in 10 seconds before a round."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tance v poradí a pri každom tvoje Top 3 od trénera. Pred kolom si ich prečítaš za 10 sekúnd."
           }
         }
       }
@@ -13215,6 +13775,22 @@
         }
       }
     },
+    "Teraz ty" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your turn"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teraz ty"
+          }
+        }
+      }
+    },
     "Text" : {
       "localizations" : {
         "en" : {
@@ -13263,6 +13839,22 @@
         }
       }
     },
+    "Tipy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tips"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipy"
+          }
+        }
+      }
+    },
     "To si ty" : {
       "localizations" : {
         "en" : {
@@ -13307,6 +13899,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Top 3 po lekcii"
+          }
+        }
+      }
+    },
+    "Top 3 priority po lekcii" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top 3 priorities after a lesson"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Top 3 priority po lekcii"
           }
         }
       }
@@ -13407,6 +14015,22 @@
         }
       }
     },
+    "Tri hlavné korekcie trénera pre každý tanec. Máš ich na Domove, kým ich nezvládneš." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your coach’s three main corrections for each dance, on Home until you master them."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tri hlavné korekcie trénera pre každý tanec. Máš ich na Domove, kým ich nezvládneš."
+          }
+        }
+      }
+    },
     "Tri hlavné korekcie trénera, na Domove, kým ich nezvládneš" : {
       "localizations" : {
         "en" : {
@@ -13435,6 +14059,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tri najdôležitejšie veci, ktoré ti tréner dnes povedal. Budeš ich mať na očiach, kým ich nezvládneš."
+          }
+        }
+      }
+    },
+    "Tri spôsoby, ako to zachytiť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three ways to catch it"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tri spôsoby, ako to zachytiť"
           }
         }
       }
@@ -13631,6 +14271,22 @@
         }
       }
     },
+    "Tréningy a súťaže" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainings and competitions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tréningy a súťaže"
+          }
+        }
+      }
+    },
     "Tu prihlásení nie ste." : {
       "localizations" : {
         "en" : {
@@ -13659,6 +14315,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu si píš poznámky k figúre…"
+          }
+        }
+      }
+    },
+    "Tu založíš zostavu a poskladáš ju priamo na parkete." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start a routine here and lay it out right on the floor."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu založíš zostavu a poskladáš ju priamo na parkete."
           }
         }
       }
@@ -13791,6 +14463,22 @@
         }
       }
     },
+    "Tvoje súťaže z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your KSIS competitions"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tvoje súťaže z KSIS"
+          }
+        }
+      }
+    },
     "Tvoje video stojí na %@. Posuň vzor na ten istý moment, napríklad na prvý krok figúry." : {
       "localizations" : {
         "en" : {
@@ -13851,6 +14539,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Táto sezóna"
+          }
+        }
+      }
+    },
+    "Týždenný režim" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekly schedule"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Týždenný režim"
           }
         }
       }
@@ -13963,6 +14667,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ukázať súťaže"
+          }
+        }
+      }
+    },
+    "Ukáž mi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show me"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukáž mi"
+          }
+        }
+      }
+    },
+    "Ukáž mi: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show me: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukáž mi: %@"
+          }
+        }
+      }
+    },
+    "Ukáž svoj členský lístok. Kto ho naskenuje v Encore, pridá si ťa." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show your member card. Whoever scans it in Encore adds you."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukáž svoj členský lístok. Kto ho naskenuje v Encore, pridá si ťa."
           }
         }
       }
@@ -14797,6 +15549,86 @@
         }
       }
     },
+    "V Kalendári ťukni na Zapísať reflexiu. Stačí 20 sekúnd a dá sa aj diktovať." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the Calendar tap Write a reflection. Twenty seconds is enough, and you can dictate."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Kalendári ťukni na Zapísať reflexiu. Stačí 20 sekúnd a dá sa aj diktovať."
+          }
+        }
+      }
+    },
+    "V Nástrojoch otvor Porovnanie videí." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Tools, open Video compare."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Nástrojoch otvor Porovnanie videí."
+          }
+        }
+      }
+    },
+    "V Nástrojoch rozdelíš video z lekcie na figúry." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Tools you cut a lesson video into figures."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Nástrojoch rozdelíš video z lekcie na figúry."
+          }
+        }
+      }
+    },
+    "V Režime raz zadáš, kedy trénuješ, a appka ti to pripomenie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Schedule you enter once when you train, and the app reminds you."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Režime raz zadáš, kedy trénuješ, a appka ti to pripomenie."
+          }
+        }
+      }
+    },
+    "V Súťažiach a bodoch sa nájdi. Aktualizovať z KSIS uloží tvoje výsledky aj krížiky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find yourself in Competitions and points. Update from KSIS saves your results and crosses."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Súťažiach a bodoch sa nájdi. Aktualizovať z KSIS uloží tvoje výsledky aj krížiky."
+          }
+        }
+      }
+    },
     "V Súťažiach ulož krížiky porotcov zo súťaží tejto sezóny." : {
       "localizations" : {
         "en" : {
@@ -14809,6 +15641,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V Súťažiach ulož krížiky porotcov zo súťaží tejto sezóny."
+          }
+        }
+      }
+    },
+    "V deň súťaže sa pod kalendárom ukáže Súťažný deň s tvojimi Top 3." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On competition day, Competition day with your Top 3 appears under the calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V deň súťaže sa pod kalendárom ukáže Súťažný deň s tvojimi Top 3."
           }
         }
       }
@@ -15193,6 +16041,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Viac taktov"
+          }
+        }
+      }
+    },
+    "Viac zostáv na každý tanec. Free má jednu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More routines for every dance. Free has one."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viac zostáv na každý tanec. Free má jednu."
+          }
+        }
+      }
+    },
+    "Viac zostáv na každý tanec: ťukni na + Nová." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More routines for every dance: tap + New."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Viac zostáv na každý tanec: ťukni na + Nová."
           }
         }
       }
@@ -16317,6 +17197,22 @@
         }
       }
     },
+    "Vzhľad" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vzhľad"
+          }
+        }
+      }
+    },
     "Vzor" : {
       "localizations" : {
         "en" : {
@@ -16377,6 +17273,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vzor o snímku späť"
+          }
+        }
+      }
+    },
+    "Vzor priesvitne cez tvoje video, olovnica, sklon ramien a korekcie uložené k figúre." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The reference see-through over your video, a plumb line, shoulder tilt and corrections saved to the figure."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vzor priesvitne cez tvoje video, olovnica, sklon ramien a korekcie uložené k figúre."
           }
         }
       }
@@ -16685,6 +17597,22 @@
         }
       }
     },
+    "Vývoj tréningov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training trends"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vývoj tréningov"
+          }
+        }
+      }
+    },
     "Vývoj za mesiac a sezónu" : {
       "localizations" : {
         "en" : {
@@ -16893,6 +17821,22 @@
         }
       }
     },
+    "Všetky zábery figúry podľa dátumu. Prvý a posledný vedľa seba jedným ťuknutím." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every take of a figure by date. First and last side by side in one tap."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Všetky zábery figúry podľa dátumu. Prvý a posledný vedľa seba jedným ťuknutím."
+          }
+        }
+      }
+    },
     "Z Encore zmizne tento pár aj jeho uložené výsledky. Ostatné páry ostanú. V KSIS sa nič nezmení." : {
       "localizations" : {
         "en" : {
@@ -17051,6 +17995,22 @@
         }
       }
     },
+    "Z tvojich výsledkov v KSIS: v ktorom tanci dostávaš najmenej krížikov, finále a vývoj počas sezóny." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From your KSIS results: the dance with the fewest crosses, finals and progress over the season."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Z tvojich výsledkov v KSIS: v ktorom tanci dostávaš najmenej krížikov, finále a vývoj počas sezóny."
+          }
+        }
+      }
+    },
     "ZAJTRA" : {
       "localizations" : {
         "en" : {
@@ -17079,6 +18039,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ZAROVNAŤ VZOR"
+          }
+        }
+      }
+    },
+    "ZOSTAVA NA PARKETE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YOUR ROUTINE ON THE FLOOR"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ZOSTAVA NA PARKETE"
           }
         }
       }
@@ -18937,6 +19913,22 @@
         }
       }
     },
+    "Zostava pre každý tanec" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A routine for every dance"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zostava pre každý tanec"
+          }
+        }
+      }
+    },
     "Zostavy" : {
       "localizations" : {
         "en" : {
@@ -20547,6 +21539,22 @@
         }
       }
     },
+    "Čo ti dnes povedal tréner?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What did your coach tell you today?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čo ti dnes povedal tréner?"
+          }
+        }
+      }
+    },
     "Čo zapíšeš alebo nahráš, uloží sa do Denníka. Neskôr to jedným ťuknutím pridáš k figúre." : {
       "localizations" : {
         "en" : {
@@ -20659,6 +21667,22 @@
         }
       }
     },
+    "Ďalej" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalej"
+          }
+        }
+      }
+    },
     "Ďalej: otvor výsledky súťaže, kde ste tancovali, a ulož ju do histórie." : {
       "localizations" : {
         "en" : {
@@ -20703,6 +21727,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ďalšie možnosti"
+          }
+        }
+      }
+    },
+    "Ďalšie pridáš rovnako. Potiahnutím ich presunieš." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the rest the same way. Drag them to move them."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalšie pridáš rovnako. Potiahnutím ich presunieš."
           }
         }
       }
@@ -20883,6 +21923,22 @@
         }
       }
     },
+    "Ťukni na + Figúra." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap + Figure."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni na + Figúra."
+          }
+        }
+      }
+    },
     "Ťukni na Hlas alebo Text a zapíš, čo si chceš z tréningu zapamätať, alebo pridaj video z Fotiek. Poznámky sa tu zoradia podľa dní." : {
       "localizations" : {
         "en" : {
@@ -20911,6 +21967,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ťukni na bod a uvidíš súťaž."
+          }
+        }
+      }
+    },
+    "Ťukni na ktorýkoľvek a pozri sa, nič sa neuloží." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap any of them to look; nothing is saved."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni na ktorýkoľvek a pozri sa, nič sa neuloží."
           }
         }
       }

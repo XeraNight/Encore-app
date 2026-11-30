@@ -9,9 +9,9 @@ enum CaptureInputMode: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .text: return String(localized: "Text")
-        case .voice: return String(localized: "Hlas")
-        case .camera: return String(localized: "Kamera")
+        case .text: return String(localized: "Napísať")
+        case .voice: return String(localized: "Nahovoriť")
+        case .camera: return String(localized: "Natočiť")
         }
     }
 
@@ -46,14 +46,23 @@ struct HomeCaptureWorkspace: View {
     @FocusState private var isTextFocused: Bool
     @Namespace private var modeNamespace
     @ObservedObject private var quickActions = QuickActionRouter.shared
+    @Environment(TourGuide.self) private var guide: TourGuide?
     @State private var startVoiceNow = false
 
     var body: some View {
         VStack(spacing: 14) {
-            captureArea
-                .frame(height: fieldHeight)
-                .padding(.horizontal, 4)
-            modeSwitcher
+            VStack(spacing: 14) {
+                // The field is a card of its own, so it reads as the place to write.
+                captureArea
+                    .frame(height: fieldHeight)
+                    .padding(10)
+                    .background(Color.white.opacity(0.08), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Color.gold400.opacity(0.4), lineWidth: 1))
+                    .tourTarget(.homeField)
+                modeSwitcher
+                    .tourTarget(.homeModes)
+            }
+            .tourTarget(.homeCapture)
             DanceMenuCapsule(selection: $selectedDance)
         }
         .fullScreenCover(isPresented: $isCameraPresented) {
@@ -90,6 +99,8 @@ struct HomeCaptureWorkspace: View {
 
     /// A Lock Screen button: the camera, a voice note that records right away, or the text field ready to type.
     private func open(_ action: QuickAction) {
+        // The dancer is in a hurry: the guide must not cover the recorder or the keyboard.
+        guide?.holdOff()
         switch action {
         case .video:
             withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { mode = .camera }
@@ -141,13 +152,23 @@ struct HomeCaptureWorkspace: View {
         VStack(alignment: .leading, spacing: 12) {
             ZStack(alignment: .topLeading) {
                 if draft.isEmpty {
-                    Text("Zadaj myšlienku, figúru, technickú pripomienku alebo postreh z tréningu...")
-                        .font(.callout)
-                        .foregroundColor(Color.textPlaceholder)
-                        .padding(.top, 8)
-                        .padding(.leading, 4)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
+                    HStack(spacing: 4) {
+                        // A gold cursor invites to write; once the field is focused, the real one takes over.
+                        if !isTextFocused && !reduceMotion {
+                            RoundedRectangle(cornerRadius: 1)
+                                .fill(Color.gold400)
+                                .frame(width: 2, height: 20)
+                                .phaseAnimator([1.0, 0.0]) { cursor, opacity in cursor.opacity(opacity) }
+                                    animation: { _ in .easeInOut(duration: 0.12).delay(0.45) }
+                        }
+                        Text("Čo ti dnes povedal tréner?")
+                            .font(.callout.weight(.medium))
+                            .foregroundColor(Color.textSecondary)
+                    }
+                    .padding(.top, 8)
+                    .padding(.leading, 5)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
                 }
 
                 TextEditor(text: $draft)
@@ -254,33 +275,30 @@ struct HomeCaptureWorkspace: View {
 
     // MARK: Mode switch
     private var modeSwitcher: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 8) {
             ForEach(CaptureInputMode.allCases) { item in
                 let isSelected = mode == item
                 Button {
                     withAnimation(reduceMotion ? nil : .spring(response: 0.32, dampingFraction: 0.78)) { mode = item }
                 } label: {
                     Label(item.title, systemImage: item.iconName)
-                        .font(.footnote.weight(isSelected ? .bold : .medium))
-                        .foregroundColor(isSelected ? .white : Color.white.opacity(0.75))
-                        .padding(.vertical, 9)
-                        .padding(.horizontal, 16)
+                        .font(.footnote.weight(.bold))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .foregroundColor(isSelected ? Color.obsidian900 : .white)
+                        .padding(.vertical, 11)
+                        .padding(.horizontal, 14)
                         .background {
                             ZStack {
-                                Capsule().fill(Color.white.opacity(0.05))
+                                Capsule().fill(Color.white.opacity(0.1))
                                 if isSelected {
                                     Capsule()
-                                        .fill(Color.white.opacity(0.14))
+                                        .fill(LinearGradient(colors: [Color.gold400, Color.gold500], startPoint: .top, endPoint: .bottom))
                                         .matchedGeometryEffect(id: "modeSelection", in: modeNamespace)
                                 }
                             }
                         }
-                        .overlay(
-                            Capsule().stroke(
-                                isSelected ? Color.gold400.opacity(0.45) : Color.white.opacity(0.08),
-                                lineWidth: 1
-                            )
-                        )
+                        .overlay(Capsule().stroke(Color.gold400.opacity(isSelected ? 0 : 0.4), lineWidth: 1))
                 }
                 .buttonStyle(.pressable)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])

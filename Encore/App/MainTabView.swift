@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import Supabase
 
 // MARK: - Main Tab View (native Liquid Glass TabView)
 struct MainTabView: View {
@@ -12,6 +13,19 @@ struct MainTabView: View {
     @State private var ksisBrowser: KSISBrowserTarget?
     @State private var showResults = false
     @State private var offerBiometricLogin = false
+    @State private var guide = TourGuide()
+    @State private var unlocked: UnlockedPlan?
+    /// "Ukáž mi" was tapped: shown once the sheet is gone.
+    @State private var featureToShow: SubscriptionPaywallView.Feature?
+    @ObservedObject private var subscriptions = SubscriptionManager.shared
+
+    private static let tabTours: [Tour] = [.home, .routines, .calendar, .profile]
+
+    private struct UnlockedPlan: Identifiable {
+        let tier: SubscriptionTier
+        let features: [SubscriptionPaywallView.Feature]
+        var id: String { tier.rawValue }
+    }
 
     var body: some View {
         ZStack {
@@ -37,6 +51,29 @@ struct MainTabView: View {
             }
             .tint(Color.gold400)
             .figureMiniPlayer()
+        }
+        .overlay { SpotlightOverlay() }
+        .environment(guide)
+        // Once a tab is on screen and its controls have their places, and again when the Face ID lock or question
+        // is out of the way: the plan news or the tab's tour.
+        .task(id: "\(selectedTab) \(offerBiometricLogin) \(authManager.isAppLocked)") {
+            try? await Task.sleep(for: .milliseconds(700))
+            if !Task.isCancelled { showGuidance() }
+        }
+        .onChange(of: selectedTab) { guide.cancel() }
+        .onChange(of: authManager.currentUser?.id, initial: true) { _, account in guide.use(account: account) }
+        .onChange(of: guide.replays) { selectedTab = 0 }
+        // The plan can change at any moment: bought, granted, or just read from the server.
+        .task(id: subscriptions.currentTier) {
+            try? await Task.sleep(for: .seconds(1.2))
+            if !Task.isCancelled { showGuidance() }
+        }
+        .sheet(item: $unlocked, onDismiss: afterUnlocked) { plan in
+            UnlockedPlanSheet(tier: plan.tier, features: plan.features) { feature in
+                featureToShow = feature
+                unlocked = nil
+            }
+            .onAppear { guide.markUnlockedShown(plan.tier) }
         }
         // Signed out: a figure video with sound must not play on.
         .onDisappear { FigureVideoPlayback.shared.stop() }
@@ -98,6 +135,46 @@ struct MainTabView: View {
             UINavigationBar.appearance().compactAppearance = navAppearance
             UINavigationBar.appearance().tintColor = UIColor(Color.gold500)
             UITextView.appearance().backgroundColor = .clear
+        }
+    }
+}
+
+extension MainTabView {
+    /// One thing at a time, and never over what the dancer came for (a Lock Screen button, a notification, an open
+    /// window or the Face ID question): first the news of a new plan, otherwise the tab's tour.
+    private func showGuidance() {
+        guard quickActions.pending == nil, plannerRouter.pending == nil, ksisBrowser == nil, !showResults, unlocked == nil,
+              !offerBiometricLogin, !authManager.shouldOfferBiometricLogin, !authManager.isAppLocked,
+              // A sheet opened anywhere: ours would close it, with what was typed in it. Next tab change or launch.
+              UIViewController.topMost()?.presentingViewController == nil else { return }
+        let tier = subscriptions.currentTier
+        if guide.shouldShowUnlocked(tier) {
+            guide.cancel()
+            unlocked = UnlockedPlan(tier: tier, features: UnlockedPlanSheet.features(unlockedBy: tier, hadPlus: guide.hasSeenPlusUnlocked))
+        } else {
+            // Only over the tab's first screen: further in there is nothing to point at, and the tour waits.
+            let tour = Self.tabTours[selectedTab]
+            if let target = tour.steps.first?.target, guide.frames[target] != nil { guide.start(tour) }
+        }
+    }
+
+    private func afterUnlocked() {
+        if let feature = featureToShow {
+            featureToShow = nil
+            show(feature)
+        } else {
+            showGuidance()
+        }
+    }
+
+    /// "Ukáž mi": the tab where the feature lives, then one card about it.
+    private func show(_ feature: SubscriptionPaywallView.Feature) {
+        guard let place = feature.place else { return }
+        selectedTab = place.tab
+        Task {
+            // After the tab is on screen.
+            try? await Task.sleep(for: .milliseconds(550))
+            guide.point(place.step(title: feature.title))
         }
     }
 }

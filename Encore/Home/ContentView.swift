@@ -191,6 +191,7 @@ struct ContentView: View {
                     handleRadialAction(action)
                 }
             )
+            .tourTarget(.homeLogo)
         }
         .frame(maxWidth: .infinity)
         // Open height must equal the hub's own frame (EncoreRadialHubView) so nothing overflows

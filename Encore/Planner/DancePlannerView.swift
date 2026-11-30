@@ -184,6 +184,7 @@ struct DancePlannerView: View {
                 .buttonStyle(.pressable)
             }
         }
+        .tourTarget(.calendarMode)
         .padding(.horizontal, 20)
     }
 }

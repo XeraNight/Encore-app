@@ -160,6 +160,7 @@ struct RoutineCanvasView: View {
     
     var isPresentedInTab: Bool = false
     var onBack: (() -> Void)? = nil
+    @Environment(TourGuide.self) private var guide: TourGuide?
     
     @AppStorage("profileName") private var userName = "Tanečník"
     @State private var toastMessage: String? = nil
@@ -734,7 +735,16 @@ struct RoutineCanvasView: View {
                 }
             }
         }
+        // The first canvas: the guide points at "+ Figúra", and marks the first figure that lands.
+        .task {
+            try? await Task.sleep(for: .milliseconds(700))
+            if !Task.isCancelled { guide?.start(.canvas) }
+        }
+        .overlay { SpotlightOverlay(isOnCanvas: true) }
+        .onChange(of: showFiguresDrawer) { _, open in if open { guide?.didTap(.canvasAddFigure) } }
+        .onChange(of: routine.canvasNodes.count) { old, new in if old == 0 && new > 0 { guide?.firstFigurePlaced() } }
         .onDisappear {
+            guide?.cancel()
             airPlayRoutes.stop()
             AppDelegate.orientationLock = .portrait
             if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
@@ -905,6 +915,7 @@ struct RoutineCanvasView: View {
         .buttonStyle(.encorePrimary(compact: true))
         .sensoryFeedback(.impact(weight: .medium), trigger: showFiguresDrawer)
         .accessibilityLabel("Pridať figúru")
+        .tourTarget(.canvasAddFigure)
     }
 
     /// The size of the figures' circles.
