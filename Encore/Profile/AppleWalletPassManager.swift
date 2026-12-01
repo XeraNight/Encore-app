@@ -107,6 +107,8 @@ final class AppleWalletPassManager: NSObject, ObservableObject {
 
             var request = URLRequest(url: url)
             request.timeoutInterval = 20.0
+            // The card and its errors come back in the app's language.
+            request.setValue(AppLanguage.current, forHTTPHeaderField: "x-encore-language")
             // The server signs the pass only for the signed-in dancer.
             if let session = try? await SupabaseConfig.client.auth.session {
                 request.setValue("Bearer \(session.accessToken)", forHTTPHeaderField: "Authorization")

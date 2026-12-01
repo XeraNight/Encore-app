@@ -8,17 +8,73 @@ import { checkRateLimit } from '@/lib/rate-limit'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
+// What the card and its errors say, in the language the app shows (x-encore-language); without it Slovak, as older
+// apps send nothing. The same words as on the card in Encore.
+const SK = {
+  signIn: 'Vyžaduje sa prihlásenie.',
+  badSession: 'Neplatné alebo expirované prihlásenie.',
+  tooOften: 'Karta sa nedá generovať tak často. Skús to prosím neskôr.',
+  noProfile: 'Profil tanečníka sa nenašiel.',
+  restricted: 'Účet nemá oprávnenie generovať kartu.',
+  unavailable: 'Generovanie Apple Wallet karty je momentálne nedostupné.',
+  badConfig: 'Generovanie Apple Wallet karty zlyhalo. Skús to prosím neskôr.',
+  failed: 'Nepodarilo sa vygenerovať Apple Wallet kartu.',
+  description: 'Členská karta Encore',
+  scan: 'Naskenuj a prepoj sa v Encore',
+  dancerId: 'ID TANEČNÍKA',
+  dancer: 'TANEČNÍK',
+  unnamed: 'Tanečník',
+  club: 'KLUB',
+  memberCard: 'Členská karta',
+  ksisNumber: 'KSIS Č.',
+  classes: 'TRIEDY',
+  standard: 'ŠTT',
+  about: 'Tréningový denník pre tanečníkov a páry štandardných a latinskoamerických tancov.',
+  connect: 'Prepojenie',
+  connectHow: 'Partner naskenuje QR kód a pošle ti žiadosť o prepojenie:',
+  look: 'Vzhľad karty',
+  lookHow: 'Motív zmeníš v Encore v Profil → Vzhľad. Potom pri karte v Encore ťukni na ↻ a karta v Peňaženke sa aktualizuje.',
+  website: 'Web',
+}
+const EN: typeof SK = {
+  signIn: 'You need to be signed in.',
+  badSession: 'Your sign-in is invalid or has expired.',
+  tooOften: 'The card cannot be created that often. Please try again later.',
+  noProfile: 'The dancer profile was not found.',
+  restricted: 'This account cannot create a card.',
+  unavailable: 'Creating the Apple Wallet card is not available right now.',
+  badConfig: 'Creating the Apple Wallet card failed. Please try again later.',
+  failed: 'The Apple Wallet card could not be created.',
+  description: 'Encore member card',
+  scan: 'Scan to connect on Encore',
+  dancerId: 'DANCER ID',
+  dancer: 'DANCER',
+  unnamed: 'Dancer',
+  club: 'CLUB',
+  memberCard: 'Member card',
+  ksisNumber: 'KSIS NO.',
+  classes: 'CLASSES',
+  standard: 'STD',
+  about: 'A training diary for Standard and Latin dancers and couples.',
+  connect: 'Connect',
+  connectHow: 'Your partner scans the QR code and sends you a connection request:',
+  look: 'Card look',
+  lookHow: 'Change the theme in Encore under Profile → Appearance. Then tap ↻ by the card in Encore and the Wallet card updates.',
+  website: 'Website',
+}
+
 // MARK: - Apple Wallet Native .pkpass Generator Endpoint
 // Generates a cryptographically signed Apple Wallet pass bundle (.pkpass)
 // barcode = https://www.encore-sk.com/add?t=[the dancer's current invite token], the same QR as in the app
 export async function GET(request: NextRequest) {
+  const t = request.headers.get('x-encore-language') === 'en' ? EN : SK
   try {
     // Only the Authorization header: a token in the address would end up in access logs.
     const token = request.headers.get('Authorization')?.replace(/^Bearer\s+/i, '')
 
     if (!token) {
       return NextResponse.json(
-        { error: 'unauthorized', message: 'Vyžaduje sa prihlásenie.' },
+        { error: 'unauthorized', message: t.signIn },
         { status: 401 }
       )
     }
@@ -37,7 +93,7 @@ export async function GET(request: NextRequest) {
     const { data: userData, error: userError } = await supabase.auth.getUser(token)
     if (userError || !userData?.user) {
       return NextResponse.json(
-        { error: 'invalid_token', message: 'Neplatné alebo expirované prihlásenie.' },
+        { error: 'invalid_token', message: t.badSession },
         { status: 401 }
       )
     }
@@ -48,7 +104,7 @@ export async function GET(request: NextRequest) {
     const limit = checkRateLimit(`wallet:${user.id}`, 10, 60 * 60 * 1000)
     if (!limit.allowed) {
       return NextResponse.json(
-        { error: 'rate_limited', message: 'Karta sa nedá generovať tak často. Skús to prosím neskôr.' },
+        { error: 'rate_limited', message: t.tooOften },
         { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
       )
     }
@@ -76,19 +132,21 @@ export async function GET(request: NextRequest) {
 
     if (profileError || !profile) {
       return NextResponse.json(
-        { error: 'profile_not_found', message: 'Profil tanečníka sa nenašiel.' },
+        { error: 'profile_not_found', message: t.noProfile },
         { status: 404 }
       )
     }
 
     if (profile.account_status && profile.account_status !== 'active') {
       return NextResponse.json(
-        { error: 'account_restricted', message: 'Účet nemá oprávnenie generovať kartu.' },
+        { error: 'account_restricted', message: t.restricted },
         { status: 403 }
       )
     }
 
-    const userName = profile.name || user.user_metadata?.full_name || 'Tanečník'
+    // "Tanečník" is the stored placeholder of an account without a name, as in the app.
+    const storedName: string | undefined = profile.name || user.user_metadata?.full_name
+    const userName = !storedName || storedName === 'Tanečník' ? t.unnamed : storedName
     // No made-up club: without one the pass simply says it is a member card.
     const userClub: string | null = profile.club || user.user_metadata?.club || null
     const rawInviteCode = profile.invite_code || user.id.substring(0, 8).toUpperCase()
@@ -111,7 +169,7 @@ export async function GET(request: NextRequest) {
     if (!passCertB64 || !passKeyB64 || !wwdrCertB64) {
       console.error('Apple Wallet pass generation: missing Apple PassKit env certificates')
       return NextResponse.json(
-        { error: 'service_unavailable', message: 'Generovanie Apple Wallet karty je momentálne nedostupné.' },
+        { error: 'service_unavailable', message: t.unavailable },
         { status: 503 }
       )
     }
@@ -122,7 +180,7 @@ export async function GET(request: NextRequest) {
     if (!signerCert || !signerKey || !wwdr) {
       console.error('Apple Wallet pass generation: invalid PEM format in certificate env vars')
       return NextResponse.json(
-        { error: 'pass_config_invalid', message: 'Generovanie Apple Wallet karty zlyhalo. Skús to prosím neskôr.' },
+        { error: 'pass_config_invalid', message: t.badConfig },
         { status: 500 }
       )
     }
@@ -141,7 +199,7 @@ export async function GET(request: NextRequest) {
         passTypeIdentifier,
         teamIdentifier,
         organizationName: 'Encore',
-        description: 'Členská karta Encore',
+        description: t.description,
         serialNumber: `ENC-${inviteCode}`,
         // The card theme chosen in the app (Profil → Vzhľad); Karmín when there is none.
         foregroundColor: rgbOr(profile?.card_theme?.foreground_color, 'rgb(255, 230, 153)'),
@@ -154,54 +212,42 @@ export async function GET(request: NextRequest) {
       format: 'PKBarcodeFormatQR',
       message: qrInviteUrl,
       messageEncoding: 'iso-8859-1',
-      altText: 'Naskenuj a prepoj sa v Encore'
+      altText: t.scan
     })
 
     const dancerId = profile?.dancer_code || inviteCode
     // The two facts the card in Encore shows besides the name and the club, written the same way: the KSIS number the
-    // dancer picked, and the classes of the current couple ("ŠTT D · LAT D").
+    // dancer picked, and the classes of the current couple ("ŠTT D · LAT D", "STD D · LAT D" in English).
     const facts: { key: string; label: string; value: string }[] = []
-    if (ksisDancer?.person_number) facts.push({ key: 'ksis', label: 'KSIS Č.', value: String(ksisDancer.person_number) })
-    const classes = [couple?.stt_class && `ŠTT ${couple.stt_class}`, couple?.lat_class && `LAT ${couple.lat_class}`]
+    if (ksisDancer?.person_number) facts.push({ key: 'ksis', label: t.ksisNumber, value: String(ksisDancer.person_number) })
+    const classes = [couple?.stt_class && `${t.standard} ${couple.stt_class}`, couple?.lat_class && `LAT ${couple.lat_class}`]
       .filter(Boolean)
       .join(' · ')
-    if (classes) facts.push({ key: 'classes', label: 'TRIEDY', value: classes })
+    if (classes) facts.push({ key: 'classes', label: t.classes, value: classes })
 
     const backFields = [
-      {
-        key: 'about',
-        label: 'Encore',
-        value: 'Tréningový denník pre tanečníkov a páry štandardných a latinskoamerických tancov.'
-      },
-      {
-        key: 'connect',
-        label: 'Prepojenie',
-        value: `Partner naskenuje QR kód a pošle ti žiadosť o prepojenie: ${qrInviteUrl}`
-      },
-      {
-        key: 'theme',
-        label: 'Vzhľad karty',
-        value: 'Motív zmeníš v Encore v Profil → Vzhľad. Potom pri karte v Encore ťukni na ↻ a karta v Peňaženke sa aktualizuje.'
-      },
-      { key: 'website', label: 'Web', value: `https://${domain}` }
+      { key: 'about', label: 'Encore', value: t.about },
+      { key: 'connect', label: t.connect, value: `${t.connectHow} ${qrInviteUrl}` },
+      { key: 'theme', label: t.look, value: t.lookHow },
+      { key: 'website', label: t.website, value: `https://${domain}` }
     ]
 
     // iOS 27+: Poster Generic, the card's leather with the emblem in a gold sunburst above the QR code
     // (background image). The name as the bold title (a primary field without a label), the club in the footer and
     // the KSIS facts as secondary fields, as in the app.
     const poster = new PassType('posterGeneric')
-    poster.headerFields.push({ key: 'dancer', label: 'ID TANEČNÍKA', value: dancerId })
+    poster.headerFields.push({ key: 'dancer', label: t.dancerId, value: dancerId })
     poster.primaryFields.push({ key: 'member', value: userName })
     poster.secondaryFields.push(...facts)
-    poster.footerFields.push({ key: 'club', value: userClub ?? 'Členská karta' })
+    poster.footerFields.push({ key: 'club', value: userClub ?? t.memberCard })
     poster.backFields.push(...backFields)
 
     // iOS 26 and earlier: store card with the leather strip. No primary field there: Wallet would print it
     // large across the strip, over the emblem. The names of the fields are the ones on the card in the app.
     const storeCard = new PassType('storeCard')
-    storeCard.headerFields.push({ key: 'dancer', label: 'ID TANEČNÍKA', value: dancerId })
-    storeCard.secondaryFields.push({ key: 'member', label: 'TANEČNÍK', value: userName })
-    if (userClub) storeCard.secondaryFields.push({ key: 'club', label: 'KLUB', value: userClub })
+    storeCard.headerFields.push({ key: 'dancer', label: t.dancerId, value: dancerId })
+    storeCard.secondaryFields.push({ key: 'member', label: t.dancer, value: userName })
+    if (userClub) storeCard.secondaryFields.push({ key: 'club', label: t.club, value: userClub })
     storeCard.auxiliaryFields.push(...facts)
     storeCard.backFields.push(...backFields)
 
@@ -255,7 +301,7 @@ export async function GET(request: NextRequest) {
   } catch (error) {
     console.error('Apple Wallet pass generation error:', error)
     return NextResponse.json(
-      { error: 'pass_generation_failed', message: 'Nepodarilo sa vygenerovať Apple Wallet kartu.' },
+      { error: 'pass_generation_failed', message: t.failed },
       { status: 500 }
     )
   }
