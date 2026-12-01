@@ -1,9 +1,10 @@
+{{ $en := false }}{{ with .Data.language }}{{ $en = eq . "en" }}{{ end -}}
 <!DOCTYPE html>
-<html lang="sk">
+<html lang="{{ if $en }}en{{ else }}sk{{ end }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Potvrdenie registrácie – Encore</title>
+  <title>{{ if $en }}Confirm your sign-up – Encore{{ else }}Potvrdenie registrácie – Encore{{ end }}</title>
   <style>
     body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
     body { margin: 0; padding: 0; background-color: #0b0b0e; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -22,44 +23,45 @@
           <tr>
             <td style="padding: 40px 32px 20px 32px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.06);">
               <div style="display: inline-block; padding: 6px 16px; background-color: rgba(212, 175, 55, 0.12); border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 30px; margin-bottom: 16px;">
-                <span style="font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #e6c875; text-transform: uppercase;">VITAJ V KOMUNITE</span>
+                <span style="font-size: 11px; font-weight: 800; letter-spacing: 2px; color: #e6c875; text-transform: uppercase;">{{ if $en }}WELCOME ABOARD{{ else }}VITAJ V KOMUNITE{{ end }}</span>
               </div>
               <h1 style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: 4px; color: #e6c875; text-transform: uppercase; font-family: 'Times New Roman', Times, serif;">ENCORE</h1>
-              <p style="margin: 6px 0 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.5); letter-spacing: 1px;">Elegancia a presnosť v každom kroku</p>
+              <p style="margin: 6px 0 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.5); letter-spacing: 1px;">{{ if $en }}Elegance and precision in every step{{ else }}Elegancia a presnosť v každom kroku{{ end }}</p>
             </td>
           </tr>
 
           <!-- Content Body -->
           <tr>
             <td style="padding: 36px 32px 24px 32px; text-align: center;">
-              <h2 style="margin: 0 0 16px 0; font-size: 22px; font-weight: 700; color: #ffffff;">Potvrď svoj e-mail</h2>
+              <h2 style="margin: 0 0 16px 0; font-size: 22px; font-weight: 700; color: #ffffff;">{{ if $en }}Confirm your e-mail{{ else }}Potvrď svoj e-mail{{ end }}</h2>
               <p style="margin: 0 0 24px 0; font-size: 15px; line-height: 24px; color: rgba(255, 255, 255, 0.72); text-align: left;">
-                Vitaj v <strong>Encore</strong>!<br><br>
-                Sme nadšení, že si sa pridal(a). Pre aktiváciu účtu prepíš kód nižšie do aplikácie Encore:
+                {{ if $en }}Welcome to <strong>Encore</strong>!<br><br>
+                We’re glad you joined. To activate your account, type the code below into the Encore app:{{ else }}Vitaj v <strong>Encore</strong>!<br><br>
+                Sme nadšení, že si sa pridal(a). Pre aktiváciu účtu prepíš kód nižšie do aplikácie Encore:{{ end }}
               </p>
 
               <!-- 6-digit code (primary) -->
               <div style="margin: 8px 0 24px 0; padding: 20px; background-color: rgba(212, 175, 55, 0.10); border: 1px dashed rgba(212, 175, 55, 0.5); border-radius: 14px; text-align: center;">
-                <p style="margin: 0 0 8px 0; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6);">Tvoj overovací kód</p>
+                <p style="margin: 0 0 8px 0; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6);">{{ if $en }}Your verification code{{ else }}Tvoj overovací kód{{ end }}</p>
                 <p style="margin: 0; font-size: 36px; font-weight: 800; letter-spacing: 10px; color: #e6c875; font-family: 'SF Mono', Menlo, Consolas, monospace;">{{ .Token }}</p>
-                <p style="margin: 10px 0 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.5);">Zadaj ho v aplikácii Encore. Kód platí 10 minút a nikomu ho nehovor.</p>
+                <p style="margin: 10px 0 0 0; font-size: 12px; color: rgba(255, 255, 255, 0.5);">{{ if $en }}Enter it in the Encore app. It is valid for 10 minutes; don’t share it with anyone.{{ else }}Zadaj ho v aplikácii Encore. Kód platí 10 minút a nikomu ho nehovor.{{ end }}</p>
               </div>
 
-              <p style="margin: 0 0 8px 0; font-size: 12px; color: rgba(255, 255, 255, 0.45); text-align: center;">Alebo, ak máš aplikáciu na tomto iPhone:</p>
+              <p style="margin: 0 0 8px 0; font-size: 12px; color: rgba(255, 255, 255, 0.45); text-align: center;">{{ if $en }}Or, if the app is on this iPhone:{{ else }}Alebo, ak máš aplikáciu na tomto iPhone:{{ end }}</p>
 
               <!-- CTA Button -->
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin: 30px 0;">
                 <tr>
                   <td align="center">
                     <a href="{{ .ConfirmationURL }}" style="display: inline-block; background: linear-gradient(135deg, #e6c875 0%, #b89130 100%); color: #0b0b0e; font-size: 16px; font-weight: 700; text-decoration: none; padding: 16px 36px; border-radius: 14px; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 4px 20px rgba(212, 175, 55, 0.35);">
-                      Potvrdiť registráciu
+                      {{ if $en }}Confirm sign-up{{ else }}Potvrdiť registráciu{{ end }}
                     </a>
                   </td>
                 </tr>
               </table>
 
               <p style="margin: 20px 0 0 0; font-size: 12px; line-height: 18px; color: rgba(255, 255, 255, 0.4); text-align: left;">
-                Ak si účet nevytváral(a), tento e-mail ignoruj. Bez zadania kódu sa žiadny účet neaktivuje.
+                {{ if $en }}If you didn’t create an account, ignore this e-mail. No account is activated without the code.{{ else }}Ak si účet nevytváral(a), tento e-mail ignoruj. Bez zadania kódu sa žiadny účet neaktivuje.{{ end }}
               </p>
             </td>
           </tr>
@@ -68,7 +70,7 @@
           <tr>
             <td style="padding: 24px 32px; background-color: #0e0e12; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05);">
               <p style="margin: 0; font-size: 11px; color: rgba(255, 255, 255, 0.35); letter-spacing: 0.5px;">
-                © Encore Dance App • Váš osobný tréningový spoločník
+                © Encore Dance App • {{ if $en }}Your personal training companion{{ else }}Váš osobný tréningový spoločník{{ end }}
               </p>
             </td>
           </tr>

@@ -380,6 +380,8 @@ final class AuthManager: ObservableObject {
                     "client_type": .string("ios_native"),
                     "dance_role": .string(danceRole == "coach" ? "coach" : "dancer"),
                     "birth_year": .integer(birthYear),
+                    // The account e-mails are written in it (supabase/templates).
+                    "language": .string(AppLanguage.current),
                     // A record that the parent's consent was confirmed at sign-up (under 16).
                     "parent_consent": .bool(BirthYear.needsParentConsent(birthYear) && parentConsent)
                 ],

@@ -228,12 +228,13 @@ otp_expiry = 600
 
 # E-mails carry the 6-digit {{ .Token }} (the app asks for it); the link is only a fallback.
 # For the hosted project paste these files into Dashboard -> Authentication -> Email Templates.
+# English goes to accounts whose sign-up said "language": "en" (the app does); everyone else gets Slovak.
 [auth.email.template.confirmation]
-subject = "Tvoj overovací kód do Encore"
+subject = "Tvoj overovací kód do Encore · Your Encore code"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.recovery]
-subject = "Obnova hesla v Encore"
+subject = "Obnova hesla v Encore · Reset your Encore password"
 content_path = "./supabase/templates/recovery.html"
 
 # Use a production-ready SMTP server
