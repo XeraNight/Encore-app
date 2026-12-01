@@ -55,7 +55,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Encore potrebuje prístup ku kamere na nahrávanie tréningových videí figúr a skenovanie QR kódov zostáv.</string>
+	<string>Encore potrebuje prístup ku kamere na nahrávanie tréningových videí figúr a skenovanie QR kódov pozvánok.</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>Encore používa Face ID na odomknutie aplikácie a na potvrdenie citlivých krokov, napríklad zmazania účtu.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>

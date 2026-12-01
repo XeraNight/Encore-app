@@ -41,13 +41,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encore needs the camera to record training videos of figures and to scan QR codes."
+            "value" : "Encore needs the camera to record training videos of figures and to scan invite QR codes."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Encore potrebuje prístup ku kamere na nahrávanie tréningových videí figúr a skenovanie QR kódov zostáv."
+            "value" : "Encore potrebuje prístup ku kamere na nahrávanie tréningových videí figúr a skenovanie QR kódov pozvánok."
           }
         }
       }
