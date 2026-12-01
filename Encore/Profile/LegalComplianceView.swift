@@ -36,7 +36,7 @@ public struct LegalComplianceView: View {
     }
 
     /// Only the Slovak text binds; in any other language the screen says that it is a translation.
-    private static let isTranslation = Bundle.main.preferredLocalizations.first != "sk"
+    private static let isTranslation = !AppLanguage.isSlovak
 
     /// `initialTab` opens the section the user tapped (e.g. Terms from the login screen).
     public init(initialTab: LegalTab = .privacy) {

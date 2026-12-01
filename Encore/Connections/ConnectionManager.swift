@@ -346,7 +346,7 @@ public final class ConnectionManager: ObservableObject {
             // Refused on the server (for example a block either way); the reason is not revealed.
             throw NSError(domain: "Encore", code: 403, userInfo: [NSLocalizedDescriptionKey: String(localized: "Žiadosť sa nedá poslať.")])
         } catch let error as PostgrestError where error.hint == "already_has_partner" {
-            throw NSError(domain: "Encore", code: 409, userInfo: [NSLocalizedDescriptionKey: error.message])
+            throw Self.partnerTaken
         }
         
         await fetchAllConnections()
@@ -368,6 +368,11 @@ public final class ConnectionManager: ObservableObject {
         try await sendRequest(targetUserId: target.id, type: type)
     }
     
+    /// The server refuses a second partner for either side; said in the app's language.
+    private static var partnerTaken: NSError {
+        NSError(domain: "Encore", code: 409, userInfo: [NSLocalizedDescriptionKey: String(localized: "Jeden z vás už má partnera alebo partnerku.")])
+    }
+
     // MARK: - Accept Request
     public func acceptRequest(connectionId: UUID) async throws {
         let client = SupabaseConfig.client
@@ -389,7 +394,7 @@ public final class ConnectionManager: ObservableObject {
                 .eq("id", value: connectionId)
                 .execute()
         } catch let error as PostgrestError where error.hint == "already_has_partner" {
-            throw NSError(domain: "Encore", code: 409, userInfo: [NSLocalizedDescriptionKey: error.message])
+            throw Self.partnerTaken
         }
         
         await fetchAllConnections()

@@ -60,7 +60,8 @@ final class RemoteConfigManager: ObservableObject {
         if let maintenance = payload.maintenance_mode {
             self.isMaintenanceMode = maintenance
         }
-        if let message = payload.maintenance_message, !message.isEmpty {
+        // The owner writes it in Slovak; in other languages the app keeps its own wording.
+        if AppLanguage.isSlovak, let message = payload.maintenance_message, !message.isEmpty {
             self.maintenanceMessage = message
         }
         if let storeStr = payload.app_store_url, let storeURL = URL(string: storeStr) {

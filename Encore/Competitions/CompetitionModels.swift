@@ -292,7 +292,7 @@ nonisolated struct KSISPlace: Codable, Equatable, Sendable {
     private static let ordinals: NumberFormatter = {
         let formatter = NumberFormatter()
         formatter.numberStyle = .ordinal
-        formatter.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "sk")
+        formatter.locale = Locale(identifier: AppLanguage.current)
         return formatter
     }()
 }

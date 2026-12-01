@@ -6007,6 +6007,22 @@
         }
       }
     },
+    "Jeden z vás už má partnera alebo partnerku." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One of you already has a partner."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeden z vás už má partnera alebo partnerku."
+          }
+        }
+      }
+    },
     "Jedno video" : {
       "localizations" : {
         "en" : {
@@ -10225,6 +10241,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nemôžeš poslať pozvánku sám sebe."
+          }
+        }
+      }
+    },
+    "Nemôžeš potvrdiť pozvánku sám sebe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can’t accept your own invite."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemôžeš potvrdiť pozvánku sám sebe."
           }
         }
       }
@@ -15039,6 +15071,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pozrieť v KSIS"
+          }
+        }
+      }
+    },
+    "Pozvánka je neplatná alebo expirovala." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The invite is invalid or has expired."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozvánka je neplatná alebo expirovala."
           }
         }
       }

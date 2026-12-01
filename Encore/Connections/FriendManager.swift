@@ -329,14 +329,14 @@ final class FriendManager: ObservableObject {
                 }
                 struct RPCResponse: Decodable {
                     let success: Bool
-                    let message: String?
+                    let error_code: String?
                 }
                 let res: RPCResponse = try await SupabaseConfig.client.rpc(
                     "respond_to_friend_invite",
                     params: RPCParams(p_token: token, p_accept: true)
                 ).execute().value
                 guard res.success else {
-                    inviteErrorMessage = res.message ?? String(localized: "Žiadosť sa nepodarilo odoslať.")
+                    inviteErrorMessage = Self.refusal(res.error_code)
                     HapticFeedback.error()
                     return false
                 }
@@ -356,6 +356,16 @@ final class FriendManager: ObservableObject {
         }
     }
     
+    /// Why the server did not take the answer to an invite, in the app's language (respond_to_friend_invite).
+    private static func refusal(_ code: String?) -> String {
+        switch code {
+        case "SELF_INVITE": return String(localized: "Nemôžeš potvrdiť pozvánku sám sebe.")
+        case "INVALID_TOKEN": return String(localized: "Pozvánka je neplatná alebo expirovala.")
+        case "UNAUTHORIZED": return String(localized: "Musíš byť prihlásený.")
+        default: return String(localized: "Žiadosť sa nepodarilo odoslať.")
+        }
+    }
+
     // MARK: - Fetch Dancer by Code & Present Confirm Sheet
     private func fetchAndPresentInvite(code: String) async {
         defer { isProcessingInvite = false }
