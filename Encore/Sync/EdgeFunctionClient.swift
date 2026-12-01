@@ -2,8 +2,8 @@ import Foundation
 import OSLog
 import Supabase
 
-/// Calls one of our Supabase Edge Functions. Every function answers an error as `{ error, message }` with a
-/// Slovak message the app can show as is.
+/// Calls one of our Supabase Edge Functions. Every function answers an error as `{ error, message }` with a message the
+/// app can show as is. The app says its language; ksis-page then answers in it, the others in Slovak.
 enum EdgeFunctionClient {
     enum Failure: Error {
         /// The function answered with an error. `message` is ready to show, `code` tells the kind.
@@ -26,7 +26,8 @@ enum EdgeFunctionClient {
 
     static func call<Body: Encodable, Reply: Decodable>(_ name: String, _ body: Body) async throws -> Reply {
         do {
-            return try await SupabaseConfig.client.functions.invoke(name, options: FunctionInvokeOptions(body: body))
+            return try await SupabaseConfig.client.functions.invoke(
+                name, options: FunctionInvokeOptions(headers: ["x-encore-language": AppLanguage.current], body: body))
         } catch FunctionsError.httpError(let status, let data) {
             throw failure(status: status, data: data)
         } catch {

@@ -19,9 +19,10 @@
 // Who the account is: the dancer picks themselves in the members list (ksis_dancers; no verification since
 // 20261031_ksis_without_verification, the owner unlinks a fake on a report). Their couples follow from KSIS: the couple's
 // number is the partner's personal number, a partnerka is found by her name. Couples are a history with one current.
-// Errors: { error, message } with a Slovak message the app shows as is.
+// Errors: { error, message } with a message the app shows as is: Slovak, or English when it asks (english.ts).
 
 import { countNewResults, resultKey } from "../_shared/ksis-limit.ts";
+import { inEnglish } from "./english.ts";
 import {
   corsHeaders,
   errorResponse,
@@ -108,6 +109,11 @@ interface Dancer {
 type Admin = any;
 
 Deno.serve(async (req: Request) => {
+  const response = await handle(req);
+  return req.headers.get("x-encore-language") === "en" ? await inEnglish(response) : response;
+});
+
+async function handle(req: Request): Promise<Response> {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return errorResponse("invalid_input", "Použi POST.", 405);
 
@@ -149,7 +155,7 @@ Deno.serve(async (req: Request) => {
     console.error("ksis-page failed:", err instanceof Error ? err.message : err);
     return errorResponse("server_error", "Uloženie sa nepodarilo. Skús to znova.", 500);
   }
-});
+}
 
 /** Counts the call. The limit protects this function: when counting itself fails, the dancer's update goes on. */
 async function withinRateLimit(admin: Admin, userId: string): Promise<boolean> {
