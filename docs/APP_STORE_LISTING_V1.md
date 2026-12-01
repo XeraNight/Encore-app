@@ -67,7 +67,57 @@ Encore je nezávislá aplikácia a nie je spojená so zväzom SZTŠ ani so syst�
 
 Pravidlá, ktoré text spĺňa: 3.1.2 (opis predplatného, obnovenie, zrušenie, odkazy na podmienky a zásady) a 2.3.2 (pri funkciách za predplatné je uvedené, v ktorom pláne sú). Veta o nezávislosti je návrh: zníži riziko, že Apple (5.2) alebo zväz uvidí zdanie spolupráce. Odstráň ju, ak s ňou nesúhlasíš.
 
-Angličtina: appka je zatiaľ len po slovensky, preto len slovenský popis. Anglický popis pridaj až s anglickým rozhraním.
+Anglické texty sú v §2b.
+
+## 2b. Texty po anglicky (English, U.S.)
+Appka je od 1. 12. aj po anglicky. V ASC pridaj jazyk **English (U.S.)** na stránke verzie a pri každom predplatnom. URL, kategória a ceny sú rovnaké.
+
+| Pole | Hodnota | Dĺžka / limit |
+|---|---|---|
+| Názov | **Encore Dance** | 12 / 30 |
+| Podtitul | **Diary and routines for dancers** | 30 / 30 |
+| Propagačný text | After a lesson, save a note, voice memo or video and find it with the right figure. Routines on the floor, KSIS results and trainings in one place. | 147 / 170 |
+| Kľúčové slová | `dance,ballroom,dancesport,standard,latin,waltz,tango,slowfox,quickstep,samba,rumba,jive,KSIS` | 92 / 100 bajtov |
+
+### Popis po anglicky (2294 / 4 000 znakov)
+```
+Encore is a diary, routine planner and notebook for competitive Standard and Latin ballroom dancers. After a lesson you save a note, a voice memo or a video and find it with the right figure. Your routines are laid out on the floor, and your KSIS results and trainings are in one place.
+
+WHAT'S IN ENCORE
+• Quick capture after a lesson: text, voice or video in a few seconds. Everything is in the Journal.
+• Routines on the floor: put figures in order, see where on the floor you dance each one and how many bars the routine takes.
+• Figure detail: video, notes (even with a voice memo or video right in the sentence), rhythm and bars. The library has 100 basic figures for all 10 dances, and you can add your own.
+• Camera: level, a see-through reference video and a metronome in the dance's tempo. A mirror for practice at home.
+• Calendar: trainings, reflections after training and priorities.
+• Competitions: your results from KSIS, the Slovak competition system (rounds, judges' crosses, finals), and your history in one place.
+• Tools: metronome in bars and beats, AirPlay to a TV.
+• Member card in Apple Wallet, quick buttons on the Lock Screen and in Control Center.
+• Privacy: Face ID lock, export of your data and account deletion right in the app.
+
+FREE, PLUS AND PREMIUM
+Free stays free: Journal and notes, canvas (one routine per dance), figure library, camera, mirror, metronome and KSIS results.
+Plus adds: unlimited routines, Top 3 priorities after a lesson, My season, training trends, competition day, cutting an hour-long lesson video into figures, and app appearance.
+Premium adds to Plus: compare with a reference (overlay, plumb line, shoulder tilt, corrections) and the figure timeline.
+
+SUBSCRIPTIONS
+Plus and Premium are auto-renewable subscriptions (monthly or annual). Payment is charged to your Apple ID when you confirm the purchase. The subscription renews automatically unless you cancel it at least 24 hours before the end of the current period. You manage it in your iPhone Settings under your Apple ID.
+
+Terms of use: https://www.encore-sk.com/terms
+Privacy policy: https://www.encore-sk.com/privacy
+Support: https://www.encore-sk.com/support
+
+Encore is an independent app and is not affiliated with the Slovak Dance Sport Federation (SZTŠ) or the KSIS system.
+```
+
+### Predplatné po anglicky (názov do 30, popis do 45 znakov)
+| Produkt | Zobrazovaný názov | Popis |
+|---|---|---|
+| `com.jakub.encore.sub.plus.monthly` | Encore Plus (Monthly) (21) | Unlimited routines, Top 3, lesson video cut (43) |
+| `com.jakub.encore.sub.plus.annual` | Encore Plus (Yearly) (20) | Routines, Top 3, lesson cut, 30% off (36) |
+| `com.jakub.encore.sub.premium.monthly` | Encore Premium (Monthly) (24) | Video compare and everything in Plus (36) |
+| `com.jakub.encore.sub.premium.annual` | Encore Premium (Yearly) (23) | Compare and everything in Plus, 28% off (39) |
+
+Snímky obrazovky pre angličtinu treba nafotiť z anglickej appky; bez nich ASC ukáže slovenské aj anglicky hovoriacim.
 
 ## 3. Snímky obrazovky
 
@@ -93,9 +143,9 @@ Encore is a training diary and routine planner for competitive ballroom dancers 
 Sign-in: please use the demo account below (e-mail and password). Sign in with Apple and Google are also offered on the sign-in screen.
 Demo account: <e-mail> / <password>   (Premium is unlocked on this account so that all features are visible)
 
-In-app purchases: Profile > Členství (membership) opens the paywall with Plus and Premium (monthly and annual). Please test purchases with a sandbox account. "Obnoviť nákupy" (restore purchases) is at the bottom of the paywall. Terms of Use and Privacy Policy are linked on the paywall and in the app description.
+In-app purchases: Profile > "Upgrade plan" ("Compare plans" on the Premium demo account) opens the "Membership" screen with Plus and Premium (monthly and annual). Please test purchases with a sandbox account. "Restore purchases" is at the bottom of that screen. Terms of Use and Privacy Policy are linked there and in the app description. The app is in Slovak and English and follows the iPhone language.
 
-Account deletion: Profile > Settings > delete account (confirmed with Face ID or the device passcode). Data export is in the same place.
+Account deletion: Profile > Settings > "Delete account and personal data" (confirmed with Face ID or the device passcode). Data export is in the same place ("Download my data").
 
 Permissions: camera and microphone (recording training videos and voice notes), Photos (videos are saved to an "Encore" album), speech recognition (dictating notes), calendar (optional export of trainings), Face ID (optional app lock).
 
