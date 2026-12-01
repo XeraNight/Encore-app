@@ -14,7 +14,7 @@ At the `Encore/` root only what the project or `.gitignore` names by path: `Info
 ## Commands
 Xcode is not the active developer dir, so prefix with `DEVELOPER_DIR`:
 - Build: `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild -project Encore.xcodeproj -scheme Encore -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build`
-- Test: same command with `-scheme EncoreTests` and `test` (the Encore scheme has no test action).
+- Test: same command with `-scheme EncoreTests`, `-testLanguage sk -testRegion SK` and `test` (the Encore scheme has no test action; the tests expect Slovak texts and a decimal comma).
 
 ## How to work
 - Touching more than 2 files, or any structural change: write an outline first and wait for approval (Apple docs as the reference).
