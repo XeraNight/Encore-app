@@ -1,5 +1,4 @@
 import Foundation
-import SwiftUI
 
 // MARK: - Connection Relationship Type
 public enum ConnectionRelationshipType: String, CaseIterable, Codable, Sendable {
@@ -39,26 +38,6 @@ public enum ConnectionStatus: String, Codable, Sendable {
     case accepted = "accepted"     // Aktívne overené prepojenie
     case rejected = "rejected"     // Odmietnutá žiadosť
     case revoked = "revoked"       // Zrušené prepojenie (bývalý partner / ukončený tréning)
-    
-    public var isPending: Bool { self == .pending }
-    
-    public var displayTitle: String {
-        switch self {
-        case .pending: return "Čaká na schválenie"
-        case .accepted: return "Prepojené"
-        case .rejected: return "Odmietnuté"
-        case .revoked: return "Zrušené"
-        }
-    }
-    
-    public var color: Color {
-        switch self {
-        case .pending: return Color.orange
-        case .accepted: return Color.syncEmerald
-        case .rejected: return Color.latinCrimson
-        case .revoked: return Color.gray
-        }
-    }
 }
 
 // MARK: - Dancer Connection Record
