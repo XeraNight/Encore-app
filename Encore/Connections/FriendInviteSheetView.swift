@@ -102,8 +102,9 @@ struct FriendInviteSheetView: View {
     /// The groups are stored in Slovak; they show in the app's language.
     private static func groupName(_ stored: String) -> String {
         switch stored {
-        case "Štandardné tance": return String(localized: "Štandardné tance")
-        case "Latinskoamerické tance": return String(localized: "Latinskoamerické tance")
+        // The short names are the server's fallback for a profile without groups.
+        case "Štandardné tance", "Štandard": return String(localized: "Štandardné tance")
+        case "Latinskoamerické tance", "Latina": return String(localized: "Latinskoamerické tance")
         default: return stored
         }
     }
