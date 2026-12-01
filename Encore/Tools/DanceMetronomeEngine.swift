@@ -51,23 +51,7 @@ public enum DanceMetronomePreset: String, CaseIterable, Identifiable {
         default: return shortCode
         }
     }
-    
-    public var danceName: String {
-        switch self {
-        case .off: return "Žiadny"
-        case .waltz: return "Pomalý Waltz"
-        case .tango: return "Tango"
-        case .vienneseWaltz: return "Viedenský valčík"
-        case .slowfox: return "Slowfox"
-        case .quickstep: return "Quickstep"
-        case .samba: return "Samba"
-        case .chacha: return "Cha-Cha"
-        case .rumba: return "Rumba"
-        case .pasoDoble: return "Paso Doble"
-        case .jive: return "Jive"
-        }
-    }
-    
+
     public var category: String {
         switch self {
         case .waltz, .tango, .vienneseWaltz, .slowfox, .quickstep:
