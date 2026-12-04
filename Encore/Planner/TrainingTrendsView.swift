@@ -217,10 +217,14 @@ struct TrainingTrendsContent: View {
                     }
                 }
                 .chartXAxis {
-                    AxisMarks(values: .automatic(desiredCount: 4)) { value in
-                        AxisValueLabel {
-                            if let date = value.as(Date.self) {
-                                ChartAxisText(date.formatted(.dateTime.day().month(.defaultDigits)))
+                    // Every third week, its date centred under its bar. The newest bar stands at the card's edge, where
+                    // a date had no room and was cut to "1…".
+                    AxisMarks(values: trends.weeks.enumerated().filter { $0.offset % 3 == 1 }
+                        .map { $0.element.start.addingTimeInterval(3 * 24 * 3600) }) { value in
+                        AxisValueLabel(anchor: .top) {
+                            if let date = value.as(Date.self),
+                               let week = trends.weeks.last(where: { $0.start <= date }) {
+                                ChartAxisText(week.start.formatted(.dateTime.day().month(.defaultDigits)))
                             }
                         }
                     }
