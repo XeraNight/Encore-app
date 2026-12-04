@@ -542,7 +542,7 @@ struct PlannerCalendarView: View {
                         .font(.headline)
                         .foregroundColor(.white.opacity(competition.intent == .declined ? 0.5 : 1))
                         .strikethrough(competition.intent == .declined, color: Color.latinRed)
-                    Text([competition.city, competition.targetCategories.joined(separator: " · ")]
+                    Text([competition.city, competition.shownCategories.joined(separator: " · ")]
                         .filter { !$0.isEmpty }.joined(separator: " · "))
                         .font(.footnote)
                         .foregroundColor(Color.textSecondary)

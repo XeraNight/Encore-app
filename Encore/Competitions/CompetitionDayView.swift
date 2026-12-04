@@ -73,7 +73,7 @@ struct CompetitionDayView: View {
                 .font(.system(.title2, design: .rounded).weight(.heavy))
                 .foregroundColor(.white)
             if !competition.city.isEmpty || !competition.targetCategories.isEmpty {
-                Text(([competition.city] + competition.targetCategories).filter { !$0.isEmpty }.joined(separator: " · "))
+                Text(([competition.city] + competition.shownCategories).filter { !$0.isEmpty }.joined(separator: " · "))
                     .font(.subheadline)
                     .foregroundColor(.white.opacity(0.65))
             }

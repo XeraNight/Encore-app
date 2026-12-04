@@ -510,7 +510,7 @@ final class CalendarExporter {
         event.endDate = event.startDate
         var notes = [Self.competitionMarker]
         if !competition.targetCategories.isEmpty {
-            notes.append(String(localized: "Kategórie: \(competition.targetCategories.joined(separator: ", "))"))
+            notes.append(String(localized: "Kategórie: \(competition.shownCategories.joined(separator: ", "))"))
         }
         event.notes = notes.joined(separator: "\n")
         event.addAlarm(EKAlarm(relativeOffset: -24 * 60 * 60))

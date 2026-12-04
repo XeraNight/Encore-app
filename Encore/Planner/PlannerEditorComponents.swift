@@ -435,3 +435,10 @@ enum PlannerDisciplineChoice {
         value == "Obe" ? ["Štandard", "Latina"] : [value]
     }
 }
+
+extension PlannedCompetition {
+    /// The categories as shown: the planner's own choices in the app's language, a KSIS name as KSIS writes it.
+    var shownCategories: [String] {
+        targetCategories.map { stored in PlannerDisciplineChoice.competition.first { $0.value == stored }?.title ?? stored }
+    }
+}

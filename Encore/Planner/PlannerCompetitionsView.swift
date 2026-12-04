@@ -174,7 +174,7 @@ struct PlannerCompetitionsView: View {
                     .font(.caption)
                     .foregroundColor(Color.textSecondary)
                 if !comp.targetCategories.isEmpty {
-                    Text(comp.targetCategories.joined(separator: " · "))
+                    Text(comp.shownCategories.joined(separator: " · "))
                         .font(.caption2.weight(.medium))
                         .foregroundColor(Color.gold300.opacity(0.85))
                 }
