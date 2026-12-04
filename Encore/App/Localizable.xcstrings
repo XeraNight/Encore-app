@@ -17169,6 +17169,22 @@
         }
       }
     },
+    "Pár si vyberáš zo svojich spojení." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You choose your partner from your connections."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pár si vyberáš zo svojich spojení."
+          }
+        }
+      }
+    },
     "Pár · čaká" : {
       "localizations" : {
         "en" : {

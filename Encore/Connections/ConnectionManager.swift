@@ -345,8 +345,8 @@ public final class ConnectionManager: ObservableObject {
         } catch let error as PostgrestError where error.code == "42501" {
             // Refused on the server (for example a block either way); the reason is not revealed.
             throw NSError(domain: "Encore", code: 403, userInfo: [NSLocalizedDescriptionKey: String(localized: "Žiadosť sa nedá poslať.")])
-        } catch let error as PostgrestError where error.hint == "already_has_partner" {
-            throw Self.partnerTaken
+        } catch let error as PostgrestError {
+            throw Self.partnerRefusal(error)
         }
         
         await fetchAllConnections()
@@ -368,9 +368,16 @@ public final class ConnectionManager: ObservableObject {
         try await sendRequest(targetUserId: target.id, type: type)
     }
     
-    /// The server refuses a second partner for either side; said in the app's language.
-    private static var partnerTaken: NSError {
-        NSError(domain: "Encore", code: 409, userInfo: [NSLocalizedDescriptionKey: String(localized: "Jeden z vás už má partnera alebo partnerku.")])
+    /// The server refuses a second partner for either side, and a partner who is no longer a connection; both are said
+    /// in the app's language. Any other error passes as it is.
+    private static func partnerRefusal(_ error: PostgrestError) -> Error {
+        let text: String
+        switch error.hint {
+        case "already_has_partner": text = String(localized: "Jeden z vás už má partnera alebo partnerku.")
+        case "not_connected": text = String(localized: "Pár si vyberáš zo svojich spojení.")
+        default: return error
+        }
+        return NSError(domain: "Encore", code: 409, userInfo: [NSLocalizedDescriptionKey: text])
     }
 
     // MARK: - Accept Request
@@ -393,8 +400,8 @@ public final class ConnectionManager: ObservableObject {
                 .update(payload)
                 .eq("id", value: connectionId)
                 .execute()
-        } catch let error as PostgrestError where error.hint == "already_has_partner" {
-            throw Self.partnerTaken
+        } catch let error as PostgrestError {
+            throw Self.partnerRefusal(error)
         }
         
         await fetchAllConnections()
