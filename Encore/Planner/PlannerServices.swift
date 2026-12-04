@@ -391,10 +391,18 @@ final class CalendarExporter {
     private let store = EKEventStore()
     private init() {}
 
-    /// Every event the app creates carries this line, so it can find and remove only its own events later.
-    private static let trainingMarker = "Encore · týždenný tréning"
-    private static let competitionMarker = "Encore · súťaž"
-    private static let sessionMarker = "Encore · tréning"
+    /// Every event the app creates carries one of these lines, so it can find and remove only its own events later.
+    /// The line is written in the app's language and looked for in both: an event made before a change of language, or
+    /// on an iPhone in the other language, stays the app's own.
+    private struct Marker {
+        let slovak: String
+        let english: String
+        var line: String { AppLanguage.isSlovak ? slovak : english }
+        func marks(_ notes: String?) -> Bool { notes.map { $0.contains(slovak) || $0.contains(english) } ?? false }
+    }
+    private static let trainingMarker = Marker(slovak: "Encore · týždenný tréning", english: "Encore · weekly training")
+    private static let competitionMarker = Marker(slovak: "Encore · súťaž", english: "Encore · competition")
+    private static let sessionMarker = Marker(slovak: "Encore · tréning", english: "Encore · training")
 
     private static let calendarName = "Encore"
     private static let calendarIdKey = "encore.calendar.id"
@@ -464,7 +472,7 @@ final class CalendarExporter {
         let end = cal.date(byAdding: .year, value: 2, to: Date()) ?? Date()
         let markers = [Self.trainingMarker, Self.competitionMarker, Self.sessionMarker]
         let own = store.events(matching: store.predicateForEvents(withStart: start, end: end, calendars: nil)).filter { event in
-            event.calendar.calendarIdentifier != calendar.calendarIdentifier && markers.contains { event.notes?.contains($0) == true }
+            event.calendar.calendarIdentifier != calendar.calendarIdentifier && markers.contains { $0.marks(event.notes) }
         }
         var seen = Set<String>()
         var renamed: [String: String] = [:]
@@ -508,7 +516,7 @@ final class CalendarExporter {
         event.isAllDay = true
         event.startDate = PlannerCalendar.startOfDay(competition.date)
         event.endDate = event.startDate
-        var notes = [Self.competitionMarker]
+        var notes = [Self.competitionMarker.line]
         if !competition.targetCategories.isEmpty {
             notes.append(String(localized: "Kategórie: \(competition.shownCategories.joined(separator: ", "))"))
         }
@@ -536,7 +544,7 @@ final class CalendarExporter {
         event.calendar = calendar
         event.title = cadence.title.isEmpty ? String(localized: "Tréning") : cadence.title
         event.location = cadence.location.isEmpty ? nil : cadence.location
-        event.notes = Self.trainingMarker
+        event.notes = Self.trainingMarker.line
         event.startDate = PlannerCalendar.date(on: first, minutes: cadence.startMinutes)
         event.endDate = PlannerCalendar.date(on: first, minutes: cadence.endMinutes)
         // EKWeekday: 1 = nedeľa … 7 = sobota.
@@ -563,7 +571,7 @@ final class CalendarExporter {
         event.calendar = calendar
         event.title = session.displayTitle
         event.location = session.location.isEmpty ? nil : session.location
-        event.notes = session.goal.isEmpty ? Self.sessionMarker : "\(Self.sessionMarker)\n" + String(localized: "Cieľ: \(session.goal)")
+        event.notes = session.goal.isEmpty ? Self.sessionMarker.line : "\(Self.sessionMarker.line)\n" + String(localized: "Cieľ: \(session.goal)")
         event.startDate = session.start
         event.endDate = session.end
         event.addAlarm(EKAlarm(relativeOffset: -30 * 60))
@@ -578,7 +586,7 @@ final class CalendarExporter {
         event.calendar = calendar
         event.title = cadence.title.isEmpty ? String(localized: "Tréning") : cadence.title
         event.location = cadence.location.isEmpty ? nil : cadence.location
-        event.notes = Self.trainingMarker
+        event.notes = Self.trainingMarker.line
         event.startDate = PlannerCalendar.date(on: day, minutes: cadence.startMinutes)
         event.endDate = PlannerCalendar.date(on: day, minutes: cadence.endMinutes)
         event.addAlarm(EKAlarm(relativeOffset: -30 * 60))
@@ -652,7 +660,7 @@ final class CalendarExporter {
         let end = cal.date(byAdding: .year, value: 2, to: Date()) ?? Date()
         let predicate = store.predicateForEvents(withStart: start, end: end, calendars: nil)
         for event in store.events(matching: predicate)
-        where event.notes?.contains(Self.trainingMarker) == true
+        where Self.trainingMarker.marks(event.notes)
             && !removed.contains(event.calendarItemIdentifier) {
             if remove(event) { removed.insert(event.calendarItemIdentifier) }
         }
