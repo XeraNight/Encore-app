@@ -140,8 +140,16 @@ struct AuthSheetView: View {
         .sheet(isPresented: $showForgotPassword) { ForgotPasswordSheet(prefillEmail: email) }
         .sheet(isPresented: $showCodeSheet) { EmailCodeSheet() }
         .onAppear {
-            if email.isEmpty, let saved = authManager.savedEmail {
-                email = saved
+            if email.isEmpty {
+                if let saved = authManager.savedEmail {
+                    email = saved
+                } else if authManager.authErrorMessage == nil, authManager.authSuccessMessage == nil {
+                    // Nobody has signed in on this iPhone yet: open on the new account. A waiting message (a failed
+                    // e-mail link) keeps the screen as it is, switching would clear it.
+                    var instantly = Transaction()
+                    instantly.disablesAnimations = true
+                    withTransaction(instantly) { selectedTab = .signUp }
+                }
             }
             // Read once, not on every redraw (it touches the Keychain).
             showBiometricButton = authManager.canUseBiometricLogin
