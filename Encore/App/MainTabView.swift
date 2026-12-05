@@ -10,9 +10,12 @@ struct MainTabView: View {
     @ObservedObject private var authManager = AuthManager.shared
     @ObservedObject private var plannerRouter = PlannerRouter.shared
     @ObservedObject private var quickActions = QuickActionRouter.shared
+    @ObservedObject private var profileStore = UserProfileStore.shared
+    @ObservedObject private var friendManager = FriendManager.shared
     @State private var ksisBrowser: KSISBrowserTarget?
     @State private var showResults = false
     @State private var offerBiometricLogin = false
+    @State private var showBirthYear = false
     @State private var guide = TourGuide()
     @State private var unlocked: UnlockedPlan?
     /// "Ukáž mi" was tapped: shown once the sheet is gone.
@@ -54,9 +57,8 @@ struct MainTabView: View {
         }
         .overlay { SpotlightOverlay() }
         .environment(guide)
-        // Once a tab is on screen and its controls have their places, and again when the Face ID lock or question
-        // is out of the way: the plan news or the tab's tour.
-        .task(id: "\(selectedTab) \(offerBiometricLogin) \(authManager.isAppLocked)") {
+        // Once a tab is on screen and its controls have their places, and again whenever the way may have cleared.
+        .task(id: guidanceTrigger) {
             try? await Task.sleep(for: .milliseconds(700))
             if !Task.isCancelled { showGuidance() }
         }
@@ -97,11 +99,7 @@ struct MainTabView: View {
         }
         .fullScreenCover(item: $ksisBrowser) { KSISBrowserView(startURL: $0.url) }
         .sheet(isPresented: $showResults) { NavigationStack { CompetitionTrackerView() } }
-        .task {
-            // Once per account, a moment after the first sign-in on this iPhone.
-            try? await Task.sleep(for: .seconds(1.5))
-            offerBiometricLogin = authManager.shouldOfferBiometricLogin
-        }
+        .sheet(isPresented: $showBirthYear) { BirthYearSheet() }
         .alert("Prihlasovať sa cez \(authManager.biometryName)?", isPresented: $offerBiometricLogin) {
             Button("Zapnúť") {
                 authManager.markBiometricOfferShown()
@@ -140,13 +138,33 @@ struct MainTabView: View {
 }
 
 extension MainTabView {
-    /// One thing at a time, and never over what the dancer came for (a Lock Screen button, a notification, an open
-    /// window or the Face ID question): first the news of a new plan, otherwise the tab's tour.
+    /// Everything whose change can clear the way for the next question, the plan news or a tour.
+    private var guidanceTrigger: String {
+        let isInviteOrPasswordSheetUp = friendManager.showInviteSheet || friendManager.showDeferredInvitePrompt
+            || authManager.showPasswordRecoverySheet
+        let isBirthYearDue = profileStore.asksBirthYear && guide.step == nil
+        return "\(selectedTab) \(offerBiometricLogin) \(showBirthYear) \(isBirthYearDue) "
+            + "\(isInviteOrPasswordSheetUp) \(authManager.isAppLocked)"
+    }
+
+    /// One thing at a time, and never over what the dancer came for (a Lock Screen button, a notification or an open
+    /// window): first the questions of a new account (Face ID, then the birth year), then the news of a new plan,
+    /// otherwise the tab's tour.
     private func showGuidance() {
         guard quickActions.pending == nil, plannerRouter.pending == nil, ksisBrowser == nil, !showResults, unlocked == nil,
-              !offerBiometricLogin, !authManager.shouldOfferBiometricLogin, !authManager.isAppLocked,
-              // A sheet opened anywhere: ours would close it, with what was typed in it. Next tab change or launch.
+              !offerBiometricLogin, !showBirthYear, !authManager.isAppLocked,
+              // A sheet opened anywhere: ours would close it, with what was typed in it.
               UIViewController.topMost()?.presentingViewController == nil else { return }
+        if authManager.shouldOfferBiometricLogin {
+            offerBiometricLogin = true
+            return
+        }
+        // The profile may arrive in the middle of a tour: the question follows it.
+        if profileStore.asksBirthYear, guide.step == nil {
+            profileStore.birthYearQuestionShown()
+            showBirthYear = true
+            return
+        }
         let tier = subscriptions.currentTier
         if guide.shouldShowUnlocked(tier) {
             guide.cancel()

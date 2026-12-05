@@ -155,7 +155,6 @@ struct RootAppView: View {
     @ObservedObject private var remoteConfig = RemoteConfigManager.shared
     @ObservedObject private var friendManager = FriendManager.shared
     @ObservedObject private var subscriptionManager = SubscriptionManager.shared
-    @ObservedObject private var profileStore = UserProfileStore.shared
     @ObservedObject private var accounts = AccountStore.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var dismissMaintenanceOffline = false
@@ -235,13 +234,6 @@ struct RootAppView: View {
         }
         .sheet(isPresented: $authManager.showPasswordRecoverySheet) {
             PasswordUpdateSheet(mode: .recovery)
-        }
-        // Not over the Face ID lock or the login screen.
-        .sheet(isPresented: Binding(
-            get: { profileStore.asksBirthYear && authManager.isAuthenticated && !authManager.isAppLocked },
-            set: { profileStore.asksBirthYear = $0 }
-        )) {
-            BirthYearSheet()
         }
         // The Face ID lock lives in its own window above everything, from the end of the splash on.
         .onChange(of: isSplashActive) { _, splash in

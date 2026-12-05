@@ -37,6 +37,8 @@ final class UserProfileStore: ObservableObject {
     /// most every 10 minutes; a new account or a pull to refresh reads it at once.
     private var lastCloudFetch: (uid: String, at: Date)?
     private static let cloudFetchInterval: TimeInterval = 600
+    /// Accounts that got the birth year question since the app started: a later read must not bring it back.
+    private var birthYearAskedFor: Set<String> = []
 
     private init() {
         refreshForActiveUser(force: true)
@@ -119,6 +121,8 @@ final class UserProfileStore: ObservableObject {
         let savedTheme = defaults.string(forKey: "profileCardTheme_\(uid)")
         cardTheme = savedTheme ?? "carmine_gold"
         
+        // The previous account's question is not this one's.
+        if lastCloudFetch?.uid != uid { asksBirthYear = false }
         if force || lastCloudFetch?.uid != uid || Date().timeIntervalSince(lastCloudFetch?.at ?? .distantPast) > Self.cloudFetchInterval {
             lastCloudFetch = (uid, Date())
             Task { await self.fetchProfileCloudData() }
@@ -185,7 +189,7 @@ final class UserProfileStore: ObservableObject {
             danceRole = res.dance_role == "coach" ? "coach" : "dancer"
             UserDefaults.standard.set(danceRole, forKey: "profileDanceRole_\(uid)")
             sharesResults = res.shares_results ?? false
-            asksBirthYear = res.birth_year == nil
+            asksBirthYear = res.birth_year == nil && !birthYearAskedFor.contains(uid)
         } catch {
             Logger.general.notice("fetchProfileCloudData: \(error.localizedDescription, privacy: .public)")
         }
@@ -240,6 +244,12 @@ final class UserProfileStore: ObservableObject {
             .eq("id", value: uuid)
             .execute()
         sharesResults = on
+    }
+
+    /// The question is going on screen: whatever the answer, "Neskôr" included, it is not repeated until the next launch.
+    func birthYearQuestionShown() {
+        birthYearAskedFor.insert(activeUserId)
+        asksBirthYear = false
     }
 
     /// The year is set once; the server refuses a change (protect_profile_privileged_columns).
