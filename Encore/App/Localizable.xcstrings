@@ -1489,13 +1489,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld training"
+                  "value" : "%lld session"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld trainings"
+                  "value" : "%lld sessions"
                 }
               }
             }
@@ -2288,7 +2288,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If you danced, Encore can read them from KSIS: place, points and the judges' marks."
+            "value" : "If you danced there, Encore can read your place, points and the judges' marks from KSIS."
           }
         },
         "sk" : {
@@ -3120,7 +3120,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use Add for solo practice, a lesson or a competition. Also for the past, for example an extra training."
+            "value" : "Use Add for solo practice, a lesson or a competition, past ones too, for example an extra training session."
           }
         },
         "sk" : {
@@ -3280,7 +3280,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The goal stays open for the next training."
+            "value" : "The goal stays open for your next session."
           }
         },
         "sk" : {
@@ -6444,7 +6444,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "KSIS gives no date here. Add the competition in Calendar with its date yourself."
+            "value" : "KSIS gives no date here. Add the competition and its date in Calendar yourself."
           }
         },
         "sk" : {
@@ -6780,7 +6780,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Once you have a few trainings behind you, you will see weekly hours, the months of the season and the dances you work on most here."
+            "value" : "Once you have a few training sessions behind you, you will see weekly hours, the months of the season and the dances you work on most here."
           }
         },
         "sk" : {
@@ -8826,7 +8826,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Practice and compete"
+            "value" : "For training and competition"
           }
         },
         "sk" : {
@@ -9866,7 +9866,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Read %@"
+            "value" : "Last read %@"
           }
         },
         "sk" : {
@@ -12168,7 +12168,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove trainings from Apple Calendar"
+            "value" : "Remove training sessions from Apple Calendar"
           }
         },
         "sk" : {
@@ -12184,7 +12184,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove trainings from Apple Calendar?"
+            "value" : "Remove training sessions from Apple Calendar?"
           }
         },
         "sk" : {
@@ -12248,7 +12248,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove all future trainings"
+            "value" : "Remove all future sessions"
           }
         },
         "sk" : {
@@ -13096,7 +13096,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mark trainings to delete"
+            "value" : "Select sessions to delete"
           }
         },
         "sk" : {
@@ -13608,7 +13608,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "After training, write or speak on Home what your coach said. It is all in the Journal."
+            "value" : "After training, write or say on Home what your coach told you. You’ll find it all in the Journal."
           }
         },
         "sk" : {
@@ -13704,7 +13704,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Under the calendar, tap Development over month and season."
+            "value" : "Below the calendar, tap Progress by month and season."
           }
         },
         "sk" : {
@@ -13848,7 +13848,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "According to KSIS of %@"
+            "value" : "As of %@, according to KSIS"
           }
         },
         "sk" : {
@@ -14392,7 +14392,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We sent a %lld-digit code to %@. Enter it here. Check your spam too."
+            "value" : "We sent a code to %2$@. Enter all %1$lld digits here. Check your spam too."
           }
         },
         "sk" : {
@@ -15336,7 +15336,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Planned maintenance. Your trainings on this phone keep working as usual."
+            "value" : "Planned maintenance. Your sessions on this phone keep working as usual."
           }
         },
         "sk" : {
@@ -16454,7 +16454,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a training, a lesson or a competition."
+            "value" : "Add a training session, a lesson or a competition."
           }
         },
         "sk" : {
@@ -17510,7 +17510,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter once when you train. If you skip a day, tap Not going, and after training write what new you managed."
+            "value" : "Set your training times once. If you can’t make it one day, tap Not going. After training, note what new thing went well."
           }
         },
         "sk" : {
@@ -20086,7 +20086,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The dance of love. Lead the movement from your centre and finish every step. The one is not danced."
+            "value" : "The dance of love. Lead the movement from your centre and finish every step. No step is taken on count 1."
           }
         },
         "sk" : {
@@ -20758,7 +20758,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Three ways to catch it"
+            "value" : "Three ways to capture it"
           }
         },
         "sk" : {
@@ -20918,7 +20918,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A training counts once it has ended and you did not cancel it. A weekly training counts from the day you added it."
+            "value" : "A session counts once it has ended, unless you cancelled it. A weekly one counts from the day you added it."
           }
         },
         "sk" : {
@@ -20982,7 +20982,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trainings"
+            "value" : "Training"
           }
         },
         "sk" : {
@@ -20998,7 +20998,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trainings and competitions"
+            "value" : "Training and competitions"
           }
         },
         "sk" : {
@@ -22644,7 +22644,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Tools you cut a lesson video into figures."
+            "value" : "In Tools you can cut a lesson video into figures."
           }
         },
         "sk" : {
@@ -22676,7 +22676,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Schedule you enter once when you train, and the app reminds you."
+            "value" : "Set your training times once in Schedule, and the app reminds you."
           }
         },
         "sk" : {
@@ -24516,7 +24516,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Center"
+            "value" : "Centre"
           }
         },
         "sk" : {
@@ -24532,7 +24532,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Center figures"
+            "value" : "Centre figures"
           }
         },
         "sk" : {
@@ -24868,7 +24868,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Create the first routine"
+            "value" : "Create your first routine"
           }
         },
         "sk" : {
@@ -25348,7 +25348,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Development"
+            "value" : "Progress"
           }
         },
         "sk" : {
@@ -25380,7 +25380,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Development over month and season"
+            "value" : "Progress by month and season"
           }
         },
         "sk" : {
@@ -26082,7 +26082,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter the e-mail you signed up with. We will send you a %lld-digit code. It works on any device."
+            "value" : "Enter the e-mail you signed up with. We will send you a code with %lld digits. It works on any device."
           }
         },
         "sk" : {
@@ -26306,7 +26306,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start the first routine"
+            "value" : "Start your first routine"
           }
         },
         "sk" : {
@@ -26722,7 +26722,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You have no routine yet"
+            "value" : "You don’t have a routine yet"
           }
         },
         "sk" : {
@@ -26786,7 +26786,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nothing here yet. Add the trainings you have every week, and on the day the app offers Going / Not going and a reflection after training."
+            "value" : "Nothing here yet. Add your weekly training sessions; on the day, the app offers Going / Not going and a reflection after training."
           }
         },
         "sk" : {
@@ -27277,13 +27277,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Delete %lld training?"
+                  "value" : "Delete %lld session?"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "Delete %lld trainings?"
+                  "value" : "Delete %lld sessions?"
                 }
               }
             }
@@ -27680,7 +27680,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The whole entry for this training is deleted: the note, the feelings and the attendance record. The training stays in the plan. This cannot be undone."
+            "value" : "The whole entry for this session is deleted: the note, the feelings and the attendance record. The session stays in the plan. This cannot be undone."
           }
         },
         "sk" : {
@@ -27792,7 +27792,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The change applies only to this routine, the figure library stays as it is."
+            "value" : "The change applies only to this routine; the figure library stays as it is."
           }
         },
         "sk" : {
@@ -28352,7 +28352,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Routines, trainings and competitions in one place."
+            "value" : "Routines, training and competitions in one place."
           }
         },
         "sk" : {
@@ -28912,7 +28912,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The basis is the Samba bounce. It is not jumping but pelvis work in the 1 and 2 rhythm."
+            "value" : "The foundation is the Samba bounce. It isn’t jumping: it is pelvic action in a 1 and 2 rhythm."
           }
         },
         "sk" : {
@@ -29941,13 +29941,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "of %lld training"
+                  "value" : "of %lld session"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "of %lld trainings"
+                  "value" : "of %lld sessions"
                 }
               }
             }
