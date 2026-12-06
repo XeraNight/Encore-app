@@ -1,18 +1,24 @@
 import SwiftUI
 import SwiftData
 
-/// "Súťaže" part of the planner: the competitions the dancer tracks, entered by hand or sent from the KSIS calendar.
+/// "Súťaže" part of the planner: the competitions the dancer tracks, entered by hand or sent from the KSIS list. One
+/// view for the two places it appears in the Kalendár: the ones ahead under the day, the past ones at the very end.
 struct PlannerCompetitionsView: View {
+    enum Part { case upcoming, past }
+
     let competitions: [PlannedCompetition]
+    let part: Part
 
     @Environment(\.modelContext) private var modelContext
     @ObservedObject private var ksis = CompetitionManager.shared
     @ObservedObject private var ksisCalendar = KSISCalendarStore.shared
+    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @State private var browser: KSISBrowserTarget?
     @State private var editing: PlannedCompetition?
     /// A competition already danced: its results, or the way to read them from KSIS.
     @State private var openedPast: PlannedCompetition?
-    @State private var showNew = false
+    @State private var competitionDay: PlannedCompetition?
+    @State private var showPaywall = false
     @State private var pendingDelete: PlannedCompetition?
     @State private var showsOlderSeasons = false
     /// The visible read of the KSIS calendar, asked for from the line under the title.
@@ -32,6 +38,8 @@ struct PlannerCompetitionsView: View {
         let seasonStart = PlannerCalendar.seasonStart()
         return showsOlderSeasons ? past : past.filter { $0.date >= seasonStart }
     }
+    /// The next one the dancer has not declined: the day before and on the day it carries Súťažný deň.
+    private var nearest: PlannedCompetition? { upcoming.first { $0.intent != .declined } }
 
     /// When the KSIS calendar was last read, if a competition ahead was planned from it: what the warnings go by.
     private var checkedAt: Date? {
@@ -44,63 +52,9 @@ struct PlannerCompetitionsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 2) {
-                plannerSectionTitle(String(localized: "NADCHÁDZAJÚCE SÚŤAŽE"))
-                if let readAt = checkedAt { checkLine(readAt) }
-            }
-
-            if upcoming.isEmpty {
-                Text("Pridaj súťaž ručne alebo z Kalendára KSIS a potom vyber, či ideš. Ak ideš, appka ti pripomenie deň pred súťažou.")
-                    .font(.footnote)
-                    .foregroundColor(Color.textSecondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .plannerCard()
-            }
-
-            ForEach(upcoming) { competition in
-                VStack(alignment: .leading, spacing: 8) {
-                    card(competition)
-                    intentRow(competition)
-                    links(competition)
-                }
-            }
-
-            HStack(spacing: 10) {
-                Button { showNew = true } label: {
-                    Label("Pridať súťaž", systemImage: "plus")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundColor(Color.obsidian900)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 11)
-                        .background(Color.gold400, in: Capsule())
-                }
-                .buttonStyle(.pressable)
-                // What KSIS announces, with Idem sending a competition here.
-                NavigationLink { KSISCalendarView() } label: {
-                    Label("Kalendár KSIS", systemImage: "calendar")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundColor(Color.gold400)
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 11)
-                        .background(Color.white.opacity(0.08), in: Capsule())
-                        .overlay(Capsule().stroke(Color.gold400.opacity(0.4), lineWidth: 0.5))
-                }
-                .buttonStyle(.pressable)
-            }
-
-            if !past.isEmpty {
-                plannerSectionTitle(String(localized: "MINULÉ"))
-                    .padding(.top, 8)
-                ForEach(pastShown) { card($0) }
-                if past.count > pastShown.count {
-                    Button("Staršie sezóny (\(past.count - pastShown.count))") {
-                        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { showsOlderSeasons = true }
-                    }
-                    .font(.footnote.weight(.semibold))
-                    .foregroundColor(Color.gold400)
-                    .frame(minHeight: 44)
-                    .buttonStyle(.pressable)
-                }
+            switch part {
+            case .upcoming: upcomingList
+            case .past: pastList
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -109,11 +63,12 @@ struct PlannerCompetitionsView: View {
         .animation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.82), value: ksisCalendar.readAt)
         .sensoryFeedback(.warning, trigger: warningCount) { old, new in new > old }
         .sensoryFeedback(.selection, trigger: decidedTick)
-        .sheet(isPresented: $showNew) { CompetitionEditorSheet(competition: nil) }
         .sheet(item: $editing) { CompetitionEditorSheet(competition: $0) }
         .sheet(item: $openedPast) { PastCompetitionSheet(competition: $0) }
+        .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .plus) }
         .fullScreenCover(item: $browser) { KSISBrowserView(startURL: $0.url) }
         .fullScreenCover(item: $job) { KSISUpdateSheet(job: $0) }
+        .fullScreenCover(item: $competitionDay) { CompetitionDayView(competition: $0) }
         .confirmationDialog("Zmazať súťaž?", isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
                             titleVisibility: .visible, presenting: pendingDelete) { competition in
             Button("Zmazať „\(competition.name)“", role: .destructive) {
@@ -121,6 +76,79 @@ struct PlannerCompetitionsView: View {
             }
         } message: { _ in
             Text("Zmizne z Encore aj z Apple Kalendára.")
+        }
+    }
+
+    @ViewBuilder
+    private var upcomingList: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            plannerSectionTitle(String(localized: "NADCHÁDZAJÚCE SÚŤAŽE"))
+            if let readAt = checkedAt { checkLine(readAt) }
+        }
+
+        if upcoming.isEmpty {
+            Text("Pridaj súťaž hore cez Pridať alebo vyber zo zoznamu z KSIS. Potom ťukni, či ideš. Ak ideš, appka ti pripomenie deň pred súťažou.")
+                .font(.footnote)
+                .foregroundColor(Color.textSecondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .plannerCard()
+        }
+
+        ForEach(upcoming) { competition in
+            VStack(alignment: .leading, spacing: 8) {
+                card(competition)
+                if competition.id == nearest?.id { competitionDayButton(competition) }
+                intentRow(competition)
+                links(competition)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var pastList: some View {
+        if !past.isEmpty {
+            plannerSectionTitle(String(localized: "MINULÉ"))
+            ForEach(pastShown) { card($0) }
+            if past.count > pastShown.count {
+                Button("Staršie sezóny (\(past.count - pastShown.count))") {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { showsOlderSeasons = true }
+                }
+                .font(.footnote.weight(.semibold))
+                .foregroundColor(Color.gold400)
+                .frame(minHeight: 44)
+                .buttonStyle(.pressable)
+            }
+        }
+    }
+
+    /// The day before and on the day: the dances with the coach's Top 3 (Plus).
+    @ViewBuilder
+    private func competitionDayButton(_ comp: PlannedCompetition) -> some View {
+        let days = PlannerCalendar.calendar.dateComponents([.day], from: today, to: PlannerCalendar.startOfDay(comp.date)).day ?? -1
+        if (0...1).contains(days) {
+            let hasPlus = subscriptionManager.currentTier >= .plus
+            Button {
+                if hasPlus { competitionDay = comp } else { showPaywall = true }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: hasPlus ? "list.number" : "lock.fill")
+                    Text("Súťažný deň: tance a tvoje Top 3")
+                    Spacer(minLength: 0)
+                    if !hasPlus {
+                        Text("PLUS")
+                            .font(.system(.caption2, design: .rounded).weight(.black))
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 3)
+                            .background(Color.obsidian900.opacity(0.2), in: Capsule())
+                    }
+                }
+                .font(.subheadline.weight(.bold))
+                .foregroundColor(Color.obsidian900)
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(Color.gold400, in: Capsule())
+            }
+            .buttonStyle(.pressable)
         }
     }
 

@@ -6551,22 +6551,6 @@
         }
       }
     },
-    "Kalendár súťaží" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Competition calendar"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kalendár súťaží"
-          }
-        }
-      }
-    },
     "Kalendár súťaží v KSIS" : {
       "localizations" : {
         "en" : {
@@ -8657,22 +8641,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NAHRÁVKA"
-          }
-        }
-      }
-    },
-    "NAJBLIŽŠIA SÚŤAŽ" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NEXT COMPETITION"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NAJBLIŽŠIA SÚŤAŽ"
           }
         }
       }
@@ -16049,18 +16017,18 @@
         }
       }
     },
-    "Pridaj súťaž ručne alebo z Kalendára KSIS a potom vyber, či ideš. Ak ideš, appka ti pripomenie deň pred súťažou." : {
+    "Pridaj súťaž hore cez Pridať alebo vyber zo zoznamu z KSIS. Potom ťukni, či ideš. Ak ideš, appka ti pripomenie deň pred súťažou." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add a competition by hand or from the KSIS calendar, then choose whether you are going. If you are, the app reminds you the day before."
+            "value" : "Add a competition at the top with Add, or pick one from the KSIS list. Then tap whether you are going. If you are, the app reminds you the day before."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pridaj súťaž ručne alebo z Kalendára KSIS a potom vyber, či ideš. Ak ideš, appka ti pripomenie deň pred súťažou."
+            "value" : "Pridaj súťaž hore cez Pridať alebo vyber zo zoznamu z KSIS. Potom ťukni, či ideš. Ak ideš, appka ti pripomenie deň pred súťažou."
           }
         }
       }
@@ -16349,22 +16317,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pridať spojenie"
-          }
-        }
-      }
-    },
-    "Pridať súťaž" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add competition"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pridať súťaž"
           }
         }
       }
@@ -19613,6 +19565,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Súťaže sa nepodarilo načítať. Skontroluj pripojenie."
+          }
+        }
+      }
+    },
+    "Súťaže z KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competitions from KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súťaže z KSIS"
           }
         }
       }

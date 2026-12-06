@@ -79,7 +79,7 @@ struct KSISCalendarView: View {
             }
             .softTopEdge()
         }
-        .navigationTitle("Kalendár súťaží")
+        .navigationTitle("Súťaže z KSIS")
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(item: $job) { KSISUpdateSheet(job: $0) }
         .sheet(item: $selected) { event in

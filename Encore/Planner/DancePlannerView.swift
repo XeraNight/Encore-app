@@ -36,6 +36,9 @@ struct DancePlannerView: View {
     @ObservedObject private var subscriptionManager = SubscriptionManager.shared
 
     @State private var section: Section = .calendar
+    /// The day the calendar shows, and what Pridať in the header adds to.
+    @State private var selectedDay: Date? = PlannerCalendar.startOfDay(Date())
+    @State private var adding: NewPlanItem?
     @Namespace private var sectionNamespace
     @Environment(\.modelContext) private var modelContext
     @ObservedObject private var router = PlannerRouter.shared
@@ -81,14 +84,14 @@ struct DancePlannerView: View {
                                         logs: logs,
                                         competitions: competitions,
                                         sessions: sessions,
+                                        selectedDay: $selectedDay,
+                                        adding: $adding,
                                         onOpenRoutine: { section = .routine }
                                     )
-                                    PlannerTodayView(
-                                        competitions: competitions,
-                                        hasPlan: !(cadences.isEmpty && sessions.isEmpty && competitions.isEmpty)
-                                    )
+                                    PlannerTodayView(hasPlan: !(cadences.isEmpty && sessions.isEmpty && competitions.isEmpty))
+                                    PlannerCompetitionsView(competitions: competitions, part: .upcoming)
                                     PlannerWeekSummary(cadences: cadences, sessions: sessions, logs: logs)
-                                    PlannerCompetitionsView(competitions: competitions)
+                                    PlannerCompetitionsView(competitions: competitions, part: .past)
                                 }
                             case .routine:
                                 PlannerRoutineView(cadences: cadences)
@@ -140,16 +143,65 @@ struct DancePlannerView: View {
         }
     }
 
+    /// What a dancer comes here to do is up here: Pridať (to the chosen day) and the list of competitions from KSIS.
     private var header: some View {
-        HStack {
+        HStack(spacing: 8) {
             Text("KALENDÁR")
                 .font(.system(.footnote, design: .rounded).weight(.black))
                 .foregroundColor(.white)
                 .tracking(2.6)
-            Spacer()
+            Spacer(minLength: 8)
+            if section == .calendar {
+                ksisListButton
+                addMenu
+            }
         }
-        .padding(.horizontal, 24)
+        .padding(.leading, 24)
+        .padding(.trailing, 20)
         .padding(.top, 6)
+    }
+
+    /// What KSIS announces, with Pridať sending a competition to the Kalendár.
+    private var ksisListButton: some View {
+        NavigationLink { KSISCalendarView() } label: {
+            Label("Súťaže z KSIS", systemImage: "calendar")
+                .font(.caption.weight(.bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .foregroundColor(Color.gold400)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(Color.white.opacity(0.08), in: Capsule())
+                .overlay(Capsule().stroke(Color.gold400.opacity(0.4), lineWidth: 0.5))
+                .frame(minHeight: 44)
+        }
+        .buttonStyle(.pressable)
+        .layoutPriority(1)
+        .accessibilityIdentifier("plan.calendar.ksis")
+    }
+
+    private var addMenu: some View {
+        Menu {
+            Button { add(.solo) } label: { Label("Samotréning", systemImage: "figure.dance") }
+            Button { add(.lesson) } label: { Label("Lekcia", systemImage: "person.2.fill") }
+            Button { add(.competition) } label: { Label(String(localized: "Súťaž"), systemImage: "trophy.fill") }
+            Button { add(.weekly) } label: { Label("Týždenný tréning", systemImage: "repeat") }
+        } label: {
+            Label("Pridať", systemImage: "plus")
+                .font(.caption.weight(.bold))
+                .foregroundColor(Color.obsidian900)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(Color.gold400, in: Capsule())
+                .frame(minHeight: 44)
+        }
+        .layoutPriority(1)
+        .accessibilityIdentifier("plan.calendar.add")
+        .tourTarget(.calendarAdd)
+    }
+
+    private func add(_ kind: NewPlanItem.Kind) {
+        adding = NewPlanItem(kind: kind, day: selectedDay ?? today)
     }
 
     private var sectionSwitcher: some View {

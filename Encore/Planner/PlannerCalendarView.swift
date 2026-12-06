@@ -302,12 +302,15 @@ struct TrainingOccurrenceCard: View {
 // MARK: - Kalendár → Mesiac
 /// Everything on one calendar: trainings (white dot weekly, gold dot one-off), planned competitions (dashed
 /// ring), danced competitions from KSIS (ring, filled for a podium). The tapped day lists its trainings,
-/// competitions, results and the notes written that day; "+" adds to that day.
+/// competitions, results and the notes written that day. Pridať in the Kalendár header adds to that day, so the chosen
+/// day and the sheet it opens belong to the screen above.
 struct PlannerCalendarView: View {
     let cadences: [TrainingCadence]
     let logs: [TrainingLogEntry]
     let competitions: [PlannedCompetition]
     let sessions: [PlannedSession]
+    @Binding var selectedDay: Date?
+    @Binding var adding: NewPlanItem?
     var onOpenRoutine: () -> Void = {}
 
     @Environment(\.modelContext) private var modelContext
@@ -315,8 +318,6 @@ struct PlannerCalendarView: View {
     @Query(sort: \InstantNote.createdAt) private var notes: [InstantNote]
 
     @State private var month = MonthCalendarCard.startOfMonth(Date())
-    @State private var selectedDay: Date? = PlannerCalendar.startOfDay(Date())
-    @State private var adding: NewPlanItem?
     @State private var editingCompetition: PlannedCompetition?
     @State private var editingSession: PlannedSession?
     @State private var editingCadence: TrainingCadence?
@@ -394,9 +395,7 @@ struct PlannerCalendarView: View {
         let isEmpty = trainings.isEmpty && dayCompetitions.isEmpty && dayResults.isEmpty && dayNotes.isEmpty
 
         return VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: dayTitle(day), systemImage: "calendar") {
-                addMenu(day)
-            }
+            HomeSectionHeader(title: dayTitle(day), systemImage: "calendar")
 
             if isEmpty {
                 emptyDay(day)
@@ -427,25 +426,6 @@ struct PlannerCalendarView: View {
                 notesList(dayNotes)
             }
         }
-    }
-
-    private func addMenu(_ day: Date) -> some View {
-        Menu {
-            Button { adding = NewPlanItem(kind: .solo, day: day) } label: { Label("Samotréning", systemImage: "figure.dance") }
-            Button { adding = NewPlanItem(kind: .lesson, day: day) } label: { Label("Lekcia", systemImage: "person.2.fill") }
-            Button { adding = NewPlanItem(kind: .competition, day: day) } label: { Label(String(localized: "Súťaž"), systemImage: "trophy.fill") }
-            Button { adding = NewPlanItem(kind: .weekly, day: day) } label: { Label("Týždenný tréning", systemImage: "repeat") }
-        } label: {
-            Label("Pridať", systemImage: "plus")
-                .font(.caption.weight(.bold))
-                .foregroundColor(Color.obsidian900)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 6)
-                .background(Color.gold400, in: Capsule())
-                .frame(minHeight: 44)
-        }
-        .accessibilityIdentifier("plan.calendar.add")
-        .tourTarget(.calendarAdd)
     }
 
     @ViewBuilder

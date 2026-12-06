@@ -2,35 +2,22 @@ import SwiftUI
 import SwiftData
 import UserNotifications
 
-/// Under the calendar, what matters now: reminders that are off, the next competition (with Súťažný deň the
-/// day before and on the day) and the open Top 3. Today's trainings are in the calendar's day.
+/// Under the calendar's day, what matters now: reminders that are off, and the open Top 3. Today's trainings are in the
+/// calendar's day; the next competition, with its Súťažný deň, is in the Súťaže list.
 struct PlannerTodayView: View {
-    let competitions: [PlannedCompetition]
     /// Something is planned, so reminders matter.
     let hasPlan: Bool
 
     @ObservedObject private var notifications = NotificationManager.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
-    @State private var competitionDay: PlannedCompetition?
-    @State private var showPaywall = false
-
-    private var today: Date { PlannerCalendar.startOfDay(Date()) }
 
     /// Reminders need the system permission; a dancer who switched them off inside Encore is left alone.
     private var remindersBlocked: Bool { !notifications.isAuthorized && hasPlan }
 
-    private var nextCompetition: PlannedCompetition? {
-        competitions.first { $0.intent != .declined && PlannerCalendar.startOfDay($0.date) >= today }
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             if remindersBlocked { remindersCard }
-            if let comp = nextCompetition { competitionCard(comp) }
             LessonPrioritiesSection()
         }
-        .fullScreenCover(item: $competitionDay) { CompetitionDayView(competition: $0) }
-        .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .plus) }
     }
 
     // MARK: Reminders off
@@ -70,59 +57,6 @@ struct PlannerTodayView: View {
                 await UIApplication.shared.open(url)
             }
         }
-    }
-
-    // MARK: Competition
-    private func competitionCard(_ comp: PlannedCompetition) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            plannerSectionTitle(String(localized: "NAJBLIŽŠIA SÚŤAŽ"))
-            HStack(alignment: .firstTextBaseline) {
-                Text("\(PlannerCalendar.daysText(until: comp.date)) — \(comp.name)")
-                    .font(.callout.weight(.bold))
-                    .foregroundColor(.white)
-                Spacer(minLength: 8)
-                CompetitionIntentChip(intent: comp.intent)
-            }
-            if !comp.city.isEmpty {
-                Text(comp.city)
-                    .font(.footnote)
-                    .foregroundColor(Color.textSecondary)
-            }
-            KSISChangeNotice(competition: comp)
-            // The day before and on the day: the dances with the coach's Top 3 (Plus).
-            if (0...1).contains(PlannerCalendar.calendar.dateComponents([.day], from: today, to: PlannerCalendar.startOfDay(comp.date)).day ?? -1) {
-                competitionDayButton(comp)
-            }
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .plannerCard()
-    }
-
-    private func competitionDayButton(_ comp: PlannedCompetition) -> some View {
-        let hasPlus = subscriptionManager.currentTier >= .plus
-        return Button {
-            if hasPlus { competitionDay = comp } else { showPaywall = true }
-        } label: {
-            HStack(spacing: 8) {
-                Image(systemName: hasPlus ? "list.number" : "lock.fill")
-                Text("Súťažný deň: tance a tvoje Top 3")
-                Spacer(minLength: 0)
-                if !hasPlus {
-                    Text("PLUS")
-                        .font(.system(.caption2, design: .rounded).weight(.black))
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(Color.obsidian900.opacity(0.2), in: Capsule())
-                }
-            }
-            .font(.subheadline.weight(.bold))
-            .foregroundColor(Color.obsidian900)
-            .padding(.horizontal, 14)
-            .frame(minHeight: 44)
-            .background(Color.gold400, in: Capsule())
-        }
-        .buttonStyle(.pressable)
-        .padding(.top, 4)
     }
 }
 
