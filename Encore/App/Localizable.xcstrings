@@ -20129,22 +20129,6 @@
         }
       }
     },
-    "Tam vyberieš, či ideš, a nájdeš Propozície aj Mapu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "There you choose whether you are going, and find the Info sheet and Map."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tam vyberieš, či ideš, a nájdeš Propozície aj Mapu."
-          }
-        }
-      }
-    },
     "Tance v poradí a pri každom tvoje Top 3 od trénera. Pred kolom si ich prečítaš za 10 sekúnd." : {
       "localizations" : {
         "en" : {

@@ -440,8 +440,8 @@ struct KSISEventSheet: View {
 
     @ViewBuilder
     private var addButton: some View {
-        if isAdded {
-            AddedConfirmation { confirmsRemoval = true }
+        if let plannedHere {
+            AddedConfirmation(competition: plannedHere) { confirmsRemoval = true }
                 .transition(.scale(scale: 0.92).combined(with: .opacity))
         } else {
             PrimarySheetButton(title: String(localized: "Pridať"), isLoading: false, isEnabled: true, action: add)
@@ -477,9 +477,10 @@ struct KSISEventSheet: View {
     }
 }
 
-/// What Pridať did, in words: where the competition went, that the decision is there, and what it has there. The check
-/// pops and a gold line draws round the row as it arrives.
+/// What Pridať did, in words: where the competition went, and the decision that waits there, which can be made right
+/// here (Idem, Zvažujem, Neidem). The check pops and a gold line draws round the row as it arrives.
 private struct AddedConfirmation: View {
+    let competition: PlannedCompetition
     let remove: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -488,33 +489,31 @@ private struct AddedConfirmation: View {
     var body: some View {
         // Reduce Motion shows the finished row at once.
         let shown = arrived || reduceMotion
-        HStack(spacing: 12) {
-            Image(systemName: "checkmark")
-                .font(.footnote.weight(.black))
-                .foregroundColor(Color.obsidian900)
-                .frame(width: 30, height: 30)
-                .background(Color.gold400, in: Circle())
-                .scaleEffect(shown ? 1 : 0.3)
-                .animation(.spring(response: 0.45, dampingFraction: 0.5).delay(0.08), value: arrived)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark")
+                    .font(.footnote.weight(.black))
+                    .foregroundColor(Color.obsidian900)
+                    .frame(width: 30, height: 30)
+                    .background(Color.gold400, in: Circle())
+                    .scaleEffect(shown ? 1 : 0.3)
+                    .animation(.spring(response: 0.45, dampingFraction: 0.5).delay(0.08), value: arrived)
+                    .accessibilityHidden(true)
                 Text("Pridané do Kalendára")
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(Color.gold300)
-                Text("Tam vyberieš, či ideš, a nájdeš Propozície aj Mapu.")
-                    .font(.caption)
-                    .foregroundColor(Color.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 8)
+                Button("Odstrániť", action: remove)
+                    .font(.footnote.weight(.semibold))
+                    .foregroundColor(.white.opacity(0.7))
+                    .frame(minHeight: 44)
+                    .buttonStyle(.pressable)
             }
-            Spacer(minLength: 8)
-            Button("Odstrániť", action: remove)
-                .font(.footnote.weight(.semibold))
-                .foregroundColor(.white.opacity(0.7))
-                .frame(minHeight: 44)
-                .buttonStyle(.pressable)
+            CompetitionIntentPicker(competition: competition)
+                .padding(.bottom, 10)
         }
         .padding(.horizontal, 14)
-        .padding(.vertical, 8)
+        .padding(.top, 8)
         .background(Color.gold500.opacity(0.14), in: RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
             RoundedRectangle(cornerRadius: 18, style: .continuous)

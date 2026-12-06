@@ -23,7 +23,6 @@ struct PlannerCompetitionsView: View {
     @State private var showsOlderSeasons = false
     /// The visible read of the KSIS calendar, asked for from the line under the title.
     @State private var job: KSISUpdateJob?
-    @State private var decidedTick = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var today: Date { PlannerCalendar.startOfDay(Date()) }
@@ -62,7 +61,6 @@ struct PlannerCompetitionsView: View {
         // A read that finds something to warn about makes room for it and taps once.
         .animation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.82), value: ksisCalendar.readAt)
         .sensoryFeedback(.warning, trigger: warningCount) { old, new in new > old }
-        .sensoryFeedback(.selection, trigger: decidedTick)
         .sheet(item: $editing) { CompetitionEditorSheet(competition: $0) }
         .sheet(item: $openedPast) { PastCompetitionSheet(competition: $0) }
         .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .plus) }
@@ -99,7 +97,7 @@ struct PlannerCompetitionsView: View {
             VStack(alignment: .leading, spacing: 8) {
                 card(competition)
                 if competition.id == nearest?.id { competitionDayButton(competition) }
-                intentRow(competition)
+                CompetitionIntentPicker(competition: competition)
                 links(competition)
             }
         }
@@ -223,35 +221,44 @@ struct PlannerCompetitionsView: View {
         }
     }
 
-    /// Idem, Zvažujem or Neidem, one tap under the card: where a competition added from KSIS gets decided. Reminders come
-    /// with Idem.
-    private func intentRow(_ comp: PlannedCompetition) -> some View {
+}
+
+// MARK: - What the dancer decided
+/// Idem, Zvažujem or Neidem, one tap: where a competition added from KSIS gets decided, under its card in Kalendár and
+/// in the box that confirms Pridať. Reminders come with Idem.
+struct CompetitionIntentPicker: View {
+    let competition: PlannedCompetition
+
+    @Environment(\.modelContext) private var modelContext
+    @State private var decidedTick = 0
+
+    var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
                 ForEach([CompetitionIntent.going, .interested, .declined]) { intent in
-                    Button { choose(intent, for: comp) } label: {
-                        FilterChip(title: intent.title, isOn: comp.intent == intent)
+                    Button { choose(intent) } label: {
+                        FilterChip(title: intent.title, isOn: competition.intent == intent)
                     }
                     .buttonStyle(.pressable)
                 }
             }
-            if comp.intent == .interested {
+            if competition.intent == .interested {
                 Text("Vyber, či ideš. Pripomienky dostaneš, keď dáš Idem.")
                     .font(.caption2)
                     .foregroundColor(Color.textSecondary)
                     .transition(.opacity)
             }
         }
+        .sensoryFeedback(.selection, trigger: decidedTick)
     }
 
-    private func choose(_ intent: CompetitionIntent, for comp: PlannedCompetition) {
-        guard comp.intent != intent else { return }
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) { comp.setIntent(intent, context: modelContext) }
+    private func choose(_ intent: CompetitionIntent) {
+        guard competition.intent != intent else { return }
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.82)) { competition.setIntent(intent, context: modelContext) }
         decidedTick += 1
     }
 }
 
-// MARK: - What the dancer decided
 /// "Idem", "Zvažujem" or "Neidem" as a small capsule.
 struct CompetitionIntentChip: View {
     let intent: CompetitionIntent
