@@ -99,10 +99,12 @@ struct DancePlannerView: View {
                         }
                         .padding(.horizontal, 20)
                         .padding(.bottom, 120)
+                        .railEnd()
                         .transition(.opacity)
                         .id(today)
                     }
                     .scrollDismissesKeyboard(.interactively)
+                    .plannerSectionRail(dayIsToday: dayIsToday)
                 }
                 .padding(.top, 8)
             }
@@ -203,6 +205,9 @@ struct DancePlannerView: View {
     private func add(_ kind: NewPlanItem.Kind) {
         adding = NewPlanItem(kind: kind, day: selectedDay ?? today)
     }
+
+    /// What the rail calls the part with the chosen day.
+    private var dayIsToday: Bool { selectedDay.map(PlannerCalendar.calendar.isDateInToday) ?? false }
 
     private var sectionSwitcher: some View {
         HStack(spacing: 8) {

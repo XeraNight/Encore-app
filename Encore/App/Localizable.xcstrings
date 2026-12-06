@@ -8149,6 +8149,22 @@
         }
       }
     },
+    "Minulé" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Past"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minulé"
+          }
+        }
+      }
+    },
     "Modrá" : {
       "localizations" : {
         "en" : {
@@ -20305,6 +20321,22 @@
         }
       }
     },
+    "Tento týždeň" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This week"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tento týždeň"
+          }
+        }
+      }
+    },
     "Tento účet bol zablokovaný. Napíš na podporu." : {
       "localizations" : {
         "en" : {
@@ -30365,6 +30397,22 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Časti kalendára" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendar sections"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Časti kalendára"
           }
         }
       }

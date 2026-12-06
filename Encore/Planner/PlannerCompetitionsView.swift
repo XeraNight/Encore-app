@@ -85,6 +85,7 @@ struct PlannerCompetitionsView: View {
             plannerSectionTitle(String(localized: "NADCHÁDZAJÚCE SÚŤAŽE"))
             if let readAt = checkedAt { checkLine(readAt) }
         }
+        .railStop(.competitions)
 
         if upcoming.isEmpty {
             Text("Pridaj súťaž hore cez Pridať alebo vyber zo zoznamu z KSIS. Potom ťukni, či ideš. Ak ideš, appka ti pripomenie deň pred súťažou.")
@@ -108,6 +109,7 @@ struct PlannerCompetitionsView: View {
     private var pastList: some View {
         if !past.isEmpty {
             plannerSectionTitle(String(localized: "MINULÉ"))
+                .railStop(.past)
             ForEach(pastShown) { card($0) }
             if past.count > pastShown.count {
                 Button("Staršie sezóny (\(past.count - pastShown.count))") {

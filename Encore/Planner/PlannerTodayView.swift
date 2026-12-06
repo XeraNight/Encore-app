@@ -129,6 +129,7 @@ struct PlannerWeekSummary: View {
                 .homeCard(cornerRadius: 20)
                 .animation(.spring(response: 0.5, dampingFraction: 0.85), value: totals)
             }
+            .railStop(.week)
             .sheet(isPresented: $showTrends) { TrainingTrendsView(cadences: cadences, sessions: sessions, logs: logs) }
             .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .plus) }
         }

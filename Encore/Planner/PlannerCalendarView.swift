@@ -345,6 +345,7 @@ struct PlannerCalendarView: View {
                 selectsEmptyDays: true,
                 deselectsOnSecondTap: false
             )
+            .railStop(.calendar)
 
             if let day = selectedDay {
                 dayAgenda(day, results: resultsByDay[day] ?? [])
@@ -396,6 +397,7 @@ struct PlannerCalendarView: View {
 
         return VStack(alignment: .leading, spacing: 12) {
             HomeSectionHeader(title: dayTitle(day), systemImage: "calendar")
+                .railStop(.day)
 
             if isEmpty {
                 emptyDay(day)
