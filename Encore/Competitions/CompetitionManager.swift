@@ -63,6 +63,11 @@ final class CompetitionManager: ObservableObject {
     }
 
     var activeCouple: UserCouple? { couples.first(where: \.isCurrent) }
+    /// The current couple once its class is saved: before that its categories in the KSIS calendar cannot be told, and
+    /// "Moja kategória" would hide everything.
+    var coupleWithClass: UserCouple? {
+        activeCouple.flatMap { $0.stt.className != nil || $0.lat.className != nil ? $0 : nil }
+    }
     /// The couples before the current one, each once: KSIS keeps some couples under two ids.
     var previousCouples: [UserCouple] {
         var seen = Set(activeCouple.map { [$0.sameCoupleKey] } ?? [])

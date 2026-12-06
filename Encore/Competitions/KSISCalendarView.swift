@@ -18,10 +18,7 @@ struct KSISCalendarView: View {
 
     private var spring: Animation? { reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.82) }
 
-    /// The couple whose categories can be told: before its class is saved, "Moja kategória" would hide everything.
-    private var couple: UserCouple? {
-        manager.activeCouple.flatMap { $0.stt.className != nil || $0.lat.className != nil ? $0 : nil }
-    }
+    private var couple: UserCouple? { manager.coupleWithClass }
 
     /// Competitions from today on: the cached read goes stale day by day.
     private var upcoming: [KSISEvent] {
@@ -258,12 +255,13 @@ struct KSISCalendarView: View {
 }
 
 // MARK: - One competition in the list
-private struct KSISEventRow: View {
+/// Also what the new-competition window offers from the last KSIS read.
+struct KSISEventRow: View {
     let event: KSISEvent
     let couple: UserCouple?
     let intent: CompetitionIntent?
 
-    private var myCategories: [String] { couple.map(event.categories(for:)) ?? [] }
+    private var myCategories: [String] { event.categories(for: couple) }
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -356,7 +354,7 @@ struct KSISEventSheet: View {
 
     private var plannedHere: PlannedCompetition? { planned.first { $0.ksisPropId != nil && $0.ksisPropId == event.propId } }
     private var isAdded: Bool { plannedHere != nil }
-    private var myCategories: [String] { couple.map(event.categories(for:)) ?? [] }
+    private var myCategories: [String] { event.categories(for: couple) }
 
     var body: some View {
         NavigationStack {

@@ -154,6 +154,46 @@ struct KSISCalendarTests {
         #expect(line(of: []) == nil)
     }
 
+    // MARK: Offering a competition typed by hand
+
+    private func day(_ month: Int, _ dayOfMonth: Int) throws -> Date {
+        try #require(PlannerCalendar.calendar.date(from: DateComponents(year: 2026, month: month, day: dayOfMonth)))
+    }
+
+    private func offered(_ text: String, on day: Date, limit: Int = 3) throws -> [Int?] {
+        KSISEvent.matches(typed: text, on: day, in: try fixture(), limit: limit).map(\.propId)
+    }
+
+    @Test func aDayWithNothingTypedOffersItsCompetitionsButNoCourses() throws {
+        #expect(try offered("", on: day(12, 13)) == [2299])
+        #expect(try offered("", on: day(12, 12)) == [2417])
+        #expect(try offered("", on: day(12, 14)).isEmpty)
+    }
+
+    @Test func aTypedNameOffersEveryDayNearestFirst() throws {
+        #expect(try offered("laugaricio", on: day(12, 13)) == [2299, 2417])
+        #expect(try offered("laugaricio", on: day(12, 12)) == [2417, 2299])
+    }
+
+    @Test func accentsCapitalsAndTheTownDoNotMatter() throws {
+        #expect(try offered("TRENCIN", on: day(12, 13)) == [2299, 2417])
+        #expect(try offered("lau CUP", on: day(12, 12)) == [2417, 2299])
+    }
+
+    @Test func everyTypedWordMustFit() throws {
+        #expect(try offered("laugaricio wdsf", on: day(12, 13)).isEmpty)
+        #expect(try offered("vzdelavanie", on: day(12, 12)).isEmpty)
+    }
+
+    @Test func aSingleLetterIsNotATypedName() throws {
+        #expect(try offered("l", on: day(12, 13)) == [2299])
+    }
+
+    @Test func theOfferIsShort() throws {
+        #expect(try offered("cup", on: day(12, 13), limit: 2).count == 2)
+        #expect(try offered("cup", on: day(12, 13)).count == 3)
+    }
+
     @Test func aRobotCheckIsNeverACalendar() {
         #expect(throws: KSISCalendarPage.Failure.challenge) {
             try KSISCalendarPage.parse("<title>Len chvíľu...</title>Prebieha bezpečnostné overenie")

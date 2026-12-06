@@ -338,6 +338,9 @@ struct CompetitionEditorSheet: View {
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var calendar = KSISCalendarStore.shared
+    @ObservedObject private var manager = CompetitionManager.shared
+    @Query private var planned: [PlannedCompetition]
 
     @State private var name = ""
     @State private var city = ""
@@ -349,14 +352,43 @@ struct CompetitionEditorSheet: View {
     @State private var loaded: String?
     /// Categories from KSIS ("Dospelí D ŠTT") stay as they are unless the discipline is changed here.
     @State private var loadedDiscipline: String?
+    /// The competition picked from what KSIS offers.
+    @State private var picked: KSISEvent?
+    @State private var pickTick = 0
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private var couple: UserCouple? { manager.coupleWithClass }
+
+    /// What the last KSIS read has for the chosen day or the name typed so far, less what is already in Kalendár. Only a
+    /// new competition is offered any: one already there is changed, not found again.
+    private var suggestions: [KSISEvent] {
+        guard competition == nil else { return [] }
+        return KSISEvent.matches(typed: name, on: date, in: calendar.events.filter { !isPlanned($0) })
+    }
+
+    /// Kalendár has it already: the same KSIS number, or the same name on the same day.
+    private func isPlanned(_ event: KSISEvent) -> Bool {
+        planned.contains { plan in
+            if let propId = event.propId, plan.ksisPropId == propId { return true }
+            guard let day = event.dateValue else { return false }
+            return plan.name == event.name && PlannerCalendar.calendar.isDate(plan.date, inSameDayAs: day)
+        }
+    }
+
+    /// The KSIS competition this one is linked to: the one picked, for as long as the name and the day are still its own.
+    private var linked: KSISEvent? {
+        guard let picked, let day = picked.dateValue, trimmedName == picked.name,
+              PlannerCalendar.calendar.isDate(day, inSameDayAs: date) else { return nil }
+        return picked
+    }
 
     private var signature: String {
         [name, city, "\(date.timeIntervalSince1970)", discipline, intent.rawValue, "\(inCalendar)"].joined(separator: "|")
     }
 
     var body: some View {
+        let offered = suggestions
         PlannerEditorScaffold(
             title: competition == nil ? String(localized: "Nová súťaž") : String(localized: "Upraviť súťaž"),
             canSave: !trimmedName.isEmpty,
@@ -374,6 +406,7 @@ struct CompetitionEditorSheet: View {
         ) {
             PlannerFormSection(title: String(localized: "SÚŤAŽ"), systemImage: "trophy.fill") {
                 PlannerTextField(placeholder: String(localized: "Názov (napr. Grand Prix Žilina)"), text: $name, systemImage: "textformat")
+                KSISSuggestions(events: offered, couple: couple, linked: linked, pick: pick)
                 PlannerTextField(placeholder: String(localized: "Mesto"), text: $city, systemImage: "mappin.and.ellipse")
                 PlannerDateRow(title: String(localized: "Dátum"), systemImage: "calendar", date: $date)
                 PlannerChoice(options: PlannerDisciplineChoice.competition, selection: $discipline)
@@ -394,8 +427,27 @@ struct CompetitionEditorSheet: View {
                 .opacity(intent == .declined ? 0.5 : 1)
             }
         }
+        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: offered.map(\.id))
         .sensoryFeedback(.success, trigger: saveTick)
+        .sensoryFeedback(.selection, trigger: pickTick)
         .onAppear(perform: load)
+    }
+
+    /// A competition from KSIS fills the form as typing would. Saved as it was picked, it is linked to KSIS: its Propozície,
+    /// the entries and what KSIS changes then follow it. A second tap lets go; the fields stay as they are.
+    private func pick(_ event: KSISEvent) {
+        guard let day = event.dateValue else { return }
+        if linked?.id == event.id {
+            picked = nil
+        } else {
+            picked = event
+            name = event.name
+            city = event.venue.isEmpty ? (event.city ?? "") : event.venue
+            date = day
+            let mine = event.categories(for: couple)
+            if !mine.isEmpty { discipline = PlannerDisciplineChoice.competitionValue(from: mine) }
+        }
+        pickTick += 1
     }
 
     private func load() {
@@ -425,7 +477,12 @@ struct CompetitionEditorSheet: View {
         target.name = trimmedName
         target.city = city.trimmingCharacters(in: .whitespacesAndNewlines)
         target.date = date
-        if discipline != loadedDiscipline {
+        if let propId = linked?.propId { target.ksisPropId = propId }
+        // The categories KSIS lists for the couple stay as KSIS writes them while the discipline is the one they name.
+        let kept = linked.map { $0.categories(for: couple) } ?? []
+        if !kept.isEmpty, discipline == PlannerDisciplineChoice.competitionValue(from: kept) {
+            target.targetCategories = kept
+        } else if discipline != loadedDiscipline {
             target.targetCategories = PlannerDisciplineChoice.competitionCategories(for: discipline)
         }
         target.intent = intent
@@ -456,6 +513,61 @@ struct CompetitionEditorSheet: View {
             modelContext.saveOrLog()
         }
         dismiss()
+    }
+}
+
+// MARK: - Found in KSIS
+/// What the last KSIS read has for the day or the name typed, to pick instead of typing the rest. It sits right under
+/// the name, where the dancer is typing, and nothing is shown when KSIS has nothing for them.
+private struct KSISSuggestions: View {
+    let events: [KSISEvent]
+    let couple: UserCouple?
+    /// The one the form is linked to as it stands.
+    let linked: KSISEvent?
+    let pick: (KSISEvent) -> Void
+
+    var body: some View {
+        if !events.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("NÁJDENÉ V KSIS")
+                    .font(.system(.caption2, design: .rounded).weight(.black))
+                    .tracking(1)
+                    .foregroundColor(Color.gold400)
+                    .accessibilityAddTraits(.isHeader)
+                VStack(spacing: 0) {
+                    ForEach(events) { event in
+                        Button { pick(event) } label: {
+                            KSISEventRow(event: event, couple: couple, intent: nil)
+                                .overlay(alignment: .trailing) {
+                                    if linked?.id == event.id {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .foregroundColor(Color.gold400)
+                                            .padding(.trailing, 14)
+                                            .transition(.scale(scale: 0.3).combined(with: .opacity))
+                                            .accessibilityHidden(true)
+                                    }
+                                }
+                        }
+                        .buttonStyle(.pressable(scale: 0.98))
+                        .accessibilityAddTraits(linked?.id == event.id ? .isSelected : [])
+                        if event.id != events.last?.id { HomeRowDivider() }
+                    }
+                }
+                .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).stroke(Color.white.opacity(0.08), lineWidth: 1))
+                Group {
+                    if linked == nil {
+                        Text("Ťukni na súťaž a vyplní sa z KSIS.")
+                    } else {
+                        Text("Prepojené s KSIS. Propozície a zmeny uvidíš pri súťaži.")
+                    }
+                }
+                .font(.caption)
+                .foregroundColor(Color.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            .transition(.opacity.combined(with: .move(edge: .top)))
+        }
     }
 }
 

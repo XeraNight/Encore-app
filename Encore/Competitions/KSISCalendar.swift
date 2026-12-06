@@ -180,8 +180,9 @@ extension KSISEvent {
 extension KSISEvent {
     /// The categories of this competition the couple dances by its KSIS age category and classes, as KSIS writes
     /// them ("Dospelí D ŠTT"), and the Slovenský pohár when the couple is in it. Nothing else is assumed: who may
-    /// start in another class or at MSR is in the rules, not here.
-    func categories(for couple: UserCouple) -> [String] {
+    /// start in another class or at MSR is in the rules, not here. None without a couple.
+    func categories(for couple: UserCouple?) -> [String] {
+        guard let couple else { return [] }
         let names = Self.ownCategoryNames(for: couple)
         return categories.filter { names.contains(Self.folded($0)) }
     }
@@ -293,6 +294,32 @@ extension KSISEvent {
         var parts = Family.allCases.filter(families.contains).map(\.title)
         if !ages.isEmpty { parts.append(ages.sorted { $0.rawValue < $1.rawValue }.map(\.title).joined(separator: ", ")) }
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+}
+
+// MARK: - Matching a competition typed by hand
+extension KSISEvent {
+    /// The competitions of the last read that a competition being added by hand may be, to offer instead of typing: the
+    /// ones on `day` while the name is empty, otherwise those whose name or town holds every word typed, the nearest
+    /// to `day` first. Courses and cancelled lines are left out, and so is a single typed letter, which fits everything.
+    static func matches(typed text: String, on day: Date, in events: [KSISEvent], limit: Int = 3) -> [KSISEvent] {
+        let words = folded(text).split { !$0.isLetter && !$0.isNumber }.map(String.init)
+        let typed = words.joined().count >= 2 ? words : []
+        let calendar = PlannerCalendar.calendar
+        let anchor = calendar.startOfDay(for: day)
+        let dated = events.compactMap { event -> (event: KSISEvent, date: Date)? in
+            guard event.isCompetition, !event.isCancelled, let date = event.dateValue else { return nil }
+            return (event, date)
+        }
+        let found = dated.filter { entry in
+            if typed.isEmpty { return calendar.isDate(entry.date, inSameDayAs: anchor) }
+            let haystack = folded(entry.event.name + " " + (entry.event.city ?? entry.event.venue))
+            return typed.allSatisfy(haystack.contains)
+        }
+        let nearest = found.sorted { first, second in
+            (abs(first.date.timeIntervalSince(anchor)), first.event.name) < (abs(second.date.timeIntervalSince(anchor)), second.event.name)
+        }
+        return nearest.prefix(limit).map(\.event)
     }
 }
 

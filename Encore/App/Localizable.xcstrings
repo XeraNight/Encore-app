@@ -11013,6 +11013,22 @@
         }
       }
     },
+    "NÁJDENÉ V KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FOUND IN KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NÁJDENÉ V KSIS"
+          }
+        }
+      }
+    },
     "NÁJDI SA V KSIS" : {
       "localizations" : {
         "en" : {
@@ -15885,6 +15901,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prepojené"
+          }
+        }
+      }
+    },
+    "Prepojené s KSIS. Propozície a zmeny uvidíš pri súťaži." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linked to KSIS. You will see the Info sheet and any changes on the competition."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prepojené s KSIS. Propozície a zmeny uvidíš pri súťaži."
           }
         }
       }
@@ -31245,6 +31277,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ťukni na podujatie a potom na Prihlášky. Ukážem, či ste prihlásení, a pridáš si súťaž do kalendára."
+          }
+        }
+      }
+    },
+    "Ťukni na súťaž a vyplní sa z KSIS." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a competition and the form fills in from KSIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni na súťaž a vyplní sa z KSIS."
           }
         }
       }
