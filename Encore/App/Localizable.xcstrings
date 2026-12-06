@@ -3499,6 +3499,22 @@
         }
       }
     },
+    "Deti" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Children"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deti"
+          }
+        }
+      }
+    },
     "Deň" : {
       "localizations" : {
         "en" : {
@@ -3639,6 +3655,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dnes súťaž"
+          }
+        }
+      }
+    },
+    "Do 21" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Under 21"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Do 21"
           }
         }
       }
@@ -3815,6 +3847,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dopíš k hlasovke (nepovinné)"
+          }
+        }
+      }
+    },
+    "Dospelí" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adults"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dospelí"
           }
         }
       }
@@ -6071,6 +6119,22 @@
         }
       }
     },
+    "Juniori" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juniors"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Juniori"
+          }
+        }
+      }
+    },
     "K figúre" : {
       "localizations" : {
         "en" : {
@@ -8161,6 +8225,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minulé"
+          }
+        }
+      }
+    },
+    "Mládež" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Youth"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mládež"
           }
         }
       }
@@ -18097,6 +18177,22 @@
         }
       }
     },
+    "Seniori" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seniors"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seniori"
+          }
+        }
+      }
+    },
     "Server lístok nevytvoril (%lld, %@).%@" : {
       "localizations" : {
         "en" : {
@@ -19373,6 +19469,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SÚŤAŽE · %@"
+          }
+        }
+      }
+    },
+    "Sólo" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sólo"
           }
         }
       }

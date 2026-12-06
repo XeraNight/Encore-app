@@ -221,6 +221,81 @@ extension KSISEvent {
     }
 }
 
+// MARK: - What is danced that day
+extension KSISEvent {
+    /// What KSIS lists next to the ordinary couples' categories, named by a word in the category: "WDSF Open Standard
+    /// Senior V", "MSR Dospelí ŠTT", "SP JUN ŠTT", "Sólo Junior II Bronz ŠTT", "Synchro Open LAT". In the order they are shown.
+    private enum Family: String, CaseIterable {
+        case wdsf, msr, cup = "sp", solo, synchro
+
+        var title: String {
+            switch self {
+            case .wdsf: return "WDSF"
+            case .msr: return String(localized: "MSR")
+            case .cup: return String(localized: "Slovenský pohár")
+            case .solo: return String(localized: "Sólo")
+            case .synchro: return "Synchro"
+            }
+        }
+    }
+
+    /// The age groups of the couples' categories, in the order KSIS lists them.
+    private enum AgeGroup: Int {
+        case children, juniors, youth, under21, adults, seniors
+
+        var title: String {
+            switch self {
+            case .children: return String(localized: "Deti")
+            case .juniors: return String(localized: "Juniori")
+            case .youth: return String(localized: "Mládež")
+            case .under21: return String(localized: "Do 21")
+            case .adults: return String(localized: "Dospelí")
+            case .seniors: return String(localized: "Seniori")
+            }
+        }
+
+        /// The groups a category names ("Junior II D ŠTT", "Deti II E", "Do 21"), from its words without accents or capitals.
+        static func groups(in words: [String]) -> [AgeGroup] {
+            words.enumerated().compactMap { index, word -> AgeGroup? in
+                switch word {
+                case "deti": return .children
+                case "junior", "juniori", "jun": return .juniors
+                case "mladez": return .youth
+                case "dospeli": return .adults
+                case "senior", "seniori": return .seniors
+                case "do" where words.dropFirst(index + 1).first == "21": return .under21
+                default: return nil
+                }
+            }
+        }
+    }
+
+    /// A short line on what a day of the competition holds, so the days of one competition (two days in one hall) can be
+    /// told apart in the list: "WDSF", or "Sólo · Deti, Juniori, Dospelí". Only what the categories KSIS lists say: WDSF,
+    /// MSR, Slovenský pohár, Sólo and Synchro where such a category is there, and the age groups of the ordinary couples'
+    /// categories (those of the others have names of their own, "SP JUN" or WDSF's "Youth", and are not read as ages).
+    /// Nil when KSIS lists nothing to say.
+    var dancedLine: String? {
+        var families: Set<Family> = kind == .wdsf ? [.wdsf] : []
+        var ages: Set<AgeGroup> = []
+        for category in categories {
+            let words = Self.folded(category).split { !$0.isLetter && !$0.isNumber }.map(String.init)
+            let named = Family.allCases.filter { words.contains($0.rawValue) }
+            if named.isEmpty {
+                ages.formUnion(AgeGroup.groups(in: words))
+            } else {
+                families.formUnion(named)
+            }
+        }
+        // The name of a Slovak cup round or of a championship already says what it is.
+        if kind == .slovakCup { families.remove(.cup) }
+        if kind == .championship { families.remove(.msr) }
+        var parts = Family.allCases.filter(families.contains).map(\.title)
+        if !ages.isEmpty { parts.append(ages.sorted { $0.rawValue < $1.rawValue }.map(\.title).joined(separator: ", ")) }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+}
+
 // MARK: - Filter
 /// The calendar's filters, the same as KSIS's own and the city from the map.
 struct KSISCalendarFilter: Equatable {

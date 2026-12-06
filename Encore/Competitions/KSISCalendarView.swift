@@ -287,6 +287,13 @@ private struct KSISEventRow: View {
                     .font(.caption)
                     .foregroundColor(Color.textSecondary)
                     .lineLimit(1)
+                // What the day holds: the days of one competition differ here.
+                if let danced = event.dancedLine {
+                    Text(danced)
+                        .font(.caption2.weight(.medium))
+                        .foregroundColor(Color.textSecondary)
+                        .lineLimit(1)
+                }
                 if !myCategories.isEmpty {
                     Text(myCategories.joined(separator: " · "))
                         .font(.caption2.weight(.semibold))

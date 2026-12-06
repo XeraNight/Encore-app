@@ -95,6 +95,65 @@ struct KSISCalendarTests {
         #expect(!events.contains { $0.kind == .other && KSISCalendarFilter(onlyMine: false).matches($0, couple: nil) })
     }
 
+    // MARK: What is danced that day
+
+    private func danced(_ propId: Int) throws -> String? {
+        try #require(try fixture().first { $0.propId == propId }).dancedLine
+    }
+
+    private func line(of categories: [String], kind: KSISEvent.Kind = .competition) -> String? {
+        KSISEvent(propId: nil, name: "Cup", date: "2026-12-13", venue: "Košice", city: "Košice", organizer: "", note: nil,
+                  categories: categories, kind: kind, isCancelled: false, registered: nil, hasTimetable: false).dancedLine
+    }
+
+    /// Laugaricio cup is two days in one hall: WDSF on Saturday, the ordinary categories on Sunday.
+    @Test func twoDaysOfOneCompetitionAreToldApart() throws {
+        #expect(try danced(2417) == "WDSF")
+        #expect(try danced(2299) == "Deti, Juniori, Dospelí")
+    }
+
+    @Test func soloIsNamedAndTheAgeGroupsAreOnlyTheCouples() throws {
+        #expect(try danced(2410) == "Sólo · Deti, Juniori, Dospelí")
+        #expect(try danced(2277) == "Sólo · Juniori, Dospelí")
+    }
+
+    /// The name of a round says it is the Slovak cup; its own junior categories ("SP JUN") are not age groups.
+    @Test func aSlovakCupDayIsNotNamedTwice() throws {
+        #expect(try danced(2406) == "Juniori, Dospelí")
+        #expect(line(of: ["SP ŠTT", "SP LAT", "SP JUN ŠTT", "SP JUN LAT"], kind: .slovakCup) == nil)
+        #expect(line(of: ["SP JUN ŠTT"]) == "Slovenský pohár")
+    }
+
+    @Test func aChampionshipIsNotNamedTwice() throws {
+        let championship = try #require(try fixture().first { $0.kind == .championship && $0.date == "2027-01-23" })
+        #expect(championship.dancedLine == nil)
+        #expect(line(of: ["MSR Dospelí ŠTT"]) == "MSR")
+    }
+
+    @Test func wdsfLinesAreWDSFWithOrWithoutCategories() throws {
+        #expect(try danced(2430) == "WDSF")
+        let grandPrix = try #require(try fixture().first { $0.kind == .wdsf && $0.date == "2027-05-15" })
+        #expect(grandPrix.categories.isEmpty)
+        #expect(grandPrix.dancedLine == "WDSF")
+    }
+
+    @Test func aMixedDayNamesWDSFSoloAndTheAgeGroups() throws {
+        let day = try #require(try fixture().first { $0.name == "WDSF Košice open 2027" && $0.date == "2027-06-05" })
+        #expect(day.dancedLine == "WDSF · Sólo · Deti, Juniori, Dospelí")
+    }
+
+    @Test func ageGroupsComeInKSISOrderWithoutAccentsOrCapitalsMattering() {
+        let groups = line(of: ["SENIOR I D ŠTT", "Dospeli D STT", "Do 21 B LAT", "Mládež C LAT", "Junior II E", "Deti I E", "Deti II D ŠTT"])
+        #expect(groups == "Deti, Juniori, Mládež, Do 21, Dospelí, Seniori")
+        #expect(line(of: ["Synchro Deti II Bronz LAT", "Synchro Open LAT"]) == "Synchro")
+    }
+
+    @Test func aLineWithNothingToSayHasNoLine() throws {
+        let course = try #require(try fixture().first { $0.kind == .other })
+        #expect(course.dancedLine == nil)
+        #expect(line(of: []) == nil)
+    }
+
     @Test func aRobotCheckIsNeverACalendar() {
         #expect(throws: KSISCalendarPage.Failure.challenge) {
             try KSISCalendarPage.parse("<title>Len chvíľu...</title>Prebieha bezpečnostné overenie")
