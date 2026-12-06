@@ -6,18 +6,18 @@ import WidgetKit
 /// One tap from the Lock Screen into Encore. Apple opens an app from a control only through an `OpenIntent`
 /// that is in both the app and the widget extension, so this file is in both targets. The system opens Encore and
 /// runs the intent there; the app's `perform()` (QuickActions.swift) takes it to the camera, a voice note, a text
-/// note or KSIS. A universal link returned from the intent is dropped, so the intent names the screen itself.
+/// note or the Slovak Cup. A universal link returned from the intent is dropped, so the intent names the screen itself.
 
 /// What a control opens; the raw values are the `QuickAction` cases.
 enum QuickControlTarget: String, AppEnum {
-    case video, voice, text, ksis
+    case video, voice, text, results
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation = "Obrazovka Encore"
     static var caseDisplayRepresentations: [QuickControlTarget: DisplayRepresentation] = [
         .video: "Natočiť video",
         .voice: "Hlasová poznámka",
         .text: "Poznámka",
-        .ksis: "Kalendár súťaží",
+        .results: "Pohár",
     ]
 }
 
@@ -70,14 +70,14 @@ struct EncoreTextControl: ControlWidget {
     }
 }
 
-struct EncoreKSISControl: ControlWidget {
+struct EncoreCupControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
-        StaticControlConfiguration(kind: "com.jakub.encore.control.ksis") {
-            ControlWidgetButton(action: OpenQuickActionIntent(.ksis)) {
-                Label("Kalendár súťaží", systemImage: "trophy.fill")
+        StaticControlConfiguration(kind: "com.jakub.encore.control.cup") {
+            ControlWidgetButton(action: OpenQuickActionIntent(.results)) {
+                Label("Pohár", systemImage: "trophy.fill")
             }
         }
-        .displayName("Kalendár súťaží")
-        .description("Otvorí kalendár súťaží v KSIS, s prihláškami ku každému podujatiu.")
+        .displayName("Pohár")
+        .description("Otvorí tvoje súťaže: miesto v Slovenskom pohári, body a posledné výsledky.")
     }
 }

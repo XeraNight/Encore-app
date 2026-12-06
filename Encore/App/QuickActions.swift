@@ -8,7 +8,9 @@ import Foundation
 /// `encore://quick/<action>` open the same screens from the Apple Wallet card and the web. Without Encore installed
 /// the web sends the link to the download page.
 enum QuickAction: String, CaseIterable {
-    /// `results` is the Apple Wallet card's "membership benefits" action: Súťaže a body.
+    /// `results` opens Súťaže (the Slovak Cup place, points, results): the Lock Screen's Pohár button and the Apple
+    /// Wallet card's "membership benefits" action. `ksis` is the Wallet card's schedule action: the KSIS competition
+    /// calendar. No Lock Screen button opens it; the Home logo and the Kalendár tab are where it lives.
     case video, voice, text, ksis, results
 
     init?(url: URL) {
@@ -25,7 +27,7 @@ enum QuickAction: String, CaseIterable {
         self = action
     }
 
-    /// The KSIS button opens the competition calendar (upcoming events and their entry lists).
+    /// The Wallet card's schedule action opens the KSIS competition calendar (upcoming events and their entry lists).
     static let ksisCalendarURL = URL(string: "https://\(KSISBrowserView.host)/menu.php?akcia=KS")
 }
 

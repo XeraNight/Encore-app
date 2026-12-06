@@ -12,7 +12,7 @@ struct EncoreWidgetBundle: WidgetBundle {
         EncoreVideoControl()
         EncoreVoiceControl()
         EncoreTextControl()
-        EncoreKSISControl()
+        EncoreCupControl()
     }
 }
 

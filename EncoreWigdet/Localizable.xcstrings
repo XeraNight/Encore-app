@@ -113,22 +113,6 @@
         }
       }
     },
-    "Kalendár súťaží" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Competition calendar"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kalendár súťaží"
-          }
-        }
-      }
-    },
     "Nahrávam" : {
       "localizations" : {
         "en" : {
@@ -241,22 +225,6 @@
         }
       }
     },
-    "Otvorí kalendár súťaží v KSIS, s prihláškami ku každému podujatiu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opens the competition calendar in KSIS, with the entries for each event."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otvorí kalendár súťaží v KSIS, s prihláškami ku každému podujatiu."
-          }
-        }
-      }
-    },
     "Otvorí kameru Encore. Video sa uloží do Fotiek a medzi poznámky." : {
       "localizations" : {
         "en" : {
@@ -269,6 +237,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Otvorí kameru Encore. Video sa uloží do Fotiek a medzi poznámky."
+          }
+        }
+      }
+    },
+    "Otvorí tvoje súťaže: miesto v Slovenskom pohári, body a posledné výsledky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens your competitions: your place in the Slovak Cup, points and latest results."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Otvorí tvoje súťaže: miesto v Slovenskom pohári, body a posledné výsledky."
           }
         }
       }
@@ -301,6 +285,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Označí dôležitý moment nahrávky do poznámok."
+          }
+        }
+      }
+    },
+    "Pohár" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cup"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pohár"
           }
         }
       }
