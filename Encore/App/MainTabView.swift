@@ -89,7 +89,7 @@ struct MainTabView: View {
             switch action {
             case .ksis:
                 quickActions.pending = nil
-                if let url = QuickAction.ksisCalendarURL { ksisBrowser = KSISBrowserTarget(url: url) }
+                if let url = QuickAction.ksisCalendarURL { ksisBrowser = KSISBrowserTarget(url: url, isPlain: true) }
             case .results:
                 quickActions.pending = nil
                 showResults = true
@@ -97,7 +97,7 @@ struct MainTabView: View {
                 selectedTab = 0
             }
         }
-        .fullScreenCover(item: $ksisBrowser) { KSISBrowserView(startURL: $0.url) }
+        .fullScreenCover(item: $ksisBrowser) { KSISBrowserView(startURL: $0.url, isPlain: $0.isPlain) }
         .sheet(isPresented: $showResults) { NavigationStack { CompetitionTrackerView() } }
         .sheet(isPresented: $showBirthYear) { BirthYearSheet() }
         .alert("Prihlasovať sa cez \(authManager.biometryName)?", isPresented: $offerBiometricLogin) {

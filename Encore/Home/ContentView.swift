@@ -152,7 +152,7 @@ struct ContentView: View {
                     }
                 )
             }
-            .fullScreenCover(item: $ksisBrowser) { KSISBrowserView(startURL: $0.url) }
+            .fullScreenCover(item: $ksisBrowser) { KSISBrowserView(startURL: $0.url, isPlain: $0.isPlain) }
             .sheet(isPresented: $showMetronomeSheet) {
                 DanceMetronomeView()
             }
@@ -205,7 +205,7 @@ struct ContentView: View {
         case .newRoutine:
             showNewRoutineCategorySheet = true
         case .ksisCalendar:
-            if let url = KSISEvent.calendarURL() { ksisBrowser = KSISBrowserTarget(url: url) }
+            if let url = KSISEvent.calendarURL() { ksisBrowser = KSISBrowserTarget(url: url, isPlain: true) }
         case .metronome:
             showMetronomeSheet = true
         case .ksisResults:

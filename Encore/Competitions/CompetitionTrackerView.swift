@@ -605,6 +605,8 @@ struct CompetitionTrackerView: View {
 
 struct KSISBrowserTarget: Identifiable {
     let url: URL
+    /// Only the KSIS site: no panel, and no page is sent to the server (the Home logo and the Wallet card).
+    var isPlain = false
     var id: String { url.absoluteString }
 }
 

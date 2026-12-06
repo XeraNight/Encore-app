@@ -9,6 +9,8 @@ import OSLog
 /// page loads, the panel below says what that page means for the dancer and offers one action: "Som to ja" in the
 /// members list, save the couples, a result with its crosses or the history, put a registration into Plán. Every
 /// panel ends with the pages worth going to next.
+/// A plain window (the Home logo's Kalendár KSIS, the Wallet card's schedule) is only KSIS: no panel, and no page is
+/// read or sent to the server, for a dancer who just wants to look something up or show a competition to someone.
 /// KSIS pages open only after the dancer's tap, here or in the visible Aktualizovať window (KSISUpdateSheet), and
 /// nothing refreshes in the background: pulling the page down is the live view on competition day
 /// (docs/KSIS_SAMPLES_NEEDED.md §1).
@@ -16,6 +18,7 @@ struct KSISBrowserView: View {
     static let host = "szts.ksis.eu"
 
     let startURL: URL
+    var isPlain = false
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -56,16 +59,14 @@ struct KSISBrowserView: View {
             topBar
             tabBar
             ZStack(alignment: .bottom) {
-                KSISWebView(startURL: startURL, controller: web) { url, html in
-                    pageLoaded(url: url, html: html)
-                } onPageFailed: {
-                    pageFailed = true
-                }
-                .ignoresSafeArea(edges: .bottom)
+                KSISWebView(startURL: startURL, controller: web,
+                            onPageLoaded: isPlain ? nil : { url, html in pageLoaded(url: url, html: html) },
+                            onPageFailed: { pageFailed = true })
+                    .ignoresSafeArea(edges: .bottom)
 
                 if pageFailed {
                     KSISUnreachableView { web.load(web.currentURL ?? startURL) }
-                } else {
+                } else if !isPlain {
                     panel
                         .padding(.horizontal, 10)
                         .padding(.bottom, 8)
@@ -1016,7 +1017,8 @@ final class KSISWebController: ObservableObject {
 struct KSISWebView: UIViewRepresentable {
     let startURL: URL
     let controller: KSISWebController
-    let onPageLoaded: (URL, String) -> Void
+    /// Gets each page that loaded, to be read; without it the pages are not read at all.
+    let onPageLoaded: ((URL, String) -> Void)?
     /// A page that did not load (no internet). A navigation replaced by another one is not a failure.
     var onPageFailed: (() -> Void)? = nil
 
@@ -1043,10 +1045,10 @@ struct KSISWebView: UIViewRepresentable {
 
     final class Coordinator: NSObject, WKNavigationDelegate {
         let controller: KSISWebController
-        var onPageLoaded: (URL, String) -> Void
+        var onPageLoaded: ((URL, String) -> Void)?
         var onPageFailed: (() -> Void)?
 
-        init(controller: KSISWebController, onPageLoaded: @escaping (URL, String) -> Void) {
+        init(controller: KSISWebController, onPageLoaded: ((URL, String) -> Void)?) {
             self.controller = controller
             self.onPageLoaded = onPageLoaded
         }
@@ -1079,7 +1081,7 @@ struct KSISWebView: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
             finished(webView)
-            guard let url = webView.url, url.host?.lowercased() == KSISBrowserView.host else { return }
+            guard let onPageLoaded, let url = webView.url, url.host?.lowercased() == KSISBrowserView.host else { return }
             Task { @MainActor in
                 do {
                     if let html = try await webView.evaluateJavaScript("document.documentElement.outerHTML") as? String {
