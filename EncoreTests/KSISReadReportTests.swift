@@ -21,6 +21,11 @@ struct KSISReadReportTests {
         return try String(contentsOf: root.appending(path: "fixtures/ksis/\(name)"), encoding: .utf8)
     }
 
+    /// The line as it reads: a label and its number are kept together by a no-break space.
+    private func plain(_ text: String?) -> String? {
+        text?.replacingOccurrences(of: "\u{00A0}", with: " ")
+    }
+
     private func summary(_ report: KSISReadReport, newResults: Int = 0, newMarks: Int = 0, marksLeft: Int = 0,
                          withoutHistory: Int = 0, problems: KSISUpdateProblems = KSISUpdateProblems()) -> KSISUpdateSummary {
         KSISUpdateSummary.make(newResults: newResults, newMarks: newMarks, marksLeft: marksLeft, withoutHistory: withoutHistory,
@@ -37,7 +42,7 @@ struct KSISReadReportTests {
         var report = KSISReadReport()
         report.note(page)
         #expect(report.cautions.isEmpty)
-        #expect(report.readLine == "Páry 1 · Súťaže 18")
+        #expect(plain(report.readLine) == "Páry 1 · Súťaže 18")
     }
 
     @Test func aSpoiledCouplePageSaysHowManyCellsAndRowsWereLost() throws {
@@ -72,7 +77,8 @@ struct KSISReadReportTests {
         report.note(try reply(#"{"kind":"marks"}"#))
         report.note(try reply(#"{"kind":"marks"}"#))
         report.noteCalendar(events: 46)
-        #expect(report.readLine == "Páry 2 · Súťaže 35 · Listiny 1 · Krížiky 2 · Kalendár 46")
+        #expect(plain(report.readLine) == "Páry 2 · Súťaže 35 · Listiny 1 · Krížiky 2 · Kalendár 46")
+        #expect(report.readLine?.contains("Súťaže\u{00A0}35") == true)
         // Cells and rows of the pages add up too.
         #expect(report.cautionSentences.first == "V histórii súťaží sú údaje, ktoré sa nepodarilo prečítať: 3.")
     }
@@ -108,7 +114,7 @@ struct KSISReadReportTests {
         report.note(try reply(Self.quietCoupleReply))
         report.noteCalendar(events: 46)
         let last = summary(report)
-        #expect(last.text == "Nič nové. Prečítané z KSIS: Páry 1 · Súťaže 18 · Kalendár 46.")
+        #expect(plain(last.text) == "Nič nové. Prečítané z KSIS: Páry 1 · Súťaže 18 · Kalendár 46.")
         #expect(last.cautions.isEmpty)
     }
 

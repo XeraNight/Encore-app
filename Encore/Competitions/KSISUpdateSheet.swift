@@ -545,6 +545,29 @@ enum KSISOtherSurname {
     }
 }
 
+// MARK: - What looked wrong
+/// What looked wrong on the pages that were read: the pages were saved as they came, and the dancer is told.
+struct KSISCautionLines: View {
+    let sentences: [String]
+
+    var body: some View {
+        if !sentences.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(sentences, id: \.self) { sentence in
+                    Label(sentence, systemImage: "exclamationmark.triangle.fill")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundColor(Color.gold300)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text("Skontroluj to v KSIS alebo skús aktualizáciu neskôr znova.")
+                    .font(.footnote)
+                    .foregroundColor(.white.opacity(0.7))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+}
+
 // MARK: - The window
 /// KSIS as it is, with one panel saying what is being read. Closing it keeps what is saved.
 struct KSISUpdateSheet: View {
@@ -691,7 +714,7 @@ struct KSISUpdateSheet: View {
                         .foregroundColor(.white)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                cautions(summary.cautions)
+                KSISCautionLines(sentences: summary.cautions)
                 if marksLeft > 0 {
                     marksLeftNote(marksLeft)
                     PrimarySheetButton(title: String(localized: "Čítať ďalej"), isLoading: false, isEnabled: true) { run.readMoreMarks() }
@@ -714,25 +737,6 @@ struct KSISUpdateSheet: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .ksisPanel()
-    }
-
-    /// What looked wrong on the pages that were read: the pages were saved as they came, and the dancer is told.
-    @ViewBuilder
-    private func cautions(_ sentences: [String]) -> some View {
-        if !sentences.isEmpty {
-            VStack(alignment: .leading, spacing: 6) {
-                ForEach(sentences, id: \.self) { sentence in
-                    Label(sentence, systemImage: "exclamationmark.triangle.fill")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundColor(Color.gold300)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Text("Skontroluj to v KSIS alebo skús aktualizáciu neskôr znova.")
-                    .font(.footnote)
-                    .foregroundColor(.white.opacity(0.7))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-        }
     }
 
     @ViewBuilder

@@ -78,7 +78,8 @@ struct KSISReadReport: Equatable {
         if marksPages > 0 { parts.append(String(localized: "Krížiky \(marksPages)")) }
         if let calendarEvents { parts.append(String(localized: "Kalendár \(calendarEvents)")) }
         if cupTables > 0 { parts.append(String(localized: "Pohár \(cupTables)")) }
-        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+        // A label and its number stay on one line: "Súťaže" at the end of a line and "17" on the next reads as two things.
+        return parts.isEmpty ? nil : parts.map { $0.replacingOccurrences(of: " ", with: "\u{00A0}") }.joined(separator: " · ")
     }
 
     /// What a quiet update says: that nothing is new, and what was looked at to know.
