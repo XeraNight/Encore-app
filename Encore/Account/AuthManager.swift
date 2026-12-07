@@ -340,7 +340,7 @@ final class AuthManager: ObservableObject {
     }
 
     // MARK: - Sign Up (Email & Password)
-    func signUp(email: String, pass: String, name: String, danceRole: String = "dancer", birthYear: Int, parentConsent: Bool) async -> Bool {
+    func signUp(email: String, pass: String, name: String, danceRole: String = "dancer", birthYear: Int, parentConsent: Bool, gender: Gender) async -> Bool {
         guard let client else {
             authErrorMessage = Self.missingConfigMessage
             return false
@@ -380,6 +380,8 @@ final class AuthManager: ObservableObject {
                     "client_type": .string("ios_native"),
                     "dance_role": .string(danceRole == "coach" ? "coach" : "dancer"),
                     "birth_year": .integer(birthYear),
+                    // How the app addresses the dancer; the server never reads it (Gender).
+                    "gender": .string(gender.rawValue),
                     // The account e-mails are written in it (supabase/templates).
                     "language": .string(AppLanguage.current),
                     // A record that the parent's consent was confirmed at sign-up (under 16).

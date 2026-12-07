@@ -15,7 +15,7 @@ struct MainTabView: View {
     @State private var ksisBrowser: KSISBrowserTarget?
     @State private var showResults = false
     @State private var offerBiometricLogin = false
-    @State private var showBirthYear = false
+    @State private var aboutYou: AboutYouAsks?
     @State private var guide = TourGuide()
     @State private var unlocked: UnlockedPlan?
     /// "Ukáž mi" was tapped: shown once the sheet is gone.
@@ -99,7 +99,7 @@ struct MainTabView: View {
         }
         .fullScreenCover(item: $ksisBrowser) { KSISBrowserView(startURL: $0.url, isPlain: $0.isPlain) }
         .sheet(isPresented: $showResults) { NavigationStack { CompetitionTrackerView() } }
-        .sheet(isPresented: $showBirthYear) { BirthYearSheet() }
+        .sheet(item: $aboutYou) { AboutYouSheet(asks: $0) }
         .alert("Prihlasovať sa cez \(authManager.biometryName)?", isPresented: $offerBiometricLogin) {
             Button("Zapnúť") {
                 authManager.markBiometricOfferShown()
@@ -142,17 +142,17 @@ extension MainTabView {
     private var guidanceTrigger: String {
         let isInviteOrPasswordSheetUp = friendManager.showInviteSheet || friendManager.showDeferredInvitePrompt
             || authManager.showPasswordRecoverySheet
-        let isBirthYearDue = profileStore.asksBirthYear && guide.step == nil
-        return "\(selectedTab) \(offerBiometricLogin) \(showBirthYear) \(isBirthYearDue) "
+        let isAboutYouDue = profileStore.asksAboutYou && guide.step == nil
+        return "\(selectedTab) \(offerBiometricLogin) \(aboutYou != nil) \(isAboutYouDue) "
             + "\(isInviteOrPasswordSheetUp) \(authManager.isAppLocked)"
     }
 
     /// One thing at a time, and never over what the dancer came for (a Lock Screen button, a notification or an open
-    /// window): first the questions of a new account (Face ID, then the birth year), then the news of a new plan,
+    /// window): first the questions of a new account (Face ID, then the year and gender), then the news of a new plan,
     /// otherwise the tab's tour.
     private func showGuidance() {
         guard quickActions.pending == nil, plannerRouter.pending == nil, ksisBrowser == nil, !showResults, unlocked == nil,
-              !offerBiometricLogin, !showBirthYear, !authManager.isAppLocked,
+              !offerBiometricLogin, aboutYou == nil, !authManager.isAppLocked,
               // A sheet opened anywhere: ours would close it, with what was typed in it.
               UIViewController.topMost()?.presentingViewController == nil else { return }
         if authManager.shouldOfferBiometricLogin {
@@ -160,9 +160,8 @@ extension MainTabView {
             return
         }
         // The profile may arrive in the middle of a tour: the question follows it.
-        if profileStore.asksBirthYear, guide.step == nil {
-            profileStore.birthYearQuestionShown()
-            showBirthYear = true
+        if profileStore.asksAboutYou, guide.step == nil {
+            aboutYou = profileStore.takeAboutYouQuestion()
             return
         }
         let tier = subscriptions.currentTier

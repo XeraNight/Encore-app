@@ -8565,6 +8565,22 @@
         }
       }
     },
+    "Muž" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Man"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muž"
+          }
+        }
+      }
+    },
     "Muž je toreador, žena muleta. Vysoké držanie, podsadená panva a silný očný kontakt." : {
       "localizations" : {
         "en" : {
@@ -10197,6 +10213,22 @@
         }
       }
     },
+    "Nechcem uviesť" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prefer not to say"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nechcem uviesť"
+          }
+        }
+      }
+    },
     "Nedostatok miesta v úložisku" : {
       "localizations" : {
         "en" : {
@@ -11439,6 +11471,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O snímku späť"
+          }
+        }
+      }
+    },
+    "O tebe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About you"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O tebe"
           }
         }
       }
@@ -13939,6 +13987,22 @@
         }
       }
     },
+    "Podľa toho upravíme texty v appke. Pri „Nechcem uviesť“ ostanú neutrálne." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app's wording follows your answer. With “Prefer not to say” it stays neutral."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Podľa toho upravíme texty v appke. Pri „Nechcem uviesť“ ostanú neutrálne."
+          }
+        }
+      }
+    },
     "Podľa veku nastavíme, kto ťa môže v Encore nájsť. Ukladáme iba rok a zmeniť sa nedá." : {
       "localizations" : {
         "en" : {
@@ -13951,6 +14015,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Podľa veku nastavíme, kto ťa môže v Encore nájsť. Ukladáme iba rok a zmeniť sa nedá."
+          }
+        }
+      }
+    },
+    "Pohlavie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gender"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pohlavie"
           }
         }
       }
@@ -24383,6 +24463,22 @@
         }
       }
     },
+    "Vyber pohlavie alebo Nechcem uviesť." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a gender or Prefer not to say."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vyber pohlavie alebo Nechcem uviesť."
+          }
+        }
+      }
+    },
     "Vyber rok narodenia." : {
       "localizations" : {
         "en" : {
@@ -31485,6 +31581,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ťuknutím zväčšíš"
+          }
+        }
+      }
+    },
+    "Žena" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Woman"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Žena"
           }
         }
       }

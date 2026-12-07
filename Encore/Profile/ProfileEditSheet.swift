@@ -3,7 +3,8 @@ import PhotosUI
 import OSLog
 
 // MARK: - Edit profile
-/// Photo, name and club. Name and club are saved on this phone and on the server.
+/// Photo, name, club and gender. Name and club are saved on this phone and on the server; the gender on this phone and
+/// in the account.
 struct ProfileEditSheet: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var profileStore = UserProfileStore.shared
@@ -11,6 +12,7 @@ struct ProfileEditSheet: View {
 
     @State private var name = ""
     @State private var club = ""
+    @State private var gender: Gender?
     @State private var selectedPhotoItem: PhotosPickerItem?
     @State private var isSavingPhoto = false
     @State private var imageToCrop: UIImage?
@@ -59,6 +61,10 @@ struct ProfileEditSheet: View {
                                 .font(.caption)
                                 .foregroundColor(Color.textSecondary)
                         }
+
+                        GenderField(selection: $gender)
+                            .padding(14)
+                            .homeCard(cornerRadius: 18)
                     }
                     .padding(.horizontal, 20)
                     .padding(.vertical, 16)
@@ -80,6 +86,8 @@ struct ProfileEditSheet: View {
             .onAppear {
                 name = profileStore.currentName
                 club = profileStore.currentClub
+                // What the app uses now: the dancer's answer, else what KSIS tells. Saved only if they change it.
+                gender = profileStore.addressGender
             }
             .onChange(of: selectedPhotoItem) { _, item in
                 guard let item else { return }
@@ -184,6 +192,7 @@ struct ProfileEditSheet: View {
     // MARK: Actions
     private func save() {
         profileStore.saveProfile(name: name, club: club)
+        if let gender, gender != profileStore.addressGender { profileStore.setGender(gender) }
         savedCount += 1
         dismiss()
     }

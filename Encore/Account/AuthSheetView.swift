@@ -84,6 +84,7 @@ struct AuthSheetView: View {
     @State private var showCodeSheet = false
     @State private var birthYear: Int?
     @State private var parentConsent = false
+    @State private var gender: Gender?
     @State private var danceRole = "dancer"
     @State private var showBiometricButton = false
     @State private var tapFeedback = 0
@@ -278,6 +279,10 @@ struct AuthSheetView: View {
         BirthYearField(year: $birthYear, parentConsent: $parentConsent)
             .accessibilityIdentifier("auth.age")
             .transition(.move(edge: .top).combined(with: .opacity))
+
+        GenderField(selection: $gender)
+            .accessibilityIdentifier("auth.gender")
+            .transition(.move(edge: .top).combined(with: .opacity))
     }
 
     private func fieldPrompt(_ text: LocalizedStringKey) -> Text {
@@ -437,6 +442,7 @@ struct AuthSheetView: View {
                 && PasswordPolicy.issue(for: password, email: cleanEmail) == nil
                 && !nickname.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                 && BirthYear.isComplete(birthYear, parentConsent: parentConsent)
+                && gender != nil
         }
         return !cleanEmail.isEmpty && !password.isEmpty
     }
@@ -452,6 +458,7 @@ struct AuthSheetView: View {
         if PasswordPolicy.issue(for: password, email: cleanEmail) != nil { return String(localized: "Heslo ešte nespĺňa pravidlá vyššie.") }
         if birthYear == nil { return String(localized: "Vyber rok narodenia.") }
         if !BirthYear.isComplete(birthYear, parentConsent: parentConsent) { return String(localized: "Pod 16 rokov potvrď súhlas rodiča.") }
+        if gender == nil { return String(localized: "Vyber pohlavie alebo Nechcem uviesť.") }
         return nil
     }
 
@@ -467,10 +474,10 @@ struct AuthSheetView: View {
         Task {
             let success: Bool
             if isSignUp {
-                // canSubmit already asked for the year.
-                guard let birthYear else { return }
+                // canSubmit already asked for the year and the gender.
+                guard let birthYear, let gender else { return }
                 success = await authManager.signUp(email: email, pass: password, name: nickname, danceRole: danceRole,
-                                                   birthYear: birthYear, parentConsent: parentConsent)
+                                                   birthYear: birthYear, parentConsent: parentConsent, gender: gender)
             } else {
                 success = await authManager.signIn(email: email, pass: password)
             }

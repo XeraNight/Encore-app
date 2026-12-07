@@ -24,10 +24,24 @@ final class UserProfileStore: ObservableObject {
     @Published var danceRole: String = "dancer"
     /// Whether connections may see the couple's KSIS class, points and saved competitions (off by default).
     @Published private(set) var sharesResults = false
-    /// The account has no birth year yet (Apple, Google, accounts from before): asked once per launch (AboutYouSheet).
-    @Published var asksBirthYear = false
+    /// The account has no birth year yet (Apple, Google, accounts from before). Known once the profile is read.
+    @Published private(set) var lacksBirthYear = false
+    /// The profile came from the server for this account since the app started.
+    @Published private(set) var profileRead = false
     /// What the dancer said about themselves (Gender); nil until they answer. Kept on this phone and in the account.
     @Published private(set) var gender: Gender?
+
+    /// Nothing says the gender yet (no answer, KSIS silent) and this phone has not asked the dancer before. Asked once:
+    /// "Neskôr" is an answer too, the wording stays neutral and the profile still has the row.
+    var asksGender: Bool {
+        addressGender == nil && !UserDefaults.standard.bool(forKey: Self.genderAskedKey(activeUserId))
+    }
+
+    /// Something about the dancer is missing: the year (each launch) or the gender (once). Worked out when asked, not
+    /// when the profile came: the couples, and so the side KSIS gives, can arrive later (AboutYouSheet).
+    var asksAboutYou: Bool {
+        profileRead && !aboutYouAskedFor.contains(activeUserId) && (lacksBirthYear || asksGender)
+    }
 
     /// Coach tools are held back for a later version; until then everybody is a dancer in the app.
     var isCoach: Bool { AppFeatures.coachTools && danceRole == "coach" }
@@ -39,8 +53,8 @@ final class UserProfileStore: ObservableObject {
     /// most every 10 minutes; a new account or a pull to refresh reads it at once.
     private var lastCloudFetch: (uid: String, at: Date)?
     private static let cloudFetchInterval: TimeInterval = 600
-    /// Accounts that got the birth year question since the app started: a later read must not bring it back.
-    private var birthYearAskedFor: Set<String> = []
+    /// Accounts that got the question about them since the app started: a later read must not bring it back.
+    private var aboutYouAskedFor: Set<String> = []
 
     private init() {
         refreshForActiveUser(force: true)
@@ -127,7 +141,7 @@ final class UserProfileStore: ObservableObject {
         cardTheme = savedTheme ?? "carmine_gold"
         
         // The previous account's question is not this one's.
-        if lastCloudFetch?.uid != uid { asksBirthYear = false }
+        if lastCloudFetch?.uid != uid { profileRead = false }
         if force || lastCloudFetch?.uid != uid || Date().timeIntervalSince(lastCloudFetch?.at ?? .distantPast) > Self.cloudFetchInterval {
             lastCloudFetch = (uid, Date())
             Task { await self.fetchProfileCloudData() }
@@ -195,7 +209,8 @@ final class UserProfileStore: ObservableObject {
             danceRole = res.dance_role == "coach" ? "coach" : "dancer"
             UserDefaults.standard.set(danceRole, forKey: "profileDanceRole_\(uid)")
             sharesResults = res.shares_results ?? false
-            asksBirthYear = res.birth_year == nil && !birthYearAskedFor.contains(uid)
+            lacksBirthYear = res.birth_year == nil
+            profileRead = true
         } catch {
             Logger.general.notice("fetchProfileCloudData: \(error.localizedDescription, privacy: .public)")
         }
@@ -270,6 +285,7 @@ final class UserProfileStore: ObservableObject {
 
     private static func genderKey(_ uid: String) -> String { "profileGender_\(uid)" }
     private static func genderPendingKey(_ uid: String) -> String { "profileGenderPending_\(uid)" }
+    private static func genderAskedKey(_ uid: String) -> String { "profileGenderAsked_\(uid)" }
 
     /// The answer first, "Nechcem uviesť" included; without one, the side KSIS gives the dancer in their couple.
     var addressGender: Gender? {
@@ -288,10 +304,13 @@ final class UserProfileStore: ObservableObject {
         sharesResults = on
     }
 
-    /// The question is going on screen: whatever the answer, "Neskôr" included, it is not repeated until the next launch.
-    func birthYearQuestionShown() {
-        birthYearAskedFor.insert(activeUserId)
-        asksBirthYear = false
+    /// The question is going on screen: what it holds is fixed now. Whatever the answer, "Neskôr" included, the year is
+    /// not asked again until the next launch and the gender not again on this phone.
+    func takeAboutYouQuestion() -> AboutYouAsks {
+        let asks = AboutYouAsks(year: lacksBirthYear, gender: asksGender)
+        aboutYouAskedFor.insert(activeUserId)
+        if asks.gender { UserDefaults.standard.set(true, forKey: Self.genderAskedKey(activeUserId)) }
+        return asks
     }
 
     /// The year is set once; the server refuses a change (protect_profile_privileged_columns).
@@ -303,7 +322,7 @@ final class UserProfileStore: ObservableObject {
             .update(BirthYearUpdate(birth_year: year))
             .eq("id", value: uuid)
             .execute()
-        asksBirthYear = false
+        lacksBirthYear = false
     }
 
     /// Without a name the stored placeholder is "Tanečník" (code compares with it): shown in the app's language.
