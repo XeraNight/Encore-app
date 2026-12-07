@@ -6503,6 +6503,22 @@
         }
       }
     },
+    "KSIS poslal neúplný kalendár. Ostáva posledný načítaný." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS sent an incomplete calendar. The last one read stays."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS poslal neúplný kalendár. Ostáva posledný načítaný."
+          }
+        }
+      }
+    },
     "KSIS sa nedá otvoriť" : {
       "localizations" : {
         "en" : {
@@ -6547,22 +6563,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "KSIS tu neuvádza dátum súťaže. Pridaj ju v Kalendári s dátumom ručne."
-          }
-        }
-      }
-    },
-    "KSIS zmenil stránku kalendára, ostáva posledný načítaný." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "KSIS changed the calendar page; the last one read stays."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "KSIS zmenil stránku kalendára, ostáva posledný načítaný."
           }
         }
       }

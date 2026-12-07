@@ -17,7 +17,7 @@ enum KSISCaution: String {
 // MARK: - A page that ends where KSIS's pages end
 /// Whether a page the web view gave is a whole one. Every whole KSIS page ends with its footer; a page cut short, or an
 /// error page of KSIS's server, does not. The server checks the same marks and says so in `warnings`.
-enum KSISPageShape {
+nonisolated enum KSISPageShape {
     private static let endMarkers = ["class=\"footer\"", "© KSIS", "&copy; KSIS"]
     /// A search and a couple's detail are parts of a page and have no footer.
     private static let partsOfPages: Set<String> = ["search.php", "detail_paru.php"]

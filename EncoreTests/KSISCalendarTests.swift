@@ -203,10 +203,75 @@ struct KSISCalendarTests {
         }
     }
 
+    // MARK: A calendar that is shorter or poorer than the saved one is not taken
+    private func page() throws -> String {
+        let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        return try String(contentsOf: root.appending(path: "fixtures/ksis/calendar.html"), encoding: .utf8)
+    }
+
+    /// The same lines with one field emptied on all of them.
+    private func without(_ events: [KSISEvent], venue: Bool = false, categories: Bool = false) -> [KSISEvent] {
+        events.map {
+            KSISEvent(propId: $0.propId, name: $0.name, date: $0.date, venue: venue ? "" : $0.venue, city: $0.city,
+                      organizer: $0.organizer, note: $0.note, categories: categories ? [] : $0.categories, kind: $0.kind,
+                      isCancelled: $0.isCancelled, registered: $0.registered, hasTimetable: $0.hasTimetable)
+        }
+    }
+
+    @Test func aPageCutBeforeItsFooterIsNotACalendarEvenWhenEveryLineIsStillThere() throws {
+        let html = try page()
+        let footer = try #require(html.range(of: "<div class=\"footer\">"))
+        let cut = String(html[..<footer.lowerBound])
+        // Every line is in the cut page: the footer is the only thing that says the page may stop anywhere.
+        #expect(try KSISCalendarPage.parse(cut + "<p>© KSIS 2026</p>").count == 46)
+        #expect(throws: KSISCalendarPage.Failure.incomplete) { try KSISCalendarPage.parse(cut) }
+    }
+
+    @Test func aCalendarThatLostAFieldOnEveryLineIsShorterOfAWayAndIsNotTaken() throws {
+        let html = try page()
+        let saved = try KSISCalendarPage.parse(html)
+        #expect(!KSISCalendarPage.looksThinner(saved, than: saved))
+        // KSIS words a label another way: every line still reads, none has the place or the organizer.
+        let spoiled = [
+            "place": html.replacingOccurrences(of: "Miesto konania:", with: "Miesto:"),
+            "organizer": html.replacingOccurrences(of: "Organizátor:", with: "Usporiadateľ:"),
+        ]
+        for (label, changed) in spoiled {
+            let events = try KSISCalendarPage.parse(changed)
+            #expect(events.count > 40, "\(label)")
+            #expect(KSISCalendarPage.looksThinner(events, than: saved), "\(label)")
+        }
+        #expect(KSISCalendarPage.looksThinner(without(saved, categories: true), than: saved))
+    }
+
+    @Test func aCalendarWithoutAnyPropositionsYetIsATrueCalendar() throws {
+        // In a quiet season no line has them yet: that is KSIS's state, not its wording.
+        let html = try page()
+        let saved = try KSISCalendarPage.parse(html)
+        let events = try KSISCalendarPage.parse(html.replacingOccurrences(of: "id_prop=", with: "prop="))
+        #expect(events.count > 40)
+        #expect(events.allSatisfy { $0.propId == nil })
+        #expect(!KSISCalendarPage.looksThinner(events, than: saved))
+    }
+
+    @Test func aCalendarIsNotCalledThinnerWhenOnlySomeLinesLackAFieldOrThereIsNothingToCompare() throws {
+        let saved = try KSISCalendarPage.parse(try page())
+        // One line keeps its place: lines come and go, a field that vanishes everywhere at once is what is told.
+        let fewPlaces = without(saved, venue: true).enumerated().map { index, event in index == 0 ? saved[0] : event }
+        #expect(!KSISCalendarPage.looksThinner(fewPlaces, than: saved))
+        // A saved calendar that never had the field has nothing to lose.
+        let poor = without(saved, venue: true)
+        #expect(!KSISCalendarPage.looksThinner(poor, than: poor))
+        // The first read, and a handful of lines.
+        #expect(!KSISCalendarPage.looksThinner(saved, than: []))
+        #expect(!KSISCalendarPage.looksThinner(Array(saved.prefix(5)), than: saved))
+        #expect(!KSISCalendarPage.looksThinner(without(saved, venue: true), than: Array(saved.prefix(5))))
+    }
+
     /// 0 rows read and 0 events made used to count as "all rows read", so a page KSIS changed erased the saved calendar.
     @Test func aPageWithTheFormButNoRowsIsNotAnEmptyCalendar() {
         #expect(throws: KSISCalendarPage.Failure.layoutChanged) {
-            try KSISCalendarPage.parse("<form><select name=\"vekova_ktg\"></select></form><table><tr><td>nič</td></tr></table>")
+            try KSISCalendarPage.parse("<form><select name=\"vekova_ktg\"></select></form><table><tr><td>nič</td></tr></table><div class=\"footer\"></div>")
         }
     }
 

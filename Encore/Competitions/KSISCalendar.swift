@@ -44,6 +44,8 @@ nonisolated enum KSISCalendarPage {
         case challenge
         /// Not the page this reader knows: better no calendar than a guessed one.
         case layoutChanged
+        /// The page stops before KSIS's footer (cut short, or an error page): the lines it still holds are a shorter calendar.
+        case incomplete
     }
 
     /// Same markers as the server's `isChallengePage` (supabase/functions/_shared/ksis-pages.ts).
@@ -64,6 +66,8 @@ nonisolated enum KSISCalendarPage {
         if isChallengePage(html) { throw Failure.challenge }
         // The filter form is on every calendar page.
         guard html.utf8.count <= maxPageSize, html.contains("name=\"vekova_ktg\"") else { throw Failure.layoutChanged }
+        // A page cut after a whole row would give a calendar with the rest of the year missing, and replace the saved one.
+        guard KSISPageShape.hasPageEnd(html) else { throw Failure.incomplete }
         // One row at a time. A pattern run over the whole page searches to the page's end from every row start, so a
         // page of the wrong shape kept the app busy for minutes.
         let rows = html.components(separatedBy: "<tr").dropFirst().compactMap { ("<tr" + $0).prefixMatch(of: row) }
@@ -74,6 +78,23 @@ nonisolated enum KSISCalendarPage {
         // A line listed twice is one competition: the list is keyed by `id`, and two of the same would confuse it.
         var seen: Set<String> = []
         return events.filter { seen.insert($0.id).inserted }
+    }
+
+    /// Fewer lines than this say nothing about how much of a field a calendar has.
+    private static let enoughToCompare = 10
+    /// A field the saved calendar has on at least this share of its lines counts as one KSIS gives.
+    private static let usualShare = 0.2
+
+    /// The lines read have lost a field the saved calendar had on many of its lines on every line at once. That is KSIS's
+    /// wording that changed, not the competitions: the saved calendar stays instead of one without places. Only fields every
+    /// competition has are compared: the number of the propositions is missing from every line in a quiet season, and a
+    /// calendar without it is a true one.
+    static func looksThinner(_ events: [KSISEvent], than saved: [KSISEvent]) -> Bool {
+        guard events.count >= enoughToCompare, saved.count >= enoughToCompare else { return false }
+        let fields: [(KSISEvent) -> Bool] = [{ !$0.venue.isEmpty }, { !$0.organizer.isEmpty }, { !$0.categories.isEmpty }]
+        return fields.contains { has in
+            Double(saved.filter(has).count) / Double(saved.count) >= usualShare && !events.contains(where: has)
+        }
     }
 
     private static let row = /<tr[^>]*>\s*<td([^>]*)valign="top"[^>]*>\s*<strong>(.*?)<\/strong>\s*<\/td>\s*<td[^>]*valign="top"[^>]*>(.*?)<\/td>\s*<\/tr>/

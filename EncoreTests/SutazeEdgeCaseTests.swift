@@ -396,15 +396,13 @@ struct SutazeEdgeCaseTests {
         #expect(!round(sum: .nan).sumText.isEmpty)
     }
 
-    @Test func aHalfLoadedPageNeverCrashesAndIsNeverAHalfTrueCalendar() throws {
+    @Test func aHalfLoadedPageNeverCrashesAndIsNeverAShorterCalendar() throws {
         let root = URL(filePath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let html = try String(contentsOf: root.appending(path: "fixtures/ksis/calendar.html"), encoding: .utf8)
-        for fraction in [0.1, 0.33, 0.5, 0.9] {
+        for fraction in [0.1, 0.33, 0.5, 0.75, 0.92, 0.95] {
             let cut = String(html.prefix(Int(Double(html.count) * fraction)))
-            if let events = try? KSISCalendarPage.parse(cut) {
-                // A page cut inside a row cannot give an event with missing parts.
-                #expect(events.allSatisfy { !$0.name.isEmpty && !$0.date.isEmpty })
-            }
+            // Cut after a whole row it would give the calendar without the rest of the year; the footer is what tells.
+            #expect(throws: (any Error).self, "cut at \(fraction)") { try KSISCalendarPage.parse(cut) }
         }
     }
 

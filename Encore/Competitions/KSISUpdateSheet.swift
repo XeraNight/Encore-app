@@ -205,8 +205,8 @@ final class KSISUpdateRun {
             }
         } catch is CancellationError {
             // Closed by the dancer.
-        } catch KSISCalendarPage.Failure.layoutChanged {
-            phase = .failed(String(localized: "KSIS zmenil stránku kalendára. Ostáva posledný načítaný."))
+        } catch let failure as KSISCalendarPage.Failure {
+            phase = .failed(Self.calendarNotTaken(failure))
         } catch {
             phase = .failed(error.localizedDescription)
         }
@@ -228,8 +228,8 @@ final class KSISUpdateRun {
         say(String(localized: "Kalendár súťaží…"), stage: .calendar)
         do {
             if let url = KSISEvent.calendarURL() { try rememberCalendar(try await open(url)) }
-        } catch KSISCalendarPage.Failure.layoutChanged {
-            problems.note(String(localized: "KSIS zmenil stránku kalendára, ostáva posledný načítaný."))
+        } catch let failure as KSISCalendarPage.Failure {
+            problems.note(Self.calendarNotTaken(failure))
         }
 
         let newResults = manager.results.count - resultsBefore
@@ -470,10 +470,22 @@ final class KSISUpdateRun {
         }
     }
 
+    /// The calendar is taken only when it is whole and has what the saved one had; otherwise the saved one stays.
     private func rememberCalendar(_ page: Page) throws {
         let events = try KSISCalendarPage.parse(page.html)
+        guard !KSISCalendarPage.looksThinner(events, than: KSISCalendarStore.shared.events) else {
+            throw KSISCalendarPage.Failure.layoutChanged
+        }
         KSISCalendarStore.shared.remember(events)
         report.noteCalendar(events: events.count)
+    }
+
+    /// What the dancer is told when the calendar was not taken (a robot check never gets this far: `pageLoaded` waits for it).
+    private static func calendarNotTaken(_ failure: KSISCalendarPage.Failure) -> String {
+        switch failure {
+        case .incomplete: String(localized: "KSIS poslal neúplný kalendár. Ostáva posledný načítaný.")
+        case .layoutChanged, .challenge: String(localized: "KSIS zmenil stránku kalendára. Ostáva posledný načítaný.")
+        }
     }
 
     private func summary(newResults: Int, newMarks: Int, marksLeft: Int) -> KSISUpdateSummary {
