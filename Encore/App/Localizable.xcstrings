@@ -19905,6 +19905,22 @@
         }
       }
     },
+    "TANEČNICA V KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DANCER IN KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TANEČNICA V KSIS"
+          }
+        }
+      }
+    },
     "TANEČNÍK" : {
       "localizations" : {
         "en" : {
@@ -20157,6 +20173,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TVOJE VIDEÁ SÚ VO FOTKÁCH"
+          }
+        }
+      }
+    },
+    "TY V KSIS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "YOU IN KSIS"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TY V KSIS"
           }
         }
       }
