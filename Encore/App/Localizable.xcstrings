@@ -6487,6 +6487,22 @@
         }
       }
     },
+    "KSIS poslal neúplnú stránku. Údaje z nej nemusia byť úplné." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS sent an incomplete page. The data from it may not be complete."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KSIS poslal neúplnú stránku. Údaje z nej nemusia byť úplné."
+          }
+        }
+      }
+    },
     "KSIS sa nedá otvoriť" : {
       "localizations" : {
         "en" : {
@@ -6595,6 +6611,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kalendár"
+          }
+        }
+      }
+    },
+    "Kalendár %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calendar %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalendár %lld"
           }
         }
       }
@@ -7271,6 +7303,22 @@
         }
       }
     },
+    "Krížiky %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crosses %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Krížiky %lld"
+          }
+        }
+      }
+    },
     "Krížiky a miesta %lld z %lld…" : {
       "localizations" : {
         "en" : {
@@ -7617,6 +7665,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lekcia"
+          }
+        }
+      }
+    },
+    "Listiny %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Result lists %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listiny %lld"
           }
         }
       }
@@ -10753,6 +10817,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nikoho som nenašiel. Skús priezvisko bez diakritiky alebo číslo z preukazu."
+          }
+        }
+      }
+    },
+    "Nič nové." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing new."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nič nové."
+          }
+        }
+      }
+    },
+    "Nič nové. Prečítané z KSIS: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing new. Read from KSIS: %@."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nič nové. Prečítané z KSIS: %@."
           }
         }
       }
@@ -14035,6 +14131,22 @@
         }
       }
     },
+    "Pohár %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cup %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pohár %lld"
+          }
+        }
+      }
+    },
     "Pokiaľ aplikácia ponúka platené funkcie alebo predplatné na iOS zariadeniach, platby sú spracovávané výhradne prostredníctvom Apple In-App Purchase (StoreKit) v súlade s pravidlami spoločnosti Apple. Správu predplatného a žiadosti o vrátenie peňazí je možné vykonávať cez nastavenia Apple ID." : {
       "localizations" : {
         "en" : {
@@ -15279,6 +15391,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Počas súťaže potiahni stránku nadol. Keď KSIS zverejní ďalšie kolo, uvidíš ho tu."
+          }
+        }
+      }
+    },
+    "Počet párov v kolách hodnotenia nesedí s postupovým kľúčom KSIS." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The number of couples in the rounds of the marking does not match the advancement key of KSIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Počet párov v kolách hodnotenia nesedí s postupovým kľúčom KSIS."
           }
         }
       }
@@ -17377,6 +17505,22 @@
         }
       }
     },
+    "Páry %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couples %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Páry %lld"
+          }
+        }
+      }
+    },
     "Páry a súťaže predošlého tanečníka sa z Encore zmažú." : {
       "localizations" : {
         "en" : {
@@ -18445,6 +18589,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Skontrolovať"
+          }
+        }
+      }
+    },
+    "Skontroluj to v KSIS alebo skús aktualizáciu neskôr znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check it in KSIS or try the update again later."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skontroluj to v KSIS alebo skús aktualizáciu neskôr znova."
           }
         }
       }
@@ -19713,6 +19873,22 @@
         }
       }
     },
+    "Súťaže %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competitions %lld"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súťaže %lld"
+          }
+        }
+      }
+    },
     "Súťaže a body" : {
       "localizations" : {
         "en" : {
@@ -19773,6 +19949,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Súťaže z KSIS"
+          }
+        }
+      }
+    },
+    "Súťaže z histórie, ktoré sa nepodarilo zaradiť: %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Competitions from the history that could not be filed: %lld."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Súťaže z histórie, ktoré sa nepodarilo zaradiť: %lld."
           }
         }
       }
@@ -22927,6 +23119,22 @@
         }
       }
     },
+    "V histórii súťaží sú údaje, ktoré sa nepodarilo prečítať: %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The competition history holds data that could not be read: %lld."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V histórii súťaží sú údaje, ktoré sa nepodarilo prečítať: %lld."
+          }
+        }
+      }
+    },
     "V iPhone je málo miesta na nahrávanie." : {
       "localizations" : {
         "en" : {
@@ -23019,6 +23227,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V knižnici zatiaľ nie je žiadna figúra tohto tanca."
+          }
+        }
+      }
+    },
+    "V poradí Slovenského pohára nesedia súčty bodov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The totals of points in the Slovak Cup standings do not add up."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V poradí Slovenského pohára nesedia súčty bodov."
           }
         }
       }
@@ -25327,6 +25551,22 @@
         }
       }
     },
+    "Výsledková listina súťaže má menej párov, než KSIS uvádza." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A competition's result list has fewer couples than KSIS states."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Výsledková listina súťaže má menej párov, než KSIS uvádza."
+          }
+        }
+      }
+    },
     "Výsledková listina v KSIS" : {
       "localizations" : {
         "en" : {
@@ -25659,22 +25899,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Všetko"
-          }
-        }
-      }
-    },
-    "Všetko je aktuálne." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Everything is up to date."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetko je aktuálne."
           }
         }
       }

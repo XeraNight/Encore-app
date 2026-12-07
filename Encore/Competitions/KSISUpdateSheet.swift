@@ -28,8 +28,8 @@ final class KSISUpdateRun {
         case newCouples([KSISPageReply.ListedCouple])
         /// The dancer's earlier couples found by name: each one is ticked, a namesake abroad is unticked by hand.
         case foundCouples([KSISPageReply.FoundCouple])
-        /// What was saved, and how many competitions still have crosses to read.
-        case finished(String, marksLeft: Int)
+        /// What was saved and what looked wrong on the pages, and how many competitions still have crosses to read.
+        case finished(KSISUpdateSummary, marksLeft: Int)
         case failed(String)
     }
 
@@ -62,6 +62,8 @@ final class KSISUpdateRun {
     private var lastLabel = String(localized: "Otváram KSIS…")
     /// What could not be read or saved, for the last line.
     private var problems = KSISUpdateProblems()
+    /// What was read and what looked wrong on it, for the last line.
+    private var report = KSISReadReport()
     private var isClosed = false
 
     init(job: KSISUpdateJob, couple: UserCouple? = nil) {
@@ -162,6 +164,7 @@ final class KSISUpdateRun {
     func readMoreMarks() {
         guard isFinished else { return }
         problems = KSISUpdateProblems()
+        report = KSISReadReport()
         task = Task {
             do {
                 try await readMarks()
@@ -186,10 +189,11 @@ final class KSISUpdateRun {
     // MARK: The run
     private func run(first: Page) async {
         do {
+            let first = try await wholePage(first)
             switch job {
             case .calendar:
                 try rememberCalendar(first)
-                phase = .finished(String(localized: "Kalendár je aktuálny."), marksLeft: 0)
+                phase = .finished(KSISUpdateSummary(text: String(localized: "Kalendár je aktuálny."), cautions: []), marksLeft: 0)
             case .marks:
                 try await readMarks()
             case .everything:
@@ -380,6 +384,7 @@ final class KSISUpdateRun {
         let page = try await open(url)
         do {
             let reply = try await manager.save(url: page.url, html: page.html, reloads: false)
+            report.note(reply)
             // A redirect or a check page in place of the one asked for says nothing about the competition: it is not
             // remembered as one KSIS has no crosses or place for, the next update asks again.
             guard reply.kind == kind else {
@@ -403,9 +408,9 @@ final class KSISUpdateRun {
             guard let url = SlovakCup.standingsURL(group: group, discipline: discipline) else { continue }
             let page = try await open(url)
             do {
-                if let standings = try await manager.read(url: page.url, html: page.html).standings {
-                    SlovakCupStore.shared.remember(standings)
-                }
+                let reply = try await manager.read(url: page.url, html: page.html)
+                report.note(reply)
+                if let standings = reply.standings { SlovakCupStore.shared.remember(standings) }
             } catch CompetitionManager.ActionError.server(let message) {
                 problems.note(message)
             }
@@ -424,19 +429,20 @@ final class KSISUpdateRun {
         phase = .reading(label)
     }
 
-    /// The page, tried again (after the network is back) when it did not come; the update stops only after the tries.
+    /// The page, tried again (after the network is back) when it did not come or stops short; the update stops only
+    /// after the tries (see `KSISWaitPolicy.page`).
     private func open(_ url: URL) async throws -> Page {
         try await Task.sleep(for: Self.pause)
-        var retriesLeft = KSISWaitPolicy.retries
-        while true {
-            do {
-                return try await waiter.page(start: { web.load(url) }, stop: { [web] in web.stopLoading() })
-            } catch let failure as KSISPageWaiter.Failure {
-                guard retriesLeft > 0 else { throw failure }
-                retriesLeft -= 1
-                try await waitForConnection()
-            }
-        }
+        return try await KSISWaitPolicy.page(
+            fetch: { try await waiter.page(start: { web.load(url) }, stop: { [web] in web.stopLoading() }) },
+            breathe: { try await waitForConnection() })
+    }
+
+    /// The first page arrives on its own, not through `open`: one that stops short is loaded again like any other.
+    /// The crosses read nothing from it.
+    private func wholePage(_ page: Page) async throws -> Page {
+        guard job != .marks, !KSISPageShape.isWhole(url: page.url, html: page.html) else { return page }
+        return try await open(page.url)
     }
 
     /// With the network gone, waits for it and says so; with the network there, takes a short breath first.
@@ -456,8 +462,8 @@ final class KSISUpdateRun {
     /// One page that cannot be saved does not stop the rest; without internet nothing can go on.
     private func save(_ page: Page, consent: Bool = false, parIds: [Int]? = nil, otherName: String? = nil) async throws {
         do {
-            _ = try await manager.save(url: page.url, html: page.html, consent: consent, parIds: parIds, otherName: otherName,
-                                       reloads: false)
+            report.note(try await manager.save(url: page.url, html: page.html, consent: consent, parIds: parIds,
+                                               otherName: otherName, reloads: false))
         } catch CompetitionManager.ActionError.server(let message), CompetitionManager.ActionError.notFound(let message) {
             problems.note(message)
             Logger.sync.error("KSIS update: page not saved")
@@ -465,21 +471,15 @@ final class KSISUpdateRun {
     }
 
     private func rememberCalendar(_ page: Page) throws {
-        KSISCalendarStore.shared.remember(try KSISCalendarPage.parse(page.html))
+        let events = try KSISCalendarPage.parse(page.html)
+        KSISCalendarStore.shared.remember(events)
+        report.noteCalendar(events: events.count)
     }
 
-    private func summary(newResults: Int, newMarks: Int, marksLeft: Int) -> String {
-        var lines: [String] = []
-        if newResults > 0 { lines.append(String(localized: "\(newResults) nových súťaží")) }
-        if newMarks > 0 { lines.append(String(localized: "krížiky k \(newMarks) súťažiam")) }
-        let withoutHistory = manager.couples.filter { $0.coupleId == nil }.count
-        let nothingToSay = withoutHistory > 0 || marksLeft > 0 || problems.sentence != nil
-        var text = lines.isEmpty ? (nothingToSay ? "" : String(localized: "Všetko je aktuálne.")) : String(localized: "Uložené: \(lines.joined(separator: ", ")).") + " "
-        if withoutHistory > 0 {
-            text += String(localized: "História chýba pri \(withoutHistory) pároch, pozri Moje výsledky.")
-        }
-        if let sentence = problems.sentence { text += " \(sentence)" }
-        return text.trimmingCharacters(in: .whitespaces)
+    private func summary(newResults: Int, newMarks: Int, marksLeft: Int) -> KSISUpdateSummary {
+        KSISUpdateSummary.make(newResults: newResults, newMarks: newMarks, marksLeft: marksLeft,
+                               withoutHistory: manager.couples.filter { $0.coupleId == nil }.count,
+                               problems: problems, report: report)
     }
 }
 
@@ -672,13 +672,14 @@ struct KSISUpdateSheet: View {
                 newCouples(couples)
             case .foundCouples(let couples):
                 foundCouples(couples)
-            case .finished(let text, let marksLeft):
-                if !text.isEmpty {
-                    Label(text, systemImage: "checkmark.circle.fill")
+            case .finished(let summary, let marksLeft):
+                if !summary.text.isEmpty {
+                    Label(summary.text, systemImage: "checkmark.circle.fill")
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(.white)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                cautions(summary.cautions)
                 if marksLeft > 0 {
                     marksLeftNote(marksLeft)
                     PrimarySheetButton(title: String(localized: "Čítať ďalej"), isLoading: false, isEnabled: true) { run.readMoreMarks() }
@@ -701,6 +702,25 @@ struct KSISUpdateSheet: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .ksisPanel()
+    }
+
+    /// What looked wrong on the pages that were read: the pages were saved as they came, and the dancer is told.
+    @ViewBuilder
+    private func cautions(_ sentences: [String]) -> some View {
+        if !sentences.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(sentences, id: \.self) { sentence in
+                    Label(sentence, systemImage: "exclamationmark.triangle.fill")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundColor(Color.gold300)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Text("Skontroluj to v KSIS alebo skús aktualizáciu neskôr znova.")
+                    .font(.footnote)
+                    .foregroundColor(.white.opacity(0.7))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
     }
 
     @ViewBuilder

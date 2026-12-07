@@ -544,6 +544,12 @@ struct KSISPageReply: Decodable, Sendable {
     let scoring: String?
     /// The official Slovenský pohár standings (slp_poradie.php).
     let standings: SlovakCupStandings?
+    /// What looked wrong on the page, as codes (`KSISCaution`); nil when nothing did.
+    let warnings: [String]?
+    /// A couple's page: rows of the history left out because their date or discipline is not one the server knows, and
+    /// cells with text no reader understood.
+    let ignoredRows: Int?
+    let unreadCells: Int?
 }
 
 // MARK: - Who the account is in KSIS (`ksis_dancers`)
