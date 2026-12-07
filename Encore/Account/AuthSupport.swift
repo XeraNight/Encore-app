@@ -183,7 +183,7 @@ extension UIViewController {
 /// codes, never at the English text, so it works the same on a Slovak or English iPhone.
 enum AuthErrorMapper {
     /// Also used when sign-up returns a user without identities (Supabase's way of saying "already registered").
-    static let accountExists = String(localized: "Účet s týmto e-mailom už existuje. Prihlás sa, obnov si heslo, alebo použi Pokračovať cez Google, ak si sa tak registroval.")
+    static let accountExists = String(localized: "Účet s týmto e-mailom už existuje. Prihlás sa alebo si obnov heslo. Ak účet vznikol cez Google, použi Pokračovať cez Google.")
 
     static func message(for error: Error, fallback: String) -> String {
         if let network = networkMessage(for: error) { return network }
@@ -195,7 +195,7 @@ enum AuthErrorMapper {
             case .sessionMissing:
                 return String(localized: "Prihlásenie vypršalo. Prihlás sa prosím znova.")
             case .pkceGrantCodeExchange, .implicitGrantRedirect:
-                return String(localized: "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého si ho vyžiadal, alebo použi kód z e-mailu.")
+                return String(localized: "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého bol vyžiadaný, alebo použi kód z e-mailu.")
             case .api(let apiMessage, let code, _, let response):
                 if let mapped = message(forCode: code) { return mapped }
                 // The server could not send the confirmation / recovery e-mail (SMTP problem).
@@ -220,7 +220,7 @@ enum AuthErrorMapper {
     static func message(forCode code: ErrorCode) -> String? {
         switch code {
         case .invalidCredentials:
-            return String(localized: "E-mail alebo heslo nie je správne. Ak si sa registroval cez Google, použi Pokračovať cez Google.")
+            return String(localized: "E-mail alebo heslo nie je správne. Ak máš účet cez Google, použi Pokračovať cez Google.")
         case .emailNotConfirmed:
             return String(localized: "E-mail ešte nie je potvrdený. Zadaj kód z e-mailu alebo si vyžiadaj nový.")
         case .userAlreadyExists, .emailExists:
@@ -259,7 +259,7 @@ enum AuthErrorMapper {
         guard ns.domain == NSURLErrorDomain else { return nil }
         switch ns.code {
         case NSURLErrorNotConnectedToInternet, NSURLErrorDataNotAllowed, NSURLErrorInternationalRoamingOff:
-            return String(localized: "Nie si pripojený na internet. Skontroluj pripojenie a skús to znova.")
+            return String(localized: "Zariadenie nie je pripojené na internet. Skontroluj pripojenie a skús to znova.")
         case NSURLErrorTimedOut:
             return String(localized: "Server neodpovedá. Skús to o chvíľu.")
         case NSURLErrorNetworkConnectionLost, NSURLErrorCannotConnectToHost, NSURLErrorCannotFindHost,

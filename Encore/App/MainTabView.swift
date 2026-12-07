@@ -107,7 +107,7 @@ struct MainTabView: View {
             }
             Button("Teraz nie", role: .cancel) { authManager.markBiometricOfferShown() }
         } message: {
-            Text("Ostaneš prihlásený a appku odomkneš cez \(authManager.biometryName). Zmeniť to môžeš v Profile → Nastavenia.")
+            Text("Prihlásenie ostane a appku odomkneš cez \(authManager.biometryName). Zmeniť to môžeš v Profile → Nastavenia.")
         }
         .onAppear {
             // Transparent Navigation Bar

@@ -170,7 +170,7 @@ final class FriendManager: ObservableObject {
         }
         
         if cleanCode == UserProfileStore.shared.dancerCode {
-            inviteErrorMessage = String(localized: "Nemôžeš poslať pozvánku sám sebe.")
+            inviteErrorMessage = String(localized: "Pozvánku nemôžeš poslať sebe.")
             return false
         }
         
@@ -264,7 +264,7 @@ final class FriendManager: ObservableObject {
             }
             
             if res.is_self == true {
-                self.inviteErrorMessage = String(localized: "Nemôžeš poslať pozvánku sám sebe.")
+                self.inviteErrorMessage = String(localized: "Pozvánku nemôžeš poslať sebe.")
                 HapticFeedback.warning()
                 return
             }
@@ -359,9 +359,9 @@ final class FriendManager: ObservableObject {
     /// Why the server did not take the answer to an invite, in the app's language (respond_to_friend_invite).
     private static func refusal(_ code: String?) -> String {
         switch code {
-        case "SELF_INVITE": return String(localized: "Nemôžeš potvrdiť pozvánku sám sebe.")
+        case "SELF_INVITE": return String(localized: "Vlastnú pozvánku nemôžeš potvrdiť.")
         case "INVALID_TOKEN": return String(localized: "Pozvánka je neplatná alebo expirovala.")
-        case "UNAUTHORIZED": return String(localized: "Musíš byť prihlásený.")
+        case "UNAUTHORIZED": return String(localized: "Najprv sa prihlás.")
         default: return String(localized: "Žiadosť sa nepodarilo odoslať.")
         }
     }

@@ -283,10 +283,10 @@ public final class ConnectionManager: ObservableObject {
     // MARK: - Send Connection Request
     public func sendRequest(targetUserId: UUID, type: ConnectionRelationshipType) async throws {
         guard let myId = AuthManager.shared.currentUser?.id else {
-            throw NSError(domain: "Encore", code: 401, userInfo: [NSLocalizedDescriptionKey: String(localized: "Musíš byť prihlásený.")])
+            throw NSError(domain: "Encore", code: 401, userInfo: [NSLocalizedDescriptionKey: String(localized: "Najprv sa prihlás.")])
         }
         guard targetUserId != myId else {
-            throw NSError(domain: "Encore", code: 400, userInfo: [NSLocalizedDescriptionKey: String(localized: "Nemôžeš sa prepojiť sám so sebou.")])
+            throw NSError(domain: "Encore", code: 400, userInfo: [NSLocalizedDescriptionKey: String(localized: "Nemôžeš sa prepojiť so sebou.")])
         }
         
         let client = SupabaseConfig.client

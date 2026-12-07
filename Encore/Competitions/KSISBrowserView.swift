@@ -762,7 +762,7 @@ struct KSISBrowserView: View {
     private func savedMessage(_ reply: KSISPageReply) -> String {
         switch reply.kind {
         case .membersList:
-            guard let name = manager.dancer?.name else { return String(localized: "Si uložený. Teraz nájdi svoje páry.") }
+            guard let name = manager.dancer?.name else { return String(localized: "Uložené. Teraz nájdi svoje páry.") }
             return String(localized: "Si \(name). Teraz nájdi svoje páry.")
         case .couplesList: return String(localized: "Páry sú uložené: \(reply.saved ?? 0).")
         case .coupleDetail: return String(localized: "Trieda a body sú aktuálne.")

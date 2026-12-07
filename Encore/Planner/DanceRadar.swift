@@ -19,9 +19,9 @@ struct DanceRadar: Equatable {
 
         var explanation: String {
             switch self {
-            case .training: return String(localized: "Koľkokrát si tanec zapísal v reflexii po tréningu.")
+            case .training: return String(localized: "Koľkokrát je tanec zapísaný v reflexii po tréningu.")
             case .feelings: return String(localized: "Skvelé pocity a prelomy oproti únave, z poznámok Ako to bolo.")
-            case .corrections: return String(localized: "Koľko korekcií z Top 3 od trénera si zvládol.")
+            case .corrections: return String(localized: "Koľko korekcií z Top 3 od trénera sa ti podarilo zvládnuť.")
             case .competitions: return String(localized: "Podiel krížikov od porotcov v súťažiach z KSIS.")
             }
         }

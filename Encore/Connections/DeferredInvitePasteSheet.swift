@@ -38,7 +38,7 @@ struct DeferredInvitePasteSheet: View {
                             .foregroundColor(Color.gold400)
                     }
                     
-                    Text("Prišiel si cez pozvánku?")
+                    Text("Máš pozvánku?")
                         .font(.system(size: 22, weight: .black, design: .rounded))
                         .foregroundColor(.white)
                     

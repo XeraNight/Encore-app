@@ -90,7 +90,7 @@ struct PastCompetitionSheet: View {
             // The update starts from the dancer's couples, so without a picked dancer KSIS opens first and says what to do.
             Text(manager.dancer == nil
                  ? "Najprv sa nájdi v KSIS. Potom ti Encore vie prečítať výsledky: miesto, body aj hodnotenie rozhodcov."
-                 : "Ak si tancoval, Encore ich vie prečítať z KSIS: miesto, body aj hodnotenie rozhodcov.")
+                 : "Ak ste tancovali, Encore ich vie prečítať z KSIS: miesto, body aj hodnotenie rozhodcov.")
                 .font(.footnote)
                 .foregroundColor(.white.opacity(0.7))
                 .fixedSize(horizontal: false, vertical: true)

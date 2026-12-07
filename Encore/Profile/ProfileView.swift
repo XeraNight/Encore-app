@@ -169,7 +169,7 @@ struct ProfileView: View {
                     .foregroundColor(.white)
                     .lineLimit(1)
                     .truncationMode(.middle)
-                Text("Prihlásený · zostavy sa synchronizujú")
+                Text("Prihlásenie aktívne · zostavy sa synchronizujú")
                     .font(.caption.weight(.medium))
                     .foregroundColor(Color.syncEmerald)
             }

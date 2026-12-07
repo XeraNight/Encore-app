@@ -445,7 +445,7 @@ struct ForgotPasswordSheet: View {
             systemImage: step == .email ? "key.horizontal.fill" : "envelope.open.fill",
             title: String(localized: "Obnova hesla"),
             message: step == .email
-                ? String(localized: "Zadaj e-mail, s ktorým si sa zaregistroval. Pošleme ti \(EmailCodePolicy.length)-miestny kód. Funguje na ktoromkoľvek zariadení.")
+                ? String(localized: "Zadaj e-mail svojho účtu. Pošleme ti \(EmailCodePolicy.length)-miestny kód. Funguje na ktoromkoľvek zariadení.")
                 : String(localized: "Ak k adrese \(cleanEmail) existuje účet, kód je na ceste. Skontroluj aj spam. Kód platí 10 minút."),
             isBusy: isBusy,
             onTapBackground: { focus = nil }
@@ -588,7 +588,7 @@ struct PasswordUpdateSheet: View {
             systemImage: didSucceed ? "checkmark.seal.fill" : "lock.rotation",
             title: mode == .recovery ? String(localized: "Nové heslo") : String(localized: "Zmena hesla"),
             message: mode == .recovery
-                ? String(localized: "Kód je overený. Zvoľ si nové heslo pre svoj účet. Ak to teraz zavrieš, ostaneš prihlásený a heslo si zmeníš neskôr v Profile.")
+                ? String(localized: "Kód je overený. Zvoľ si nové heslo pre svoj účet. Ak to teraz zavrieš, prihlásenie ostane a heslo si zmeníš neskôr v Profile.")
                 : String(localized: "Pre bezpečnosť najprv zadaj súčasné heslo."),
             closeLabel: mode == .recovery ? String(localized: "Teraz nie") : String(localized: "Zavrieť"),
             isBusy: isSaving,
@@ -634,7 +634,7 @@ struct PasswordUpdateSheet: View {
             if let errorText { SheetBanner(text: errorText, isError: true) }
 
             if didSucceed {
-                SheetBanner(text: String(localized: "Heslo je zmenené. Na ostatných zariadeniach si odhlásený."), isError: false)
+                SheetBanner(text: String(localized: "Heslo je zmenené. Ostatné zariadenia sú odhlásené."), isError: false)
             } else {
                 PrimarySheetButton(title: String(localized: "Uložiť nové heslo"), isLoading: isSaving, isEnabled: canSubmit) { save() }
             }

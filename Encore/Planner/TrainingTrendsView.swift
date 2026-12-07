@@ -187,7 +187,7 @@ struct TrainingTrendsContent: View {
                     seasonSection
                 }
             }
-            Text("Tréning sa ráta, keď skončil a nezrušil si ho. Týždenný tréning od dňa, keď si ho pridal.")
+            Text("Tréning sa ráta, keď skončil a nie je zrušený. Týždenný tréning od dňa jeho pridania.")
                 .font(.caption)
                 .foregroundColor(.white.opacity(0.45))
                 .fixedSize(horizontal: false, vertical: true)

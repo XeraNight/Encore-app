@@ -17,7 +17,7 @@
         }
       }
     },
-    "%@\nTeraz prihlásený heslom" : {
+    "%@\nPrihlásenie heslom" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -28,7 +28,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@\nTeraz prihlásený heslom"
+            "value" : "%@\nPrihlásenie heslom"
           }
         }
       }
@@ -2283,22 +2283,6 @@
         }
       }
     },
-    "Ak si tancoval, Encore ich vie prečítať z KSIS: miesto, body aj hodnotenie rozhodcov." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If you danced there, Encore can read your place, points and the judges' marks from KSIS."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ak si tancoval, Encore ich vie prečítať z KSIS: miesto, body aj hodnotenie rozhodcov."
-          }
-        }
-      }
-    },
     "Ak si v KSIS súťažil(a) aj pod iným priezviskom, Aktualizovať z KSIS nájde aj tie páry. Prázdne pole ho zmaže." : {
       "localizations" : {
         "en" : {
@@ -2311,6 +2295,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ak si v KSIS súťažil(a) aj pod iným priezviskom, Aktualizovať z KSIS nájde aj tie páry. Prázdne pole ho zmaže."
+          }
+        }
+      }
+    },
+    "Ak ste tancovali, Encore ich vie prečítať z KSIS: miesto, body aj hodnotenie rozhodcov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you danced there, Encore can read your place, points and the judges' marks from KSIS."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ak ste tancovali, Encore ich vie prečítať z KSIS: miesto, body aj hodnotenie rozhodcov."
           }
         }
       }
@@ -2551,6 +2551,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aktuálne"
+          }
+        }
+      }
+    },
+    "Aktuálne prihlásenie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current sign-in"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuálne prihlásenie"
           }
         }
       }
@@ -4171,7 +4187,7 @@
         }
       }
     },
-    "E-mail alebo heslo nie je správne. Ak si sa registroval cez Google, použi Pokračovať cez Google." : {
+    "E-mail alebo heslo nie je správne. Ak máš účet cez Google, použi Pokračovať cez Google." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4182,7 +4198,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "E-mail alebo heslo nie je správne. Ak si sa registroval cez Google, použi Pokračovať cez Google."
+            "value" : "E-mail alebo heslo nie je správne. Ak máš účet cez Google, použi Pokračovať cez Google."
           }
         }
       }
@@ -5035,18 +5051,18 @@
         }
       }
     },
-    "Heslo je zmenené. Na ostatných zariadeniach si odhlásený." : {
+    "Heslo je zmenené. Ostatné zariadenia sú odhlásené." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The password is changed. You are signed out on your other devices."
+            "value" : "The password is changed. Your other devices are signed out."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Heslo je zmenené. Na ostatných zariadeniach si odhlásený."
+            "value" : "Heslo je zmenené. Ostatné zariadenia sú odhlásené."
           }
         }
       }
@@ -7143,7 +7159,7 @@
         }
       }
     },
-    "Koľko korekcií z Top 3 od trénera si zvládol." : {
+    "Koľko korekcií z Top 3 od trénera sa ti podarilo zvládnuť." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7154,7 +7170,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koľko korekcií z Top 3 od trénera si zvládol."
+            "value" : "Koľko korekcií z Top 3 od trénera sa ti podarilo zvládnuť."
           }
         }
       }
@@ -7175,7 +7191,7 @@
         }
       }
     },
-    "Koľkokrát si tanec zapísal v reflexii po tréningu." : {
+    "Koľkokrát je tanec zapísaný v reflexii po tréningu." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7186,7 +7202,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koľkokrát si tanec zapísal v reflexii po tréningu."
+            "value" : "Koľkokrát je tanec zapísaný v reflexii po tréningu."
           }
         }
       }
@@ -7445,7 +7461,7 @@
         }
       }
     },
-    "Kód je overený. Zvoľ si nové heslo pre svoj účet. Ak to teraz zavrieš, ostaneš prihlásený a heslo si zmeníš neskôr v Profile." : {
+    "Kód je overený. Zvoľ si nové heslo pre svoj účet. Ak to teraz zavrieš, prihlásenie ostane a heslo si zmeníš neskôr v Profile." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -7456,7 +7472,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kód je overený. Zvoľ si nové heslo pre svoj účet. Ak to teraz zavrieš, ostaneš prihlásený a heslo si zmeníš neskôr v Profile."
+            "value" : "Kód je overený. Zvoľ si nové heslo pre svoj účet. Ak to teraz zavrieš, prihlásenie ostane a heslo si zmeníš neskôr v Profile."
           }
         }
       }
@@ -8549,22 +8565,6 @@
         }
       }
     },
-    "Musíš byť prihlásený." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You need to be signed in."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Musíš byť prihlásený."
-          }
-        }
-      }
-    },
     "Muž" : {
       "localizations" : {
         "en" : {
@@ -8657,6 +8657,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mám kód z e-mailu"
+          }
+        }
+      }
+    },
+    "Máš pozvánku?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Got an invite?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máš pozvánku?"
           }
         }
       }
@@ -9297,6 +9313,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Najprv sa nájdi: v zozname členov vyhľadaj svoje priezvisko alebo číslo z preukazu a ťukni Som to ja."
+          }
+        }
+      }
+    },
+    "Najprv sa prihlás." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in first."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv sa prihlás."
           }
         }
       }
@@ -10325,39 +10357,7 @@
         }
       }
     },
-    "Nemôžeš poslať pozvánku sám sebe." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can’t invite yourself."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nemôžeš poslať pozvánku sám sebe."
-          }
-        }
-      }
-    },
-    "Nemôžeš potvrdiť pozvánku sám sebe." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can’t accept your own invite."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nemôžeš potvrdiť pozvánku sám sebe."
-          }
-        }
-      }
-    },
-    "Nemôžeš sa prepojiť sám so sebou." : {
+    "Nemôžeš sa prepojiť so sebou." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -10368,7 +10368,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nemôžeš sa prepojiť sám so sebou."
+            "value" : "Nemôžeš sa prepojiť so sebou."
           }
         }
       }
@@ -10705,22 +10705,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nie je v tomto iPhone alebo sa nedá prehrať."
-          }
-        }
-      }
-    },
-    "Nie si pripojený na internet. Skontroluj pripojenie a skús to znova." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You are not connected to the internet. Check your connection and try again."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nie si pripojený na internet. Skontroluj pripojenie a skús to znova."
           }
         }
       }
@@ -11907,7 +11891,7 @@
         }
       }
     },
-    "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého si ho vyžiadal, alebo použi kód z e-mailu." : {
+    "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého bol vyžiadaný, alebo použi kód z e-mailu." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11918,7 +11902,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého si ho vyžiadal, alebo použi kód z e-mailu."
+            "value" : "Odkaz sa nepodarilo spracovať. Otvor ho na tom istom iPhone, z ktorého bol vyžiadaný, alebo použi kód z e-mailu."
           }
         }
       }
@@ -12671,22 +12655,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ostanete spojení, len už nebudete označení ako pár."
-          }
-        }
-      }
-    },
-    "Ostaneš prihlásený a appku odomkneš cez %@. Zmeniť to môžeš v Profile → Nastavenia." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You stay signed in and unlock Encore with %@. You can change this in Profile → Settings."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ostaneš prihlásený a appku odomkneš cez %@. Zmeniť to môžeš v Profile → Nastavenia."
           }
         }
       }
@@ -15299,6 +15267,22 @@
         }
       }
     },
+    "Pozvánku nemôžeš poslať sebe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can’t invite yourself."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pozvánku nemôžeš poslať sebe."
+          }
+        }
+      }
+    },
     "Počas súťaže potiahni stránku nadol. Keď KSIS zverejní ďalšie kolo, uvidíš ho tu." : {
       "localizations" : {
         "en" : {
@@ -16689,7 +16673,7 @@
         }
       }
     },
-    "Prihlás sa a pokračuj tam, kde si skončil." : {
+    "Prihlás sa a pokračuj tam, kde to naposledy skončilo." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -16700,7 +16684,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prihlás sa a pokračuj tam, kde si skončil."
+            "value" : "Prihlás sa a pokračuj tam, kde to naposledy skončilo."
           }
         }
       }
@@ -16717,6 +16701,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prihlásenie"
+          }
+        }
+      }
+    },
+    "Prihlásenie aktívne · zostavy sa synchronizujú" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signed in · routines sync"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásenie aktívne · zostavy sa synchronizujú"
           }
         }
       }
@@ -16765,6 +16765,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prihlásenie cez Google zlyhalo"
+          }
+        }
+      }
+    },
+    "Prihlásenie ostane a appku odomkneš cez %@. Zmeniť to môžeš v Profile → Nastavenia." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You stay signed in and unlock Encore with %@. You can change this in Profile → Settings."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prihlásenie ostane a appku odomkneš cez %@. Zmeniť to môžeš v Profile → Nastavenia."
           }
         }
       }
@@ -16845,22 +16861,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Prihlásení (%lld)"
-          }
-        }
-      }
-    },
-    "Prihlásený · zostavy sa synchronizujú" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Signed in · routines sync"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prihlásený · zostavy sa synchronizujú"
           }
         }
       }
@@ -17085,22 +17085,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Priradiť figúru"
-          }
-        }
-      }
-    },
-    "Prišiel si cez pozvánku?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Did you come from an invite?"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prišiel si cez pozvánku?"
           }
         }
       }
@@ -18413,22 +18397,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si majiteľ appky, máš všetko."
-          }
-        }
-      }
-    },
-    "Si uložený. Teraz nájdi svoje páry." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You are saved. Now find your couples."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si uložený. Teraz nájdi svoje páry."
           }
         }
       }
@@ -20625,22 +20593,6 @@
         }
       }
     },
-    "Teraz prihlásený" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Signed in now"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teraz prihlásený"
-          }
-        }
-      }
-    },
     "Teraz ty" : {
       "localizations" : {
         "en" : {
@@ -21121,18 +21073,18 @@
         }
       }
     },
-    "Tréning sa ráta, keď skončil a nezrušil si ho. Týždenný tréning od dňa, keď si ho pridal." : {
+    "Tréning sa ráta, keď skončil a nie je zrušený. Týždenný tréning od dňa jeho pridania." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A session counts once it has ended, unless you cancelled it. A weekly one counts from the day you added it."
+            "value" : "A session counts once it has ended and is not cancelled. A weekly one counts from the day it was added."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tréning sa ráta, keď skončil a nezrušil si ho. Týždenný tréning od dňa, keď si ho pridal."
+            "value" : "Tréning sa ráta, keď skončil a nie je zrušený. Týždenný tréning od dňa jeho pridania."
           }
         }
       }
@@ -21489,7 +21441,7 @@
         }
       }
     },
-    "Tvoje zostavy ostanú v cloude. Na ostatných zariadeniach ostaneš prihlásený." : {
+    "Tvoje zostavy ostanú v cloude. Na ostatných zariadeniach prihlásenie ostane." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -21500,7 +21452,7 @@
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tvoje zostavy ostanú v cloude. Na ostatných zariadeniach ostaneš prihlásený."
+            "value" : "Tvoje zostavy ostanú v cloude. Na ostatných zariadeniach prihlásenie ostane."
           }
         }
       }
@@ -22029,6 +21981,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uložené."
+          }
+        }
+      }
+    },
+    "Uložené. Teraz nájdi svoje páry." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved. Now find your couples."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uložené. Teraz nájdi svoje páry."
           }
         }
       }
@@ -24091,6 +24059,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vitaj späť"
+          }
+        }
+      }
+    },
+    "Vlastnú pozvánku nemôžeš potvrdiť." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can’t accept your own invite."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vlastnú pozvánku nemôžeš potvrdiť."
           }
         }
       }
@@ -26301,18 +26285,18 @@
         }
       }
     },
-    "Zadaj e-mail, s ktorým si sa zaregistroval. Pošleme ti %lld-miestny kód. Funguje na ktoromkoľvek zariadení." : {
+    "Zadaj e-mail svojho účtu. Pošleme ti %lld-miestny kód. Funguje na ktoromkoľvek zariadení." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter the e-mail you signed up with. We will send you a code with %lld digits. It works on any device."
+            "value" : "Enter your account’s e-mail. We will send you a code with %lld digits. It works on any device."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zadaj e-mail, s ktorým si sa zaregistroval. Pošleme ti %lld-miestny kód. Funguje na ktoromkoľvek zariadení."
+            "value" : "Zadaj e-mail svojho účtu. Pošleme ti %lld-miestny kód. Funguje na ktoromkoľvek zariadení."
           }
         }
       }
@@ -26745,6 +26729,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zapíš 3 korekcie"
+          }
+        }
+      }
+    },
+    "Zariadenie nie je pripojené na internet. Skontroluj pripojenie a skús to znova." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device is not connected to the internet. Check your connection and try again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zariadenie nie je pripojené na internet. Skontroluj pripojenie a skús to znova."
           }
         }
       }
@@ -30323,18 +30323,18 @@
         }
       }
     },
-    "Účet s týmto e-mailom už existuje. Prihlás sa, obnov si heslo, alebo použi Pokračovať cez Google, ak si sa tak registroval." : {
+    "Účet s týmto e-mailom už existuje. Prihlás sa alebo si obnov heslo. Ak účet vznikol cez Google, použi Pokračovať cez Google." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An account with this e-mail already exists. Sign in, reset your password, or use Continue with Google if that is how you signed up."
+            "value" : "An account with this e-mail already exists. Sign in or reset your password. If the account was created with Google, use Continue with Google."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Účet s týmto e-mailom už existuje. Prihlás sa, obnov si heslo, alebo použi Pokračovať cez Google, ak si sa tak registroval."
+            "value" : "Účet s týmto e-mailom už existuje. Prihlás sa alebo si obnov heslo. Ak účet vznikol cez Google, použi Pokračovať cez Google."
           }
         }
       }

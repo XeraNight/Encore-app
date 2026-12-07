@@ -181,7 +181,7 @@ struct AuthSheetView: View {
                 .foregroundColor(.white)
                 .contentTransition(.opacity)
                 .accessibilityAddTraits(.isHeader)
-            Text(isSignUp ? "Zostavy, tréningy a súťaže na jednom mieste." : "Prihlás sa a pokračuj tam, kde si skončil.")
+            Text(isSignUp ? "Zostavy, tréningy a súťaže na jednom mieste." : "Prihlás sa a pokračuj tam, kde to naposledy skončilo.")
                 .font(.subheadline)
                 .foregroundColor(.white.opacity(0.7))
                 .multilineTextAlignment(.center)

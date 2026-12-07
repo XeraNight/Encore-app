@@ -72,7 +72,7 @@ struct ProfileSettingsView: View {
                 Task { await authManager.signOut() }
             }
         } message: {
-            Text("Tvoje zostavy ostanú v cloude. Na ostatných zariadeniach ostaneš prihlásený.")
+            Text("Tvoje zostavy ostanú v cloude. Na ostatných zariadeniach prihlásenie ostane.")
         }
         .confirmationDialog("Obnoviť predvolenú knižnicu figúr?", isPresented: $confirmResetLibrary, titleVisibility: .visible) {
             Button("Obnoviť knižnicu", role: .destructive, action: resetFigureLibrary)
@@ -107,7 +107,7 @@ struct ProfileSettingsView: View {
         HomeRowGroup(title: String(localized: "ÚČET")) {
             HomeRow(icon: "envelope.fill", title: String(localized: "E-mail"),
                     // The address first, on its own line, so it is read whole.
-                    subtitle: authManager.signInMethod == "email" ? String(localized: "\(authManager.userEmail)\nTeraz prihlásený heslom") : authManager.userEmail,
+                    subtitle: authManager.signInMethod == "email" ? String(localized: "\(authManager.userEmail)\nPrihlásenie heslom") : authManager.userEmail,
                     showsChevron: false)
 
             if AppFeatures.coachTools {
@@ -239,7 +239,7 @@ struct ProfileSettingsView: View {
     /// The linked account's e-mail (Apple may hide it), and whether this iPhone signed in with it.
     private func linkedSubtitle(_ provider: String) -> String {
         let email = authManager.signInEmail(provider).map { $0.hasSuffix("privaterelay.appleid.com") ? String(localized: "skrytý e-mail Apple") : $0 }
-        let parts = [authManager.signInMethod == provider ? String(localized: "Teraz prihlásený") : nil, email].compactMap { $0 }
+        let parts = [authManager.signInMethod == provider ? String(localized: "Aktuálne prihlásenie") : nil, email].compactMap { $0 }
         return parts.isEmpty ? String(localized: "Prepojené s týmto účtom.") : parts.joined(separator: " · ")
     }
 
