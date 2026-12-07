@@ -13955,22 +13955,6 @@
         }
       }
     },
-    "Podľa toho upravíme texty v appke. Pri „Nechcem uviesť“ ostanú neutrálne." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The app's wording follows your answer. With “Prefer not to say” it stays neutral."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podľa toho upravíme texty v appke. Pri „Nechcem uviesť“ ostanú neutrálne."
-          }
-        }
-      }
-    },
     "Podľa veku nastavíme, kto ťa môže v Encore nájsť. Ukladáme iba rok a zmeniť sa nedá." : {
       "localizations" : {
         "en" : {
@@ -19905,22 +19889,6 @@
         }
       }
     },
-    "TANEČNICA V KSIS" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DANCER IN KSIS"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TANEČNICA V KSIS"
-          }
-        }
-      }
-    },
     "TANEČNÍK" : {
       "localizations" : {
         "en" : {
@@ -19933,22 +19901,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TANEČNÍK"
-          }
-        }
-      }
-    },
-    "TANEČNÍK V KSIS" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DANCER IN KSIS"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TANEČNÍK V KSIS"
           }
         }
       }
@@ -31853,6 +31805,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "„%@“ zmizne zo zostavy. Hneď potom ju ešte môžeš vrátiť."
+          }
+        }
+      }
+    },
+    "„Nechcem uviesť“ je tiež odpoveď." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“Prefer not to say” is an answer too."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„Nechcem uviesť“ je tiež odpoveď."
           }
         }
       }

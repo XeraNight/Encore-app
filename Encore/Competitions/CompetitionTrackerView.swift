@@ -10,7 +10,6 @@ import SwiftData
 struct CompetitionTrackerView: View {
     @ObservedObject private var manager = CompetitionManager.shared
     @ObservedObject private var cupStore = SlovakCupStore.shared
-    @ObservedObject private var profileStore = UserProfileStore.shared
     @Query(sort: \PlannedCompetition.date, order: .reverse) private var planned: [PlannedCompetition]
 
     @State private var browser: KSISBrowserTarget?
@@ -169,18 +168,9 @@ struct CompetitionTrackerView: View {
         .buttonStyle(.pressable)
     }
 
-    /// The header names the dancer as they said or as KSIS shows them; without an answer it speaks to them instead.
-    private var dancerHeading: String {
-        switch profileStore.addressGender {
-        case .man: String(localized: "TANEČNÍK V KSIS")
-        case .woman: String(localized: "TANEČNICA V KSIS")
-        case .undisclosed, nil: String(localized: "TY V KSIS")
-        }
-    }
-
     private func findCouplesSection(_ dancer: KSISDancer) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: dancerHeading, systemImage: "person.text.rectangle")
+            HomeSectionHeader(title: String(localized: "TY V KSIS"), systemImage: "person.text.rectangle")
             VStack(alignment: .leading, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(dancer.name)

@@ -58,7 +58,7 @@ struct GenderField: View {
                     .foregroundColor(.white)
             }
             PlannerChoice(options: Gender.allCases.map { (value: Gender?.some($0), title: $0.title) }, selection: $selection)
-            Text("Podľa toho upravíme texty v appke. Pri „Nechcem uviesť“ ostanú neutrálne.")
+            Text("„Nechcem uviesť“ je tiež odpoveď.")
                 .font(.footnote)
                 .foregroundColor(Color.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
