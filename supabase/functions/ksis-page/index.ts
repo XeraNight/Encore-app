@@ -31,14 +31,15 @@ import {
   jsonResponse,
 } from "../_shared/supabase-client.ts";
 import {
+  accountHistory,
   coupleRounds,
   disciplineOf,
-  historyToStore,
   isPlausibleDate,
   isSameCouple,
   type KsisCompetition,
   KsisPageError,
   type KsisPairNames,
+  lostRows,
   normalizeDancerName,
   parseCoupleDetail,
   parseCouplePage,
@@ -56,6 +57,15 @@ import {
   splitPair,
   type StoredHistoryRow,
 } from "../_shared/ksis-pages.ts";
+import {
+  checkCouplePage,
+  checkMarks,
+  checkResults,
+  checkSlpStandings,
+  hasPageEnd,
+  type KsisWarning,
+  withWarnings,
+} from "../_shared/ksis-checks.ts";
 
 const HOST = "szts.ksis.eu";
 const MAX_HTML = 2_000_000;
@@ -230,27 +240,33 @@ async function handlePage(admin: Admin, userId: string, body: Body): Promise<Res
 
   const save = body.action === "save";
   const [linked, dancer] = await Promise.all([linkedCouples(admin, userId), dancerOf(admin, userId)]);
+  // A search and a couple's detail are parts of a page and have no footer; every other page has it at its end.
+  const cutShort: KsisWarning[] = kind !== "search" && kind !== "couple_detail" && !hasPageEnd(body.html) ? ["page_incomplete"] : [];
   try {
-    switch (kind) {
-      case "members_list":
-        return await membersList(admin, userId, body.html, dancer, save, body.personNumber);
-      case "couples_list":
-        return await couplesList(admin, userId, body.html, linked, dancer, save, consent);
-      case "search":
-        return await search(admin, userId, body.html, linked, dancer, save, consent, body.parIds, body.otherName);
-      case "couple_detail":
-        return await coupleDetail(admin, userId, body.html, linked, dancer, save, consent);
-      case "couple_page":
-        return await couplePage(admin, userId, body.html, linked, save);
-      case "results":
-        return await results(admin, userId, body.html, linked, save);
-      case "marks":
-        return await marks(admin, userId, url, body.html, linked, save);
-      case "registrations":
-        return jsonResponse(readRegistrations(body.html, linked));
-      case "slp_standings":
-        return jsonResponse(readSlpStandings(body.html, linked));
-    }
+    const reply = await (() => {
+      switch (kind) {
+        case "members_list":
+          return membersList(admin, userId, body.html, dancer, save, body.personNumber);
+        case "couples_list":
+          return couplesList(admin, userId, body.html, linked, dancer, save, consent);
+        case "search":
+          return search(admin, userId, body.html, linked, dancer, save, consent, body.parIds, body.otherName);
+        case "couple_detail":
+          return coupleDetail(admin, userId, body.html, linked, dancer, save, consent);
+        case "couple_page":
+          return couplePage(admin, userId, body.html, linked, save);
+        case "results":
+          return results(admin, userId, body.html, linked, save);
+        case "marks":
+          return marks(admin, userId, url, body.html, linked, save);
+        case "registrations":
+          return jsonResponse(readRegistrations(body.html, linked));
+        case "slp_standings":
+          return jsonResponse(readSlpStandings(body.html, linked));
+      }
+    })();
+    // An error answer is left as it is; the others carry the warning that the page was cut short.
+    return cutShort.length > 0 && reply.ok ? jsonResponse(withWarnings(await reply.json(), cutShort)) : reply;
   } catch (err) {
     if (err instanceof KsisPageError) {
       if (err.kind === "blocked") return jsonResponse({ kind: "blocked" });
@@ -663,17 +679,22 @@ async function couplePage(admin: Admin, userId: string, html: string, linked: Li
     stt: page.stt,
     lat: page.lat,
   };
-  const stored = historyToStore(page.history);
+  const account = accountHistory(page.history);
+  const stored = account.stored;
   const competitions = stored.length;
+  // What the page held that did not come through, so the app can say how many and not only that something is missing.
+  const lost = { ignoredRows: lostRows(account), unreadCells: page.unreadCells };
+  const warnings = checkCouplePage(page, account);
   if (!save) {
-    return jsonResponse({
+    return jsonResponse(withWarnings({
       kind: "couple_page",
       couple,
       competitions,
       isOwn: own !== undefined,
       isLinked: linked.length > 0,
       skippedRows: page.skippedRows.length,
-    });
+      ...lost,
+    }, warnings));
   }
   if (!own || page.parId === null) {
     return errorResponse("forbidden", "Toto nie je stránka tvojho prepojeného páru.", 403);
@@ -737,7 +758,7 @@ async function couplePage(admin: Admin, userId: string, html: string, linked: Li
     const { error: staleError } = await stale;
     if (staleError) throw staleError;
   }
-  return jsonResponse({
+  return jsonResponse(withWarnings({
     kind: "couple_page",
     couple,
     competitions,
@@ -745,7 +766,8 @@ async function couplePage(admin: Admin, userId: string, html: string, linked: Li
     isLinked: true,
     saved: rows.length + wdsfRows.length,
     skippedRows: page.skippedRows.length,
-  });
+    ...lost,
+  }, warnings));
 }
 
 // ── Results: one competition ─────────────────────────────────────────────────────────────────────
@@ -758,7 +780,8 @@ async function results(admin: Admin, userId: string, html: string, linked: Linke
   const ownRow = row
     ? { parId: row.parId, round: row.round, place: row.place, startNumber: row.startNumber, points: row.points, total: row.total, slp: row.slp }
     : null;
-  if (!save) return jsonResponse({ kind: "results", competition, scoring: page.scoring, own: ownRow });
+  const warnings = checkResults(page);
+  if (!save) return jsonResponse(withWarnings({ kind: "results", competition, scoring: page.scoring, own: ownRow }, warnings));
 
   if (!row || !own) return errorResponse("not_found", "Tvoj prepojený pár v tejto súťaži nie je.", 404);
   const discipline = disciplineOf(page.competition.category);
@@ -798,7 +821,7 @@ async function results(admin: Admin, userId: string, html: string, linked: Linke
     imported_at: new Date().toISOString(),
   }, { onConflict: "user_id,sutaz_id,couple_id" });
   if (error) throw error;
-  return jsonResponse({ kind: "results", competition, scoring: page.scoring, own: ownRow, saved: 1 });
+  return jsonResponse(withWarnings({ kind: "results", competition, scoring: page.scoring, own: ownRow, saved: 1 }, warnings));
 }
 
 // ── Marks: crosses by judge, round by round (also what "live" shows on competition day) ─────────
@@ -833,7 +856,8 @@ async function marks(admin: Admin, userId: string, url: URL, html: string, linke
     startNumber: entry?.startNumber ?? null,
     rounds,
   };
-  if (!save) return jsonResponse(reply);
+  const warnings = checkMarks(page);
+  if (!save) return jsonResponse(withWarnings(reply, warnings));
 
   if (page.rounds.length === 0) {
     return errorResponse("not_found", "KSIS zatiaľ nezverejnil hodnotenie porotcov k tejto súťaži.", 404);
@@ -874,7 +898,7 @@ async function marks(admin: Admin, userId: string, url: URL, html: string, linke
     })
     .eq("id", existing.id);
   if (error) throw error;
-  return jsonResponse({ ...reply, saved: 1 });
+  return jsonResponse(withWarnings({ ...reply, saved: 1 }, warnings));
 }
 
 // ── Registrations ────────────────────────────────────────────────────────────────────────────────
@@ -899,12 +923,12 @@ function readRegistrations(html: string, linked: LinkedCouple[]) {
 function readSlpStandings(html: string, linked: LinkedCouple[]) {
   const page = parseSlpStandings(html);
   const own = page.entries.find((entry) => findOwn(linked, entry.parId, entry) !== undefined);
-  return {
+  return withWarnings({
     kind: "slp_standings",
     standings: page,
     ownParId: own?.parId ?? null,
     isLinked: linked.length > 0,
-  };
+  }, checkSlpStandings(page));
 }
 
 // ── Unlink and delete ────────────────────────────────────────────────────────────────────────────

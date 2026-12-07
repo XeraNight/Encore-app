@@ -445,6 +445,8 @@ export interface KsisCouplePage extends KsisPairNames {
   history: KsisHistoryRow[];
   /** Rows of the history that could not be read and were left out, each as a short description without its content. */
   skippedRows: string[];
+  /** Cells of the history that hold text no reader could turn into a value (a date, a place, points). Real pages have none. */
+  unreadCells: number;
 }
 
 const COUPLE_PAGE = "stránka páru";
@@ -461,7 +463,7 @@ const HISTORY_TITLES = ["Dátum", "Podujatie", "Súťaž", "Počet párov", "Umi
  * and described in `skipped`; the rest of the history is kept. When more than a quarter of the rows cannot be read, or
  * none can, the page is a changed one: one such row used to throw away a career of 90 competitions.
  */
-function coupleHistory($: CheerioAPI): { history: KsisHistoryRow[]; skipped: string[] } {
+function coupleHistory($: CheerioAPI): { history: KsisHistoryRow[]; skipped: string[]; unread: number } {
   const tables: TableElement[] = $("table").toArray();
   const starts = tables.map((table) => columnStarts($, table));
   const found = starts.findIndex((titles) => HISTORY_TITLES.every((title) => titles.has(title)));
@@ -475,11 +477,12 @@ function coupleHistory($: CheerioAPI): { history: KsisHistoryRow[]; skipped: str
       })
     );
     if (knownTitles || hasRows) throw layoutChanged(COUPLE_PAGE, `history table changed; ${outline($)}`);
-    return { history: [], skipped: [] };
+    return { history: [], skipped: [], unread: 0 };
   }
   const at = (title: string): number => starts[found].get(title) ?? 0;
   const last = Math.max(...HISTORY_TITLES.map(at));
   const skipped: string[] = [];
+  let unread = 0;
   // A career has a few hundred competitions; the newest come first.
   const history = $(tables[found]).find("tr").toArray().slice(0, MAX_HISTORY_ROWS + 1).flatMap((tr, index) => {
     const td = $(tr).children("td").toArray();
@@ -494,23 +497,34 @@ function coupleHistory($: CheerioAPI): { history: KsisHistoryRow[]; skipped: str
       skipped.push(`row ${index + 1}: ${td.length} cells, ${sutazId !== null ? "competition link with a number" : linkKind(href)}`);
       return [];
     }
-    return [{
-      date: parseKsisDate($(td[at("Dátum")]).text()),
+    const cell = (title: string): string => $(td[at(title)]).text();
+    const row: KsisHistoryRow = {
+      date: parseKsisDate(cell("Dátum")),
       eventId: idFrom(event.attr("href"), "pod_id"),
       eventName: clean(event.text()),
       sutazId,
       category: clean(competition.text()),
-      couples: intOrNull($(td[at("Počet párov")]).text()),
-      place: parsePlace($(td[at("Umiestnenie")]).text()),
-      earned: parseEarned($(td[at("Body")]).text()),
-      after: parseStanding($(td[at("Body po")]).text()),
+      couples: intOrNull(cell("Počet párov")),
+      place: parsePlace(cell("Umiestnenie")),
+      earned: parseEarned(cell("Body")),
+      after: parseStanding(cell("Body po")),
       hasCheckMark: $(tr).find(".glyphicon-ok").length > 0,
-    }];
+    };
+    unread += [
+      [row.date, "Dátum"], [row.couples, "Počet párov"], [row.place, "Umiestnenie"], [row.earned, "Body"], [row.after, "Body po"],
+    ].filter(([value, title]) => value === null && holdsText(cell(title as string))).length;
+    return [row];
   });
   if (skipped.length > 0 && (history.length === 0 || skipped.length * 4 > history.length + skipped.length)) {
     throw layoutChanged(COUPLE_PAGE, `history row; ${skipped.slice(0, 3).join("; ")}; ${outline($)}`);
   }
-  return { history, skipped };
+  return { history, skipped, unread };
+}
+
+/** A cell with text in it; nothing, or a dash, is an empty cell (KSIS writes none of its points that way). */
+function holdsText(text: string): boolean {
+  const value = clean(text);
+  return value !== "" && !/^[-–—]+$/.test(value);
 }
 
 /** What a history row's competition link is, for the report: no link, a link to another site (its host only), or a KSIS one without a number. */
@@ -537,7 +551,7 @@ export function parseCouplePage(html: string): KsisCouplePage {
   };
   const age = info.match(/Veková kategória:\s*(.+?)\s*(?:Výkonnostná|$)/);
 
-  const { history, skipped } = coupleHistory($);
+  const { history, skipped, unread } = coupleHistory($);
 
   return {
     ...splitPair(title),
@@ -549,6 +563,7 @@ export function parseCouplePage(html: string): KsisCouplePage {
     lat: classLabel("LAT"),
     history,
     skippedRows: skipped,
+    unreadCells: unread,
   };
 }
 
@@ -562,39 +577,86 @@ export interface StoredHistoryRow {
   isWdsf: boolean;
 }
 
+/** What `accountHistory` made of the page's rows: the kept ones, and how many were left out and why. */
+export interface HistoryAccount {
+  stored: StoredHistoryRow[];
+  ignored: {
+    /** No date, or one that cannot be a competition's. */
+    badDate: number;
+    /** No discipline KSIS writes that we know ("ŠTT", "LAT", "10T"), so the row is neither saved nor counted. */
+    unknownCategory: number;
+    /** A WDSF row without a place: there is nothing to save. */
+    noPlace: number;
+    /** A row that repeats one kept (the same competition twice, a WDSF competition held in Slovakia listed with and without a number). */
+    copy: number;
+  };
+}
+
+/** The rows that were dropped for a reason that means something is missing; a copy of a kept row is no loss. */
+export function lostRows(account: HistoryAccount): number {
+  const { badDate, unknownCategory, noPlace } = account.ignored;
+  return badDate + unknownCategory + noPlace;
+}
+
 /**
  * The rows of a couple's history that are kept: every competition KSIS has a number for (once each), and the WDSF
  * ones KSIS lists without a number, which give only the place and the number of couples. A WDSF competition held in
- * Slovakia is listed twice, with a number and without; the one with the number is kept.
+ * Slovakia is listed twice, with a number and without; the one with the number is kept. Every row left out is counted
+ * by its reason, so a page that lost rows can be told from one that only repeats itself.
  */
-export function historyToStore(history: KsisHistoryRow[]): StoredHistoryRow[] {
+export function accountHistory(history: KsisHistoryRow[]): HistoryAccount {
+  const ignored = { badDate: 0, unknownCategory: 0, noPlace: 0, copy: 0 };
   const seen = new Set<number>();
   const ksis: StoredHistoryRow[] = [];
   const wdsfRows: KsisHistoryRow[] = [];
   for (const entry of history) {
-    if (entry.date === null || !isPlausibleDate(entry.date)) continue;
+    if (entry.date === null || !isPlausibleDate(entry.date)) {
+      ignored.badDate++;
+      continue;
+    }
     if (entry.sutazId === null) {
       wdsfRows.push(entry);
       continue;
     }
     const discipline = disciplineOf(entry.category);
-    if (!discipline || seen.has(entry.sutazId)) continue;
+    if (!discipline) {
+      ignored.unknownCategory++;
+      continue;
+    }
+    if (seen.has(entry.sutazId)) {
+      ignored.copy++;
+      continue;
+    }
     seen.add(entry.sutazId);
     ksis.push({ entry, date: entry.date, discipline, sutazId: entry.sutazId, isWdsf: false });
   }
   const wdsf = wdsfRows.flatMap((entry): StoredHistoryRow[] => {
     const discipline = wdsfDisciplineOf(entry.category);
-    if (!discipline || entry.date === null || entry.place === null) return [];
+    if (!discipline) {
+      ignored.unknownCategory++;
+      return [];
+    }
+    if (entry.date === null || entry.place === null) {
+      ignored.noPlace++;
+      return [];
+    }
     const listedWithNumber = ksis.some((known) =>
       known.date === entry.date && known.discipline === discipline && known.entry.couples === entry.couples &&
       known.entry.place?.text === entry.place?.text
     );
     const sutazId = wdsfResultId(entry);
-    if (listedWithNumber || seen.has(sutazId)) return [];
+    if (listedWithNumber || seen.has(sutazId)) {
+      ignored.copy++;
+      return [];
+    }
     seen.add(sutazId);
     return [{ entry, date: entry.date, discipline, sutazId, isWdsf: true }];
   });
-  return [...ksis, ...wdsf];
+  return { stored: [...ksis, ...wdsf], ignored };
+}
+
+export function historyToStore(history: KsisHistoryRow[]): StoredHistoryRow[] {
+  return accountHistory(history).stored;
 }
 
 // ── Competition header shared by results and marks ──────────────────────────────────────────────
