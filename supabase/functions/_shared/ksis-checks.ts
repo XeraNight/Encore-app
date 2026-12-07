@@ -70,7 +70,11 @@ export function checkSlpStandings(page: KsisSlpStandings): KsisWarning[] {
   return differs ? ["cup_total_differs"] : [];
 }
 
-/** The reply with `warnings` when there are any, and unchanged when there are none (a quiet reply stays as it was). */
+/**
+ * The reply with `warnings` when there are any, and unchanged when there are none (a quiet reply stays as it was). A reply
+ * that already warns keeps its warnings: a page cut short is told next to what its reader found wrong, not instead of it.
+ */
 export function withWarnings<Reply extends object>(reply: Reply, warnings: readonly KsisWarning[]): Reply & { warnings?: KsisWarning[] } {
-  return warnings.length === 0 ? reply : { ...reply, warnings: [...new Set(warnings)] };
+  if (warnings.length === 0) return reply;
+  return { ...reply, warnings: [...new Set([...((reply as { warnings?: KsisWarning[] }).warnings ?? []), ...warnings])] };
 }

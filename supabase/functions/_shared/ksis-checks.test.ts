@@ -169,3 +169,11 @@ Deno.test("withWarnings: a quiet reply is left as it is and a warning is said on
     warnings: ["page_incomplete", "unread_cells"],
   });
 });
+
+Deno.test("withWarnings: a page cut short is told next to what the reader found wrong, not instead of it", () => {
+  const reply = { kind: "results", warnings: ["rows_fewer_than_couples"] };
+  assertEquals(withWarnings(reply, ["page_incomplete"]), { kind: "results", warnings: ["rows_fewer_than_couples", "page_incomplete"] });
+  // The same warning twice is one, and nothing new leaves the reply as it came.
+  assertEquals(withWarnings(reply, ["rows_fewer_than_couples"]), reply);
+  assert(withWarnings(reply, []) === reply);
+});
