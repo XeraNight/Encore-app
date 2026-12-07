@@ -245,7 +245,7 @@ final class CompetitionManager: ObservableObject {
                 .data
             async let couplesAnswer = client
                 .from("user_couples")
-                .select("id, is_current, pair_number, couple_id, partner_names, club, age_category, stt_class, stt_points, stt_finals, stt_last_change, lat_class, lat_points, lat_finals, lat_last_change, ksis_refreshed_at")
+                .select("id, is_current, side, pair_number, couple_id, partner_names, club, age_category, stt_class, stt_points, stt_finals, stt_last_change, lat_class, lat_points, lat_finals, lat_last_change, ksis_refreshed_at")
                 .eq("user_id", value: myId)
                 // Also the rows without a pair number: a couple found by name (an earlier couple, or the second
                 // KSIS id of a couple KSIS keeps twice) has only its id, and its history is read by that id.

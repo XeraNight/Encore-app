@@ -24,8 +24,10 @@ final class UserProfileStore: ObservableObject {
     @Published var danceRole: String = "dancer"
     /// Whether connections may see the couple's KSIS class, points and saved competitions (off by default).
     @Published private(set) var sharesResults = false
-    /// The account has no birth year yet (Apple, Google, accounts from before): asked once per launch (BirthYearSheet).
+    /// The account has no birth year yet (Apple, Google, accounts from before): asked once per launch (AboutYouSheet).
     @Published var asksBirthYear = false
+    /// What the dancer said about themselves (Gender); nil until they answer. Kept on this phone and in the account.
+    @Published private(set) var gender: Gender?
 
     /// Coach tools are held back for a later version; until then everybody is a dancer in the app.
     var isCoach: Bool { AppFeatures.coachTools && danceRole == "coach" }
@@ -118,6 +120,9 @@ final class UserProfileStore: ObservableObject {
             dancerGroups = groups
         }
         danceRole = defaults.string(forKey: "profileDanceRole_\(uid)") ?? "dancer"
+        // This phone first, then what the account carries (a new iPhone).
+        gender = defaults.string(forKey: Self.genderKey(uid)).flatMap(Gender.init(rawValue:))
+            ?? Gender(metadata: AuthManager.shared.currentUser?.userMetadata)
         let savedTheme = defaults.string(forKey: "profileCardTheme_\(uid)")
         cardTheme = savedTheme ?? "carmine_gold"
         
@@ -137,6 +142,7 @@ final class UserProfileStore: ObservableObject {
         guard uid != "guest", let uuid = UUID(uuidString: uid) else { return }
         let hasPendingEdit = UserDefaults.standard.bool(forKey: Self.pendingKey(uid))
         if hasPendingEdit { await uploadProfile(uid: uid, uuid: uuid, name: currentName, club: currentClub) }
+        await syncGender(uid: uid)
 
         do {
             struct ProfileCloudDTO: Decodable {
@@ -234,6 +240,42 @@ final class UserProfileStore: ObservableObject {
         }
     }
     
+    /// Saved on this phone first; the account (so that a new iPhone knows it) gets it afterwards. A failure is kept and
+    /// tried again with the next profile download, and a download never replaces an answer that has not gone up yet.
+    func setGender(_ answer: Gender) {
+        let uid = activeUserId
+        gender = answer
+        UserDefaults.standard.set(answer.rawValue, forKey: Self.genderKey(uid))
+        UserDefaults.standard.set(true, forKey: Self.genderPendingKey(uid))
+        Task { await syncGender(uid: uid) }
+    }
+
+    /// Sends an answer that has not gone up yet; otherwise takes what another iPhone of the account sent.
+    private func syncGender(uid: String) async {
+        let defaults = UserDefaults.standard
+        guard uid == activeUserId else { return }
+        if defaults.bool(forKey: Self.genderPendingKey(uid)) {
+            guard let raw = defaults.string(forKey: Self.genderKey(uid)) else { return }
+            do {
+                _ = try await SupabaseConfig.client.auth.update(user: UserAttributes(data: ["gender": .string(raw)]))
+                defaults.removeObject(forKey: Self.genderPendingKey(uid))
+            } catch {
+                Logger.general.error("Gender upload failed, kept for later: \(error.localizedDescription, privacy: .public)")
+            }
+        } else if let fromAccount = Gender(metadata: AuthManager.shared.currentUser?.userMetadata) {
+            gender = fromAccount
+            defaults.set(fromAccount.rawValue, forKey: Self.genderKey(uid))
+        }
+    }
+
+    private static func genderKey(_ uid: String) -> String { "profileGender_\(uid)" }
+    private static func genderPendingKey(_ uid: String) -> String { "profileGenderPending_\(uid)" }
+
+    /// The answer first, "Nechcem uviesť" included; without one, the side KSIS gives the dancer in their couple.
+    var addressGender: Gender? {
+        Gender.resolved(chosen: gender, ksisSide: CompetitionManager.shared.activeCouple?.side)
+    }
+
     /// A privacy switch, so it shows only what the server holds: on failure it stays as it was and says so.
     func setSharesResults(_ on: Bool) async throws {
         guard let uuid = UUID(uuidString: activeUserId) else { return }

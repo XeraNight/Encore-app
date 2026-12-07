@@ -27,9 +27,12 @@ struct UserCouple: Identifiable, Decodable, Equatable, Sendable {
     let refreshedAt: String?
     /// The couple that dances now; the ones before stay as the history.
     let isCurrent: Bool
+    /// Which of the two the dancer is: "partner" (the man) or "partnerka" (the woman).
+    let side: String?
 
     enum CodingKeys: String, CodingKey {
         case id
+        case side
         case isCurrent = "is_current"
         case pairNumber = "pair_number"
         case coupleId = "couple_id"
@@ -63,6 +66,7 @@ struct UserCouple: Identifiable, Decodable, Equatable, Sendable {
         )
         refreshedAt = try c.decodeIfPresent(String.self, forKey: .refreshedAt)
         isCurrent = try c.decodeIfPresent(Bool.self, forKey: .isCurrent) ?? true
+        side = try c.decodeIfPresent(String.self, forKey: .side)
     }
 
     /// "Tanečný Adam & Tanečná Eva"
