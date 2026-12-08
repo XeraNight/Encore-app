@@ -74,23 +74,13 @@ struct TourGuideTests {
         #expect(guide.step == nil)
     }
 
-    @Test func replayBringsToursBackButNotTheUnlockedNews() {
+    @Test func replayBringsAllToursBack() {
         let guide = guide()
         guide.start(.home)
         guide.skip()
-        #expect(guide.shouldShowUnlocked(.plus) && !guide.shouldShowUnlocked(.free))
-        guide.markUnlockedShown(.plus)
+        #expect(guide.hasSeen(.home))
         guide.replay()
-        #expect(!guide.hasSeen(.home) && guide.hasSeenPlusUnlocked && guide.replays == 1)
-        #expect(!guide.shouldShowUnlocked(.plus) && guide.shouldShowUnlocked(.premium))
-    }
-
-    @Test func theOwnersReplayAnnouncesThePlanAgain() {
-        let guide = guide()
-        guide.markUnlockedShown(.plus)
-        guide.markUnlockedShown(.premium)
-        guide.replay(unlockedToo: true)
-        #expect(guide.shouldShowUnlocked(.premium) && !guide.hasSeenPlusUnlocked)
+        #expect(!guide.hasSeen(.home) && guide.replays == 1)
     }
 
     @Test func aLockScreenButtonKeepsTheGuideAwayUntilItIsAskedFor() {
@@ -98,18 +88,9 @@ struct TourGuideTests {
         guide.start(.home)
         guide.holdOff()
         guide.start(.home)
-        #expect(guide.step == nil && !guide.hasSeen(.home) && !guide.shouldShowUnlocked(.plus))
+        #expect(guide.step == nil && !guide.hasSeen(.home))
         guide.replay()
         guide.start(.home)
-        #expect(guide.step != nil && guide.shouldShowUnlocked(.plus))
-    }
-
-    @Test func premiumRepeatsPlusOnlyWhenPlusWasNeverAnnounced() {
-        let both = UnlockedPlanSheet.features(unlockedBy: .premium, hadPlus: false)
-        let premiumOnly = UnlockedPlanSheet.features(unlockedBy: .premium, hadPlus: true)
-        let plus = UnlockedPlanSheet.features(unlockedBy: .plus, hadPlus: false)
-        #expect(both.count == premiumOnly.count + plus.count)
-        #expect(!both.contains { $0.icon == "checkmark.seal.fill" })
-        #expect(plus.allSatisfy { $0.place != nil })
+        #expect(guide.step != nil)
     }
 }

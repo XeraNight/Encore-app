@@ -6,7 +6,7 @@ enum TourTarget: Hashable {
     case homeCapture, homeModes, homeField, homeLogo
     case routinesNew, canvasAddFigure
     case calendarMode, calendarAdd
-    case profileCompetitions, profileAppearance, profileTools
+    case profileCompetitions
 }
 
 struct TourStep: Equatable {
@@ -57,35 +57,6 @@ enum Tour: String, CaseIterable {
     }
 }
 
-/// Where a Plus or Premium feature lives, for "Ukáž mi".
-enum FeaturePlace {
-    case unlimitedRoutines, topThree, season, trends, competitionDay, appearance, lessonSplit, videoCompare, figureTimeline
-
-    /// 0 Domov, 1 Zostavy, 2 Kalendár, 3 Profil.
-    var tab: Int {
-        switch self {
-        case .unlimitedRoutines, .figureTimeline: return 1
-        case .topThree, .trends, .competitionDay: return 2
-        case .season, .appearance, .lessonSplit, .videoCompare: return 3
-        }
-    }
-
-    func step(title: String) -> TourStep {
-        let (target, text): (TourTarget?, String) = switch self {
-        case .unlimitedRoutines: (.routinesNew, String(localized: "Viac zostáv na každý tanec: ťukni na + Nová."))
-        case .figureTimeline: (nil, String(localized: "Otvor figúru na plátne, časová os je v jej detaile."))
-        case .topThree: (nil, String(localized: "Po tréningu ťukni v Kalendári na Zapísať reflexiu a zapíš 3 korekcie."))
-        case .trends: (nil, String(localized: "Pod kalendárom ťukni na Vývoj za mesiac a sezónu."))
-        case .competitionDay: (nil, String(localized: "V deň súťaže sa pod kalendárom ukáže Súťažný deň s tvojimi Top 3."))
-        case .season: (.profileCompetitions, String(localized: "Otvor Súťaže a body a svoj pár, grafy sezóny sú tam."))
-        case .appearance: (.profileAppearance, String(localized: "Ikony appky, motív lístka a rámik profilovky."))
-        case .lessonSplit: (.profileTools, String(localized: "V Nástrojoch rozdelíš video z lekcie na figúry."))
-        case .videoCompare: (.profileTools, String(localized: "V Nástrojoch otvor Porovnanie videí."))
-        }
-        return TourStep(target: target, title: title, text: text)
-    }
-}
-
 /// Which card is on screen and what this account has already seen. Kept on the iPhone only: no server calls.
 @MainActor @Observable
 final class TourGuide {
@@ -126,7 +97,7 @@ final class TourGuide {
         steps = tour.steps
     }
 
-    /// One card outside the tours (after "Ukáž mi"); nothing is remembered.
+    /// One card outside the tours; nothing is remembered.
     func point(_ step: TourStep) {
         tour = nil
         index = 0
@@ -166,27 +137,15 @@ final class TourGuide {
         isOnHold = true
     }
 
-    /// All tours again. What was already unlocked is not announced twice, unless asked for (the owner, who tests it).
-    func replay(unlockedToo: Bool = false) {
-        defaults.set(unlockedToo ? [] : seen.filter { $0.hasPrefix(Self.unlockedPrefix) }, forKey: key)
+    /// All tours again.
+    func replay() {
+        defaults.removeObject(forKey: key)
         cancel()
         isOnHold = false
         replays += 1
     }
 
-    // MARK: Unlocked plan
-    func shouldShowUnlocked(_ tier: SubscriptionTier) -> Bool {
-        account != nil && !isOnHold && tier >= .plus && !seen.contains(Self.unlockedPrefix + tier.rawValue)
-    }
-
-    var hasSeenPlusUnlocked: Bool { seen.contains(Self.unlockedPrefix + SubscriptionTier.plus.rawValue) }
-
-    func markUnlockedShown(_ tier: SubscriptionTier) {
-        remember(Self.unlockedPrefix + tier.rawValue)
-    }
-
     // MARK: Memory
-    private static let unlockedPrefix = "unlocked."
     private var key: String { "encore.tours.seen.\(account?.uuidString ?? "none")" }
     private var seen: [String] { defaults.stringArray(forKey: key) ?? [] }
 

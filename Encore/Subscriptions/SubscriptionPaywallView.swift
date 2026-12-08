@@ -40,8 +40,6 @@ public struct SubscriptionPaywallView: View {
         let icon: String
         let title: String
         let detail: String
-        /// Where it lives, for "Ukáž mi" after unlocking.
-        var place: FeaturePlace? = nil
         var id: String { title }
     }
 
@@ -54,19 +52,19 @@ public struct SubscriptionPaywallView: View {
         case .plus:
             return [
                 Feature(icon: "square.stack.3d.up.fill", title: String(localized: "Neobmedzené zostavy"),
-                        detail: String(localized: "Viac zostáv na každý tanec. Free má jednu."), place: .unlimitedRoutines),
+                        detail: String(localized: "Viac zostáv na každý tanec. Free má jednu.")),
                 Feature(icon: "target", title: String(localized: "Top 3 priority po lekcii"),
-                        detail: String(localized: "Tri hlavné korekcie trénera pre každý tanec. Máš ich na Domove, kým ich nezvládneš."), place: .topThree),
+                        detail: String(localized: "Tri hlavné korekcie trénera pre každý tanec. Máš ich na Domove, kým ich nezvládneš.")),
                 Feature(icon: "chart.bar.xaxis", title: String(localized: "Moja sezóna"),
-                        detail: String(localized: "Z tvojich výsledkov v KSIS: v ktorom tanci dostávaš najmenej krížikov, finále a vývoj počas sezóny."), place: .season),
+                        detail: String(localized: "Z tvojich výsledkov v KSIS: v ktorom tanci dostávaš najmenej krížikov, finále a vývoj počas sezóny.")),
                 Feature(icon: "chart.bar.fill", title: String(localized: "Vývoj tréningov"),
-                        detail: String(localized: "Hodiny po týždňoch, mesiace sezóny, tance, ktoré riešiš najviac, a zvládnuté priority."), place: .trends),
+                        detail: String(localized: "Hodiny po týždňoch, mesiace sezóny, tance, ktoré riešiš najviac, a zvládnuté priority.")),
                 Feature(icon: "list.number", title: String(localized: "Súťažný deň"),
-                        detail: String(localized: "Tance v poradí a pri každom tvoje Top 3 od trénera. Pred kolom si ich prečítaš za 10 sekúnd."), place: .competitionDay),
+                        detail: String(localized: "Tance v poradí a pri každom tvoje Top 3 od trénera. Pred kolom si ich prečítaš za 10 sekúnd.")),
                 Feature(icon: "paintpalette.fill", title: String(localized: "Vzhľad"),
-                        detail: String(localized: "Ikony appky, motívy lístka v Encore aj v Apple Peňaženke a rámiky profilovky."), place: .appearance),
+                        detail: String(localized: "Ikony appky, motívy lístka v Encore aj v Apple Peňaženke a rámiky profilovky.")),
                 Feature(icon: "scissors", title: String(localized: "Strih lekcie na figúry"),
-                        detail: String(localized: "Hodinové video z lekcie rozdelíš na figúry a uložíš ich k zostave."), place: .lessonSplit),
+                        detail: String(localized: "Hodinové video z lekcie rozdelíš na figúry a uložíš ich k zostave.")),
                 coach ? Feature(icon: "key.fill", title: String(localized: "Kľúče pre hosťujúcich trénerov"),
                                 detail: String(localized: "Požičaj zostavu viacerým trénerom naraz a až na 30 dní. Free má jeden kľúč na 7 dní.")) : nil,
                 videos ? Feature(icon: "icloud.and.arrow.up.fill", title: String(localized: "10 GB na zdieľané videá"),
@@ -77,9 +75,9 @@ public struct SubscriptionPaywallView: View {
                 Feature(icon: "checkmark.seal.fill", title: String(localized: "Všetko z Plus"),
                         detail: coach ? String(localized: "Zostavy, Top 3 priority, kľúče pre trénerov a ďalšie.") : String(localized: "Neobmedzené zostavy, Top 3 priority a strih lekcie.")),
                 Feature(icon: "square.on.square", title: String(localized: "Porovnanie so vzorom"),
-                        detail: String(localized: "Vzor priesvitne cez tvoje video, olovnica, sklon ramien a korekcie uložené k figúre."), place: .videoCompare),
+                        detail: String(localized: "Vzor priesvitne cez tvoje video, olovnica, sklon ramien a korekcie uložené k figúre.")),
                 Feature(icon: "clock.arrow.circlepath", title: String(localized: "Časová os figúry"),
-                        detail: String(localized: "Všetky zábery figúry podľa dátumu. Prvý a posledný vedľa seba jedným ťuknutím."), place: .figureTimeline),
+                        detail: String(localized: "Všetky zábery figúry podľa dátumu. Prvý a posledný vedľa seba jedným ťuknutím.")),
                 coach ? Feature(icon: "clock.arrow.circlepath", title: String(localized: "Pre trénerov: čo sme robili naposledy"),
                                 detail: String(localized: "Pri každom zverencovi zápis z poslednej lekcie. Vidíš ho len ty.")) : nil,
                 videos ? Feature(icon: "icloud.and.arrow.up.fill", title: String(localized: "50 GB na zdieľané videá"),

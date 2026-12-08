@@ -1,11 +1,9 @@
 import SwiftUI
 import SwiftData
-import StoreKit
 
 // MARK: - Profile tab ("Profil")
 /// Who I am and my dancing world, grouped by purpose (BRAND_GUIDELINES §1A):
-/// header → account → dance world (connections, competitions, tools) → membership → card →
-/// library → settings. Each destination is its own screen.
+/// header → account → dance world (connections, competitions, tools) → card → library → settings. Each destination is its own screen.
 struct ProfileView: View {
     @ObservedObject private var appearance = AppearanceStore.shared
     @Environment(\.modelContext) private var modelContext
@@ -15,13 +13,10 @@ struct ProfileView: View {
 
     @ObservedObject private var profileStore = UserProfileStore.shared
     @ObservedObject private var authManager = AuthManager.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @ObservedObject private var connectionManager = ConnectionManager.shared
     @ObservedObject private var competitionManager = CompetitionManager.shared
 
     @State private var showEditProfile = false
-    @State private var showPaywall = false
-    @State private var showManageSubscriptions = false
     @State private var copyCount = 0
     @State private var showCopied = false
 
@@ -35,7 +30,6 @@ struct ProfileView: View {
                         header
                         accountCard
                         danceWorldSection
-                        membershipSection
                         HomeRowGroup(title: String(localized: "MÔJ LÍSTOK")) {
                             NavigationLink { MemberCardScreen() } label: {
                                 HomeRow(icon: "wallet.pass.fill", title: String(localized: "Členský lístok"), subtitle: String(localized: "QR na prepojenie a Apple Peňaženka"))
@@ -43,11 +37,9 @@ struct ProfileView: View {
                             .buttonStyle(.pressable(scale: 0.98))
                             HomeRowDivider()
                             NavigationLink { AppearanceView() } label: {
-                                HomeRow(icon: "paintpalette.fill", title: String(localized: "Vzhľad"), subtitle: String(localized: "Ikona appky, motív lístka a rámik profilovky"),
-                                        badge: subscriptionManager.currentTier >= .plus ? nil : "PLUS")
+                                HomeRow(icon: "paintpalette.fill", title: String(localized: "Vzhľad"), subtitle: String(localized: "Ikona appky, motív lístka a rámik profilovky"))
                             }
                             .buttonStyle(.pressable(scale: 0.98))
-                            .tourTarget(.profileAppearance)
                         }
                         librarySection
                         HomeRowGroup {
@@ -72,8 +64,6 @@ struct ProfileView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .sheet(isPresented: $showEditProfile) { ProfileEditSheet() }
-            .sheet(isPresented: $showPaywall) { SubscriptionPaywallView() }
-            .manageSubscriptionsSheet(isPresented: $showManageSubscriptions)
             .onAppear {
                 profileStore.refreshForActiveUser()
                 libraryCounts = ProfileLibraryCounts(context: modelContext)
@@ -240,66 +230,6 @@ struct ProfileView: View {
                 )
             }
             .buttonStyle(.pressable(scale: 0.98))
-            .tourTarget(.profileTools)
-        }
-    }
-
-    // MARK: Membership
-    private var membershipSection: some View {
-        let tier = subscriptionManager.currentTier
-        return VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: String(localized: "ČLENSTVO"))
-
-            VStack(alignment: .leading, spacing: 14) {
-                HStack(spacing: 12) {
-                    Image(systemName: tier.iconName)
-                        .font(.subheadline.weight(.bold))
-                        .foregroundColor(tier.badgeColor)
-                        .frame(width: 40, height: 40)
-                        .background(tier.badgeColor.opacity(0.16), in: Circle())
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text("Encore \(tier.rawValue)")
-                            .font(.system(.headline, design: .rounded).weight(.bold))
-                            .foregroundColor(.white)
-                            .contentTransition(.opacity)
-                        Text(tier.shortDescription)
-                            .font(.caption)
-                            .foregroundColor(Color.white.opacity(0.65))
-                            .lineLimit(2)
-                    }
-                }
-
-                HStack(spacing: 10) {
-                    Button { showPaywall = true } label: {
-                        Text(tier == .premium ? "Porovnať plány" : "Vylepšiť plán")
-                            .font(.footnote.weight(.bold))
-                            .foregroundColor(Color.obsidian900)
-                            .padding(.horizontal, 16)
-                            .frame(minHeight: 40)
-                            .background(
-                                LinearGradient(colors: [Color.gold400, Color.gold500], startPoint: .topLeading, endPoint: .bottomTrailing),
-                                in: Capsule()
-                            )
-                    }
-                    .buttonStyle(.pressable)
-
-                    if subscriptionManager.activeProductID != nil {
-                        // Downgrade or cancel happens in Apple's own subscription screen.
-                        Button { showManageSubscriptions = true } label: {
-                            Text("Zmeniť alebo zrušiť")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundColor(.white)
-                                .padding(.horizontal, 16)
-                                .frame(minHeight: 40)
-                                .background(Color.white.opacity(0.08), in: Capsule())
-                        }
-                        .buttonStyle(.pressable)
-                    }
-                }
-            }
-            .padding(14)
-            .homeCard()
         }
     }
 
