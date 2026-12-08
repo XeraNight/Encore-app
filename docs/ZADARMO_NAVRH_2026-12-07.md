@@ -1,6 +1,28 @@
-# Appka celá zadarmo: návrh na schválenie (7. 12. 2026)
+# Appka celá zadarmo: návrh a stav (7. až 8. 12. 2026)
 
-> Stav: **návrh, čaká na tvoje áno.** Nič z toho nie je v kóde. Podľa CLAUDE.md (viac ako 2 súbory) najprv osnova, potom kód.
+## Stav k 8. 12. 2026
+
+Kód (kroky 1 až 3) je hotový a zacommitovaný, nič nie je pushnuté ani v TestFlighte. Rozhodnuté: sľub je len „zadarmo“
+(nie „navždy zadarmo“) a konzola vlastníka už plány nedáva.
+
+| Commit | Čo urobil |
+|---|---|
+| `ea5ea6a` | `AppFeatures.paidPlans = false`: všetci majú Premium, appka sa nepýta StoreKitu ani tabuľky plánov; 6 testov v `FreeForEveryoneTests` |
+| `0d2103c` | konzola vlastníka nedáva plány; ostáva hľadanie, karta podpory, blokovanie, mazanie a záznam |
+| `f4f8bfa` | bez okna „Odomklo sa ti“, bez „Ukáž mi“ a bez karty členstva v Profile |
+| `ac1eb3c` | texty, ktoré tanečník ešte vidí, nehovoria o pláne ani o predplatnom |
+
+Ešte neurobené:
+- **Zmluvné podmienky v appke, §4 „Predplatné a In-App platby“** (`LegalComplianceView.swift:180`): text ostal, kým nie je
+  hotový text na webe a nepovieš áno. Oba texty majú byť rovnaké.
+- **Web a App Store Connect:** miesta a navrhnuté znenie sú v `docs/ZADARMO_WEB_A_APP_STORE_2026-12-08.md`.
+- **Spiace platby alebo zmazať kód platieb** (otázka 1 v §6) čaká na tvoje áno. Kým sa to nerozhodne, kód platieb spí:
+  `SubscriptionManager`, okno s cenami, `EncoreProducts.storekit`, serverové funkcie a tabuľka `user_entitlements`.
+- Nič z toho nebolo skúšané na skutočnom iPhone.
+
+Pôvodný návrh z 7. 12. ostáva nižšie, aby bolo vidieť, o čom sa rozhodovalo.
+
+> Pôvodný stav (7. 12.): návrh, čaká na tvoje áno. Podľa CLAUDE.md (viac ako 2 súbory) najprv osnova, potom kód.
 > Podklad: prečítaný kód (`Subscriptions/`, `AppFeatures`, 19 súborov s kontrolou plánu), migrácie a `web/` len na čítanie.
 
 ## 1. Čo uvidí tanečník
@@ -51,18 +73,32 @@ Pri `false`:
 
 ## 5. Poradie práce po schválení (jeden commit na krok, build po každom)
 
-1. `AppFeatures.paidPlans = false` + jedna spoločná odpoveď + test.
-2. Skryť vstupy: Profile karta, paywall, „Odomklo sa ti“, obnoviť nákupy, správa predplatného.
-3. Vyčistiť texty a katalóg (SK, EN).
-4. Dokumenty a CLAUDE.md.
-5. Zoznam miest na webe a text pre Antigravity.
+1. ✅ `AppFeatures.paidPlans = false` + jedna spoločná odpoveď + test (`ea5ea6a`).
+2. ✅ Skryť vstupy: Profile karta, „Odomklo sa ti“, konzola vlastníka bez plánov (`0d2103c`, `f4f8bfa`). Okno s cenami
+   ostalo v kóde a má 12 vstupov; každý je za kontrolou plánu, ktorá teraz vždy prejde (prečítané v kóde, na iPhone
+   neskúšané).
+3. ✅ Vyčistiť texty a katalóg (SK, EN) (`ac1eb3c`).
+4. ✅ Dokumenty a CLAUDE.md.
+5. ✅ Zoznam miest na webe a text pre Antigravity: `docs/ZADARMO_WEB_A_APP_STORE_2026-12-08.md`.
 
 ## 6. Čo potrebujem rozhodnúť od teba
 
-1. **Spiace platby (môj tip) alebo zmazať kód platieb.** Tanečník nevidí rozdiel. Rozdiel je neskôr: spiace = zapnutie je
+1. **Spiace platby alebo zmazať kód platieb.** Tanečník nevidí rozdiel. Rozdiel je neskôr: spiace = zapnutie je
    prepínač a nová verzia, zmazané = platby sa píšu nanovo. Zmazať je väčší zásah (~30 súborov).
-2. **Čo sľúbiš do budúcnosti.** Ak neskôr pribudne platená vec, tí, čo majú všetko zadarmo, by o niečo prišli. Môj tip:
-   dnes nikde nepísať „navždy zadarmo“, len „zadarmo“. Až keď budeš vedieť, čo bude platené, sľúbiš, čo ostane.
+   **8. 12. sa opýtal:** môžu spiace platby ísť na review, alebo je lepšie kód odložiť a poslať appku zadarmo?
+   **Odpoveď a môj tip (8. 12.): zmazať a odložiť do gitu, ešte pred prvým odoslaním na review.**
+   - Review prejde v oboch prípadoch: nič sa v appke nedá otvoriť a nič sa nezapína zo servera.
+   - Spiaci kód nič vopred neschváli. Keď platby vrátiš, ide to ako nová verzia s novými produktmi a Apple ich posudzuje
+     odznova. Spiace platby teda nešetria kolo review, šetria len písanie kódu.
+   - Pravidlo 2.3.1 hovorí o „hidden, dormant or undocumented features“. Presné znenie som 8. 12. nevedel znova overiť.
+     Náš kód sa bez novej verzie zapnúť nedá, takže riziko je malé, ale nie nulové. Bez kódu platieb pochybnosť odpadne.
+   - Spiaci kód sa kompiluje a testuje s každou zmenou a odporuje YAGNI z CLAUDE.md.
+   - Cena: zásah do ~25 až 30 súborov a rozdelenie `SubscriptionManager` (vlastník a blokovanie ostanú). To je zmena
+     štruktúry a presun súboru, ktorý podľa CLAUDE.md potrebuje tvoje výslovné áno. Odložiť = značka v gite na poslednom
+     commite s platbami, späť sa to dá kedykoľvek (kód sa bude musieť zladiť s novou appkou).
+   - Do tvojho áno sa nič nemaže.
+2. **Čo sľúbiš do budúcnosti. ROZHODNUTÉ 8. 12.: len „zadarmo“, nikde „navždy zadarmo“.** Ak neskôr pribudne platená vec,
+   tí, čo majú všetko zadarmo, by o niečo prišli. Až keď budeš vedieť, čo bude platené, sľúbiš, čo ostane.
 3. **Texty na webe a v App Store Connect** môžem pripraviť hneď, ak povieš, komu ich dať.
 
 ## 7. Čo neviem
