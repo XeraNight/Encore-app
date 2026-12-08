@@ -10,7 +10,7 @@ struct ProfileSettingsView: View {
 
     @ObservedObject private var authManager = AuthManager.shared
     @ObservedObject private var profileStore = UserProfileStore.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
+    @ObservedObject private var standing = AccountStanding.shared
     @ObservedObject private var notificationManager = NotificationManager.shared
 
     @State private var showChangePassword = false
@@ -45,7 +45,7 @@ struct ProfileSettingsView: View {
                     sharingSection
                     dataSection
                     helpSection
-                    if subscriptionManager.isAppOwner { ownerSection }
+                    if standing.isAppOwner { ownerSection }
                     deleteSection
 
                     Text(appVersion)

@@ -4,7 +4,7 @@ import SwiftUI
 /// Practice tools for every dancer, plus the student roster for coaches. Home style (BRAND_GUIDELINES §1A).
 struct StudioToolsView: View {
     @ObservedObject private var profileStore = UserProfileStore.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
+    @ObservedObject private var standing = AccountStanding.shared
 
     @State private var showCoachRoster = false
     @State private var showSeminarSplitter = false
@@ -15,7 +15,7 @@ struct StudioToolsView: View {
     @State private var compareMine: String?
     @State private var compareReference: String?
 
-    private var showsCoachTools: Bool { AppFeatures.coachTools && (profileStore.isCoach || subscriptionManager.isAppOwner) }
+    private var showsCoachTools: Bool { AppFeatures.coachTools && (profileStore.isCoach || standing.isAppOwner) }
 
     var body: some View {
         ZStack {

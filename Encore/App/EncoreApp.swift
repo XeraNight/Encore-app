@@ -154,7 +154,7 @@ struct RootAppView: View {
     @ObservedObject private var authManager = AuthManager.shared
     @ObservedObject private var remoteConfig = RemoteConfigManager.shared
     @ObservedObject private var friendManager = FriendManager.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
+    @ObservedObject private var standing = AccountStanding.shared
     @ObservedObject private var accounts = AccountStore.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var dismissMaintenanceOffline = false
@@ -196,11 +196,11 @@ struct RootAppView: View {
             }
             
             // Account Banned / Suspended Interceptor
-            if subscriptionManager.isAccountBanned {
-                AccountBannedNoticeView(reason: subscriptionManager.banReason) {
+            if standing.isAccountBanned {
+                AccountBannedNoticeView(reason: standing.banReason) {
                     Task {
                         await authManager.signOut(forgetDevice: true)
-                        subscriptionManager.isAccountBanned = false
+                        standing.isAccountBanned = false
                     }
                 }
                 .transition(.opacity)
@@ -208,7 +208,7 @@ struct RootAppView: View {
             }
         }
         .animation(.easeInOut(duration: 0.32), value: isSplashActive)
-        .animation(.easeInOut(duration: 0.32), value: subscriptionManager.isAccountBanned)
+        .animation(.easeInOut(duration: 0.32), value: standing.isAccountBanned)
         .animation(.easeInOut(duration: 0.32), value: authManager.isAuthenticated)
         .animation(.easeInOut(duration: 0.28), value: remoteConfig.needsForceUpdate)
         .animation(.easeInOut(duration: 0.28), value: remoteConfig.isMaintenanceMode)
@@ -266,7 +266,7 @@ struct RootAppView: View {
                 if leftForBackground {
                     leftForBackground = false
                     authManager.refreshBiometryType()
-                    Task { await SubscriptionManager.shared.refreshEntitlementsAfterBackground() }
+                    Task { await AccountStanding.shared.refreshAfterBackground() }
                 }
                 // Device woke up from lock screen or returned from background!
                 UserProfileStore.shared.refreshForActiveUser()

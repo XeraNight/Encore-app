@@ -9,7 +9,6 @@ import OSLog
 /// by itself. Moderation tool for App Review 1.2; described in the review notes (2.5.19).
 struct OwnerAdminConsoleView: View {
     @Environment(\.dismiss) private var dismiss
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @ObservedObject private var authManager = AuthManager.shared
 
     @State private var copiedEmail: String?
@@ -445,7 +444,7 @@ struct OwnerAdminConsoleView: View {
     // MARK: - Actions
     private func setBan(_ banned: Bool, for user: AdminUserSearchItem) {
         perform {
-            try await subscriptionManager.setAccountBanStatusAsOwner(
+            try await AccountStanding.shared.setAccountBanStatusAsOwner(
                 targetUserId: user.id, isBanned: banned, reason: banned ? banReasonText : "")
             return banned ? "Účet \(user.name) je zablokovaný." : "Účet \(user.name) je odblokovaný."
         }

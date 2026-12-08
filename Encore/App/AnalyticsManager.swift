@@ -49,33 +49,4 @@ extension AnalyticsManager {
     func signInGoogle() {
         capture("auth_signin_google")
     }
-
-    // ── Predplatné, Paywall & Limity ──────────────────────────────────────────
-    func paywallViewed(source: String, initialTier: String) {
-        capture("paywall_viewed", properties: [
-            "source": source,
-            "initial_tier": initialTier
-        ])
-    }
-
-    func routineLimitHit(danceName: String) {
-        capture("routine_limit_hit", properties: [
-            "dance_name": danceName,
-            "rule": "1_routine_per_dance_free_limit"
-        ])
-    }
-
-    func subscriptionUpgradeInitiated(tier: String, isAnnual: Bool) {
-        capture("subscription_upgrade_initiated", properties: [
-            "tier": tier,
-            "is_annual": isAnnual
-        ])
-    }
-
-    func subscriptionPurchased(tier: String, isAnnual: Bool) {
-        capture("subscription_purchased", properties: [
-            "tier": tier,
-            "is_annual": isAnnual
-        ])
-    }
 }

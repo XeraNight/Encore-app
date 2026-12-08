@@ -4,9 +4,9 @@ import Supabase
 // MARK: - Admin Actions (exclusively for the app owner)
 /// What the owner console can do to other accounts. Every action is checked on the server again (the RPC functions test
 /// `is_app_owner()`); the `isAppOwner` guard here only keeps anybody else from sending the request at all.
-extension SubscriptionManager {
+extension AccountStanding {
     /// Zablokovať alebo odblokovať používateľský účet (cez RPC funkciu majiteľa)
-    public func setAccountBanStatusAsOwner(
+    func setAccountBanStatusAsOwner(
         targetUserId: UUID,
         isBanned: Bool,
         reason: String

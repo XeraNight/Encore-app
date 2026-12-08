@@ -41,11 +41,4 @@ struct SharedVideoPathTests {
         #expect(!PhotoLibraryVideoStore.isReference(shared))
         #expect(MediaResolver.resolveVideoURL(path: shared) == nil)
     }
-
-    @Test func planLimitsMatchTheServer() {
-        // public.shared_video_quota_bytes: 1 / 10 / 50 GB
-        #expect(SubscriptionTier.free.sharedVideoStorage == "1 GB")
-        #expect(SubscriptionTier.plus.sharedVideoStorage == "10 GB")
-        #expect(SubscriptionTier.premium.sharedVideoStorage == "50 GB")
-    }
 }
