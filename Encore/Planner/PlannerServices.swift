@@ -260,7 +260,7 @@ enum PlannerNotifications {
                   body: training.reminderText, at: fire)
     }
 
-    /// On Plus a reminder says what to focus on: the open Top 3 of the dances trained that day.
+    /// A reminder says what to focus on: the open Top 3 of the dances trained that day.
     private static func focus(category: String, priorities: [LessonPriority]) -> String {
         let texts = priorities
             .filter { $0.isOpen && matches(dance: $0.danceName, category: category) }

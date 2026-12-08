@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-// MARK: - Časová os figúry (Premium)
+// MARK: - Časová os figúry
 /// Every take of one figure by the day it was filmed, so progress is visible: "pred 3 mesiacmi a dnes" in one
 /// tap, or any two takes side by side in the comparison. Takes are remembered from now on whenever a new video
 /// replaces the figure's video (camera or Fotky); the current video is always part of the line.

@@ -18,7 +18,7 @@ struct IdentifiableRoutineItem: Identifiable, Hashable {
 }
 
 // MARK: - Moji zverenci
-/// The coach's students: their routines and, per student, what the last lesson was about (Premium).
+/// The coach's students: their routines and, per student, what the last lesson was about.
 /// "Trainer" is a role from the connection (BRAND_GUIDELINES §1A).
 struct StudioCoachRosterView: View {
     @ObservedObject private var connectionManager = ConnectionManager.shared
@@ -348,7 +348,7 @@ struct CoachLessonSheet: View {
                 successTick += 1
                 await loadHistory()
             } catch {
-                errorText = "Lekciu sa nepodarilo uložiť. Zápis lekcií je v Premium a zverenec musí byť prepojený."
+                errorText = "Lekciu sa nepodarilo uložiť. Skontroluj internet a či je zverenec ešte prepojený."
             }
         }
     }

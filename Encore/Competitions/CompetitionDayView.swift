@@ -1,7 +1,7 @@
 import SwiftData
 import SwiftUI
 
-// MARK: - Súťažný deň (Plus)
+// MARK: - Súťažný deň
 /// On competition day one calm screen: the dances in competition order and, at each, the open Top 3 from the
 /// coach, read in ten seconds before a round. Only dances with something to remember are shown (which dances a
 /// class dances is not invented here). The dance with the fewest crosses this season gets a quiet mark.

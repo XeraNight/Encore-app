@@ -288,7 +288,7 @@ struct FigureDetailCard: View {
             .confirmationDialog("Zdieľať video s partnerom a trénerom?", isPresented: $confirmShare, titleVisibility: .visible) {
                 Button("Zdieľať") { Task { await shareVideo() } }
             } message: {
-                Text("Uvidia ho v tejto figúre ako zmenšenú kópiu (720p). Tvoj originál ostáva vo Fotkách. Zdieľané videá zaberajú miesto z tvojho plánu, preto zruš zdieľanie, keď video už netreba.")
+                Text("Uvidia ho v tejto figúre ako zmenšenú kópiu (720p). Tvoj originál ostáva vo Fotkách. Zdieľané videá zaberajú tvoje miesto na videá, preto zruš zdieľanie, keď video už netreba.")
             }
             .confirmationDialog("Zrušiť zdieľanie?", isPresented: $confirmStopSharing, titleVisibility: .visible) {
                 Button("Zrušiť zdieľanie", role: .destructive) { Task { await stopSharing() } }

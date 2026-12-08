@@ -309,8 +309,7 @@ public final class ConnectionManager: ObservableObject {
                 userB = myId
             }
         case .coachStudent:
-            // The direction follows the role, not the plan: a coach invites a student, a dancer invites a coach.
-            // (A dancer with Premium is still the student; the plan is personal.)
+            // The direction follows the role: a coach invites a student, a dancer invites a coach.
             if UserProfileStore.shared.isCoach {
                 userA = targetUserId // Žiak (vlastník obsahu)
                 userB = myId          // Tréner

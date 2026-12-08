@@ -2,7 +2,7 @@ import Charts
 import SwiftData
 import SwiftUI
 
-// MARK: - Vývoj tréningov (Kalendár, Plus)
+// MARK: - Vývoj tréningov (Kalendár)
 /// The weeks and months behind "Tento týždeň": hours trained in the last 12 weeks (samotréning apart),
 /// each month of the season with trainings done and cancelled, the dances worked on most, how trainings
 /// felt and how many Top 3 items were ticked off. A training counts once it ended and was not cancelled,

@@ -4,7 +4,7 @@ import PhotosUI
 import SwiftData
 import OSLog
 
-// MARK: - Strih lekcie (Nástroje, Plus)
+// MARK: - Strih lekcie (Nástroje)
 /// A long video from a lesson or seminar cut into figures (BRAND_GUIDELINES §1A). Find the figure with the
 /// slider and the second steps, mark its start and end, check it with "Prehrať úsek", name it and save.
 /// Each clip goes to Fotky (album Encore) like every Encore video, and to the routine's videos when one is picked.

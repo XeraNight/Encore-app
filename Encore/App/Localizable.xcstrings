@@ -21887,18 +21887,18 @@
         }
       }
     },
-    "Uvidia ho v tejto figúre ako zmenšenú kópiu (720p). Tvoj originál ostáva vo Fotkách. Zdieľané videá zaberajú miesto z tvojho plánu, preto zruš zdieľanie, keď video už netreba." : {
+    "Uvidia ho v tejto figúre ako zmenšenú kópiu (720p). Tvoj originál ostáva vo Fotkách. Zdieľané videá zaberajú tvoje miesto na videá, preto zruš zdieľanie, keď video už netreba." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "They see it in this figure as a smaller copy (720p). Your original stays in Photos. Shared videos use storage from your plan, so stop sharing once the video is no longer needed."
+            "value" : "They see it in this figure as a smaller copy (720p). Your original stays in Photos. Shared videos use your video storage, so stop sharing once the video is no longer needed."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uvidia ho v tejto figúre ako zmenšenú kópiu (720p). Tvoj originál ostáva vo Fotkách. Zdieľané videá zaberajú miesto z tvojho plánu, preto zruš zdieľanie, keď video už netreba."
+            "value" : "Uvidia ho v tejto figúre ako zmenšenú kópiu (720p). Tvoj originál ostáva vo Fotkách. Zdieľané videá zaberajú tvoje miesto na videá, preto zruš zdieľanie, keď video už netreba."
           }
         }
       }

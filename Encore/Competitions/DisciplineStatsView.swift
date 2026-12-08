@@ -2,7 +2,7 @@ import Charts
 import SwiftUI
 
 // MARK: - Štandard / Latina / Desaťtance
-/// One couple in one discipline: class and points as KSIS has them, the Slovenský pohár, and with Plus where the
+/// One couple in one discipline: class and points as KSIS has them, the Slovenský pohár, and where the
 /// couple placed, how each dance fared and who judged it. Only what KSIS publishes is counted: dances are rated,
 /// judges are listed by how often they judged the couple, never ranked. The ten-dance has no class, points or cup in
 /// KSIS, so it shows none of the three.

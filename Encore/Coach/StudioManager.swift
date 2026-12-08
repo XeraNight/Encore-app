@@ -11,7 +11,7 @@ final class StudioManager: ObservableObject {
     
     @Published var studentRoutines: [UUID: [DBRoutineRow]] = [:]
     @Published var routineNodes: [UUID: [DBCanvasNodeRow]] = [:]
-    /// The newest lesson per student, for "Naposledy" on the roster (Premium).
+    /// The newest lesson per student, for "Naposledy" on the roster.
     @Published var lastLessons: [UUID: CoachLesson] = [:]
     @Published var isLoading: Bool = false
     @Published var errorMessage: String? = nil
@@ -213,8 +213,9 @@ final class StudioManager: ObservableObject {
         _ = await fetchRoutineNodes(routineId: routineId)
     }
 
-    // MARK: - "Čo sme robili naposledy" (Premium; only the coach sees it)
-    /// Newest lesson per student. Reading works on every plan; writing is Premium (the server checks too).
+    // MARK: - "Čo sme robili naposledy" (only the coach sees it)
+    /// Newest lesson per student. Writing one still needs a Premium row on the server (migration 20261009), so that
+    /// policy has to change before `AppFeatures.coachTools` is switched on.
     func fetchLastLessons() async {
         do {
             let rows: [CoachLesson] = try await SupabaseConfig.client
