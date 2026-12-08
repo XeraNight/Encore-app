@@ -39,12 +39,24 @@ extension EntitlementSources {
         ban: { await SubscriptionManager.fetchBanAnswer() },
         grant: { await SubscriptionManager.fetchSupabaseEntitlement() }
     )
+
+    /// The same questions with the plan taken out: nobody is asked about a purchase or a gift, everyone has every plan.
+    var withEveryPlanOpen: EntitlementSources {
+        var open = self
+        open.storeKit = { StoreKitPlan(tier: .premium) }
+        open.grant = { .none }
+        return open
+    }
+
+    /// What the app asks: the plan questions only while plans are paid for.
+    static var inUse: EntitlementSources { AppFeatures.paidPlans ? live : live.withEveryPlanOpen }
 }
 
 // MARK: - Subscription & Entitlements Manager
 @MainActor
 final class SubscriptionManager: ObservableObject {
-    static let shared = SubscriptionManager(sources: .live, listensToStore: true)
+    static let shared = SubscriptionManager(sources: .inUse, listensToStore: true,
+                                            startsAs: AppFeatures.paidPlans ? .free : .premium)
 
     // Published State
     @Published var currentTier: SubscriptionTier = .free
@@ -85,11 +97,13 @@ final class SubscriptionManager: ObservableObject {
     private let sources: EntitlementSources
     private var cancellables = Set<AnyCancellable>()
 
-    /// `listensToStore` is off in tests: no StoreKit listeners, no sign-in observer, no first check.
-    init(sources: EntitlementSources, listensToStore: Bool = false) {
+    /// `listensToStore` is off in tests: no StoreKit listeners, no sign-in observer, no first check. `startsAs` is what the
+    /// plan reads until the first check: with every plan open it reads Premium at once, so no lock flashes at launch.
+    init(sources: EntitlementSources, listensToStore: Bool = false, startsAs tier: SubscriptionTier = .free) {
         self.sources = sources
+        currentTier = tier
         guard listensToStore else { return }
-        listenForStoreChanges()
+        if AppFeatures.paidPlans { listenForStoreChanges() }
 
         // Fires at once with the current dancer (the first check) and again only on a real user change,
         // not on every token refresh.
@@ -104,7 +118,8 @@ final class SubscriptionManager: ObservableObject {
             }
             .store(in: &cancellables)
 
-        Task { await loadProducts() }
+        // The prices are asked of the App Store only when there is something to buy.
+        if AppFeatures.paidPlans { Task { await loadProducts() } }
     }
 
     // MARK: - Capability Matrix
