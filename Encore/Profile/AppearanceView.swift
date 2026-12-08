@@ -1,17 +1,12 @@
 import SwiftUI
 
-// MARK: - Profil → Vzhľad (Plus)
+// MARK: - Profil → Vzhľad
 /// The card's leather (also in Apple Wallet) and the frame around the profile photo (BRAND_GUIDELINES §1A).
-/// Free sees every option and keeps Karmín and no frame; a Plus option opens the paywall.
 struct AppearanceView: View {
     @ObservedObject private var appearance = AppearanceStore.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @ObservedObject private var profileStore = UserProfileStore.shared
     @ObservedObject private var authManager = AuthManager.shared
-    @State private var showPaywall = false
     @Namespace private var selection
-
-    private var hasPlus: Bool { subscriptionManager.currentTier >= .plus }
 
     var body: some View {
         ZStack {
@@ -21,12 +16,6 @@ struct AppearanceView: View {
                     if AppIconChoice.available.count > 1 { iconSection }
                     themeSection
                     frameSection
-                    if !hasPlus {
-                        Text("Karmín a profilovka bez rámika sú zadarmo, ostatné ikony, motívy a rámiky sú v Plus.")
-                            .font(.footnote)
-                            .foregroundColor(Color.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
@@ -36,12 +25,9 @@ struct AppearanceView: View {
         }
         .navigationTitle("Vzhľad")
         .navigationBarTitleDisplayMode(.inline)
-        .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .plus) }
-        .sensoryFeedback(.selection, trigger: appearance.chosenTheme)
-        .sensoryFeedback(.selection, trigger: appearance.chosenFrame)
+        .sensoryFeedback(.selection, trigger: appearance.theme)
+        .sensoryFeedback(.selection, trigger: appearance.frame)
         .sensoryFeedback(.success, trigger: appearance.appIcon)
-        // Without Plus the free look comes back everywhere, also in Apple Wallet and on the Home Screen.
-        .onAppear { appearance.applyFreeLookIfNeeded() }
     }
 
     // MARK: App icon
@@ -62,9 +48,8 @@ struct AppearanceView: View {
 
     private func iconTile(_ icon: AppIconChoice) -> some View {
         let isOn = appearance.appIcon == icon
-        let locked = !hasPlus && !icon.isFree
         return Button {
-            if locked { showPaywall = true } else { Task { await appearance.select(icon) } }
+            Task { await appearance.select(icon) }
         } label: {
             VStack(spacing: 8) {
                 if let preview = icon.preview {
@@ -79,11 +64,9 @@ struct AppearanceView: View {
                         .scaleEffect(isOn ? 1.06 : 1)
                         .animation(.spring(response: 0.35, dampingFraction: 0.7), value: isOn)
                 }
-                HStack(spacing: 3) {
-                    if locked { Image(systemName: "lock.fill").font(.caption2) }
-                    Text(icon.title).font(.caption.weight(isOn ? .bold : .medium))
-                }
-                .foregroundColor(isOn ? Color.gold300 : .white.opacity(0.75))
+                Text(icon.title)
+                    .font(.caption.weight(isOn ? .bold : .medium))
+                    .foregroundColor(isOn ? Color.gold300 : .white.opacity(0.75))
             }
         }
         .buttonStyle(.pressable(scale: 0.92))
@@ -108,11 +91,8 @@ struct AppearanceView: View {
 
     private func themeTile(_ theme: CardTheme) -> some View {
         let isOn = appearance.theme == theme
-        let locked = !hasPlus && !theme.isFree
         return Button {
-            if locked { showPaywall = true } else {
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { appearance.select(theme) }
-            }
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { appearance.select(theme) }
         } label: {
             VStack(alignment: .leading, spacing: 8) {
                 theme.middle
@@ -137,14 +117,13 @@ struct AppearanceView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundColor(.white)
                     Spacer()
-                    if locked { lockBadge } else if isOn { checkmark }
+                    if isOn { checkmark }
                 }
             }
         }
         .buttonStyle(.pressable(scale: 0.96))
         .accessibilityLabel(theme.title)
         .accessibilityAddTraits(isOn ? .isSelected : [])
-        .accessibilityHint(locked ? "V Plus" : "")
     }
 
     // MARK: Frame
@@ -161,11 +140,8 @@ struct AppearanceView: View {
 
     private func frameTile(_ frame: AvatarFrame) -> some View {
         let isOn = appearance.frame == frame
-        let locked = !hasPlus && !frame.isFree
         return Button {
-            if locked { showPaywall = true } else {
-                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { appearance.select(frame) }
-            }
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { appearance.select(frame) }
         } label: {
             VStack(spacing: 8) {
                 ProfileAvatarView(name: UserProfileStore.shown(name: profileStore.currentName), imagePath: profileStore.currentAvatarPath,
@@ -178,29 +154,17 @@ struct AppearanceView: View {
                                 .matchedGeometryEffect(id: "frame", in: selection)
                         }
                     }
-                HStack(spacing: 3) {
-                    if locked { Image(systemName: "lock.fill").font(.caption2) }
-                    Text(frame.title)
-                        .font(.caption.weight(isOn ? .bold : .medium))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-                .foregroundColor(isOn ? Color.gold300 : .white.opacity(0.75))
+                Text(frame.title)
+                    .font(.caption.weight(isOn ? .bold : .medium))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .foregroundColor(isOn ? Color.gold300 : .white.opacity(0.75))
             }
             .frame(maxWidth: .infinity)
         }
         .buttonStyle(.pressable(scale: 0.92))
         .accessibilityLabel(frame.title)
         .accessibilityAddTraits(isOn ? .isSelected : [])
-    }
-
-    private var lockBadge: some View {
-        Text("PLUS")
-            .font(.system(.caption2, design: .rounded).weight(.black))
-            .foregroundColor(Color.obsidian900)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(Color.gold400, in: Capsule())
     }
 
     private var checkmark: some View {

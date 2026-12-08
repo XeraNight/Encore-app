@@ -19,19 +19,15 @@ struct IdentifiableRoutineItem: Identifiable, Hashable {
 
 // MARK: - Moji zverenci
 /// The coach's students: their routines and, per student, what the last lesson was about (Premium).
-/// "Trainer" is a role from the connection, not from the plan (BRAND_GUIDELINES §1A).
+/// "Trainer" is a role from the connection (BRAND_GUIDELINES §1A).
 struct StudioCoachRosterView: View {
     @ObservedObject private var connectionManager = ConnectionManager.shared
     @ObservedObject private var studioManager = StudioManager.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
 
     @State private var searchQuery = ""
     @State private var showAddStudentSheet = false
     @State private var selectedRoutineItem: IdentifiableRoutineItem?
     @State private var lessonStudent: DancerConnection?
-    @State private var showPaywall = false
-
-    private var canWriteLessons: Bool { subscriptionManager.currentTier >= .premium }
 
     private var filteredStudents: [DancerConnection] {
         let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -81,7 +77,6 @@ struct StudioCoachRosterView: View {
         .sheet(item: $lessonStudent) { student in
             CoachLessonSheet(student: student)
         }
-        .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .premium) }
         .navigationDestination(item: $selectedRoutineItem) { item in
             StudentRoutineDetailView(
                 studentId: item.student.otherUserId,
@@ -178,17 +173,17 @@ struct StudioCoachRosterView: View {
 
     private func lastLessonRow(_ student: DancerConnection, lesson: CoachLesson?) -> some View {
         Button {
-            if canWriteLessons { lessonStudent = student } else { showPaywall = true }
+            lessonStudent = student
         } label: {
             HStack(alignment: .top, spacing: 10) {
-                Image(systemName: canWriteLessons ? "clock.arrow.circlepath" : "lock.fill")
+                Image(systemName: "clock.arrow.circlepath")
                     .foregroundColor(Color.gold400)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(lesson.map { "NAPOSLEDY · \($0.dayText.uppercased())" } ?? "ČO STE ROBILI NAPOSLEDY")
                         .font(.system(.caption2, design: .rounded).weight(.black))
                         .tracking(1)
                         .foregroundColor(Color.gold400)
-                    Text(lesson?.summary ?? (canWriteLessons ? "Po lekcii si zapíš, čo ste robili. Nabudúce to uvidíš tu." : "Zápis lekcií je v Premium."))
+                    Text(lesson?.summary ?? "Po lekcii si zapíš, čo ste robili. Nabudúce to uvidíš tu.")
                         .font(.footnote)
                         .foregroundColor(.white.opacity(lesson == nil ? 0.6 : 0.9))
                         .lineLimit(3)

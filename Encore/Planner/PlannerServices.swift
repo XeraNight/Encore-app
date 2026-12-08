@@ -143,7 +143,7 @@ enum PlannerNotifications {
             let sessions = try context.fetch(FetchDescriptor<PlannedSession>())
             let priorities = try context.fetch(FetchDescriptor<LessonPriority>())
             await reschedule(cadences: cadences, logs: logs, competitions: competitions, sessions: sessions,
-                             priorities: priorities, remindsFocus: SubscriptionManager.shared.currentTier >= .plus)
+                             priorities: priorities)
         } catch {
             Logger.general.error("Planning reminders failed: \(error.localizedDescription, privacy: .public)")
         }
@@ -154,8 +154,7 @@ enum PlannerNotifications {
         logs: [TrainingLogEntry],
         competitions: [PlannedCompetition],
         sessions: [PlannedSession],
-        priorities: [LessonPriority] = [],
-        remindsFocus: Bool = false
+        priorities: [LessonPriority] = []
     ) async {
         let center = UNUserNotificationCenter.current()
         var queue = PlannerReminderQueue()
@@ -185,7 +184,7 @@ enum PlannerNotifications {
                     title: cadence.title.isEmpty ? String(localized: "Tréning") : cadence.title,
                     start: PlannerCalendar.date(on: day, minutes: cadence.startMinutes),
                     end: PlannerCalendar.date(on: day, minutes: cadence.endMinutes),
-                    focus: focus(category: cadence.danceCategory, priorities: remindsFocus ? priorities : []),
+                    focus: focus(category: cadence.danceCategory, priorities: priorities),
                     open: PlannerOpenRequest(target: .weekly(cadenceId: cadence.id, day: day))
                 ))
                 // Ask for the reflection 5 minutes after the session ends.
@@ -209,7 +208,7 @@ enum PlannerNotifications {
                 title: session.displayTitle,
                 start: session.start,
                 end: session.end,
-                focus: focus(category: session.danceCategory, priorities: remindsFocus ? priorities : []),
+                focus: focus(category: session.danceCategory, priorities: priorities),
                 open: PlannerOpenRequest(target: .session(session.id))
             ))
             let fire = session.end.addingTimeInterval(5 * 60)

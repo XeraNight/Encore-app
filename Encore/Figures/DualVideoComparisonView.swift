@@ -64,11 +64,10 @@ enum DualSlot: String, Identifiable {
 /// - Zarovnať: find the same moment in both videos once; then they play together.
 /// - Prekrytie: the model lies see-through over my video; two fingers fit it to my body.
 /// - Čiary: plumb line and level line with the tilt.
-/// "Uložiť" turns the moment into a correction in the figure's notes (overlay, lines and corrections are Premium).
+/// "Uložiť" turns the moment into a correction in the figure's notes.
 struct DualVideoComparisonView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.displayScale) private var displayScale
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
 
     @Binding var pathA: String?
     @Binding var pathB: String?
@@ -127,7 +126,6 @@ struct DualVideoComparisonView: View {
 
     // Sheets and feedback
     @State private var pickerSlot: DualSlot?
-    @State private var showPaywall = false
     @State private var correctionSnapshot: UIImage?
     @State private var showCorrectionSheet = false
     @State private var isPreparingSnapshot = false
@@ -139,7 +137,6 @@ struct DualVideoComparisonView: View {
     private var hasB: Bool { playerB != nil || imageB != nil }
     private var hasVideo: Bool { playerA != nil || playerB != nil }
     private var canCompareBoth: Bool { hasA && hasB }
-    private var isPremium: Bool { subscriptionManager.currentTier >= .premium }
     private var isAligned: Bool { abs(offsetB) > 0.001 }
     private var isOverlayShown: Bool { isOverlayOn && canCompareBoth }
 
@@ -200,9 +197,6 @@ struct DualVideoComparisonView: View {
                 }
             )
         }
-        .sheet(isPresented: $showPaywall) {
-            SubscriptionPaywallView(initialTier: .premium)
-        }
         .sheet(isPresented: $showCorrectionSheet) {
             FigureCorrectionSheet(
                 figureName: figureName ?? "",
@@ -255,7 +249,7 @@ struct DualVideoComparisonView: View {
                     label: onSaveCorrection == nil ? String(localized: "Uložiť snímku do Fotiek") : String(localized: "Uložiť korekciu"),
                     isActive: true
                 ) {
-                    requirePremium { Task { await startSaving() } }
+                    Task { await startSaving() }
                 }
                 .disabled(isPreparingSnapshot)
             }
@@ -707,29 +701,25 @@ struct DualVideoComparisonView: View {
 
             if canCompareBoth {
                 Button {
-                    requirePremium {
-                        isOverlayOn.toggle()
-                        toolTaps += 1
-                    }
+                    isOverlayOn.toggle()
+                    toolTaps += 1
                 } label: {
-                    toolChip(String(localized: "Prekrytie"), icon: "square.on.square", isOn: isOverlayOn, locked: !isPremium)
+                    toolChip(String(localized: "Prekrytie"), icon: "square.on.square", isOn: isOverlayOn)
                 }
                 .buttonStyle(.pressable)
             }
 
             Button {
-                requirePremium {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { showsGuides.toggle() }
-                    toolTaps += 1
-                }
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { showsGuides.toggle() }
+                toolTaps += 1
             } label: {
-                toolChip(String(localized: "Čiary"), icon: "ruler", isOn: showsGuides, locked: !isPremium)
+                toolChip(String(localized: "Čiary"), icon: "ruler", isOn: showsGuides)
             }
             .buttonStyle(.pressable)
         }
     }
 
-    private func toolChip(_ title: String, icon: String, isOn: Bool, locked: Bool = false) -> some View {
+    private func toolChip(_ title: String, icon: String, isOn: Bool) -> some View {
         VStack(spacing: 4) {
             Image(systemName: icon)
                 .font(.system(size: 17, weight: .semibold))
@@ -747,15 +737,6 @@ struct DualVideoComparisonView: View {
             RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .stroke(isOn ? Color.gold400 : Color.white.opacity(0.12), lineWidth: 1)
         )
-        .overlay(alignment: .topTrailing) {
-            if locked {
-                Image(systemName: "lock.fill")
-                    .font(.system(size: 9, weight: .bold))
-                    .foregroundColor(Color.gold400)
-                    .padding(6)
-                    .accessibilityLabel("Premium")
-            }
-        }
         .animation(.spring(response: 0.28, dampingFraction: 0.75), value: isOn)
     }
 
@@ -837,14 +818,6 @@ struct DualVideoComparisonView: View {
     }
 
     // MARK: - Saving
-    private func requirePremium(_ action: () -> Void) {
-        if isPremium {
-            action()
-        } else {
-            showPaywall = true
-        }
-    }
-
     private func startSaving() async {
         if isPlaying { togglePlayPause() }
         isPreparingSnapshot = true

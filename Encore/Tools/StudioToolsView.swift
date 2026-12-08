@@ -14,10 +14,6 @@ struct StudioToolsView: View {
     /// The two videos picked for a comparison outside any routine.
     @State private var compareMine: String?
     @State private var compareReference: String?
-    @State private var showPaywall = false
-
-    /// Strih lekcie is part of Plus (docs/V1_PAYWALL_FEATURES_PLAN.md).
-    private var hasPlus: Bool { subscriptionManager.currentTier >= .plus }
 
     private var showsCoachTools: Bool { AppFeatures.coachTools && (profileStore.isCoach || subscriptionManager.isAppOwner) }
 
@@ -48,10 +44,7 @@ struct StudioToolsView: View {
                                 subtitle: String(localized: "Svoje video vedľa vzoru, v tom istom momente")) { showCompare = true }
                         HomeRowDivider()
                         toolRow(icon: "scissors", title: String(localized: "Strih lekcie na figúry"),
-                                subtitle: String(localized: "Dlhé video z lekcie rozdelíš na jednotlivé figúry"),
-                                badge: hasPlus ? nil : "PLUS") {
-                            if hasPlus { showSeminarSplitter = true } else { showPaywall = true }
-                        }
+                                subtitle: String(localized: "Dlhé video z lekcie rozdelíš na jednotlivé figúry")) { showSeminarSplitter = true }
                     }
 
                     if AppFeatures.coachTools {
@@ -91,7 +84,6 @@ struct StudioToolsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: showsCoachTools)
         .sheet(isPresented: $showSeminarSplitter) { SeminarSplitterView() }
-        .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .plus) }
         .sheet(isPresented: $showCoachRoster) {
             NavigationStack { StudioCoachRosterView() }
         }
@@ -122,10 +114,9 @@ struct StudioToolsView: View {
         }
     }
 
-    private func toolRow(icon: String, title: String, subtitle: String, badge: String? = nil,
-                         action: @escaping () -> Void) -> some View {
+    private func toolRow(icon: String, title: String, subtitle: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            HomeRow(icon: icon, title: title, subtitle: subtitle, badge: badge)
+            HomeRow(icon: icon, title: title, subtitle: subtitle)
         }
         .buttonStyle(.pressable(scale: 0.98))
     }

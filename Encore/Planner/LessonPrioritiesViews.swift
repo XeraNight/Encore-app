@@ -2,18 +2,15 @@ import SwiftUI
 import SwiftData
 
 // MARK: - Top 3 section (Home and Plán)
-/// String(localized: "TOP 3 PRIORITY"): the coach's main corrections per dance, ticked off one by one. Writing a new Top 3
-/// is Plus; ticking off what is already there always works.
+/// "TOP 3 PRIORITY": the coach's main corrections per dance, ticked off one by one.
 struct LessonPrioritiesSection: View {
     /// Home shows the section only when something is open; Plán always shows it, with an invitation.
     var showsWhenEmpty = true
 
     @Query(sort: \LessonPriority.createdAt, order: .reverse) private var priorities: [LessonPriority]
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @Environment(\.modelContext) private var modelContext
 
     @State private var editor: LessonPriorityEditorTarget?
-    @State private var showPaywall = false
     @State private var tickCount = 0
     @State private var finishedCount = 0
     /// What the target icon in the header answers: a tick, and a tap that opens the editor.
@@ -22,7 +19,6 @@ struct LessonPrioritiesSection: View {
     @State private var expanded: Set<String> = []
 
     private var sets: [LessonPrioritySet] { LessonPriorities.activeSets(priorities) }
-    private var canWrite: Bool { subscriptionManager.currentTier >= .plus }
 
     var body: some View {
         let sets = sets
@@ -36,7 +32,7 @@ struct LessonPrioritiesSection: View {
                     Button {
                         openEditor(dance: nil)
                     } label: {
-                        Label("Pridať", systemImage: canWrite ? "plus" : "lock.fill")
+                        Label("Pridať", systemImage: "plus")
                             .font(.caption.weight(.bold))
                             .foregroundColor(Color.gold400)
                             .frame(minHeight: 44)
@@ -60,9 +56,6 @@ struct LessonPrioritiesSection: View {
             .sheet(item: $editor) { target in
                 LessonPrioritiesSheet(initialDance: target.dance)
             }
-            .sheet(isPresented: $showPaywall) {
-                SubscriptionPaywallView(initialTier: .plus)
-            }
         }
     }
 
@@ -84,14 +77,6 @@ struct LessonPrioritiesSection: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: 0)
-                if !canWrite {
-                    Text("PLUS")
-                        .font(.system(.caption2, design: .rounded).weight(.black))
-                        .foregroundColor(Color.obsidian900)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(Color.gold400, in: Capsule())
-                }
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -127,7 +112,7 @@ struct LessonPrioritiesSection: View {
                 Button {
                     openEditor(dance: set.danceName)
                 } label: {
-                    Image(systemName: canWrite ? "pencil" : "lock.fill")
+                    Image(systemName: "pencil")
                         .font(.caption.weight(.bold))
                         .foregroundColor(.white.opacity(0.7))
                         .frame(width: 44, height: 32)
@@ -189,11 +174,7 @@ struct LessonPrioritiesSection: View {
 
     private func openEditor(dance: String?) {
         targetBounce += 1
-        if canWrite {
-            editor = LessonPriorityEditorTarget(dance: dance)
-        } else {
-            showPaywall = true
-        }
+        editor = LessonPriorityEditorTarget(dance: dance)
     }
 }
 

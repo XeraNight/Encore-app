@@ -8725,6 +8725,22 @@
         }
       }
     },
+    "Na zdieľané videá máš 1 GB. Polminútové video má asi 10 MB. Keď video už netreba, zruš zdieľanie a miesto sa uvoľní." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have 1 GB for shared videos. A half-minute video is about 10 MB. When a video is no longer needed, stop sharing it to free the space."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na zdieľané videá máš 1 GB. Polminútové video má asi 10 MB. Keď video už netreba, zruš zdieľanie a miesto sa uvoľní."
+          }
+        }
+      }
+    },
     "NA ČO SI DAŤ POZOR" : {
       "localizations" : {
         "en" : {
@@ -27177,22 +27193,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zdieľané video sa nepodarilo načítať. Skontroluj pripojenie."
-          }
-        }
-      }
-    },
-    "Zdieľané videá zaberajú miesto z tvojho plánu (%@). Tvoj plán %@ má %@. Polminútové video má asi 10 MB. Keď video už netreba, zruš zdieľanie a miesto sa uvoľní." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shared videos use your plan’s space (%@). Your %@ plan has %@. A half-minute video is about 10 MB. When a video is no longer needed, stop sharing it to free the space."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zdieľané videá zaberajú miesto z tvojho plánu (%@). Tvoj plán %@ má %@. Polminútové video má asi 10 MB. Keď video už netreba, zruš zdieľanie a miesto sa uvoľní."
           }
         }
       }

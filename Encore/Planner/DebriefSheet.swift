@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// The 20-second reflection after a training: dictate or type, pick the dance and how it felt, and (Plus)
+/// The 20-second reflection after a training: dictate or type, pick the dance and how it felt, and
 /// the coach's Top 3 for that dance. The text is saved as an `InstantNote` (tag #Reflexia) so it lands in
 /// the same inbox as every note; the Top 3 stays on Home and in Plán until ticked off.
 struct DebriefSheet: View {
@@ -12,7 +12,6 @@ struct DebriefSheet: View {
     @Query(sort: \Dance.name) private var dances: [Dance]
     @Query private var priorities: [LessonPriority]
     @Query private var sessions: [PlannedSession]
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
 
     @StateObject private var speech = SpeechRecognizerHelper()
     @State private var text = ""
@@ -21,7 +20,6 @@ struct DebriefSheet: View {
     @State private var moments: [TrainingMoment] = []
     @State private var saveTick = 0
     @State private var priorityTexts = ["", "", ""]
-    @State private var showPaywall = false
     @State private var goalOutcome: SessionGoalOutcome?
     /// What was written before dictation started; the dictated words are added after it.
     @State private var dictationBase = ""
@@ -38,15 +36,13 @@ struct DebriefSheet: View {
         return session
     }
 
-    private var canWritePriorities: Bool { subscriptionManager.currentTier >= .plus }
-
     private var cleanedPriorities: [String] {
         priorityTexts.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
     }
 
     /// Only a real change makes a new Top 3; opening and saving the reflection keeps the old one as it is.
     private var prioritiesChanged: Bool {
-        guard let danceName, canWritePriorities, !cleanedPriorities.isEmpty else { return false }
+        guard let danceName, !cleanedPriorities.isEmpty else { return false }
         return cleanedPriorities != LessonPriorities.openTexts(for: danceName, in: priorities)
     }
 
@@ -181,9 +177,6 @@ struct DebriefSheet: View {
                 let open = LessonPriorities.openTexts(for: dance, in: priorities)
                 priorityTexts = open + Array(repeating: "", count: max(0, LessonPriorities.maxCount - open.count))
             }
-            .sheet(isPresented: $showPaywall) {
-                SubscriptionPaywallView(initialTier: .plus)
-            }
             .sensoryFeedback(.success, trigger: saveTick)
         }
         .preferredColorScheme(.dark)
@@ -225,66 +218,40 @@ struct DebriefSheet: View {
     }
 
     // MARK: Top 3
-    /// One line until tapped: how many corrections there are for the dance, or a short PLUS line.
-    @ViewBuilder
+    /// One line until tapped: how many corrections there are for the dance.
     private var prioritiesSection: some View {
-        if canWritePriorities {
-            VStack(alignment: .leading, spacing: 12) {
-                Button {
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { showsPriorities.toggle() }
-                } label: {
-                    HStack(spacing: 10) {
-                        plannerSectionTitle(String(localized: "TOP 3 OD TRÉNERA"))
-                        Spacer(minLength: 8)
-                        Text(prioritiesSummary)
-                            .font(.footnote.weight(.semibold))
-                            .foregroundColor(Color.textSecondary)
-                            .lineLimit(1)
-                        Image(systemName: "chevron.down")
-                            .font(.caption.weight(.bold))
-                            .foregroundColor(Color.gold400)
-                            .rotationEffect(.degrees(showsPriorities ? 180 : 0))
-                    }
-                    .frame(minHeight: 44)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.pressable(scale: 0.98))
-                .sensoryFeedback(.selection, trigger: showsPriorities)
-                .accessibilityHint(showsPriorities ? "Zbalí Top 3" : "Ukáže Top 3")
-
-                if showsPriorities {
-                    LessonPriorityFields(texts: $priorityTexts, isEnabled: danceName != nil)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
-                    if danceName == nil {
-                        Text("Najprv vyber tanec hore.")
-                            .font(.caption)
-                            .foregroundColor(Color.textSecondary)
-                    }
-                }
-            }
-        } else {
+        VStack(alignment: .leading, spacing: 12) {
             Button {
-                showPaywall = true
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { showsPriorities.toggle() }
             } label: {
                 HStack(spacing: 10) {
-                    Image(systemName: "lock.fill")
-                        .foregroundColor(Color.gold400)
-                    Text("Top 3 od trénera")
+                    plannerSectionTitle(String(localized: "TOP 3 OD TRÉNERA"))
+                    Spacer(minLength: 8)
+                    Text(prioritiesSummary)
                         .font(.footnote.weight(.semibold))
-                        .foregroundColor(Color.white.opacity(0.8))
-                    Spacer(minLength: 0)
-                    Text("PLUS")
-                        .font(.system(.caption2, design: .rounded).weight(.black))
-                        .foregroundColor(Color.obsidian900)
-                        .padding(.horizontal, 7)
-                        .padding(.vertical, 3)
-                        .background(Color.gold400, in: Capsule())
+                        .foregroundColor(Color.textSecondary)
+                        .lineLimit(1)
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.bold))
+                        .foregroundColor(Color.gold400)
+                        .rotationEffect(.degrees(showsPriorities ? 180 : 0))
                 }
                 .frame(minHeight: 44)
-                .plannerCard(cornerRadius: 14)
+                .contentShape(Rectangle())
             }
-            .buttonStyle(.pressable)
-            .accessibilityHint("Tri hlavné korekcie trénera, na Domove, kým ich nezvládneš")
+            .buttonStyle(.pressable(scale: 0.98))
+            .sensoryFeedback(.selection, trigger: showsPriorities)
+            .accessibilityHint(showsPriorities ? "Zbalí Top 3" : "Ukáže Top 3")
+
+            if showsPriorities {
+                LessonPriorityFields(texts: $priorityTexts, isEnabled: danceName != nil)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+                if danceName == nil {
+                    Text("Najprv vyber tanec hore.")
+                        .font(.caption)
+                        .foregroundColor(Color.textSecondary)
+                }
+            }
         }
     }
 

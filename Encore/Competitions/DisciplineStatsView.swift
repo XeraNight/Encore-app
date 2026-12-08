@@ -12,7 +12,6 @@ struct DisciplineStatsView: View {
     let discipline: String
 
     @ObservedObject private var manager = CompetitionManager.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @ObservedObject private var cupStore = SlovakCupStore.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -27,7 +26,6 @@ struct DisciplineStatsView: View {
     @State private var showsAllJudges = false
     @State private var selectedResult: CompetitionResult?
     @State private var browser: KSISBrowserTarget?
-    @State private var showPaywall = false
     @State private var appeared = false
 
     private enum Scope: String, CaseIterable {
@@ -64,7 +62,6 @@ struct DisciplineStatsView: View {
             : String(localized: "V tomto období nemáte v štandarde uloženú žiadnu súťaž.")
     }
     private var standing: UserCouple.Standing { discipline == "LAT" ? couple.lat : couple.stt }
-    private var hasPlus: Bool { subscriptionManager.currentTier >= .plus }
     private var spring: Animation? { reduceMotion ? nil : .spring(response: 0.4, dampingFraction: 0.85) }
 
     private var seasonYear: Int? {
@@ -97,13 +94,11 @@ struct DisciplineStatsView: View {
                     if !isTenDance { cupSection }
                     if results.isEmpty {
                         note(emptyPeriod)
-                    } else if hasPlus {
+                    } else {
                         chartCard(results, stats)
                         dancesSection(stats)
                         judgesSection(results)
                         placesSection(results)
-                    } else {
-                        plusCard
                     }
                     if !results.isEmpty { competitionsSection(results) }
                     footnote(results)
@@ -134,7 +129,6 @@ struct DisciplineStatsView: View {
             }
         }
         .fullScreenCover(item: $browser) { KSISBrowserView(startURL: $0.url) }
-        .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .plus) }
         .preferredColorScheme(.dark)
     }
 
@@ -251,38 +245,6 @@ struct DisciplineStatsView: View {
                 .homeCard(cornerRadius: 20)
             }
         }
-    }
-
-    // MARK: Plus
-    private var plusCard: some View {
-        Button { showPaywall = true } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "chart.xyaxis.line")
-                    .font(.title3)
-                    .foregroundColor(Color.gold400)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text("Grafy, krížiky a porotcovia")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundColor(.white)
-                    Text("Umiestnenia v čase, krížiky podľa tancov a kto vás hodnotil.")
-                        .font(.caption)
-                        .foregroundColor(.white.opacity(0.7))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: 8)
-                Text("PLUS")
-                    .font(.caption2.weight(.black))
-                    .foregroundColor(Color.obsidian900)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 3)
-                    .background(Color.gold400, in: Capsule())
-            }
-            .padding(16)
-            .homeCard(cornerRadius: 20)
-        }
-        .buttonStyle(.pressable(scale: 0.98))
     }
 
     // MARK: Chart

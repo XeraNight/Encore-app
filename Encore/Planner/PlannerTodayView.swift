@@ -69,9 +69,7 @@ struct PlannerWeekSummary: View {
     let sessions: [PlannedSession]
     let logs: [TrainingLogEntry]
 
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @State private var showTrends = false
-    @State private var showPaywall = false
 
     private struct Totals: Equatable {
         var doneMinutes = 0
@@ -131,26 +129,16 @@ struct PlannerWeekSummary: View {
             }
             .railStop(.week)
             .sheet(isPresented: $showTrends) { TrainingTrendsView(cadences: cadences, sessions: sessions, logs: logs) }
-            .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .plus) }
         }
     }
 
-    /// Weeks and months behind this week (Plus).
+    /// Weeks and months behind this week.
     private var trendsButton: some View {
-        let hasPlus = subscriptionManager.currentTier >= .plus
-        return Button {
-            if hasPlus { showTrends = true } else { showPaywall = true }
+        Button {
+            showTrends = true
         } label: {
             HStack(spacing: 6) {
                 Text("Vývoj za mesiac a sezónu")
-                if !hasPlus {
-                    Text("PLUS")
-                        .font(.system(.caption2, design: .rounded).weight(.black))
-                        .foregroundColor(Color.obsidian900)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Color.gold400, in: Capsule())
-                }
                 Spacer(minLength: 0)
                 Image(systemName: "chevron.right")
                     .font(.caption.weight(.bold))

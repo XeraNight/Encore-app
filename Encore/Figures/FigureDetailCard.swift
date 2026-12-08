@@ -62,8 +62,6 @@ struct FigureDetailCard: View {
         let noteId: UUID
     }
     @State private var showTimeline = false
-    @State private var showPremiumPaywall = false
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @State private var confirmDeleteVideo = false
 
     // Sharing with partner and coach
@@ -597,24 +595,15 @@ struct FigureDetailCard: View {
     }
 
     /// Drag to make the video taller or shorter; the notes follow.
-    /// Every take of this figure by date (Premium).
+    /// Every take of this figure by date.
     private var timelineChip: some View {
         let takes = node.timelineTakeCount
-        let hasPremium = subscriptionManager.currentTier >= .premium
         return Button {
-            if hasPremium { showTimeline = true } else { showPremiumPaywall = true }
+            showTimeline = true
         } label: {
             HStack(spacing: 6) {
-                Image(systemName: hasPremium ? "clock.arrow.circlepath" : "lock.fill")
+                Image(systemName: "clock.arrow.circlepath")
                 Text(takes > 1 ? String(localized: "Časová os · \(takes) záberov") : String(localized: "Časová os figúry"))
-                if !hasPremium {
-                    Text("PREMIUM")
-                        .font(.system(.caption2, design: .rounded).weight(.black))
-                        .foregroundColor(Color.obsidian900)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(Color.gold400, in: Capsule())
-                }
             }
             .font(.footnote.weight(.semibold))
             .foregroundColor(Color.gold300)
@@ -625,7 +614,6 @@ struct FigureDetailCard: View {
         }
         .buttonStyle(.pressable)
         .sheet(isPresented: $showTimeline) { FigureTimelineView(node: node, onSaveCorrection: addCorrection) }
-        .sheet(isPresented: $showPremiumPaywall) { SubscriptionPaywallView(initialTier: .premium) }
     }
 
     /// A new video: the old take stays in the figure's timeline and the new one joins it.

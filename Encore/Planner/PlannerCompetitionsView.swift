@@ -12,13 +12,11 @@ struct PlannerCompetitionsView: View {
     @Environment(\.modelContext) private var modelContext
     @ObservedObject private var ksis = CompetitionManager.shared
     @ObservedObject private var ksisCalendar = KSISCalendarStore.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @State private var browser: KSISBrowserTarget?
     @State private var editing: PlannedCompetition?
     /// A competition already danced: its results, or the way to read them from KSIS.
     @State private var openedPast: PlannedCompetition?
     @State private var competitionDay: PlannedCompetition?
-    @State private var showPaywall = false
     @State private var pendingDelete: PlannedCompetition?
     @State private var showsOlderSeasons = false
     /// The visible read of the KSIS calendar, asked for from the line under the title.
@@ -63,7 +61,6 @@ struct PlannerCompetitionsView: View {
         .sensoryFeedback(.warning, trigger: warningCount) { old, new in new > old }
         .sheet(item: $editing) { CompetitionEditorSheet(competition: $0) }
         .sheet(item: $openedPast) { PastCompetitionSheet(competition: $0) }
-        .sheet(isPresented: $showPaywall) { SubscriptionPaywallView(initialTier: .plus) }
         .fullScreenCover(item: $browser) { KSISBrowserView(startURL: $0.url) }
         .fullScreenCover(item: $job) { KSISUpdateSheet(job: $0) }
         .fullScreenCover(item: $competitionDay) { CompetitionDayView(competition: $0) }
@@ -121,26 +118,18 @@ struct PlannerCompetitionsView: View {
         }
     }
 
-    /// The day before and on the day: the dances with the coach's Top 3 (Plus).
+    /// The day before and on the day: the dances with the coach's Top 3.
     @ViewBuilder
     private func competitionDayButton(_ comp: PlannedCompetition) -> some View {
         let days = PlannerCalendar.calendar.dateComponents([.day], from: today, to: PlannerCalendar.startOfDay(comp.date)).day ?? -1
         if (0...1).contains(days) {
-            let hasPlus = subscriptionManager.currentTier >= .plus
             Button {
-                if hasPlus { competitionDay = comp } else { showPaywall = true }
+                competitionDay = comp
             } label: {
                 HStack(spacing: 8) {
-                    Image(systemName: hasPlus ? "list.number" : "lock.fill")
+                    Image(systemName: "list.number")
                     Text("Súťažný deň: tance a tvoje Top 3")
                     Spacer(minLength: 0)
-                    if !hasPlus {
-                        Text("PLUS")
-                            .font(.system(.caption2, design: .rounded).weight(.black))
-                            .padding(.horizontal, 7)
-                            .padding(.vertical, 3)
-                            .background(Color.obsidian900.opacity(0.2), in: Capsule())
-                    }
                 }
                 .font(.subheadline.weight(.bold))
                 .foregroundColor(Color.obsidian900)

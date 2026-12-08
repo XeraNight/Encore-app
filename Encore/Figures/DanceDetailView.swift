@@ -13,7 +13,6 @@ struct DanceDetailView: View {
     @AppStorage("profileName") private var userName = "Tanečník"
 
     @State private var showCreateRoutineSheet = false
-    @State private var showPaywallSheet = false
     @State private var showAddCustomFigure = false
     @State private var showEditDance = false
     @State private var routineToDelete: Routine?
@@ -31,10 +30,6 @@ struct DanceDetailView: View {
         allFigures
             .filter { $0.danceName.caseInsensitiveCompare(dance.name) == .orderedSame }
             .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
-    }
-
-    private var canCreateRoutine: Bool {
-        SubscriptionManager.shared.canCreateRoutine(existingCountForDance: routinesForDance.count)
     }
 
     var body: some View {
@@ -74,9 +69,6 @@ struct DanceDetailView: View {
         .sheet(item: $figureToEdit) { LibraryFigureDetailSheet(figure: $0) }
         .sheet(isPresented: $showEditDance) {
             EditDanceSheet(dance: dance)
-        }
-        .sheet(isPresented: $showPaywallSheet) {
-            SubscriptionPaywallView(initialTier: .plus)
         }
         .confirmationDialog(
             "Zmazať zostavu?",
@@ -134,12 +126,7 @@ struct DanceDetailView: View {
         VStack(alignment: .leading, spacing: 10) {
             HomeSectionHeader(title: String(localized: "ZOSTAVY"), systemImage: "square.grid.2x2.fill", count: routinesForDance.count) {
                 Button {
-                    if canCreateRoutine {
-                        showCreateRoutineSheet = true
-                    } else {
-                        AnalyticsManager.shared.routineLimitHit(danceName: dance.name)
-                        showPaywallSheet = true
-                    }
+                    showCreateRoutineSheet = true
                 } label: {
                     Label("Nová", systemImage: "plus")
                         .font(.footnote.weight(.bold))
@@ -148,29 +135,6 @@ struct DanceDetailView: View {
                 .buttonStyle(.pressable)
             }
             .padding(.horizontal, 4)
-
-            if !canCreateRoutine {
-                HStack(spacing: 10) {
-                    Image(systemName: SubscriptionTier.plus.iconName)
-                        .foregroundColor(Color.gold400)
-                    Text("Vo Free máš 1 zostavu na tanec. Viac ich máš s Plus.")
-                        .font(.footnote)
-                        .foregroundColor(.white.opacity(0.85))
-                    Spacer(minLength: 4)
-                    Button("Plus") {
-                        AnalyticsManager.shared.paywallViewed(source: "dance_detail_limit_banner", initialTier: "Plus")
-                        showPaywallSheet = true
-                    }
-                    .font(.footnote.weight(.bold))
-                    .foregroundColor(Color.obsidian900)
-                    .padding(.horizontal, 12)
-                    .frame(minHeight: 32)
-                    .background(Color.gold400, in: Capsule())
-                    .buttonStyle(.pressable)
-                }
-                .padding(12)
-                .homeCard(cornerRadius: 14)
-            }
 
             if routinesForDance.isEmpty {
                 Button { showCreateRoutineSheet = true } label: {
@@ -184,7 +148,6 @@ struct DanceDetailView: View {
                         )
                 }
                 .buttonStyle(.pressable)
-                .disabled(!canCreateRoutine)
             } else {
                 ForEach(routinesForDance) { routine in
                     RoutineCard(routine: routine) { routineToOpen = routine }

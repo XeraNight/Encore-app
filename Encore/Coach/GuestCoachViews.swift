@@ -6,19 +6,14 @@ struct GuestCoachKeysSheet: View {
     let routine: Routine
 
     @Environment(\.dismiss) private var dismiss
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @ObservedObject private var service = GuestCoachService.shared
 
     @State private var keys: [GuestCoachKey] = []
-    @State private var days = 7
     @State private var newKey: (key: GuestCoachKey, link: URL)?
     @State private var isWorking = false
     @State private var errorText: String?
     @State private var keyToRevoke: GuestCoachKey?
     @State private var successTick = 0
-
-    private var maxDays: Int { GuestCoachLink.maxDays(for: subscriptionManager.currentTier) }
-    private var dayOptions: [Int] { [7, 14, 30].filter { $0 <= maxDays } }
 
     var body: some View {
         NavigationStack {
@@ -79,19 +74,10 @@ struct GuestCoachKeysSheet: View {
     private var createCard: some View {
         VStack(alignment: .leading, spacing: 14) {
             HomeSectionHeader(title: "NOVÝ KĽÚČ", systemImage: "key.fill")
-            if dayOptions.count > 1 {
-                Picker("Platnosť", selection: $days) {
-                    ForEach(dayOptions, id: \.self) { option in
-                        Text("\(option) dní").tag(option)
-                    }
-                }
-                .pickerStyle(.segmented)
-            } else {
-                Text("Platí 7 dní. Vo Free môžeš mať naraz jeden kľúč; Plus dovolí viac kľúčov a až 30 dní.")
-                    .font(.footnote)
-                    .foregroundColor(.white.opacity(0.65))
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+            Text("Platí 7 dní. Naraz môžeš mať jeden kľúč.")
+                .font(.footnote)
+                .foregroundColor(.white.opacity(0.65))
+                .fixedSize(horizontal: false, vertical: true)
             PrimarySheetButton(title: "Vytvoriť kľúč", isLoading: isWorking, isEnabled: true, action: create)
         }
         .padding(16)
@@ -187,7 +173,7 @@ struct GuestCoachKeysSheet: View {
         Task {
             defer { isWorking = false }
             do {
-                newKey = try await service.createKey(for: routine, days: min(days, maxDays))
+                newKey = try await service.createKey(for: routine, days: GuestCoachLink.days)
                 successTick += 1
                 await reload()
             } catch {

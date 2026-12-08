@@ -3,8 +3,6 @@ import SwiftUI
 // MARK: - "Ako fungujú videá" (Settings → Pomoc a právne)
 /// Explains where videos live, how sharing works and how to keep the shared space free.
 struct VideoGuideView: View {
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
-
     private struct Topic: Identifiable {
         let id = UUID()
         let title: String
@@ -34,7 +32,6 @@ struct VideoGuideView: View {
                 voice,
             ]
         }
-        let limits = SubscriptionTier.allCases.map { "\($0.rawValue) \($0.sharedVideoStorage)" }.joined(separator: ", ")
         return [
             photos,
             Topic(
@@ -45,7 +42,8 @@ struct VideoGuideView: View {
             Topic(
                 title: String(localized: "MIESTO NA ZDIEĽANÉ VIDEÁ"),
                 icon: "externaldrive.fill",
-                text: String(localized: "Zdieľané videá zaberajú miesto z tvojho plánu (\(limits)). Tvoj plán \(subscriptionManager.currentTier.rawValue) má \(subscriptionManager.currentTier.sharedVideoStorage). Polminútové video má asi 10 MB. Keď video už netreba, zruš zdieľanie a miesto sa uvoľní.")
+                // The 1 GB must match `public.shared_video_quota_bytes` on the server, which enforces it.
+                text: String(localized: "Na zdieľané videá máš 1 GB. Polminútové video má asi 10 MB. Keď video už netreba, zruš zdieľanie a miesto sa uvoľní.")
             ),
             Topic(
                 title: String(localized: "TIP: ULOŽ SI VIDEO OD PARTNERA"),

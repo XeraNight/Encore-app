@@ -8,7 +8,6 @@ struct FriendsListView: View {
     @ObservedObject private var connectionManager = ConnectionManager.shared
     @ObservedObject private var friendManager = FriendManager.shared
     @ObservedObject private var profileStore = UserProfileStore.shared
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     enum ConnectionTab: CaseIterable, Identifiable {
@@ -36,7 +35,6 @@ struct FriendsListView: View {
     @State private var showScanner = false
     @State private var showMyCard = false
     @State private var showAddConnectionSheet = false
-    @State private var showPaywallSheet = false
     @Namespace private var tabNamespace
 
     @State private var connectionToRevoke: DancerConnection? = nil
@@ -91,9 +89,6 @@ struct FriendsListView: View {
         }
         .sheet(isPresented: $showAddConnectionSheet) {
             AddConnectionSheetView()
-        }
-        .sheet(isPresented: $showPaywallSheet) {
-            SubscriptionPaywallView(initialTier: .premium)
         }
         .qrScanner(isPresented: $showScanner) { friendManager.handleScanned($0) }
         .confirmationDialog(
@@ -361,67 +356,45 @@ struct FriendsListView: View {
         }
     }
 
-    // MARK: Students (Premium)
+    // MARK: Students
     @ViewBuilder
     private var studentsTabContent: some View {
-        if !subscriptionManager.canAccessStudioRoster {
-            VStack(spacing: 12) {
+        NavigationLink {
+            StudioCoachRosterView()
+        } label: {
+            HStack(spacing: 12) {
                 Image(systemName: "person.3.sequence.fill")
-                    .font(.title2)
-                    .foregroundColor(Color.gold400)
-                Text("Moji zverenci")
-                    .font(.headline)
-                    .foregroundColor(.white)
-                Text("Ako tréner vidíš zostavy svojich zverencov, píšeš im poznámky k figúram a zapisuješ, čo ste robili na lekcii. Je to súčasť Premium.")
-                    .font(.footnote)
-                    .foregroundColor(.white.opacity(0.7))
-                    .multilineTextAlignment(.center)
-                PrimarySheetButton(title: "Pozrieť Premium", isLoading: false, isEnabled: true) {
-                    showPaywallSheet = true
-                }
-                .padding(.top, 4)
-            }
-            .padding(20)
-            .frame(maxWidth: .infinity)
-            .homeCard(cornerRadius: 20)
-        } else {
-            NavigationLink {
-                StudioCoachRosterView()
-            } label: {
-                HStack(spacing: 12) {
-                    Image(systemName: "person.3.sequence.fill")
+                    .font(.subheadline.weight(.bold))
+                    .foregroundColor(Color.obsidian900)
+                    .frame(width: 36, height: 36)
+                    .background(Color.gold400, in: Circle())
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Moji zverenci")
                         .font(.subheadline.weight(.bold))
-                        .foregroundColor(Color.obsidian900)
-                        .frame(width: 36, height: 36)
-                        .background(Color.gold400, in: Circle())
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Moji zverenci")
-                            .font(.subheadline.weight(.bold))
-                            .foregroundColor(.white)
-                        Text("Zostavy, poznámky a čo ste robili naposledy")
-                            .font(.caption)
-                            .foregroundColor(.white.opacity(0.65))
-                    }
-                    Spacer()
-                    Image(systemName: "chevron.right")
-                        .font(.caption.weight(.bold))
-                        .foregroundColor(.white.opacity(0.4))
+                        .foregroundColor(.white)
+                    Text("Zostavy, poznámky a čo ste robili naposledy")
+                        .font(.caption)
+                        .foregroundColor(.white.opacity(0.65))
                 }
-                .padding(14)
-                .homeCard(cornerRadius: 16)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundColor(.white.opacity(0.4))
             }
-            .buttonStyle(.pressable)
-
-            connectionList(
-                filtered(connections: connectionManager.activeStudents), badge: "Zverenec",
-                empty: emptyStateView(
-                    icon: "person.3.sequence.fill",
-                    title: "Zatiaľ žiadni zverenci",
-                    subtitle: "Pridaj zverenca cez jeho ID tanečníka alebo QR kód.",
-                    actionTitle: "Pridať zverenca"
-                )
-            )
+            .padding(14)
+            .homeCard(cornerRadius: 16)
         }
+        .buttonStyle(.pressable)
+
+        connectionList(
+            filtered(connections: connectionManager.activeStudents), badge: "Zverenec",
+            empty: emptyStateView(
+                icon: "person.3.sequence.fill",
+                title: "Zatiaľ žiadni zverenci",
+                subtitle: "Pridaj zverenca cez jeho ID tanečníka alebo QR kód.",
+                actionTitle: "Pridať zverenca"
+            )
+        )
     }
 
     // MARK: Requests

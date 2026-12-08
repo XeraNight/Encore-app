@@ -7,8 +7,8 @@ import OSLog
 // MARK: - Guest coach key
 /// A dancer lends one routine to a guest coach (a seminar) through a random key in a QR code. The guest
 /// sees figure names and rhythm only and writes own notes, which stay with the dancer after the key ends.
-/// Free: one active key for up to 7 days; Plus and Premium: any number for up to 30 days. The server
-/// enforces all of it (migration 20261009_coach_lessons_and_guest_keys.sql).
+/// A key lasts 7 days and one is active at a time. The server enforces it
+/// (migration 20261009_coach_lessons_and_guest_keys.sql).
 enum GuestCoachLink {
     /// `encore://guest?k=<32 hex>`; scanned with Encore's QR scanner or opened as a link.
     static func url(token: String) -> URL? {
@@ -27,8 +27,8 @@ enum GuestCoachLink {
         return token
     }
 
-    /// Longest key a plan may make (the server checks the same).
-    static func maxDays(for tier: SubscriptionTier) -> Int { tier == .free ? 7 : 30 }
+    /// How long a key lasts (the server checks the same).
+    static let days = 7
 }
 
 struct GuestCoachKey: Identifiable, Decodable, Equatable, Sendable {
@@ -289,10 +289,10 @@ final class GuestCoachService: ObservableObject {
         let text = String(describing: error)
         Logger.sync.error("Guest coach request failed: \(error.localizedDescription, privacy: .public)")
         if text.contains("free_limit") {
-            return .message("Vo Free môžeš mať naraz jeden aktívny kľúč. Zruš starý alebo prejdi na Plus.")
+            return .message("Naraz môžeš mať jeden aktívny kľúč. Zruš starý a vytvor nový.")
         }
         if text.contains("days_out_of_range") {
-            return .message("Takú dlhú platnosť tvoj plán nemá.")
+            return .message("Takú dlhú platnosť kľúč nemôže mať.")
         }
         if text.contains("invalid_key") { return .message("Kľúč neplatí: vypršal, bol zrušený alebo je chybný.") }
         if text.contains("key_used") { return .message("Tento kľúč už použil iný tréner.") }

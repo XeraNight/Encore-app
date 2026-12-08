@@ -213,10 +213,7 @@ final class SubscriptionManager: ObservableObject {
             if !resolved.isKept { saveCachedEntitlement(tier: resolved.tier, source: resolved.source) }
         }
 
-        if let user {
-            checkedUserId = user
-            AppearanceStore.shared.applyFreeLookIfNeeded()
-        }
+        if let user { checkedUserId = user }
     }
 
     /// What the server said about a plan the owner gave: a row, no row at all, or no answer (offline, an error).

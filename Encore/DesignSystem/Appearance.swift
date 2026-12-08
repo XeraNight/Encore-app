@@ -5,14 +5,13 @@ import PostgREST
 import Supabase
 import SwiftUI
 
-// MARK: - Vzhľad (Plus)
+// MARK: - Vzhľad
 /// The look of the member card, the same in Encore and in Apple Wallet: dark leathers so the gold lettering
-/// stays readable. Free has Karmín; Plus has all of them.
+/// stays readable.
 enum CardTheme: String, CaseIterable, Identifiable, Codable {
     case carmine, obsidian, midnight, emerald, mahogany
 
     var id: String { rawValue }
-    var isFree: Bool { self == .carmine }
 
     var title: String {
         switch self {
@@ -50,12 +49,11 @@ enum CardTheme: String, CaseIterable, Identifiable, Codable {
     }
 }
 
-/// A frame around the profile photo. Free has none; Plus has all.
+/// A frame around the profile photo.
 enum AvatarFrame: String, CaseIterable, Identifiable, Codable {
     case none, gold, deco, carmine
 
     var id: String { rawValue }
-    var isFree: Bool { self == .none }
 
     var title: String {
         switch self {
@@ -73,7 +71,6 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
     case carmine, obsidian, gold, champagne, midnight
 
     var id: String { rawValue }
-    var isFree: Bool { self == .carmine }
 
     var title: String {
         switch self {
@@ -112,13 +109,13 @@ enum AppIconChoice: String, CaseIterable, Identifiable {
     }
 }
 
-/// The chosen look. A choice is kept when Plus ends, but the free look is shown until Plus is back.
+/// The chosen look.
 @MainActor
 final class AppearanceStore: ObservableObject {
     static let shared = AppearanceStore()
 
-    @Published private(set) var chosenTheme: CardTheme
-    @Published private(set) var chosenFrame: AvatarFrame
+    @Published private(set) var theme: CardTheme
+    @Published private(set) var frame: AvatarFrame
     @Published private(set) var appIcon: AppIconChoice
 
     private static let themeKey = "appearance.cardTheme"
@@ -126,8 +123,8 @@ final class AppearanceStore: ObservableObject {
 
     private init() {
         let defaults = UserDefaults.standard
-        chosenTheme = defaults.string(forKey: Self.themeKey).flatMap(CardTheme.init(rawValue:)) ?? .carmine
-        chosenFrame = defaults.string(forKey: Self.frameKey).flatMap(AvatarFrame.init(rawValue:)) ?? .none
+        theme = defaults.string(forKey: Self.themeKey).flatMap(CardTheme.init(rawValue:)) ?? .carmine
+        frame = defaults.string(forKey: Self.frameKey).flatMap(AvatarFrame.init(rawValue:)) ?? .none
         let current = UIApplication.shared.alternateIconName
         appIcon = AppIconChoice.allCases.first { $0.assetName == current } ?? .carmine
     }
@@ -143,40 +140,20 @@ final class AppearanceStore: ObservableObject {
         }
     }
 
-    /// Without Plus the original icon comes back and the Wallet card gets the free look; the card and frame
-    /// in the app fall back on their own (`theme`, `frame`). Runs after every plan check, never before one.
-    func applyFreeLookIfNeeded() {
-        guard planIsKnown, !hasPlus else { return }
-        if chosenTheme != theme || chosenFrame != frame { syncToServer() }
-        if !appIcon.isFree { Task { await select(.carmine) } }
-    }
-
-    private var hasPlus: Bool { SubscriptionManager.shared.currentTier >= .plus }
-
-    /// The plan of the signed-in dancer has been checked (until then the tier reads Free).
-    private var planIsKnown: Bool {
-        guard let userId = AuthManager.shared.currentUser?.id else { return false }
-        return SubscriptionManager.shared.checkedUserId == userId
-    }
-
-    var theme: CardTheme { hasPlus || chosenTheme.isFree ? chosenTheme : .carmine }
-    var frame: AvatarFrame { hasPlus || chosenFrame.isFree ? chosenFrame : .none }
-
     func select(_ theme: CardTheme) {
-        chosenTheme = theme
+        self.theme = theme
         UserDefaults.standard.set(theme.rawValue, forKey: Self.themeKey)
         syncToServer()
     }
 
     func select(_ frame: AvatarFrame) {
-        chosenFrame = frame
+        self.frame = frame
         UserDefaults.standard.set(frame.rawValue, forKey: Self.frameKey)
         syncToServer()
     }
 
-    /// The Apple Wallet card is made on the server from `profiles.card_theme`, so the look that is
-    /// actually shown (free look without Plus) goes there.
-    func syncToServer() {
+    /// The Apple Wallet card is made on the server from `profiles.card_theme`, so the chosen look goes there.
+    private func syncToServer() {
         guard let userId = AuthManager.shared.currentUser?.id else { return }
         let payload = CardThemeUpdate(card_theme: .init(
             theme_id: theme.rawValue,
