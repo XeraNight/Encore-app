@@ -15,6 +15,8 @@ private struct TourTargetReporter: ViewModifier {
 
     func body(content: Content) -> some View {
         content
+            // A tab keeps the place where it was left, so the control being explained is brought into view.
+            .background { ScrollIntoView(isExplained: guide?.step?.target == target) }
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
                 frame = $0
                 if isShown { guide?.frames[target] = $0 }
@@ -28,6 +30,36 @@ private struct TourTargetReporter: ViewModifier {
                 isShown = false
                 guide?.frames[target] = nil
             }
+    }
+}
+
+/// Moves the scroll view around the control, whichever screen it is on, until the control is in the middle.
+/// Nothing moves when the control is already in full view or is not in a scroll view at all.
+private struct ScrollIntoView: UIViewRepresentable {
+    let isExplained: Bool
+
+    func makeUIView(context: Context) -> UIView {
+        let view = UIView()
+        view.isUserInteractionEnabled = false
+        return view
+    }
+
+    func updateUIView(_ view: UIView, context: Context) {
+        guard isExplained else { return }
+        let animated = !context.environment.accessibilityReduceMotion
+        // After this layout pass: only then does the view know its place.
+        Task { @MainActor in
+            var above = view.superview
+            while let current = above, !(current is UIScrollView) { above = current.superview }
+            guard let scroll = above as? UIScrollView else { return }
+            let control = view.convert(view.bounds, to: scroll)
+            let insets = scroll.adjustedContentInset
+            guard !scroll.bounds.inset(by: insets).contains(control) else { return }
+            let top = -insets.top
+            let bottom = max(scroll.contentSize.height + insets.bottom - scroll.bounds.height, top)
+            let middle = control.midY - (scroll.bounds.height + insets.top - insets.bottom) / 2
+            scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: min(max(middle, top), bottom)), animated: animated)
+        }
     }
 }
 

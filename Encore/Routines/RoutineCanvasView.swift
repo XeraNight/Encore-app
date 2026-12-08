@@ -743,8 +743,11 @@ struct RoutineCanvasView: View {
         .overlay { SpotlightOverlay(isOnCanvas: true) }
         .onChange(of: showFiguresDrawer) { _, open in if open { guide?.didTap(.canvasAddFigure) } }
         .onChange(of: routine.canvasNodes.count) { old, new in if old == 0 && new > 0 { guide?.firstFigurePlaced() } }
+        // "Spustiť sprievodcu znova" begins on a tab's first screen, so a canvas left open over it closes.
+        .onChange(of: guide?.replays) { dismiss() }
         .onDisappear {
-            guide?.cancel()
+            // Only the canvas's own card leaves with it; a tour that has started on the screen below stays.
+            if guide?.step?.isOnCanvas != false { guide?.cancel() }
             airPlayRoutes.stop()
             AppDelegate.orientationLock = .portrait
             if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
