@@ -20,7 +20,7 @@ struct TipsView: View {
             Tip(icon: "calendar", title: String(localized: "REFLEXIA PO TRÉNINGU"),
                 text: String(localized: "V Kalendári ťukni na Zapísať reflexiu. Stačí 20 sekúnd a dá sa aj diktovať.")),
             Tip(icon: "target", title: String(localized: "TOP 3 PO LEKCII"),
-                text: String(localized: "S Plus si zapíš tri hlavné korekcie trénera. Ostanú na Domove, kým ich nezvládneš.")),
+                text: String(localized: "Po lekcii si zapíš tri hlavné korekcie trénera. Ostanú na Domove, kým ich nezvládneš.")),
             Tip(icon: "square.grid.2x2.fill", title: String(localized: "ZOSTAVA NA PARKETE"),
                 text: String(localized: "Otvor zostavu a pridaj figúry. Potiahnutím ich presunieš na miesto.")),
             Tip(icon: "trophy.fill", title: String(localized: "SÚŤAŽE Z KSIS"),

@@ -59,8 +59,7 @@ private struct OfflineHelpSheet: View {
             ? String(localized: "Odoslanie zmien do cloudu a partnerovi (odíde samo po pripojení)")
             : String(localized: "Odoslanie zmien do cloudu (odíde samo po pripojení)"),
         String(localized: "Načítanie a stránky KSIS"),
-        String(localized: "Pridávanie a rušenie prepojení"),
-        String(localized: "Nákup alebo obnovenie predplatného")
+        String(localized: "Pridávanie a rušenie prepojení")
     ]
 
     var body: some View {

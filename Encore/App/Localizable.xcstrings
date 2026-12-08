@@ -11205,22 +11205,6 @@
         }
       }
     },
-    "Nákup alebo obnovenie predplatného" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Buying or restoring a subscription"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nákup alebo obnovenie predplatného"
-          }
-        }
-      }
-    },
     "Nákup sa nepodaril: %@" : {
       "localizations" : {
         "en" : {
@@ -13663,6 +13647,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Po lekcii si zapíš Top 3 korekcie pre tanec. V deň súťaže ich tu uvidíš pri každom tanci v poradí, v akom sa tancujú."
+          }
+        }
+      }
+    },
+    "Po lekcii si zapíš tri hlavné korekcie trénera. Ostanú na Domove, kým ich nezvládneš." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a lesson, write down your coach’s three main corrections. They stay on Home until you master them."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po lekcii si zapíš tri hlavné korekcie trénera. Ostanú na Domove, kým ich nezvládneš."
           }
         }
       }
@@ -18093,22 +18093,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rýchlosť prehrávania"
-          }
-        }
-      }
-    },
-    "S Plus si zapíš tri hlavné korekcie trénera. Ostanú na Domove, kým ich nezvládneš." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "With Plus, write down your coach’s three main corrections. They stay on Home until you master them."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "S Plus si zapíš tri hlavné korekcie trénera. Ostanú na Domove, kým ich nezvládneš."
           }
         }
       }
@@ -27851,18 +27835,18 @@
         }
       }
     },
-    "Zmaže sa profil, zostavy, poznámky, videá v cloude aj prihlasovací účet. Nedá sa to vrátiť. Predplatné v App Store zrušíš v Nastaveniach iPhonu (Apple ID → Predplatné)." : {
+    "Zmaže sa profil, zostavy, poznámky, videá v cloude aj prihlasovací účet. Nedá sa to vrátiť." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your profile, routines, notes, cloud videos and sign-in are deleted. This can’t be undone. Cancel your App Store subscription in iPhone Settings (Apple ID → Subscriptions)."
+            "value" : "Your profile, routines, notes, cloud videos and sign-in are deleted. This can’t be undone."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zmaže sa profil, zostavy, poznámky, videá v cloude aj prihlasovací účet. Nedá sa to vrátiť. Predplatné v App Store zrušíš v Nastaveniach iPhonu (Apple ID → Predplatné)."
+            "value" : "Zmaže sa profil, zostavy, poznámky, videá v cloude aj prihlasovací účet. Nedá sa to vrátiť."
           }
         }
       }

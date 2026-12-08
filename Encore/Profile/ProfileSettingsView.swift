@@ -87,7 +87,7 @@ struct ProfileSettingsView: View {
         .confirmationDialog("Natrvalo zmazať účet?", isPresented: $confirmDeleteAccount, titleVisibility: .visible) {
             Button("Zmazať účet", role: .destructive) { Task { await deleteAccount() } }
         } message: {
-            Text("Zmaže sa profil, zostavy, poznámky, videá v cloude aj prihlasovací účet. Nedá sa to vrátiť. Predplatné v App Store zrušíš v Nastaveniach iPhonu (Apple ID → Predplatné).")
+            Text("Zmaže sa profil, zostavy, poznámky, videá v cloude aj prihlasovací účet. Nedá sa to vrátiť.")
         }
         .alert("Účet sa nepodarilo zmazať", isPresented: Binding(get: { deleteAccountError != nil }, set: { if !$0 { deleteAccountError = nil } })) {
             Button("OK", role: .cancel) {}
