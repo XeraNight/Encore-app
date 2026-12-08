@@ -93,10 +93,8 @@ struct StudioToolsView: View {
                 CompareHubView(pathA: $compareMine, pathB: $compareReference, isPresented: $showCompare)
             }
         }
-        .fullScreenCover(isPresented: $showDanceMirror) {
-            DanceMirrorView()
-                .ignoresSafeArea()
-        }
+        // The mirror fills the screen by itself and keeps its buttons inside the safe area.
+        .fullScreenCover(isPresented: $showDanceMirror) { DanceMirrorView() }
     }
 
     private var header: some View {
