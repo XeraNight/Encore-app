@@ -426,11 +426,9 @@ struct OwnerOverview: Decodable, Equatable {
     let newThisWeek: Int
     /// Accounts linked to a KSIS dancer.
     let dancers: Int
-    let plus: Int
-    let premium: Int
 
     enum CodingKeys: String, CodingKey {
-        case users, dancers, plus, premium
+        case users, dancers
         case newThisWeek = "new_this_week"
     }
 }

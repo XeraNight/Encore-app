@@ -372,7 +372,7 @@ struct ProfileSettingsView: View {
     private var ownerSection: some View {
         HomeRowGroup(title: String(localized: "MAJITEĽ")) {
             Button { showOwnerConsole = true } label: {
-                HomeRow(icon: "crown.fill", title: String(localized: "Majiteľská konzola"), subtitle: String(localized: "Plány, granty a blokovanie účtov."))
+                HomeRow(icon: "crown.fill", title: String(localized: "Majiteľská konzola"), subtitle: String(localized: "Účty, blokovanie a záznam zásahov."))
             }
             .buttonStyle(.pressable(scale: 0.98))
         }

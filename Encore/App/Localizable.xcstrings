@@ -13731,22 +13731,6 @@
         }
       }
     },
-    "Plány, granty a blokovanie účtov." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plans, grants and account blocking."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plány, granty a blokovanie účtov."
-          }
-        }
-      }
-    },
     "Po lekcii si zapíš 3 hlavné korekcie" : {
       "localizations" : {
         "en" : {
@@ -30607,6 +30591,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Účet, prihlásenie, upozornenia, dáta a pomoc"
+          }
+        }
+      }
+    },
+    "Účty, blokovanie a záznam zásahov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accounts, blocking and the record of actions."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Účty, blokovanie a záznam zásahov."
           }
         }
       }

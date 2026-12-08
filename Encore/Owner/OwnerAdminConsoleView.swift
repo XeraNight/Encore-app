@@ -3,7 +3,7 @@ import Supabase
 import OSLog
 
 // MARK: - Owner Admin Console
-/// The newest accounts at once, a search for the rest; gift a plan, ban or unban an account or delete it, see one
+/// The newest accounts at once, a search for the rest; ban or unban an account or delete it, see one
 /// account's support card (OwnerUserDetailsView), the overview and the record of owner actions. Only the owner sees it (server `is_app_owner()`),
 /// and every action is checked again on the server (RLS and owner functions), so the screen grants nothing
 /// by itself. Moderation tool for App Review 1.2; described in the review notes (2.5.19).
@@ -12,11 +12,8 @@ struct OwnerAdminConsoleView: View {
     @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @ObservedObject private var authManager = AuthManager.shared
 
-    enum Mode: Hashable { case search, email }
     @State private var copiedEmail: String?
 
-    @State private var mode: Mode = .search
-    @State private var directEmail = ""
     @State private var searchQuery = ""
     @State private var isSearching = false
     @State private var hasSearched = false
@@ -26,9 +23,6 @@ struct OwnerAdminConsoleView: View {
     @State private var listsNewest = true
     @State private var selectedUserId: UUID?
 
-    @State private var grantTier: SubscriptionTier = .premium
-    @State private var grantDurationMonths = 0   // 0 = navždy
-    @State private var grantNote = "Darované od majiteľa"
     @State private var isActionInProgress = false
     @State private var statusMessage: String?
     @State private var successCount = 0
@@ -49,20 +43,12 @@ struct OwnerAdminConsoleView: View {
                     VStack(alignment: .leading, spacing: 20) {
                         ownerHeader
                         if let overview { overviewSection(overview) }
-                        PlannerChoice(options: [(Mode.search, "Hľadať človeka"), (Mode.email, "Podľa e-mailu")],
-                                      selection: $mode)
-                        if mode == .search {
-                            searchSection
-                            if !record.isEmpty { recordSection }
-                        } else {
-                            emailGrantSection
-                                .transition(.opacity)
-                        }
+                        searchSection
+                        if !record.isEmpty { recordSection }
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
                     .padding(.bottom, 40)
-                    .animation(.spring(response: 0.35, dampingFraction: 0.85), value: mode)
                     .animation(.spring(response: 0.35, dampingFraction: 0.85), value: selectedUserId)
                 }
                 .softTopEdge()
@@ -198,8 +184,6 @@ struct OwnerAdminConsoleView: View {
                         badge("MAJITEĽ", color: Color.gold400)
                     } else if item.isBanned {
                         badge("ZABLOKOVANÝ", color: Color.latinRed)
-                    } else if item.tier != .free {
-                        badge(item.tier.title.uppercased(), color: Color.gold400)
                     }
                     if let createdAt = item.createdAt {
                         Text("od \(OwnerUserDetailsView.date(createdAt))")
@@ -224,9 +208,6 @@ struct OwnerAdminConsoleView: View {
                 Text(user.name)
                     .font(.title3.weight(.bold))
                     .foregroundColor(.white)
-                Text(user.planText)
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundColor(Color.gold300)
                 if let email = user.email, !email.isEmpty { emailRow(email) }
                 Text(user.id.uuidString)
                     .font(.caption2.monospaced())
@@ -269,12 +250,9 @@ struct OwnerAdminConsoleView: View {
         .accessibilityLabel("Skopírovať e-mail \(email)")
     }
 
-    /// Gift a plan, ban or delete: what the owner does with someone else's account.
+    /// Ban or delete: what the owner does with someone else's account.
     @ViewBuilder
     private func userActions(_ user: AdminUserSearchItem) -> some View {
-        HomeSectionHeader(title: "DAROVAŤ PLÁN", systemImage: "gift.fill")
-        grantForm(actionTitle: "Udeliť \(user.name)") { grant(to: user) }
-
         HomeSectionHeader(title: "MODERÁCIA", systemImage: "shield.lefthalf.filled")
         if user.isBanned {
             Button { setBan(false, for: user) } label: {
@@ -313,7 +291,7 @@ struct OwnerAdminConsoleView: View {
     /// The owner's own account is shown, never changed from here (the server refuses it too).
     private var ownerSelfNote: some View {
         Label {
-            Text("Tvoj vlastný účet sa z konzoly nemení: ani plán, ani blokovanie, ani zmazanie, ani páry. Majiteľ má všetko odomknuté sám a plán nepotrebuje. Takú zmenu by vyžadovalo iné povolenie než táto konzola.")
+            Text("Tvoj vlastný účet sa z konzoly nemení: ani blokovanie, ani zmazanie, ani páry. Takú zmenu by vyžadovalo iné povolenie než táto konzola.")
                 .font(.footnote)
                 .foregroundColor(.white.opacity(0.75))
                 .fixedSize(horizontal: false, vertical: true)
@@ -324,40 +302,6 @@ struct OwnerAdminConsoleView: View {
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color.gold500.opacity(0.10), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-    }
-
-    // MARK: E-mail
-    private var emailGrantSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HomeSectionHeader(title: "DAROVAŤ PODĽA E-MAILU", systemImage: "envelope.fill")
-            Text("Pre kamaráta, partnerku alebo trénera, ktorí už majú účet v Encore. Plán sa im odomkne hneď, bez platby.")
-                .font(.footnote)
-                .foregroundColor(.white.opacity(0.65))
-                .fixedSize(horizontal: false, vertical: true)
-            PlannerTextField(placeholder: "meno@domena.sk", text: $directEmail, systemImage: "envelope")
-                .keyboardType(.emailAddress)
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-            grantForm(actionTitle: "Udeliť plán",
-                      isEnabled: !directEmail.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) { grantByEmail() }
-        }
-    }
-
-    // MARK: Grant form (shared)
-    private func grantForm(actionTitle: String, isEnabled: Bool = true, action: @escaping () -> Void) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            PlannerChoice(options: [(SubscriptionTier.premium, "Premium"), (.plus, "Plus"), (.free, "Zrušiť")],
-                          selection: $grantTier)
-            if grantTier != .free {
-                PlannerChoice(options: [(0, "Navždy"), (12, "1 rok"), (6, "6 mes."), (1, "1 mes.")],
-                              selection: $grantDurationMonths)
-                    .transition(.opacity)
-            }
-            PlannerTextField(placeholder: "Poznámka (napr. partnerka, tréner)", text: $grantNote, systemImage: "note.text")
-            PrimarySheetButton(title: grantTier == .free ? "Zrušiť darovaný plán" : actionTitle,
-                               isLoading: isActionInProgress, isEnabled: isEnabled && !isActionInProgress, action: action)
-        }
-        .animation(.spring(response: 0.35, dampingFraction: 0.85), value: grantTier)
     }
 
     private func hint(_ text: String) -> some View {
@@ -382,8 +326,6 @@ struct OwnerAdminConsoleView: View {
         HStack(spacing: 10) {
             statTile("\(overview.users)", "Používatelia", note: overview.newThisWeek > 0 ? "+\(overview.newThisWeek) za týždeň" : nil)
             statTile("\(overview.dancers)", "V KSIS")
-            statTile("\(overview.plus)", "Plus")
-            statTile("\(overview.premium)", "Premium")
         }
     }
 
@@ -463,11 +405,6 @@ struct OwnerAdminConsoleView: View {
             let account_status: String?
             let created_at: Date?
         }
-        struct EntitlementDTO: Decodable {
-            let user_id: UUID
-            let tier: String
-            let expires_at: Date?
-        }
 
         do {
             var filter = client
@@ -481,27 +418,16 @@ struct OwnerAdminConsoleView: View {
                 .limit(30)
                 .execute()
                 .value
-            let entitlements: [EntitlementDTO] = profiles.isEmpty ? [] : try await client
-                .from("user_entitlements")
-                .select("user_id, tier, expires_at")
-                .in("user_id", values: profiles.map(\.id))
-                .execute()
-                .value
-            let plans = Dictionary(entitlements.map { ($0.user_id, $0) }, uniquingKeysWith: { first, _ in first })
 
             guard !Task.isCancelled else { return }
             searchResults = profiles.map { profile in
-                let plan = plans[profile.id]
-                let expired = plan?.expires_at.map { $0 < Date() } ?? false
-                return AdminUserSearchItem(
+                AdminUserSearchItem(
                     id: profile.id,
                     name: profile.name ?? profile.full_name ?? "Tanečník",
                     club: profile.club,
                     dancerCode: profile.dancer_code,
                     email: profile.email,
                     isBanned: profile.account_status == "banned",
-                    tier: expired ? .free : plan.flatMap { SubscriptionTier(serverValue: $0.tier) } ?? .free,
-                    expiresAt: expired ? nil : plan?.expires_at,
                     createdAt: profile.created_at,
                     isOwner: profile.id == authManager.currentUser?.id
                 )
@@ -517,34 +443,6 @@ struct OwnerAdminConsoleView: View {
     }
 
     // MARK: - Actions
-    /// The length of the gift picked in the form; none for "Navždy" and when the plan is taken away.
-    private var grantLength: Int? {
-        grantTier == .free || grantDurationMonths == 0 ? nil : grantDurationMonths
-    }
-
-    private func grantByEmail() {
-        let email = directEmail.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !email.isEmpty else { return }
-        guard email.lowercased() != authManager.userEmail.lowercased() else {
-            statusMessage = "Tvoj účet má všetko odomknuté, plán sa mu nemení."
-            return
-        }
-        perform {
-            let message = try await subscriptionManager.grantEntitlementByEmailAsOwner(
-                targetEmail: email, tier: grantTier, durationMonths: grantLength, notes: grantNote)
-            directEmail = ""
-            return message
-        }
-    }
-
-    private func grant(to user: AdminUserSearchItem) {
-        perform {
-            try await subscriptionManager.grantEntitlementAsOwner(
-                targetUserId: user.id, tier: grantTier, durationMonths: grantLength, notes: grantNote)
-            return grantTier == .free ? "\(user.name) už nemá darovaný plán." : "\(user.name) má teraz \(grantTier.title)."
-        }
-    }
-
     private func setBan(_ banned: Bool, for user: AdminUserSearchItem) {
         perform {
             try await subscriptionManager.setAccountBanStatusAsOwner(
@@ -577,17 +475,7 @@ struct AdminUserSearchItem: Identifiable, Equatable {
     let dancerCode: String?
     let email: String?
     let isBanned: Bool
-    /// The plan from `user_entitlements` (gift or App Store record); Free when none or expired.
-    let tier: SubscriptionTier
-    let expiresAt: Date?
     let createdAt: Date?
-    /// The signed-in owner's own account (only the owner sees the console): it has everything and no plan row.
+    /// The signed-in owner's own account (only the owner sees the console).
     var isOwner = false
-
-    var planText: String {
-        if isOwner { return "Majiteľ: všetko odomknuté" }
-        guard tier != .free else { return "Plán: Free" }
-        guard let expiresAt else { return "Plán: \(tier.title), navždy" }
-        return "Plán: \(tier.title) do \(expiresAt.formatted(.dateTime.day().month().year()))"
-    }
 }
