@@ -1787,22 +1787,6 @@
         }
       }
     },
-    "1 GB na zdieľané videá" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 GB for shared videos"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 GB na zdieľané videá"
-          }
-        }
-      }
-    },
     "1 korekcia · %@" : {
       "localizations" : {
         "en" : {
@@ -1815,22 +1799,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 korekcia · %@"
-          }
-        }
-      }
-    },
-    "1 kľúč pre trénera" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 coach key"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "1 kľúč pre trénera"
           }
         }
       }
@@ -1895,22 +1863,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1. Zvukové nahrávky a metronóm"
-          }
-        }
-      }
-    },
-    "10 GB na zdieľané videá" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 GB for shared videos"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "10 GB na zdieľané videá"
           }
         }
       }
@@ -2087,22 +2039,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "5. Tretie strany a infraštruktúra"
-          }
-        }
-      }
-    },
-    "50 GB na zdieľané videá" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "50 GB for shared videos"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "50 GB na zdieľané videá"
           }
         }
       }
@@ -2407,22 +2343,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ako sa dostaneš z jednej figúry do druhej…"
-          }
-        }
-      }
-    },
-    "Ako tréner vidíš zostavy svojich zverencov, píšeš im poznámky k figúram a zapisuješ, čo ste robili na lekcii. Je to súčasť Premium." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "As a coach you see your students’ routines, write notes on their figures and record what you worked on in the lesson. It’s part of Premium."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ako tréner vidíš zostavy svojich zverencov, píšeš im poznámky k figúram a zapisuješ, čo ste robili na lekcii. Je to súčasť Premium."
           }
         }
       }
@@ -4827,38 +4747,6 @@
         }
       }
     },
-    "Free ti ostane navždy: poznámky, plátno a výsledky z KSIS. Plus a Premium pridávajú pohodlie a analýzu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free stays yours forever: notes, canvas and KSIS results. Plus and Premium add comfort and analysis."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free ti ostane navždy: poznámky, plátno a výsledky z KSIS. Plus a Premium pridávajú pohodlie a analýzu."
-          }
-        }
-      }
-    },
-    "Free ti ostane navždy: poznámky, plátno, výsledky z KSIS a kľúč pre hosťujúceho trénera. Plus a Premium pridávajú pohodlie a analýzu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free stays yours forever: notes, canvas, KSIS results and a guest coach key. Plus and Premium add comfort and analysis."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free ti ostane navždy: poznámky, plátno, výsledky z KSIS a kľúč pre hosťujúceho trénera. Plus a Premium pridávajú pohodlie a analýzu."
-          }
-        }
-      }
-    },
     "Google" : {
       "localizations" : {
         "en" : {
@@ -4887,22 +4775,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Google prihlásenie zlyhalo"
-          }
-        }
-      }
-    },
-    "Grafy, krížiky a porotcovia" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Charts, crosses and judges"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Grafy, krížiky a porotcovia"
           }
         }
       }
@@ -5383,22 +5255,6 @@
         }
       }
     },
-    "Hodinové video z lekcie rozdelíš na figúry a uložíš ich k zostave." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cut an hour-long lesson video into figures and save them to a routine."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hodinové video z lekcie rozdelíš na figúry a uložíš ich k zostave."
-          }
-        }
-      }
-    },
     "Hodinu pred tréningom, po tréningu a pred súťažou." : {
       "localizations" : {
         "en" : {
@@ -5427,22 +5283,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hodiny"
-          }
-        }
-      }
-    },
-    "Hodiny po týždňoch, mesiace sezóny, tance, ktoré riešiš najviac, a zvládnuté priority." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weekly hours, months of the season, the dances you work on most and mastered priorities."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hodiny po týždňoch, mesiace sezóny, tance, ktoré riešiš najviac, a zvládnuté priority."
           }
         }
       }
@@ -5875,22 +5715,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ikona appky, motív lístka a rámik profilovky"
-          }
-        }
-      }
-    },
-    "Ikony appky, motívy lístka v Encore aj v Apple Peňaženke a rámiky profilovky." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "App icons, card themes in Encore and Apple Wallet, and photo frames."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ikony appky, motívy lístka v Encore aj v Apple Peňaženke a rámiky profilovky."
           }
         }
       }
@@ -6711,22 +6535,6 @@
         }
       }
     },
-    "Karmín a profilovka bez rámika sú zadarmo, ostatné ikony, motívy a rámiky sú v Plus." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Crimson and a photo without a frame are free; the other icons, themes and frames are in Plus."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Karmín a profilovka bez rámika sú zadarmo, ostatné ikony, motívy a rámiky sú v Plus."
-          }
-        }
-      }
-    },
     "Karmínový" : {
       "localizations" : {
         "en" : {
@@ -7525,22 +7333,6 @@
         }
       }
     },
-    "Kľúče pre hosťujúcich trénerov" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keys for guest coaches"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kľúče pre hosťujúcich trénerov"
-          }
-        }
-      }
-    },
     "LAT" : {
       "localizations" : {
         "en" : {
@@ -8021,22 +7813,6 @@
         }
       }
     },
-    "Mesačne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Monthly"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mesačne"
-          }
-        }
-      }
-    },
     "Mesto" : {
       "localizations" : {
         "en" : {
@@ -8337,22 +8113,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Moja rola"
-          }
-        }
-      }
-    },
-    "Moja sezóna" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "My season"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Moja sezóna"
           }
         }
       }
@@ -10405,54 +10165,6 @@
         }
       }
     },
-    "Neobmedzené zostavy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlimited routines"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neobmedzené zostavy"
-          }
-        }
-      }
-    },
-    "Neobmedzené zostavy, Top 3 priority a strih lekcie." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlimited routines, Top 3 priorities and lesson cut."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neobmedzené zostavy, Top 3 priority a strih lekcie."
-          }
-        }
-      }
-    },
-    "Neobmedzené zostavy, Top 3 priority po lekcii, Moja sezóna, vývoj tréningov, súťažný deň, strih lekcie na figúry, vzhľad" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Unlimited routines, Top 3 priorities after a lesson, My season, training trends, competition day, lesson cut into figures, appearance"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neobmedzené zostavy, Top 3 priority po lekcii, Moja sezóna, vývoj tréningov, súťažný deň, strih lekcie na figúry, vzhľad"
-          }
-        }
-      }
-    },
     "Nepodarilo sa" : {
       "localizations" : {
         "en" : {
@@ -11221,54 +10933,6 @@
         }
       }
     },
-    "Nákup sa nepodaril: %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Purchase failed: %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nákup sa nepodaril: %@"
-          }
-        }
-      }
-    },
-    "Nákup čaká na schválenie. Plán sa zapne hneď, ako ho schvália." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The purchase is waiting for approval. The plan turns on as soon as it’s approved."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nákup čaká na schválenie. Plán sa zapne hneď, ako ho schvália."
-          }
-        }
-      }
-    },
-    "Nákupy sa obnovili. Máš plán %@." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Purchases restored. You have %@."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nákupy sa obnovili. Máš plán %@."
-          }
-        }
-      }
-    },
     "Nástroje" : {
       "localizations" : {
         "en" : {
@@ -11587,22 +11251,6 @@
         }
       }
     },
-    "Obnovenie sa nepodarilo. Skús to znova." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore failed. Try again."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obnovenie sa nepodarilo. Skús to znova."
-          }
-        }
-      }
-    },
     "Obnoviť knižnicu" : {
       "localizations" : {
         "en" : {
@@ -11615,22 +11263,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obnoviť knižnicu"
-          }
-        }
-      }
-    },
-    "Obnoviť nákupy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Restore purchases"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obnoviť nákupy"
           }
         }
       }
@@ -11775,22 +11407,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Obľúbené"
-          }
-        }
-      }
-    },
-    "Ochrana súkromia" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Privacy Policy"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ochrana súkromia"
           }
         }
       }
@@ -13251,22 +12867,6 @@
         }
       }
     },
-    "PLUS" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PLUS"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PLUS"
-          }
-        }
-      }
-    },
     "POMOC A PRÁVNE" : {
       "localizations" : {
         "en" : {
@@ -13391,22 +12991,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PRECHOD"
-          }
-        }
-      }
-    },
-    "PREMIUM" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PREMIUM"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PREMIUM"
           }
         }
       }
@@ -13619,22 +13203,6 @@
         }
       }
     },
-    "Plus" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plus"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Plus"
-          }
-        }
-      }
-    },
     "Po lekcii si zapíš 3 hlavné korekcie" : {
       "localizations" : {
         "en" : {
@@ -13839,22 +13407,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Podmienky"
-          }
-        }
-      }
-    },
-    "Podmienky používania" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Terms of Use"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podmienky používania"
           }
         }
       }
@@ -14099,22 +13651,6 @@
         }
       }
     },
-    "Pokračovať s %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Continue with %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokračovať s %@"
-          }
-        }
-      }
-    },
     "Polnoc" : {
       "localizations" : {
         "en" : {
@@ -14351,22 +13887,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Porovnanie"
-          }
-        }
-      }
-    },
-    "Porovnanie so vzorom" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Compare with a reference"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Porovnanie so vzorom"
           }
         }
       }
@@ -15107,22 +14627,6 @@
         }
       }
     },
-    "Poznámky, plátno, výsledky z KSIS, 1 zostava na tanec" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Notes, canvas, KSIS results, 1 routine per dance"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poznámky, plátno, výsledky z KSIS, 1 zostava na tanec"
-          }
-        }
-      }
-    },
     "Pozrieť páry v KSIS" : {
       "localizations" : {
         "en" : {
@@ -15315,22 +14819,6 @@
         }
       }
     },
-    "Požičaj zostavu viacerým trénerom naraz a až na 30 dní. Free má jeden kľúč na 7 dní." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lend a routine to several coaches at once, for up to 30 days. Free has one 7-day key."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Požičaj zostavu viacerým trénerom naraz a až na 30 dní. Free má jeden kľúč na 7 dní."
-          }
-        }
-      }
-    },
     "Pre bezpečnosť najprv zadaj súčasné heslo." : {
       "localizations" : {
         "en" : {
@@ -15363,38 +14851,6 @@
         }
       }
     },
-    "Pre partnera a trénera." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For your partner and coach."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pre partnera a trénera."
-          }
-        }
-      }
-    },
-    "Pre partnera a trénera. Free má 1 GB." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For your partner and coach. Free has 1 GB."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pre partnera a trénera. Free má 1 GB."
-          }
-        }
-      }
-    },
     "Pre tento výber KSIS nemá žiadnu súťaž." : {
       "localizations" : {
         "en" : {
@@ -15407,22 +14863,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pre tento výber KSIS nemá žiadnu súťaž."
-          }
-        }
-      }
-    },
-    "Pre trénerov: čo sme robili naposledy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For coaches: what we did last time"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pre trénerov: čo sme robili naposledy"
           }
         }
       }
@@ -15613,38 +15053,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Predná kamera nie je dostupná."
-          }
-        }
-      }
-    },
-    "Predplatné sa obnovuje automaticky, kým ho nezrušíš aspoň 24 hodín pred koncom obdobia. Spravuješ ho v Nastaveniach iPhonu pod svojím Apple ID." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The subscription renews automatically unless you cancel at least 24 hours before the period ends. Manage it in iPhone Settings under your Apple ID."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Predplatné sa obnovuje automaticky, kým ho nezrušíš aspoň 24 hodín pred koncom obdobia. Spravuješ ho v Nastaveniach iPhonu pod svojím Apple ID."
-          }
-        }
-      }
-    },
-    "Predplatné sa práve nedá načítať z App Store. Skús to o chvíľu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Subscriptions can’t be loaded from the App Store right now. Try again in a moment."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Predplatné sa práve nedá načítať z App Store. Skús to o chvíľu."
           }
         }
       }
@@ -15857,22 +15265,6 @@
         }
       }
     },
-    "Premium" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium"
-          }
-        }
-      }
-    },
     "Prepoj pár s KSIS: trieda, body a výsledky" : {
       "localizations" : {
         "en" : {
@@ -16061,22 +15453,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pri Neidem súťaž v Apple Kalendári nebude."
-          }
-        }
-      }
-    },
-    "Pri každom zverencovi zápis z poslednej lekcie. Vidíš ho len ty." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "For each student, the note from the last lesson. Only you see it."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pri každom zverencovi zápis z poslednej lekcie. Vidíš ho len ty."
           }
         }
       }
@@ -17889,38 +17265,6 @@
         }
       }
     },
-    "Ročne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yearly"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ročne"
-          }
-        }
-      }
-    },
-    "Ročne · %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yearly · %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ročne · %@"
-          }
-        }
-      }
-    },
     "Rytmizácia (napr. 1 2 3, SQQ, 1 a 2)" : {
       "localizations" : {
         "en" : {
@@ -18349,22 +17693,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si %@. Teraz nájdi svoje páry."
-          }
-        }
-      }
-    },
-    "Si majiteľ appky, máš všetko." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You own the app, you have everything."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si majiteľ appky, máš všetko."
           }
         }
       }
@@ -20129,22 +19457,6 @@
         }
       }
     },
-    "TVOJ PLÁN" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "YOUR PLAN"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TVOJ PLÁN"
-          }
-        }
-      }
-    },
     "TVOJE VIDEÁ SÚ VO FOTKÁCH" : {
       "localizations" : {
         "en" : {
@@ -20221,22 +19533,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Takty za minútu"
-          }
-        }
-      }
-    },
-    "Tance v poradí a pri každom tvoje Top 3 od trénera. Pred kolom si ich prečítaš za 10 sekúnd." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dances in order, each with your coach’s Top 3. Read them in 10 seconds before a round."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tance v poradí a pri každom tvoje Top 3 od trénera. Pred kolom si ich prečítaš za 10 sekúnd."
           }
         }
       }
@@ -20481,22 +19777,6 @@
         }
       }
     },
-    "Tento plán už máš" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You already have this plan"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tento plán už máš"
-          }
-        }
-      }
-    },
     "Tento tanečník už je vo vašich spojeniach." : {
       "localizations" : {
         "en" : {
@@ -20705,22 +19985,6 @@
         }
       }
     },
-    "Top 3 od trénera" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coach's Top 3"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top 3 od trénera"
-          }
-        }
-      }
-    },
     "Top 3 po lekcii" : {
       "localizations" : {
         "en" : {
@@ -20733,22 +19997,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Top 3 po lekcii"
-          }
-        }
-      }
-    },
-    "Top 3 priority po lekcii" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top 3 priorities after a lesson"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top 3 priority po lekcii"
           }
         }
       }
@@ -20877,38 +20125,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tretia korekcia"
-          }
-        }
-      }
-    },
-    "Tri hlavné korekcie trénera pre každý tanec. Máš ich na Domove, kým ich nezvládneš." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your coach’s three main corrections for each dance, on Home until you master them."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tri hlavné korekcie trénera pre každý tanec. Máš ich na Domove, kým ich nezvládneš."
-          }
-        }
-      }
-    },
-    "Tri hlavné korekcie trénera, na Domove, kým ich nezvládneš" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your coach's three main corrections, on Home until you master them"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tri hlavné korekcie trénera, na Domove, kým ich nezvládneš"
           }
         }
       }
@@ -22463,22 +21679,6 @@
         }
       }
     },
-    "Umiestnenia v čase, krížiky podľa tancov a kto vás hodnotil." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Placings over time, crosses by dance and who judged you."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Umiestnenia v čase, krížiky podľa tancov a kto vás hodnotil."
-          }
-        }
-      }
-    },
     "Upozornenia na tréningy" : {
       "localizations" : {
         "en" : {
@@ -22783,22 +21983,6 @@
         }
       }
     },
-    "V Plus" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Plus"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V Plus"
-          }
-        }
-      }
-    },
     "V Režime raz zadáš, kedy trénuješ, a appka ti to pripomenie." : {
       "localizations" : {
         "en" : {
@@ -23035,22 +22219,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V tento deň nič nie je zapísané"
-          }
-        }
-      }
-    },
-    "V tomto Apple ID sme nenašli žiadne predplatné." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "We found no subscription on this Apple ID."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V tomto Apple ID sme nenašli žiadne predplatné."
           }
         }
       }
@@ -23403,38 +22571,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Viac taktov"
-          }
-        }
-      }
-    },
-    "Viac zostáv na každý tanec. Free má jednu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "More routines for every dance. Free has one."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viac zostáv na každý tanec. Free má jednu."
-          }
-        }
-      }
-    },
-    "Viac času na tanec" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "More time to dance"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viac času na tanec"
           }
         }
       }
@@ -24187,22 +23323,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vložiť z Poznámok"
-          }
-        }
-      }
-    },
-    "Vo Free máš 1 zostavu na tanec. Viac ich máš s Plus." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Free has 1 routine per dance. Plus gives you more."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vo Free máš 1 zostavu na tanec. Viac ich máš s Plus."
           }
         }
       }
@@ -25135,22 +24255,6 @@
         }
       }
     },
-    "Vzor priesvitne cez tvoje video, olovnica, sklon ramien a korekcie uložené k figúre." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The reference see-through over your video, a plumb line, shoulder tilt and corrections saved to the figure."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vzor priesvitne cez tvoje video, olovnica, sklon ramien a korekcie uložené k figúre."
-          }
-        }
-      }
-    },
     "Vzor tanca" : {
       "localizations" : {
         "en" : {
@@ -25519,22 +24623,6 @@
         }
       }
     },
-    "Vývoj tréningov" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Training trends"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vývoj tréningov"
-          }
-        }
-      }
-    },
     "Vývoj za mesiac a sezónu" : {
       "localizations" : {
         "en" : {
@@ -25627,38 +24715,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Všetko"
-          }
-        }
-      }
-    },
-    "Všetko z Plus" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Everything in Plus"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetko z Plus"
-          }
-        }
-      }
-    },
-    "Všetko z Plus, porovnanie so vzorom a korekcie, časová os figúry" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Everything in Plus, reference compare with corrections, figure timeline"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetko z Plus, porovnanie so vzorom a korekcie, časová os figúry"
           }
         }
       }
@@ -25787,22 +24843,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Všetky tvoje dáta zo servera aj z iPhonu v jednom súbore."
-          }
-        }
-      }
-    },
-    "Všetky zábery figúry podľa dátumu. Prvý a posledný vedľa seba jedným ťuknutím." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every take of a figure by date. First and last side by side in one tap."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Všetky zábery figúry podľa dátumu. Prvý a posledný vedľa seba jedným ťuknutím."
           }
         }
       }
@@ -25961,22 +25001,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "Z tvojich výsledkov v KSIS: v ktorom tanci dostávaš najmenej krížikov, finále a vývoj počas sezóny." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "From your KSIS results: the dance with the fewest crosses, finals and progress over the season."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Z tvojich výsledkov v KSIS: v ktorom tanci dostávaš najmenej krížikov, finále a vývoj počas sezóny."
           }
         }
       }
@@ -28427,22 +27451,6 @@
         }
       }
     },
-    "Zostavy, Top 3 priority, kľúče pre trénerov a ďalšie." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Routines, Top 3 priorities, coach keys and more."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zostavy, Top 3 priority, kľúče pre trénerov a ďalšie."
-          }
-        }
-      }
-    },
     "Zostavy, plátno a figúry" : {
       "localizations" : {
         "en" : {
@@ -29337,38 +28345,6 @@
         }
       }
     },
-    "kľúče pre trénerov až na 30 dní" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "coach keys for up to 30 days"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "kľúče pre trénerov až na 30 dní"
-          }
-        }
-      }
-    },
-    "mesačne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "per month"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "mesačne"
-          }
-        }
-      }
-    },
     "miesto" : {
       "localizations" : {
         "en" : {
@@ -29845,38 +28821,6 @@
         }
       }
     },
-    "ročne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "per year"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ročne"
-          }
-        }
-      }
-    },
-    "ročne · %@ mesačne" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "per year · %@ a month"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ročne · %@ mesačne"
-          }
-        }
-      }
-    },
     "s reflexiou" : {
       "localizations" : {
         "en" : {
@@ -30115,22 +29059,6 @@
         }
       }
     },
-    "zápis lekcií pre trénerov" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "lesson log for coaches"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "zápis lekcií pre trénerov"
-          }
-        }
-      }
-    },
     "získané body" : {
       "localizations" : {
         "en" : {
@@ -30143,22 +29071,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "získané body"
-          }
-        }
-      }
-    },
-    "·" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "·"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "·"
           }
         }
       }
@@ -30335,22 +29247,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ČAKÁ NA POTVRDENIE"
-          }
-        }
-      }
-    },
-    "ČO DOSTANEŠ S %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "WHAT YOU GET WITH %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ČO DOSTANEŠ S %@"
           }
         }
       }
@@ -30605,22 +29501,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Členský lístok"
-          }
-        }
-      }
-    },
-    "Členstvo" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Membership"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Členstvo"
           }
         }
       }
