@@ -9,6 +9,8 @@ struct TipsView: View {
     private struct Tip: Identifiable {
         let icon: String
         let title: String
+        /// What to do, in this order; shown numbered above the text.
+        var steps: [String] = []
         let text: String
         var id: String { title }
     }
@@ -24,7 +26,13 @@ struct TipsView: View {
             Tip(icon: "square.grid.2x2.fill", title: String(localized: "ZOSTAVA NA PARKETE"),
                 text: String(localized: "Otvor zostavu a pridaj figúry. Potiahnutím ich presunieš na miesto.")),
             Tip(icon: "trophy.fill", title: String(localized: "SÚŤAŽE Z KSIS"),
-                text: String(localized: "V Súťažiach a bodoch sa nájdi. Aktualizovať z KSIS uloží tvoje výsledky aj krížiky.")),
+                steps: [
+                    String(localized: "V Profile otvor Súťaže a body, napíš priezvisko alebo číslo z preukazu a ťukni Hľadať v KSIS. Pri svojom mene potom ťukni Som to ja."),
+                    String(localized: "Ťukni Načítať páry a výsledky. Pri novom páre potvrď súhlas partnera alebo partnerky a daj Uložiť."),
+                    String(localized: "Ak sa objaví Čítať ďalej, ťukni naň a dočítajú sa zvyšné krížiky. Neskôr všetko obnovíš šípkou vpravo hore."),
+                    String(localized: "Budúce súťaže: v Kalendári otvor Súťaže z KSIS, načítaj kalendár, vyber súťaž a daj Pridať. Na jej karte potom ťukni Idem."),
+                ],
+                text: String(localized: "Máš v KSIS aj iné priezvisko? Pri páre ťukni na ⋯ a Iné priezvisko v KSIS, potom znova obnov.")),
             Tip(icon: "qrcode", title: String(localized: "PRIATELIA CEZ QR"),
                 text: String(localized: "Ukáž svoj členský lístok. Kto ho naskenuje v Encore, pridá si ťa.")),
         ]
@@ -49,6 +57,16 @@ struct TipsView: View {
                                     .font(.system(.caption, design: .rounded).weight(.black))
                                     .tracking(1.1)
                                     .foregroundStyle(Color.gold400)
+                                ForEach(Array(tip.steps.enumerated()), id: \.offset) { index, step in
+                                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                                        Image(systemName: "\(index + 1).circle")
+                                            .foregroundStyle(Color.gold400)
+                                        Text(step)
+                                            .foregroundStyle(Color.white.opacity(0.85))
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                    .font(.subheadline)
+                                }
                                 Text(tip.text)
                                     .font(.subheadline)
                                     .foregroundStyle(Color.white.opacity(0.85))

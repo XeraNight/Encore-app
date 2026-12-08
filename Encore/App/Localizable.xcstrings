@@ -2107,6 +2107,22 @@
         }
       }
     },
+    "Ak sa objaví Čítať ďalej, ťukni naň a dočítajú sa zvyšné krížiky. Neskôr všetko obnovíš šípkou vpravo hore." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If Keep reading appears, tap it to read the remaining crosses. Later, refresh everything with the arrow at the top right."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ak sa objaví Čítať ďalej, ťukni naň a dočítajú sa zvyšné krížiky. Neskôr všetko obnovíš šípkou vpravo hore."
+          }
+        }
+      }
+    },
     "AKO MI IDÚ TANCE" : {
       "localizations" : {
         "en" : {
@@ -2887,6 +2903,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Biometrické overenie zlyhalo (kód %lld)."
+          }
+        }
+      }
+    },
+    "Budúce súťaže: v Kalendári otvor Súťaže z KSIS, načítaj kalendár, vyber súťaž a daj Pridať. Na jej karte potom ťukni Idem." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upcoming ones: in Calendar open Competitions from KSIS, load the calendar, pick a competition and tap Add. Then tap Going on its card."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Budúce súťaže: v Kalendári otvor Súťaže z KSIS, načítaj kalendár, vyber súťaž a daj Pridať. Na jej karte potom ťukni Idem."
           }
         }
       }
@@ -8369,6 +8401,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Muž je toreador, žena muleta. Vysoké držanie, podsadená panva a silný očný kontakt."
+          }
+        }
+      }
+    },
+    "Máš v KSIS aj iné priezvisko? Pri páre ťukni na ⋯ a Iné priezvisko v KSIS, potom znova obnov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also in KSIS under another surname? On the couple, tap ⋯ and Another surname in KSIS, then refresh again."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Máš v KSIS aj iné priezvisko? Pri páre ťukni na ⋯ a Iné priezvisko v KSIS, potom znova obnov."
           }
         }
       }
@@ -21983,6 +22031,22 @@
         }
       }
     },
+    "V Profile otvor Súťaže a body, napíš priezvisko alebo číslo z preukazu a ťukni Hľadať v KSIS. Pri svojom mene potom ťukni Som to ja." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Profile, open Competitions and points, type your surname or licence number and tap Search KSIS. Then tap That’s me next to your name."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Profile otvor Súťaže a body, napíš priezvisko alebo číslo z preukazu a ťukni Hľadať v KSIS. Pri svojom mene potom ťukni Som to ja."
+          }
+        }
+      }
+    },
     "V Režime raz zadáš, kedy trénuješ, a appka ti to pripomenie." : {
       "localizations" : {
         "en" : {
@@ -21995,22 +22059,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V Režime raz zadáš, kedy trénuješ, a appka ti to pripomenie."
-          }
-        }
-      }
-    },
-    "V Súťažiach a bodoch sa nájdi. Aktualizovať z KSIS uloží tvoje výsledky aj krížiky." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Find yourself in Competitions and points. Update from KSIS saves your results and crosses."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V Súťažiach a bodoch sa nájdi. Aktualizovať z KSIS uloží tvoje výsledky aj krížiky."
           }
         }
       }
@@ -30205,6 +30253,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ťukni na video a vyber, či ide do porovnania ako Ja alebo Vzor."
+          }
+        }
+      }
+    },
+    "Ťukni Načítať páry a výsledky. Pri novom páre potvrď súhlas partnera alebo partnerky a daj Uložiť." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap Load couples and results. For a new couple, confirm your partner’s consent and tap Save."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ťukni Načítať páry a výsledky. Pri novom páre potvrď súhlas partnera alebo partnerky a daj Uložiť."
           }
         }
       }
