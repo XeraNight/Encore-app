@@ -1,5 +1,7 @@
 # Encore v1: čo zostáva do kompletnej appky (9. 10. 2026)
 
+> **Stav k 8. 12. 2026:** appka je zadarmo. V tabuľke funkcií (§1) stĺpec s plánom už nič nezamyká: všetko majú všetci. V §2 odpadá všetko okolo predplatného (zmluva Paid Apps, W-8BEN a daňový formulár kým nepríde príjem, 4 predplatné a ich snímka pre recenzenta, „Predplatné do stavu Ready to Submit“); DSA ostáva otvorené. Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
+
 Jeden prehľad. Podrobnosti sú v dokumentoch v zátvorkách. Poradie v každej časti je odporúčané poradie práce.
 
 ## 0. Najprv: uložiť prácu do gitu

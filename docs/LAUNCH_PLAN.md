@@ -1,4 +1,5 @@
 > **8. 10. 2026:** kontrolný zoznam pred spustením je `docs/V1_LAUNCH_CHECKLIST.md`, hodinky `docs/WATCHOS_V1_1_PLAN.md`, videá `docs/VIDEO_STORAGE_AND_SHARING.md`. Plán „Studio“ sa volá Premium.
+> **8. 12. 2026:** appka je pre všetkých zadarmo, preto §6 „Zamykanie funkcií (Free / Plus / Studio)“ a §8 „Funkcie sľúbené v paywalle“ nič nezamykajú. Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
 
 # Encore: plán do launchu (stav k 5. 10. 2026)
 

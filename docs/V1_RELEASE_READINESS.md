@@ -1,6 +1,8 @@
 # Encore v1: pripravenosť na App Store (22. 10. 2026)
 
 Predplatné a Apple review, snímky obrazovky pre App Store a web, audit funkcií podľa typu tanečníka.
+
+> **Stav k 8. 12. 2026:** appka je zadarmo, preto je **§1 Predplatné pozastavený celý** (produkty, skupina predplatného, Paid Apps Agreement, banka, daňový formulár, sandbox, demo účet s plánom). Otázka o stave obchodníka podľa DSA ostáva otvorená (či sa týka aj bezplatnej appky, som neoveril). Platia §2 až §4; v §4 ukazuje stĺpec s plánom, čo bolo platené, dnes majú všetci všetko. Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
 ✅ hotové v kóde (overené) · 👤 úloha pre teba · ❓ rozhodnúť
 
 ---

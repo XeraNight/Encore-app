@@ -4,6 +4,8 @@
 > **Dátum:** Október 2026  
 > **Stav projektu:** Jadro + StoreKit 2 platby + Opravené audio a domovská obrazovka, čistý Xcode build (`** BUILD SUCCEEDED **`)  
 > **Účel dokumentu:** Kompletný referenčný stav kódu aplikácie pre vývojára a Claude AI asistenta.
+>
+> **Stav k 8. 12. 2026:** dokument je z októbra. Appka je pre všetkých zadarmo (`AppFeatures.paidPlans = false`), takže časť „Model predplatného“ (Free, Plus, Studio, ceny) je historická: plán „Studio“ sa volá Premium a nikto ho nekupuje. Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
 
 ---
 

@@ -6,6 +6,8 @@ Tento dokument slúži ako oficiálny bezpečnostný manuál a architektonická 
 
 ## ⚡ 0. Ako udeliť kamarátom a VIP partnerom Studio Tier zadarmo
 
+> **Stav k 8. 12. 2026: táto časť je historická.** Appka je pre všetkých zadarmo (`AppFeatures.paidPlans = false`), každý má všetko a konzola vlastníka plány už nedáva. Riadok v `user_entitlements` už nič nezmení, lebo appka sa na plán servera nepýta. Plán „Studio“ sa dnes volá Premium a majiteľa spoznáva server (`is_app_owner()`), nie e-mail v kóde. Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
+
 Keďže migračný skript `supabase/legacy/AdminAndEntitlements.sql` je spustený v Supabase, tabuľka `public.user_entitlements` je aktívna.
 
 ### A. Cez Supabase SQL Editor (Najrýchlejšie – 5 sekúnd):

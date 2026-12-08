@@ -1,5 +1,7 @@
 # Zámok Face ID a predplatné: scenáre a stav kódu
 
+> **Stav k 8. 12. 2026:** appka je zadarmo (`AppFeatures.paidPlans = false`). Časť A (zámok Face ID) platí ďalej. Časti B až F a „Audit kódu 25. 11.“ sú o platbách a sú pozastavené: appka sa nepýta StoreKitu ani tabuľky plánov, každý má Premium. Ich testy ostávajú a sú na to, keď sa platby vrátia. Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
+
 Stav z 21. 11. 2026: audit kódu a databázy, zámok skúšaný v simulátore, potom opravy (commity d47bd88, 02f09de, bb9d6a1, 41a3af9) a testy. Slúži aj ako kontrolný zoznam na telefóne.
 
 Značky: **[test]** automatický test existuje · **[kód]** overené čítaním kódu, bez testu · **[CHYBA]** kód to dnes robí zle (oprava je v návrhu) · **[iPhone]** dá sa overiť len na telefóne (TestFlight, sandbox) · **[plán]** test sa dopíše pri oprave.
