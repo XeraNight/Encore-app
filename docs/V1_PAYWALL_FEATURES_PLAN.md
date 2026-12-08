@@ -1,6 +1,6 @@
 # Funkcie z paywallu, ktoré dorobíme (rozhodnuté 8. 10. 2026)
 
-> **Stav k 8. 12. 2026: pozastavené.** Appka je pre všetkých zadarmo (`AppFeatures.paidPlans = false`): všetko, čo je tu v Plus a Premium, majú všetci a nikto sa nepýta na nákup. Dokument platí až vtedy, keď sa platby vrátia (nová verzia cez App Review). Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
+> **Stav k 8. 12. 2026: pozastavené.** Appka je pre všetkých zadarmo a kód platieb je zmazaný (značka `payments-before-free-2026-12-07` v gite): všetko, čo je tu v Plus a Premium, majú všetci a nikto sa nepýta na nákup. Dokument platí až vtedy, keď sa platby vrátia (nová verzia cez App Review). Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
 
 ## Rozdelenie plánov (rozhodnuté 16. 10. 2026)
 v1 bez trénera a zdieľaných videí (`docs/V1_REMAINING_WORK.md` §4). Logika: **Free** = trénuješ s partnerom

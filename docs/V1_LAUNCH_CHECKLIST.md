@@ -3,7 +3,7 @@
 Stav k 8. 10. 2026, overené proti kódu a serveru (audit). Tento dokument nahrádza
 `LEGAL_AND_COMPLIANCE_CHECKLIST.md` (ten je v niekoľkých bodoch zastaraný).
 
-> **Stav k 8. 12. 2026:** appka je zadarmo (`docs/ZADARMO_NAVRH_2026-12-07.md`). Body o platbách sú pozastavené: A3 (Paid Apps Agreement, banka, daňový formulár) kým nepríde prvý príjem, C2, C5 a C27 (paywall a nákup), E6 (skupina predplatného: nepripájať k verzii, nemazať), blok „PLUS A PREMIUM“ v návrhu textov a v §F test predplatného v sandboxe. A5 (DSA) ostáva otvorené. Zostáva všetko ostatné, aj D3 (podmienky na verejnej URL) a E8 (poznámky pre review a demo účty). Aktuálne znenie pre App Store je v `docs/APP_STORE_LISTING_V1.md`.
+> **Stav k 8. 12. 2026:** appka je zadarmo (`docs/ZADARMO_NAVRH_2026-12-07.md`). Body o platbách sú pozastavené: A3 (Paid Apps Agreement, banka, daňový formulár) kým nepríde prvý príjem, C2, C5 a C27 (paywall a nákup), E6 (skupina predplatného: nepripájať k verzii, nemazať), blok „PLUS A PREMIUM“ v návrhu textov a v §F test predplatného v sandboxe. A5 (DSA) ostáva otvorené. Zostáva všetko ostatné, aj D3 (podmienky na verejnej URL) a E8 (poznámky pre review a demo účty). Aktuálne znenie pre App Store je v `docs/APP_STORE_LISTING_V1.md`. Kód platieb vrátane `EncoreProducts.storekit` je zmazaný a je v gite v značke `payments-before-free-2026-12-07`.
 
 **Legenda:** ✅ hotové a overené · ❌ chyba v kóde, opraviť pred odoslaním · ⚠️ musíš urobiť ty
 (účet, zmluva, rozhodnutie) · 🔍 overiť na iPhone · ⏳ až po kúpe Developer účtu

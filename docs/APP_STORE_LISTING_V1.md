@@ -175,7 +175,6 @@ Appka nesleduje (tracking = nie), nemá reklamu ani analytiku. Videá ostávajú
 ## 8. Riziká pri review
 
 - **KSIS (pravidlo 5.2.2, služba tretej strany):** nemáš písomný súhlas zväzu. Zmierňuje to, že appka nič nečíta na pozadí a číta len stránku, ktorú používateľ sám otvorí. Veta o nezávislosti v popise a vysvetlenie v poznámkach pre review to podporujú. E-mail zväzu je pripravený v `docs/KSIS_SZTS_EMAIL.md`.
-- **Spiaci kód platieb (2.3.1):** v appke ostáva kód platieb (`AppFeatures.paidPlans = false`), nič ho nezapína a nič z neho nie je vidieť. Pravidlo 2.3.1 spomína „hidden, dormant or undocumented features“; presné znenie som nevedel znova overiť. Riziko je malé a zmizne, ak sa kód platieb zmaže (otázka 1 v `docs/ZADARMO_NAVRH_2026-12-07.md`).
 - **Mŕtvy server počas review:** pozri §7 bod 4.
 - **Skrytá funkcia (2.3.1):** konzola majiteľa je len pre majiteľa, v poznámkach je to uvedené.
 

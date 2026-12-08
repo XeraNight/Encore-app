@@ -1,45 +1,12 @@
 # 🛡️ Encore Security, Privacy & Apple Wallet Pass Architecture
 
-Tento dokument slúži ako oficiálny bezpečnostný manuál a architektonická referencia pre aplikáciu **Encore (iOS & Supabase)**. Popisuje všetky vrstvy zabezpečenia, ochranu osobných údajov tanečníkov, postup udelenia predplatného kamarátom a podrobný postup nastavenia certifikátov pre Apple Wallet.
+Tento dokument slúži ako oficiálny bezpečnostný manuál a architektonická referencia pre aplikáciu **Encore (iOS & Supabase)**. Popisuje všetky vrstvy zabezpečenia, ochranu osobných údajov tanečníkov, podrobný postup nastavenia certifikátov pre Apple Wallet.
 
 ---
 
-## ⚡ 0. Ako udeliť kamarátom a VIP partnerom Studio Tier zadarmo
+## 0. Plány a predplatné (zmazané 8. 12. 2026)
 
-> **Stav k 8. 12. 2026: táto časť je historická.** Appka je pre všetkých zadarmo (`AppFeatures.paidPlans = false`), každý má všetko a konzola vlastníka plány už nedáva. Riadok v `user_entitlements` už nič nezmení, lebo appka sa na plán servera nepýta. Plán „Studio“ sa dnes volá Premium a majiteľa spoznáva server (`is_app_owner()`), nie e-mail v kóde. Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
-
-Keďže migračný skript `supabase/legacy/AdminAndEntitlements.sql` je spustený v Supabase, tabuľka `public.user_entitlements` je aktívna.
-
-### A. Cez Supabase SQL Editor (Najrýchlejšie – 5 sekúnd):
-1. Otvor [supabase.com](https://supabase.com) -> tvoj projekt -> **SQL Editor**.
-2. Zadaj e-mail kamaráta a spusti tento dotaz:
-```sql
-INSERT INTO public.user_entitlements (user_id, tier, source, expires_at, notes)
-VALUES (
-    (SELECT id FROM auth.users WHERE email = 'kamarát@gmail.com'),
-    'studio',
-    'owner_grant',
-    NULL, -- NULL = Doživotný prístup (Lifetime)
-    'VIP Kamarát / Tanečný partner'
-)
-ON CONFLICT (user_id) DO UPDATE 
-SET tier = 'studio', 
-    source = 'owner_grant', 
-    expires_at = NULL, 
-    notes = EXCLUDED.notes,
-    updated_at = now();
-```
-3. Keď kamarát otvorí appku, `SubscriptionManager.refreshEntitlements()` ihneď načíta tento záznam a odomkne mu **Studio tier** (všetky funkcie, neobmedzené zostavy, radar súperov, posture linky).
-
-### B. Automatický God Mode pre teba (Majiteľ aplikácie):
-V [SubscriptionManager.swift](./Encore/Subscriptions/SubscriptionManager.swift) je výlučne tvoj hlavný e-mail:
-```swift
-public static let ownerEmails: Set<String> = [
-    "jakubkalina05@gmail.com"
-]
-```
-- **Hlavný účet (`jakubkalina05@gmail.com`)**: Má plný God-Mode, odomknuté všetky Studio funkcie a prístup do **Majiteľskej Konzoly** v Profile na udeľovanie predplatného kamarátom cez e-mail alebo Dancer ID.
-- **Skúšobný účet (`jakubkali69420@gmail.com`)**: Nemá God-Mode. Správa sa ako bežný používateľ, čo ti umožňuje na 100% testovať nákupy cez StoreKit Sandbox, bezplatné obmedzenia a proces upgrade.
+Appka je pre všetkých zadarmo a kód platieb v nej nie je. Majiteľa spoznáva server (`is_app_owner()`) a blokovanie účtu je v `profiles.account_status`; appka oboje číta v `Encore/Account/AccountStanding.swift`. Na serveri ostali tabuľka `public.user_entitlements`, funkcia `user_plan()` a funkcie na plány, appka sa ich nepýta. Pôvodný postup udeľovania plánov je v gite v značke `payments-before-free-2026-12-07`.
 
 ---
 

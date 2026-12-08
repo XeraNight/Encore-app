@@ -77,6 +77,6 @@ Neviem, čo v ASC už je (nevidím tvoj účet). Poznámky z 28. 10. hovoria, ž
 
 ## 5. Keď sa platby raz vrátia
 
-Zapnutie nie je prepínač v ASC. Je to nová verzia appky cez App Review, s produktmi v ASC, kódom platieb (spí v kóde alebo sa
-berie zo značky v gite, podľa toho, čo rozhodneš), novými textami na webe a v ASC. Kto dnes má všetko zadarmo, by niečo
+Zapnutie nie je prepínač v ASC. Je to nová verzia appky cez App Review, s produktmi v ASC, kódom platieb (vráti sa zo značky
+`payments-before-free-2026-12-07` v gite a zladí sa s vtedajšou appkou), novými textami na webe a v ASC. Kto dnes má všetko zadarmo, by niečo
 stratil, preto sa dnes nesľubuje „navždy“. Čo ostane zadarmo, sa rozhodne až vtedy.

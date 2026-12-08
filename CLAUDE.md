@@ -8,8 +8,8 @@ Premium SwiftUI app for competitive ballroom dancers, couples, coaches and studi
 - `.archive/` is dead code. Never read or edit.
 
 ## Where code lives (`Encore/`, one folder per part of the app)
-App (start, tabs, routing, logging) · DesignSystem (colors, `.pressable`, glass cards, `HomeRow`) · Account (sign-in, Face ID lock) · Profile (profile, settings, card, Wallet, privacy, data export) · Home (Home, capture, Denník, notes) · Routines (routines, canvas) · Figures (figures, library, video compare) · Camera (camera, level, QR scanner, mirror) · Media (videos, Fotky, trim, vault) · Voice · Tools (Nástroje, metronome, AirPlay, lesson split) · Planner (Kalendár, reflection, Top 3, trends) · Competitions (KSIS, results, season) · Connections · Coach · Subscriptions · Owner · Sync (Supabase, sync, SwiftData models, backup) · LiveActivities.
-At the `Encore/` root only what the project or `.gitignore` names by path: `Info.plist`, `Encore.entitlements`, `Secrets.xcconfig`, `SupabaseConfig.swift` (git-ignored, holds a key), `EncoreProducts.storekit`, `PrivacyInfo.xcprivacy`, `Assets.xcassets`.
+App (start, tabs, routing, logging) · DesignSystem (colors, `.pressable`, glass cards, `HomeRow`) · Account (sign-in, Face ID lock, owner and block) · Profile (profile, settings, card, Wallet, privacy, data export) · Home (Home, capture, Denník, notes) · Routines (routines, canvas) · Figures (figures, library, video compare) · Camera (camera, level, QR scanner, mirror) · Media (videos, Fotky, trim, vault) · Voice · Tools (Nástroje, metronome, AirPlay, lesson split) · Planner (Kalendár, reflection, Top 3, trends) · Competitions (KSIS, results, season) · Connections · Coach · Owner · Sync (Supabase, sync, SwiftData models, backup) · LiveActivities.
+At the `Encore/` root only what the project or `.gitignore` names by path: `Info.plist`, `Encore.entitlements`, `Secrets.xcconfig`, `SupabaseConfig.swift` (git-ignored, holds a key), `PrivacyInfo.xcprivacy`, `Assets.xcassets`.
 
 ## Commands
 Xcode is not the active developer dir, so prefix with `DEVELOPER_DIR`:
@@ -53,13 +53,13 @@ Xcode is not the active developer dir, so prefix with `DEVELOPER_DIR`:
 ## Domain
 - Competition data comes from KSIS. Never invent competition rules or class-promotion numbers.
 - Dancer identity is the personal KSIS number; the pair number belongs to the pair.
-- The app is free for everyone (decided 7. 12. 2026): `AppFeatures.paidPlans` is off, so every feature is open and nobody is asked about a purchase. Say only "zadarmo" in any text, never "navždy zadarmo". The plan code (Free, Plus, Premium, always personal, no group or studio plans) is held back until payments return; turning them on is a new version through App Review. Status and what is left: `docs/ZADARMO_NAVRH_2026-12-07.md`.
+- The app is free for everyone (decided 7. 12. 2026) and the payment code is deleted (8. 12. 2026): no plans, paywall or StoreKit in the app. Say only "zadarmo" in any text, never "navždy zadarmo". The code as it was is in the git tag `payments-before-free-2026-12-07`; the server keeps its plan tables and functions. Bringing payments back (always personal, no group or studio plans) is new work and a new version through App Review. Status and what is left: `docs/ZADARMO_NAVRH_2026-12-07.md`.
 - "Trainer" is a role, not an account type, and never follows from the plan.
 
 ## Token-saving habits (Pro plan)
 - Don't read the big docs by default. Open only the one that matches the task:
   - `app.md`: current app state and screens
-  - `SECURITY.md`: RLS, owner and ban, Wallet certs (its plan-grant part is held back: the app is free)
+  - `SECURITY.md`: RLS, owner and ban, Wallet certs (plans are deleted: the app is free)
   - `docs/SUPABASE_LIBRARY_AND_REALTIME_SPEC.md`, `docs/CANVAS_*`: canvas and realtime
   - `docs/VIDEO_STORAGE_AND_SHARING.md`: where videos live (Fotky, Cloudflare R2), sharing, limits, costs, keys
   - `docs/KSIS_*`: competitions
@@ -70,7 +70,7 @@ Xcode is not the active developer dir, so prefix with `DEVELOPER_DIR`:
   - `docs/V1_LAUNCH_CHECKLIST.md`: everything before the v1 release (accounts, keys, code audit, legal, App Store Connect, tests)
   - `docs/WATCHOS_V1_1_PLAN.md`: Apple Watch, planned for 1.1 (not in v1)
   - `docs/V1_UI_FEATURE_REVIEW.md`: which screens still need the §1A redesign, feature value per screen, work order
-  - `docs/V1_PAYWALL_FEATURES_PLAN.md`: paywall features to build, what each does, dependencies, order (held back: the app is free; open it only when payments return)
+  - `docs/V1_PAYWALL_FEATURES_PLAN.md`: paywall features to build, what each does, dependencies, order (the app is free and the payment code is deleted; open it only when payments return)
   - `MOZNE_CHYBY.md`: edge cases
   - `docs/ENGINEERING_REVIEW.md`: how sync, Realtime and the cloud really work; offline, scale, cost and security findings with checklists
   - `docs/V1_RELEASE_READINESS.md`: App Review checklist (its subscription part is held back: the app is free), App Store and web screenshots, feature audit by dancer type

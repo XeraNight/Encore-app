@@ -5,7 +5,7 @@
 > **Stav projektu:** Jadro + StoreKit 2 platby + Opravené audio a domovská obrazovka, čistý Xcode build (`** BUILD SUCCEEDED **`)  
 > **Účel dokumentu:** Kompletný referenčný stav kódu aplikácie pre vývojára a Claude AI asistenta.
 >
-> **Stav k 8. 12. 2026:** dokument je z októbra. Appka je pre všetkých zadarmo (`AppFeatures.paidPlans = false`), takže časť „Model predplatného“ (Free, Plus, Studio, ceny) je historická: plán „Studio“ sa volá Premium a nikto ho nekupuje. Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
+> **Stav k 8. 12. 2026:** dokument je z októbra. Appka je pre všetkých zadarmo a kód platieb je zmazaný (značka `payments-before-free-2026-12-07` v gite). Prehľad: `docs/ZADARMO_NAVRH_2026-12-07.md`.
 
 ---
 
@@ -17,11 +17,7 @@
 2. **✅ Odstránený konflikt audia v kamere:**
    - Z `DanceCameraManager` bol odstránený konfliktný VU meter a `AVCaptureAudioDataOutput`, ktorý spôsoboval pád audio session (error -19224) a predbiehal sa s mikrofónom.
    - Mikrofón je teraz zapojený priamo do natívneho `AVCaptureMovieFileOutput` (rovnako ako oficiálna Apple Camera), nahráva čistý 60 FPS zvuk a video bez zásekov.
-3. **✅ Model predplatného (StoreKit 2 & Offline testovanie za 0 €):**
-   - Vytvorený súbor `EncoreProducts.storekit` a zapojený do Xcode schémy `Encore.xcscheme`. Všetky nákupy na simulátore aj cez USB kábel sú zadarmo.
-   - **Free plán:** 1 zostava na každý konkrétny tanec (1× Waltz, 1× Tango, 1× Samba...).
-   - **Plus plán (€5.99/mes, €49.99/rok):** Neobmedzené zostavy, synchronizácia s Apple Kalendárom, Top 3 priority po lekcii, parket Optima Košice.
-   - **Studio plán (€14.99/mes, €129.99/rok):** KSIS Radar súperov so živými notifikáciami, Posture línie vo videu, Video Duel.
+3. **Platby zmazané (8. 12. 2026):** žiadne plány ani okno s cenami, všetko majú všetci.
    - **Rola Trénera (Coach):** Roster zverencov, poznámka "Čo sme robili naposledy", Zero-Delete politika (tréner nikdy nemôže zmazať žiakovi choreografiu).
 4. **✅ Overenie kompilácie:**
    - Projekt sa kompiluje bez jedinej chyby (`** BUILD SUCCEEDED **`).

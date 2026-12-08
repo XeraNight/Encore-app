@@ -2,7 +2,7 @@
 
 ## Stav k 8. 12. 2026
 
-Kód (kroky 1 až 3) je hotový a zacommitovaný, nič nie je pushnuté ani v TestFlighte. Rozhodnuté: sľub je len „zadarmo“
+Kód je hotový a zacommitovaný, nič nie je pushnuté. Rozhodnuté: sľub je len „zadarmo“
 (nie „navždy zadarmo“) a konzola vlastníka už plány nedáva.
 
 | Commit | Čo urobil |
@@ -11,13 +11,18 @@ Kód (kroky 1 až 3) je hotový a zacommitovaný, nič nie je pushnuté ani v Te
 | `0d2103c` | konzola vlastníka nedáva plány; ostáva hľadanie, karta podpory, blokovanie, mazanie a záznam |
 | `f4f8bfa` | bez okna „Odomklo sa ti“, bez „Ukáž mi“ a bez karty členstva v Profile |
 | `ac1eb3c` | texty, ktoré tanečník ešte vidí, nehovoria o pláne ani o predplatnom |
+| `c9daafa` | žiadna obrazovka sa nepýta na plán a neotvára okno s cenami |
+| `3873c58` | **kód platieb zmazaný**; vlastník a blokovanie sú v `Account/AccountStanding.swift` |
+| `281c0c3`, `aca8f63` | texty zmazaných obrazoviek preč z prekladov, posledné zmienky o pláne |
+
+Kód platieb, ako bol pred zmenou, je v gite v značke `payments-before-free-2026-12-07` (zatiaľ len na tomto Macu).
 
 Ešte neurobené:
 - **Zmluvné podmienky v appke, §4 „Predplatné a In-App platby“** (`LegalComplianceView.swift:180`): text ostal, kým nie je
   hotový text na webe a nepovieš áno. Oba texty majú byť rovnaké.
 - **Web a App Store Connect:** miesta a navrhnuté znenie sú v `docs/ZADARMO_WEB_A_APP_STORE_2026-12-08.md`.
-- **Spiace platby alebo zmazať kód platieb** (otázka 1 v §6) čaká na tvoje áno. Kým sa to nerozhodne, kód platieb spí:
-  `SubscriptionManager`, okno s cenami, `EncoreProducts.storekit`, serverové funkcie a tabuľka `user_entitlements`.
+- **Pred zapnutím trénerských nástrojov** treba zmeniť server: zápis lekcií tam stále žiada Premium a hosťujúci kľúč má
+  limity podľa plánu (migrácia `20261009_coach_lessons_and_guest_keys.sql`). Zmenu databázy najprv ukážem ako SQL.
 - Nič z toho nebolo skúšané na skutočnom iPhone.
 
 Pôvodný návrh z 7. 12. ostáva nižšie, aby bolo vidieť, o čom sa rozhodovalo.
@@ -83,7 +88,7 @@ Pri `false`:
 
 ## 6. Čo potrebujem rozhodnúť od teba
 
-1. **Spiace platby alebo zmazať kód platieb.** Tanečník nevidí rozdiel. Rozdiel je neskôr: spiace = zapnutie je
+1. **Spiace platby alebo zmazať kód platieb. ROZHODNUTÉ 8. 12.: zmazané a odložené v gite.** Tanečník nevidí rozdiel. Rozdiel je neskôr: spiace = zapnutie je
    prepínač a nová verzia, zmazané = platby sa píšu nanovo. Zmazať je väčší zásah (~30 súborov).
    **8. 12. sa opýtal:** môžu spiace platby ísť na review, alebo je lepšie kód odložiť a poslať appku zadarmo?
    **Odpoveď a môj tip (8. 12.): zmazať a odložiť do gitu, ešte pred prvým odoslaním na review.**
@@ -96,7 +101,6 @@ Pri `false`:
    - Cena: zásah do ~25 až 30 súborov a rozdelenie `SubscriptionManager` (vlastník a blokovanie ostanú). To je zmena
      štruktúry a presun súboru, ktorý podľa CLAUDE.md potrebuje tvoje výslovné áno. Odložiť = značka v gite na poslednom
      commite s platbami, späť sa to dá kedykoľvek (kód sa bude musieť zladiť s novou appkou).
-   - Do tvojho áno sa nič nemaže.
 2. **Čo sľúbiš do budúcnosti. ROZHODNUTÉ 8. 12.: len „zadarmo“, nikde „navždy zadarmo“.** Ak neskôr pribudne platená vec,
    tí, čo majú všetko zadarmo, by o niečo prišli. Až keď budeš vedieť, čo bude platené, sľúbiš, čo ostane.
 3. **Texty na webe a v App Store Connect** môžem pripraviť hneď, ak povieš, komu ich dať.
