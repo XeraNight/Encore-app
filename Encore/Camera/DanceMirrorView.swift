@@ -2,6 +2,7 @@ import SwiftUI
 import AVFoundation
 import UIKit
 import Combine
+import OSLog
 
 // MARK: - Zrkadlo (Nástroje)
 /// Full-screen front camera for checking hold, posture, hair and make-up. Sharp enough for brows and lips (4K),
@@ -33,24 +34,17 @@ public struct DanceMirrorView: View {
             Color.black.ignoresSafeArea()
 
             if cameraManager.isCameraAvailable {
-                GeometryReader { geo in
-                    DanceMirrorPreviewRepresentable(session: cameraManager.session)
-                        .ignoresSafeArea()
-                        .onTapGesture(count: 2) {
-                            zoomTaps += 1
-                            cameraManager.toggleZoom()
-                            flashZoomLabel()
-                        }
-                        .onTapGesture(count: 1) { location in
-                            guard geo.size.width > 0 && geo.size.height > 0 else { return }
-                            cameraManager.focusAndExpose(at: CGPoint(
-                                x: max(0, min(1, location.x / geo.size.width)),
-                                y: max(0, min(1, location.y / geo.size.height))
-                            ))
-                        }
-                        .gesture(pinchToZoom)
-                }
-                .ignoresSafeArea()
+                DanceMirrorPreviewRepresentable(camera: cameraManager)
+                    .ignoresSafeArea()
+                    .onTapGesture(count: 2) {
+                        zoomTaps += 1
+                        cameraManager.toggleZoom()
+                        flashZoomLabel()
+                    }
+                    .onTapGesture(count: 1) { location in
+                        cameraManager.focusAndExpose(atLayerPoint: location)
+                    }
+                    .gesture(pinchToZoom)
             } else if cameraManager.accessDenied {
                 CameraAccessNotice()
             } else {
@@ -312,12 +306,13 @@ private struct MirrorEdgeLight: View {
 
 // MARK: - Front Camera Preview UIKit Wrapper
 private struct DanceMirrorPreviewRepresentable: UIViewRepresentable {
-    let session: AVCaptureSession
-    
+    let camera: DanceMirrorCameraManager
+
     func makeUIView(context: Context) -> DanceMirrorPreviewUIView {
         let view = DanceMirrorPreviewUIView()
-        view.videoPreviewLayer.session = session
+        view.videoPreviewLayer.session = camera.session
         view.videoPreviewLayer.videoGravity = .resizeAspectFill
+        camera.previewLayer = view.videoPreviewLayer
         if let connection = view.videoPreviewLayer.connection, connection.isVideoMirroringSupported {
             connection.automaticallyAdjustsVideoMirroring = false
             connection.isVideoMirrored = true
@@ -354,7 +349,10 @@ final class DanceMirrorCameraManager: NSObject, ObservableObject, @unchecked Sen
     /// The camera was refused, now or before: the screen says so and takes the dancer to Nastavenia.
     @Published var accessDenied = false
     @Published var currentZoom: CGFloat = 1.0
-    
+    /// Set by the preview. A tap is turned into the camera's own point through it: the camera counts in the
+    /// sensor's landscape picture, not in the portrait screen.
+    weak var previewLayer: AVCaptureVideoPreviewLayer?
+
     override init() {
         super.init()
         setupSession()
@@ -389,31 +387,45 @@ final class DanceMirrorCameraManager: NSObject, ObservableObject, @unchecked Sen
         }
     }
     
-    /// The sharpest live picture the front camera offers (4K when supported, otherwise 1080p) for make-up
-    /// details, with automatic HDR and low-light boost.
+    /// The sharpest live picture the front camera offers for make-up details, with automatic HDR and low-light
+    /// boost. Set the way AVFoundation documents it: the format and the frame rate together inside the session's
+    /// configuration, the switches that depend on the format after. A session preset only takes effect at the
+    /// commit, so options set beside it were read from the old format, and Apple resets the frame rate whenever
+    /// the format changes.
     private func configureForBestPicture(_ device: AVCaptureDevice) {
-        if session.canSetSessionPreset(.hd4K3840x2160) {
-            session.sessionPreset = .hd4K3840x2160
-        } else if session.canSetSessionPreset(.hd1920x1080) {
-            session.sessionPreset = .hd1920x1080
-        } else {
-            session.sessionPreset = .high
-        }
-
-        guard (try? device.lockForConfiguration()) != nil else { return }
+        guard let format = Self.bestFormat(of: device), (try? device.lockForConfiguration()) != nil else { return }
         defer { device.unlockForConfiguration() }
-        if device.activeFormat.isVideoHDRSupported {
-            device.automaticallyAdjustsVideoHDREnabled = true
-        }
+        device.activeFormat = format
+        // 30 frames per second: smooth enough for a mirror, and the phone stays cooler than at 60.
+        let frame = CMTime(value: 1, timescale: 30)
+        device.activeVideoMinFrameDuration = frame
+        device.activeVideoMaxFrameDuration = frame
         if device.isLowLightBoostSupported {
             device.automaticallyEnablesLowLightBoostWhenAvailable = true
         }
-        // 30 frames per second: smooth enough for a mirror, and the phone stays cooler than at 60.
-        if device.activeFormat.videoSupportedFrameRateRanges.contains(where: { $0.minFrameRate <= 30 && $0.maxFrameRate >= 30 }) {
-            let frame = CMTime(value: 1, timescale: 30)
-            device.activeVideoMinFrameDuration = frame
-            device.activeVideoMaxFrameDuration = frame
+        let size = CMVideoFormatDescriptionGetDimensions(format.formatDescription)
+        Logger.camera.info("Mirror picture \(size.width)x\(size.height), HDR \(format.isVideoHDRSupported)")
+    }
+
+    /// The longest side of the picture the mirror may use: 4K. Bigger formats are made for still photos; on a
+    /// screen less than 3K tall they only add heat.
+    private static let longestSide: Int32 = 3840
+
+    /// The largest ordinary format that runs at 30 frames per second, up to 4K. Size is judged by the long side,
+    /// because the portrait screen shows the picture's full length and only a band of its width. Of equal size,
+    /// the one that can switch HDR on by itself (the front camera at night and against a window).
+    private static func bestFormat(of device: AVCaptureDevice) -> AVCaptureDevice.Format? {
+        func rank(_ format: AVCaptureDevice.Format) -> (side: Int32, hdr: Int) {
+            let size = CMVideoFormatDescriptionGetDimensions(format.formatDescription)
+            return (max(size.width, size.height), format.isVideoHDRSupported ? 1 : 0)
         }
+        return device.formats
+            .filter { format in
+                format.isEightBit
+                    && rank(format).side <= longestSide
+                    && format.videoSupportedFrameRateRanges.contains { $0.minFrameRate <= 30 && $0.maxFrameRate >= 30 }
+            }
+            .max { rank($0) < rank($1) }
     }
 
     /// Back from Nastavenia with the camera allowed: the mirror sets itself up again and starts.
@@ -468,21 +480,20 @@ final class DanceMirrorCameraManager: NSObject, ObservableObject, @unchecked Sen
         currentZoom = clamped
     }
     
-    func focusAndExpose(at point: CGPoint) {
-        guard let device = videoInput?.device else { return }
-        do {
-            try device.lockForConfiguration()
-            if device.isFocusPointOfInterestSupported && device.isFocusModeSupported(.autoFocus) {
-                device.focusPointOfInterest = point
-                device.focusMode = .autoFocus
-            }
-            if device.isExposurePointOfInterestSupported && device.isExposureModeSupported(.autoExpose) {
-                device.exposurePointOfInterest = point
-                device.exposureMode = .autoExpose
-            }
-            device.unlockForConfiguration()
-        } catch {
-            // Silently ignore configuration errors
+    /// A tap: look at this spot of the preview. Focus and exposure keep adjusting around it, so the picture still
+    /// follows the dancer after a step back or when the light changes. A one-time lock stayed wrong until the next tap.
+    func focusAndExpose(atLayerPoint point: CGPoint) {
+        guard let device = videoInput?.device, let layer = previewLayer else { return }
+        let devicePoint = layer.captureDevicePointConverted(fromLayerPoint: point)
+        guard (try? device.lockForConfiguration()) != nil else { return }
+        defer { device.unlockForConfiguration() }
+        if device.isFocusPointOfInterestSupported && device.isFocusModeSupported(.continuousAutoFocus) {
+            device.focusPointOfInterest = devicePoint
+            device.focusMode = .continuousAutoFocus
+        }
+        if device.isExposurePointOfInterestSupported && device.isExposureModeSupported(.continuousAutoExposure) {
+            device.exposurePointOfInterest = devicePoint
+            device.exposureMode = .continuousAutoExposure
         }
     }
 }
