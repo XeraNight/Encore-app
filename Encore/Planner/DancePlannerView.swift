@@ -176,6 +176,7 @@ struct DancePlannerView: View {
         .buttonStyle(.pressable)
         .layoutPriority(1)
         .accessibilityIdentifier("plan.calendar.ksis")
+        .tourTarget(.calendarKSIS)
     }
 
     private var addMenu: some View {

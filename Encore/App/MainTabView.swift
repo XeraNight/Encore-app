@@ -70,6 +70,8 @@ struct MainTabView: View {
                 if let url = QuickAction.ksisCalendarURL { ksisBrowser = KSISBrowserTarget(url: url, isPlain: true) }
             case .results:
                 quickActions.pending = nil
+                // The dancer came for something quick, and a card over the sheet would stay out of sight.
+                guide.holdOff()
                 showResults = true
             case .video, .voice, .text:
                 selectedTab = 0

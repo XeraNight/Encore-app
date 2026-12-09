@@ -2587,6 +2587,22 @@
         }
       }
     },
+    "Appka nájde tvoje páry, aj skončené, a uloží súťaže s krížikmi. Pri novom páre potvrď súhlas partnera alebo partnerky." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The app finds your couples, including past ones, and saves their competitions with crosses. For a new couple, confirm your partner’s consent."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appka nájde tvoje páry, aj skončené, a uloží súťaže s krížikmi. Pri novom páre potvrď súhlas partnera alebo partnerky."
+          }
+        }
+      }
+    },
     "Appka otvára stránky KSIS jednu po druhej, tak ako by ich otvoril človek. Preto to chvíľu trvá. Nechaj túto obrazovku otvorenú." : {
       "localizations" : {
         "en" : {
@@ -8613,6 +8629,38 @@
         }
       }
     },
+    "Najprv sa nájdi" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find yourself first"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najprv sa nájdi"
+          }
+        }
+      }
+    },
+    "Napíš priezvisko alebo číslo z preukazu, ťukni Hľadať v KSIS a pri svojom mene Som to ja." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type your surname or licence number, tap Search KSIS and then That’s me next to your name."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Napíš priezvisko alebo číslo z preukazu, ťukni Hľadať v KSIS a pri svojom mene Som to ja."
+          }
+        }
+      }
+    },
     "NAPOSLEDY UPRAVOVANÉ" : {
       "localizations" : {
         "en" : {
@@ -8625,6 +8673,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "NAPOSLEDY UPRAVOVANÉ"
+          }
+        }
+      }
+    },
+    "Neskôr len obnov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later, just refresh"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neskôr len obnov"
           }
         }
       }
@@ -12915,6 +12979,22 @@
         }
       }
     },
+    "Po súťaži ťukni na šípku vpravo hore a pribudnú nové výsledky. Budúce súťaže pridáš v Kalendári." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After a competition, tap the arrow at the top right and the new results appear. Add upcoming competitions in Calendar."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Po súťaži ťukni na šípku vpravo hore a pribudnú nové výsledky. Budúce súťaže pridáš v Kalendári."
+          }
+        }
+      }
+    },
     "POMOC A PRÁVNE" : {
       "localizations" : {
         "en" : {
@@ -12959,6 +13039,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "POROVNANIE"
+          }
+        }
+      }
+    },
+    "Potom načítaj páry a výsledky" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then load couples and results"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Potom načítaj páry a výsledky"
           }
         }
       }
@@ -19501,6 +19597,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TRÉNING"
+          }
+        }
+      }
+    },
+    "Tu sú súťaže, ktoré KSIS ohlásil. Vyber súťaž, daj Pridať a na jej karte ťukni Idem." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Here are the competitions KSIS has announced. Pick one, tap Add and then tap Going on its card."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu sú súťaže, ktoré KSIS ohlásil. Vyber súťaž, daj Pridať a na jej karte ťukni Idem."
           }
         }
       }

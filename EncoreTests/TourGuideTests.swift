@@ -74,6 +74,19 @@ struct TourGuideTests {
         #expect(guide.step == nil)
     }
 
+    @Test func theCompetitionsGuideKeepsTheOrderAndTheCalendarPointsAtTheKSISList() {
+        let guide = guide()
+        guide.start(.competitions)
+        #expect(guide.steps.map(\.target) == [.competitionsFind, .competitionsLoad, .competitionsRefresh])
+        guide.next()
+        guide.next()
+        guide.next()
+        #expect(guide.step == nil && guide.hasSeen(.competitions))
+        guide.start(.competitions)
+        #expect(guide.step == nil)
+        #expect(Tour.calendar.steps.map(\.target) == [.calendarAdd, .calendarKSIS, .calendarMode])
+    }
+
     @Test func replayBringsAllToursBack() {
         let guide = guide()
         guide.start(.home)

@@ -5,8 +5,9 @@ import Observation
 enum TourTarget: Hashable {
     case homeCapture, homeModes, homeField, homeLogo
     case routinesNew, canvasAddFigure
-    case calendarMode, calendarAdd
+    case calendarMode, calendarAdd, calendarKSIS
     case profileCompetitions
+    case competitionsFind, competitionsLoad, competitionsRefresh
 }
 
 struct TourStep: Equatable {
@@ -23,7 +24,7 @@ struct TourStep: Equatable {
 
 /// The guided tours, one per part of the app. Each shows once per account; Profil → Tipy starts them again.
 enum Tour: String, CaseIterable {
-    case home, routines, canvas, calendar, profile
+    case home, routines, canvas, calendar, profile, competitions
 
     var steps: [TourStep] {
         switch self {
@@ -47,12 +48,24 @@ enum Tour: String, CaseIterable {
             return [
                 TourStep(target: .calendarAdd, title: String(localized: "Tréningy a súťaže"),
                          text: String(localized: "Pridáš tréning, lekciu alebo súťaž.")),
+                TourStep(target: .calendarKSIS, title: String(localized: "Súťaže z KSIS"),
+                         text: String(localized: "Tu sú súťaže, ktoré KSIS ohlásil. Vyber súťaž, daj Pridať a na jej karte ťukni Idem.")),
                 TourStep(target: .calendarMode, title: String(localized: "Týždenný režim"),
                          text: String(localized: "V Režime raz zadáš, kedy trénuješ, a appka ti to pripomenie.")),
             ]
         case .profile:
             return [TourStep(target: .profileCompetitions, title: String(localized: "Tvoje súťaže z KSIS"),
                              text: String(localized: "Nájdi sa v KSIS a uvidíš triedu, body aj krížiky."))]
+        case .competitions:
+            // The order the dancer goes in. Whatever is already done has no control on screen, so its card stands alone.
+            return [
+                TourStep(target: .competitionsFind, title: String(localized: "Najprv sa nájdi"),
+                         text: String(localized: "Napíš priezvisko alebo číslo z preukazu, ťukni Hľadať v KSIS a pri svojom mene Som to ja.")),
+                TourStep(target: .competitionsLoad, title: String(localized: "Potom načítaj páry a výsledky"),
+                         text: String(localized: "Appka nájde tvoje páry, aj skončené, a uloží súťaže s krížikmi. Pri novom páre potvrď súhlas partnera alebo partnerky.")),
+                TourStep(target: .competitionsRefresh, title: String(localized: "Neskôr len obnov"),
+                         text: String(localized: "Po súťaži ťukni na šípku vpravo hore a pribudnú nové výsledky. Budúce súťaže pridáš v Kalendári.")),
+            ]
         }
     }
 }

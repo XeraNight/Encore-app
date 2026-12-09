@@ -24,6 +24,7 @@ struct CompetitionTrackerView: View {
     @State private var editsOtherSurname = false
     @State private var otherSurname = ""
     @FocusState private var searchFocused: Bool
+    @Environment(TourGuide.self) private var guide: TourGuide?
 
     var body: some View {
         ZStack {
@@ -73,6 +74,7 @@ struct CompetitionTrackerView: View {
                             .foregroundColor(Color.gold400)
                     }
                     .accessibilityLabel("Aktualizovať z KSIS")
+                    .tourTarget(.competitionsRefresh)
                 }
             }
         }
@@ -115,6 +117,13 @@ struct CompetitionTrackerView: View {
             Text(errorText ?? "")
         }
         .task { await manager.loadAllData() }
+        // The first time here the guide shows the order: find yourself, load, later refresh. Over the Lock Screen's
+        // sheet it stays away (the dancer came for something quick).
+        .task {
+            try? await Task.sleep(for: .milliseconds(700))
+            if !Task.isCancelled { guide?.start(.competitions) }
+        }
+        .onDisappear { guide?.cancel() }
         .preferredColorScheme(.dark)
     }
 
@@ -185,6 +194,7 @@ struct CompetitionTrackerView: View {
                     .foregroundColor(Color.gold300)
                     .fixedSize(horizontal: false, vertical: true)
                 loadFromKSISButton(String(localized: "Načítať páry a výsledky"))
+                    .tourTarget(.competitionsLoad)
                 Button { openCouples(of: dancer) } label: {
                     Text("Pozrieť páry v KSIS")
                         .font(.footnote.weight(.semibold))
@@ -240,6 +250,7 @@ struct CompetitionTrackerView: View {
             }
             .padding(16)
             .homeCard(cornerRadius: 20)
+            .tourTarget(.competitionsFind)
         }
     }
 
