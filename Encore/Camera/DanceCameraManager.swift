@@ -137,11 +137,10 @@ actor CaptureService {
     }
 
     private static func videoFormat(of device: AVCaptureDevice) -> AVCaptureDevice.Format? {
-        let eightBit: Set<FourCharCode> = [kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange, kCVPixelFormatType_420YpCbCr8BiPlanarFullRange]
-        return device.formats.first { format in
+        device.formats.first { format in
             let size = CMVideoFormatDescriptionGetDimensions(format.formatDescription)
             return size.width == 1920 && size.height == 1080
-                && eightBit.contains(CMFormatDescriptionGetMediaSubType(format.formatDescription))
+                && format.isEightBit
                 && format.videoSupportedFrameRateRanges.contains { $0.maxFrameRate >= 60 }
         }
     }
