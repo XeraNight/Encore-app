@@ -17,10 +17,13 @@ Kód je hotový a zacommitovaný, nič nie je pushnuté. Rozhodnuté: sľub je l
 
 Kód platieb, ako bol pred zmenou, je v gite v značke `payments-before-free-2026-12-07` (zatiaľ len na tomto Macu).
 
+Zmluvné podmienky v appke sú upravené 10. 12.: §4 je „Cena“ („Encore je zadarmo. Aplikácia neobsahuje nákupy ani
+predplatné.“), bod o VIP licenciách a veta o refundácii predplatného sú preč.
+
 Ešte neurobené:
-- **Zmluvné podmienky v appke, §4 „Predplatné a In-App platby“** (`LegalComplianceView.swift:180`): text ostal, kým nie je
-  hotový text na webe a nepovieš áno. Oba texty majú byť rovnaké.
-- **Web a App Store Connect:** miesta a navrhnuté znenie sú v `docs/ZADARMO_WEB_A_APP_STORE_2026-12-08.md`.
+- **Web a App Store Connect:** miesta a navrhnuté znenie sú v `docs/ZADARMO_WEB_A_APP_STORE_2026-12-08.md`, postup krok za
+  krokom pre App Store Connect (čo nechať, čo vyplniť, v akom poradí) v `docs/APP_STORE_CONNECT_PRECISTENIE_2026-12-09.md`.
+  Podmienky na webe majú hovoriť to isté ako v appke.
 - **Pred zapnutím trénerských nástrojov** treba zmeniť server: zápis lekcií tam stále žiada Premium a hosťujúci kľúč má
   limity podľa plánu (migrácia `20261009_coach_lessons_and_guest_keys.sql`). Zmenu databázy najprv ukážem ako SQL.
 - Nič z toho nebolo skúšané na skutočnom iPhone.

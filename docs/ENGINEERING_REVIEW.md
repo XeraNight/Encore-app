@@ -1,4 +1,4 @@
-# Encore: ako appka funguje, kde môže zlyhať a čo je opravené (aktualizované 22. 10. 2026)
+# Encore: ako appka funguje, kde môže zlyhať a čo je opravené (aktualizované 22. 10. 2026, doplnené 9. 12.)
 
 Kontrola kódu aj databázy podľa princípov softvérového inžinierstva (DRY, YAGNI, KISS a ďalších) a audit
 60 nečakaných situácií. Všetko je overené v kóde alebo priamo v databáze. Čo sa dá overiť len na iPhone,
@@ -163,6 +163,13 @@ a na serveri zmizne len to, čo si naozaj zmazal.
 | 58 | Plátno nechané otvorené v taške | 🛠 zhasne po 10 min |
 | 59 | Veľké písmo v iPhone | 🛠 poznámky a špendlíky; ⚠️ iné obrazovky majú ešte pevné veľkosti |
 | 60 | VoiceOver | ⚠️ hlavné ovládacie prvky majú popisy, celý audit ešte nebol |
+
+### H. Kapacita a náklady (pridané 9. 12. 2026)
+| # | Situácia | Stav |
+|---|---|---|
+| 61 | História výsledkov so známkami (kolá a porotcovia, 88 % dát) sa sťahovala celá pri každom štarte, vstupe na Súťaže, potiahnutí nadol a viackrát pri jednej aktualizácii z KSIS. Prvý limit bezplatného plánu je prenos dát (5 GB mesačne) | 🛠 9. 12. (commit a46f0ed): zoznam je bez známok (`CompetitionResult.listColumns`, značka `first_round`), známky sa sťahujú po 25 raz na zariadenie a ostanú v súbore `ksis-<id>-marks.json`, Súťaže pýtajú zoznam najviac raz za 10 minút. Odhad: z asi 16 MB na 1 až 2 MB mesačne na aktívneho súťažiaceho; skutočné čísla ukáže len Supabase → Usage |
+| 62 | Druhý iPhone ukáže staršie známky už stiahnutej súťaže, kým sa na ňom známky nezapíšu znova (`competition_results` nemá `updated_at`) | ⚠️ pre v1 v poriadku; presná značka by chcela stĺpec v databáze a nasadenie `ksis-page` (SQL najprv ukážem) |
+| 63 | Bezplatný plán Supabase: databáza 500 MB (asi 3 000 používateľov), žiadne stiahnuteľné zálohy, 30 e-mailov za hodinu, vypnutá ochrana pred uniknutými heslami | ⚠️ čaká na Pro (9. 12. rozhodol: teraz na to nie sú peniaze). Dovtedy: počas review appku denne otvárať a nerobiť v databáze nič riskantné bez vlastnej zálohy |
 
 ---
 
