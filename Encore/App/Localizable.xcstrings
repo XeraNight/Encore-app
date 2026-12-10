@@ -5367,6 +5367,22 @@
         }
       }
     },
+    "Hodnotenie sa nepodarilo načítať. Skontroluj pripojenie." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The marks could not be loaded. Check your connection."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hodnotenie sa nepodarilo načítať. Skontroluj pripojenie."
+          }
+        }
+      }
+    },
     "Hodnotenie v KSIS" : {
       "localizations" : {
         "en" : {

@@ -116,7 +116,7 @@ struct CompetitionTrackerView: View {
         } message: {
             Text(errorText ?? "")
         }
-        .task { await manager.loadAllData() }
+        .task { await manager.loadIfStale() }
         // The first time here the guide shows the order: find yourself, load, later refresh. Over the Lock Screen's
         // sheet it stays away (the dancer came for something quick).
         .task {
@@ -674,7 +674,7 @@ struct CompetitionResultRow: View {
                     .font(.system(.subheadline, design: .rounded).weight(.heavy))
                     .foregroundColor(Color.gold300)
                 HStack(spacing: 4) {
-                    if result.rounds?.isEmpty == false {
+                    if result.hasMarks {
                         Image(systemName: "xmark.square.fill")
                             .font(.caption2)
                             .foregroundColor(Color.gold400)

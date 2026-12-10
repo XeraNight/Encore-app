@@ -119,7 +119,7 @@ struct ConnectionResultsSheet: View {
         do {
             results = try await SupabaseConfig.client
                 .from("competition_results")
-                .select("id, sutaz_id, couple_id, event_name, category_name, discipline, date, couple_count, placement_text, placement, points_earned, cumulative_stats, start_number, rounds, judges")
+                .select(CompetitionResult.listColumns)
                 .eq("user_id", value: connection.otherUserId)
                 .eq("is_deleted", value: false)
                 .order("date", ascending: false)

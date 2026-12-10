@@ -121,6 +121,10 @@ final class CompetitionManager: ObservableObject {
 
     func resetState() {
         dropLoadsInFlight()   // an answer still on its way belongs to the account that left
+        marksTask?.cancel()
+        marksTask = nil
+        marksCache = ResultMarksCache()
+        loadedAt = nil
         dropKeptCopy()
         cachedUser = nil
         dancer = nil
@@ -134,6 +138,13 @@ final class CompetitionManager: ObservableObject {
     /// Each load takes a number; only the newest answer is kept, so a slow older one never overwrites what a save
     /// has just reloaded, and an answer for an account that has since signed out is dropped.
     private var loadNumber = 0
+
+    /// When the server last answered a load (`loadIfStale`).
+    private var loadedAt: Date?
+
+    /// The marks of the user's results. The list has none, they come after it and stay on the iPhone.
+    private var marksCache = ResultMarksCache()
+    private var marksTask: Task<Void, Never>?
 
     // MARK: Kept on the iPhone
     /// What one load gives, decoded.
@@ -156,12 +167,14 @@ final class CompetitionManager: ObservableObject {
         private let dancers: LocalFile
         private let couples: LocalFile
         private let results: LocalFile
+        private let marks: LocalFile
 
         init(user: UUID) {
             let id = user.uuidString.lowercased()
             dancers = LocalFile("ksis-\(id)-dancers.json")
             couples = LocalFile("ksis-\(id)-couples.json")
             results = LocalFile("ksis-\(id)-results.json")
+            marks = LocalFile("ksis-\(id)-marks.json")
         }
 
         func read() -> Answers? {
@@ -175,10 +188,18 @@ final class CompetitionManager: ObservableObject {
             results.write(answers.results)
         }
 
+        func readMarks() -> ResultMarksCache { ResultMarksCache(stored: marks.read()) }
+
+        func write(_ marksCache: ResultMarksCache) {
+            guard let data = marksCache.stored else { return }
+            marks.write(data)
+        }
+
         func remove() {
             dancers.remove()
             couples.remove()
             results.remove()
+            marks.remove()
         }
     }
 
@@ -202,23 +223,27 @@ final class CompetitionManager: ObservableObject {
     private func apply(_ loaded: Loaded) {
         dancer = loaded.dancer
         couples = loaded.couples
-        results = loaded.results
+        let updated = marksCache.update(with: loaded.results)
+        results = updated.results
+        if updated.changed { persistMarks() }
         if loaded.skipped > 0 {
             Logger.sync.error("KSIS diary: \(loaded.skipped, privacy: .public) unreadable result rows left out")
         }
     }
 
-    /// The last load of this account: the results show at once, also in a hall without a signal. The server's answer
-    /// follows and replaces it; a load already finished is never overwritten by this older copy.
+    /// The last load of this account: the results show at once, also in a hall without a signal, with the marks kept
+    /// beside them. The server's answer follows and replaces it; a load already finished is never overwritten by this
+    /// older copy.
     private func restoreFromDisk(for userId: UUID) async {
         let started = loadNumber
         let cache = Cache(user: userId)
-        let kept = await Task.detached(priority: .userInitiated) { () -> Loaded? in
-            guard let answers = cache.read() else { return nil }
-            return try? Self.decode(answers)
+        let kept = await Task.detached(priority: .userInitiated) { () -> (loaded: Loaded, marks: ResultMarksCache)? in
+            guard let answers = cache.read(), let loaded = try? Self.decode(answers) else { return nil }
+            return (loaded, cache.readMarks())
         }.value
         guard let kept, loadNumber == started, AuthManager.shared.currentUser?.id == userId else { return }
-        apply(kept)
+        marksCache = kept.marks
+        apply(kept.loaded)
     }
 
     /// The kept copy no longer matches (a result was deleted, the account left); the next load writes a new one.
@@ -253,27 +278,105 @@ final class CompetitionManager: ObservableObject {
                 .order("created_at", ascending: false)
                 .execute()
                 .data
+            // Without the marks: they are nine tenths of the bytes and do not change with every visit (`fetchMissingMarks`).
             async let resultsAnswer = client
                 .from("competition_results")
-                .select("id, sutaz_id, couple_id, event_name, category_name, discipline, date, couple_count, placement_text, placement, points_earned, cumulative_stats, start_number, venue, rounds, judges")
+                .select(CompetitionResult.listColumns)
                 .eq("user_id", value: myId)
                 .eq("is_deleted", value: false)
                 .order("date", ascending: false)
                 .execute()
                 .data
             let answers = try await Answers(dancers: dancersAnswer, couples: couplesAnswer, results: resultsAnswer)
-            // Decoded off the main thread: the marks of a hundred competitions are about a megabyte.
+            // Decoded off the main thread.
             let loaded = try await Task.detached { try Self.decode(answers) }.value
             guard mine == loadNumber, AuthManager.shared.currentUser?.id == myId else { return }
             apply(loaded)
             let cache = Cache(user: myId)
             Task.detached(priority: .utility) { cache.write(answers) }
             loadFailed = false
+            loadedAt = Date()
+            fetchMissingMarks()
         } catch {
             guard mine == loadNumber else { return }
             loadFailed = true
             Logger.sync.error("Loading KSIS diary failed: \(error.localizedDescription, privacy: .public)")
         }
+    }
+
+    /// For the screens shown over and over (Súťaže): the diary is loaded again only when the last answer is older than
+    /// ten minutes, and never while a load is on its way. A pull to refresh, a save and a start always ask.
+    func loadIfStale() async {
+        guard !isLoading, loadFailed || !Self.isFresh(loadedAt) else { return }
+        await loadAllData()
+    }
+
+    nonisolated private static let freshFor: TimeInterval = 600
+
+    /// The last answer of the server is recent enough not to ask again. A clock set back is not fresh.
+    nonisolated static func isFresh(_ loadedAt: Date?, now: Date = Date()) -> Bool {
+        guard let loadedAt else { return false }
+        let age = now.timeIntervalSince(loadedAt)
+        return age >= 0 && age < freshFor
+    }
+
+    // MARK: Marks
+    /// About 7 KB of marks for each result: a request asks for this many.
+    private static let marksPerRequest = 25
+
+    /// The list has no marks. Those the iPhone does not have yet come after it, in the background, each only once:
+    /// later loads find them kept. A failure waits for the next load.
+    private func fetchMissingMarks() {
+        guard marksTask == nil, let user = AuthManager.shared.currentUser?.id else { return }
+        let missing = results.filter { $0.hasMarks && $0.rounds == nil }.map(\.id)
+        guard !missing.isEmpty else { return }
+        marksTask = Task {
+            defer { marksTask = nil }
+            for start in stride(from: 0, to: missing.count, by: Self.marksPerRequest) {
+                let ids = Array(missing[start..<min(start + Self.marksPerRequest, missing.count)])
+                do {
+                    let fetched = try await downloadMarks(of: ids)
+                    guard !Task.isCancelled, AuthManager.shared.currentUser?.id == user else { return }
+                    keepMarks(fetched)
+                } catch {
+                    Logger.sync.error("Marks of the diary not downloaded: \(error.localizedDescription, privacy: .public)")
+                    break
+                }
+            }
+            persistMarks()
+        }
+    }
+
+    /// The marks of some results, the dancer's own or a connection's (the server's row security decides which). Decoded
+    /// off the main thread.
+    func downloadMarks(of ids: [UUID]) async throws -> [UUID: ResultMarks] {
+        let data = try await SupabaseConfig.client
+            .from("competition_results")
+            .select("id, rounds, judges")
+            .in("id", values: ids.map { $0.uuidString.lowercased() })
+            .execute()
+            .data
+        return try await Task.detached { try ResultMarks.decodeRows(data) }.value
+    }
+
+    /// Marks downloaded for the dancer's own results: put on them and kept for the next start.
+    func keepMarks(_ fetched: [UUID: ResultMarks]) {
+        marksCache.store(fetched)
+        results = results.map { result in fetched[result.id].map(result.attaching) ?? result }
+    }
+
+    /// New marks were saved for this competition: what the iPhone kept of its marks is out of date, and the next load
+    /// downloads them again.
+    private func forgetMarks(ofCompetition sutazId: Int) {
+        marksCache.drop(results.filter { $0.sutazId == sutazId }.map(\.id))
+        persistMarks()
+    }
+
+    private func persistMarks() {
+        guard let user = cachedUser else { return }
+        let cache = Cache(user: user)
+        let snapshot = marksCache
+        Task.detached(priority: .utility) { cache.write(snapshot) }
     }
 
     /// The couple's competitions under each of its KSIS ids.
@@ -282,9 +385,10 @@ final class CompetitionManager: ObservableObject {
         return results.filter { ids.contains($0.coupleId) }
     }
 
-    /// The result has no crosses yet and KSIS may still have them (a WDSF result has no KSIS page to ask).
+    /// The result has no crosses yet and KSIS may still have them (a WDSF result has no KSIS page to ask). Marks the server
+    /// has but the iPhone cannot read (downloaded empty) count as missing too: the update reads them anew.
     func isMissingMarks(_ result: CompetitionResult) -> Bool {
-        result.hasKSISPage && result.rounds?.isEmpty != false && !askedAboutMarks.contains(result.sutazId)
+        result.hasKSISPage && (!result.hasMarks || result.rounds?.isEmpty == true) && !askedAboutMarks.contains(result.sutazId)
     }
 
     /// KSIS had no crosses for this result. A competition of the last 14 days is asked again at the next update, and an
@@ -322,6 +426,7 @@ final class CompetitionManager: ObservableObject {
             KSISPageRequest(action: "save", url: url.absoluteString, html: html, consent: consent, personNumber: personNumber,
                             parIds: parIds, otherName: otherName)
         )
+        if reply.kind == .marks, reply.saved != nil, let sutazId = reply.competition?.sutazId { forgetMarks(ofCompetition: sutazId) }
         if reloads { await loadAllData() }
         return reply
     }

@@ -128,8 +128,16 @@ struct CompetitionResult: Identifiable, Decodable, Equatable, Sendable {
     let startNumber: String?
     /// "Miesto:" from KSIS's results or marks page, the hall and its town; nil until one of them is read.
     let venue: String?
-    let rounds: [KSISRound]?
-    let judges: [KSISJudge]?
+    /// The marks of every published judge, round by round. The list asks for none of them (they are nine tenths of its
+    /// bytes): nil until `ResultMarksCache` has attached them, while `hasMarks` already says whether there are any.
+    private(set) var rounds: [KSISRound]?
+    private(set) var judges: [KSISJudge]?
+    /// The server has marks for this result.
+    let hasMarks: Bool
+
+    /// What a list of results asks for: every column but the marks. `first_round` is only the name of the first round,
+    /// there exactly when the result has marks.
+    static let listColumns = "id, sutaz_id, couple_id, event_name, category_name, discipline, date, couple_count, placement_text, placement, points_earned, cumulative_stats, start_number, venue, first_round:rounds->0->>round"
 
     enum CodingKeys: String, CodingKey {
         case id
@@ -148,6 +156,7 @@ struct CompetitionResult: Identifiable, Decodable, Equatable, Sendable {
         case venue
         case rounds
         case judges
+        case firstRound = "first_round"
     }
 
     /// Marks and judges are stored as JSON: one that cannot be read (an older shape, a hand edit) takes only its
@@ -170,6 +179,16 @@ struct CompetitionResult: Identifiable, Decodable, Equatable, Sendable {
         venue = try c.decodeIfPresent(String.self, forKey: .venue)
         rounds = try? c.decodeIfPresent([KSISRound].self, forKey: .rounds)
         judges = try? c.decodeIfPresent([KSISJudge].self, forKey: .judges)
+        // A list says it by `first_round`; a copy kept by an older version has the marks themselves.
+        hasMarks = (try? c.decodeIfPresent(String.self, forKey: .firstRound)) != nil || rounds?.isEmpty == false
+    }
+
+    /// The same result with its marks.
+    func attaching(_ marks: ResultMarks) -> CompetitionResult {
+        var result = self
+        result.rounds = marks.rounds
+        result.judges = marks.judges
+        return result
     }
 
     var dateValue: Date? { Self.isoDay.date(from: date) }
@@ -245,6 +264,7 @@ extension CompetitionResult {
         venue = nil
         rounds = nil
         judges = nil
+        hasMarks = false
     }
 }
 

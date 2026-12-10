@@ -214,7 +214,7 @@ final class KSISUpdateRun {
 
     private func updateEverything(first: Page) async throws {
         let resultsBefore = manager.results.count
-        let marksBefore = manager.results.filter { $0.rounds?.isEmpty == false }.count
+        let marksBefore = manager.results.filter(\.hasMarks).count
 
         try await updateCouples(first)
         try await updateAllCouples()
@@ -233,7 +233,7 @@ final class KSISUpdateRun {
         }
 
         let newResults = manager.results.count - resultsBefore
-        let newMarks = manager.results.filter { $0.rounds?.isEmpty == false }.count - marksBefore
+        let newMarks = manager.results.filter(\.hasMarks).count - marksBefore
         phase = .finished(summary(newResults: newResults, newMarks: newMarks, marksLeft: marksLeft), marksLeft: marksLeft)
     }
 
@@ -241,7 +241,7 @@ final class KSISUpdateRun {
     /// couple's class and points come from its detail page; then the crosses and places still missing from its results.
     private func updateOneCouple(_ couple: UserCouple, first: Page) async throws {
         let resultsBefore = resultsInScope().count
-        let marksBefore = resultsInScope().filter { $0.rounds?.isEmpty == false }.count
+        let marksBefore = resultsInScope().filter(\.hasMarks).count
 
         say(String(localized: "História súťaží…"), stage: .history)
         try await save(first)
@@ -254,7 +254,7 @@ final class KSISUpdateRun {
         await manager.loadAllData()
 
         let newResults = resultsInScope().count - resultsBefore
-        let newMarks = resultsInScope().filter { $0.rounds?.isEmpty == false }.count - marksBefore
+        let newMarks = resultsInScope().filter(\.hasMarks).count - marksBefore
         phase = .finished(summary(newResults: newResults, newMarks: newMarks, marksLeft: marksLeft), marksLeft: marksLeft)
     }
 
@@ -278,10 +278,10 @@ final class KSISUpdateRun {
     }
 
     private func readMarks() async throws {
-        let marksBefore = resultsInScope().filter { $0.rounds?.isEmpty == false }.count
+        let marksBefore = resultsInScope().filter(\.hasMarks).count
         let marksLeft = try await updateMarks()
         await manager.loadAllData()
-        let newMarks = resultsInScope().filter { $0.rounds?.isEmpty == false }.count - marksBefore
+        let newMarks = resultsInScope().filter(\.hasMarks).count - marksBefore
         phase = .finished(summary(newResults: 0, newMarks: newMarks, marksLeft: marksLeft), marksLeft: marksLeft)
     }
 
@@ -354,7 +354,7 @@ final class KSISUpdateRun {
             var outcome = SavedPage.notThere
             // The crosses page carries the place too. A competition KSIS has no crosses for keeps its place on
             // the results page.
-            if result.rounds?.isEmpty == false || manager.isMissingMarks(result) {
+            if result.hasMarks || manager.isMissingMarks(result) {
                 outcome = try await savePage("hodnot_sut.php?sutaz_id=\(result.sutazId)", expecting: .marks)
                 if case .notThere = outcome { manager.noteNoMarks(result) }
             }

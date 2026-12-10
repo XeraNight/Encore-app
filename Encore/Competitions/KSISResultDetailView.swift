@@ -14,10 +14,15 @@ struct KSISResultDetailView: View {
     @ObservedObject private var manager = CompetitionManager.shared
     @State private var confirmDelete = false
     @State private var errorText: String?
+    /// The marks this view had to download: the iPhone did not have them yet, or the result is a connection's.
+    @State private var downloaded: ResultMarks?
+    @State private var marksFailed = false
 
-    private var hiddenJudges: [KSISJudge] { (result.judges ?? []).filter(\.hidden) }
-    private var publishedJudges: [KSISJudge] { (result.judges ?? []).filter { !$0.hidden && !$0.isShadow } }
-    private var shadowJudges: [KSISJudge] { (result.judges ?? []).filter(\.isShadow) }
+    private var rounds: [KSISRound]? { downloaded?.rounds ?? result.rounds }
+    private var judges: [KSISJudge]? { downloaded?.judges ?? result.judges }
+    private var hiddenJudges: [KSISJudge] { (judges ?? []).filter(\.hidden) }
+    private var publishedJudges: [KSISJudge] { (judges ?? []).filter { !$0.hidden && !$0.isShadow } }
+    private var shadowJudges: [KSISJudge] { (judges ?? []).filter(\.isShadow) }
 
     var body: some View {
         NavigationStack {
@@ -26,11 +31,13 @@ struct KSISResultDetailView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 22) {
                         header
-                        if let rounds = result.rounds, !rounds.isEmpty {
+                        if let rounds, !rounds.isEmpty {
                             ForEach(rounds) { round in
                                 roundCard(round)
                             }
                             judgesLegend
+                        } else if result.hasMarks && rounds == nil {
+                            marksOnTheirWay
                         } else if result.hasKSISPage {
                             noMarksCard
                         } else {
@@ -90,6 +97,7 @@ struct KSISResultDetailView: View {
             }
         }
         .preferredColorScheme(.dark)
+        .task { await loadMarks() }
     }
 
     // MARK: Header
@@ -255,7 +263,7 @@ struct KSISResultDetailView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HomeSectionHeader(title: String(localized: "POROTCOVIA"), systemImage: "person.3.fill")
                 VStack(alignment: .leading, spacing: 8) {
-                    ForEach((result.judges ?? []).filter { !$0.isShadow }) { judge in
+                    ForEach((judges ?? []).filter { !$0.isShadow }) { judge in
                         judgeLine(judge)
                     }
                     if !shadowJudges.isEmpty {
@@ -310,6 +318,27 @@ struct KSISResultDetailView: View {
         .homeCard(cornerRadius: 20)
     }
 
+    /// The server has the marks and the iPhone not yet: they are on their way, or the connection failed.
+    @ViewBuilder
+    private var marksOnTheirWay: some View {
+        if marksFailed {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Hodnotenie sa nepodarilo načítať. Skontroluj pripojenie.")
+                    .font(.footnote)
+                    .foregroundColor(.white.opacity(0.7))
+                PrimarySheetButton(title: String(localized: "Skúsiť znova"), isLoading: false, isEnabled: true) {
+                    Task { await loadMarks() }
+                }
+            }
+            .padding(16)
+            .homeCard(cornerRadius: 20)
+        } else {
+            InfinityLoopView(width: 30)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 24)
+        }
+    }
+
     private var noMarksCard: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Krížiky od porotcov ešte nie sú uložené.")
@@ -333,6 +362,20 @@ struct KSISResultDetailView: View {
     }
 
     // MARK: Actions
+    /// Marks the server has and the iPhone does not: the background download has not got to them yet, or the result is a
+    /// connection's, whose marks are shown and never kept.
+    private func loadMarks() async {
+        guard result.hasMarks, result.rounds == nil else { return }
+        marksFailed = false
+        do {
+            let fetched = try await manager.downloadMarks(of: [result.id])
+            if isOwn { manager.keepMarks(fetched) }
+            downloaded = fetched[result.id] ?? ResultMarks(rounds: [], judges: [])
+        } catch {
+            marksFailed = true
+        }
+    }
+
     private func open(_ path: String) {
         guard let url = URL(string: "https://\(KSISBrowserView.host)/\(path)") else { return }
         onOpenKSIS(url)
