@@ -114,7 +114,7 @@ struct CompetitionResult: Identifiable, Decodable, Equatable, Sendable {
     let coupleId: Int
     let eventName: String
     let categoryName: String
-    /// "STT", "LAT" or "10T".
+    /// "STT", "LAT", "10T" or "OTHER" (`disciplineTitle(of:)`).
     let discipline: String
     /// yyyy-MM-dd
     let date: String
@@ -201,11 +201,13 @@ struct CompetitionResult: Identifiable, Decodable, Equatable, Sendable {
 
     var disciplineTitle: String { Self.disciplineTitle(of: discipline) }
 
-    /// "STT", "LAT" or "10T" (the ten-dance of the Slovak championship).
+    /// "STT", "LAT", "10T" (the ten-dance of the Slovak championship) or "OTHER": whatever else KSIS lists, such as a
+    /// memorial of one dance or a competition that mixes standard and Latin dances. Its category says what it was.
     static func disciplineTitle(of code: String) -> String {
         switch code {
         case "LAT": return String(localized: "Latina")
         case "10T": return String(localized: "Desaťtance")
+        case "OTHER": return String(localized: "Ostatné")
         default: return String(localized: "Štandard")
         }
     }
@@ -215,13 +217,16 @@ struct CompetitionResult: Identifiable, Decodable, Equatable, Sendable {
     var hasKSISPage: Bool { sutazId > 0 }
 
     /// A competition of the World DanceSport Federation: without a KSIS number, or one KSIS names "WDSF …" (held in
-    /// Slovakia). Its places are not comparable with the national ones, so they stay out of the place chart, the best
-    /// place and the final placings; it still counts as a competition and a podium.
+    /// Slovakia).
     var isWDSF: Bool { sutazId < 0 || categoryName.hasPrefix("WDSF") }
 
-    /// False in the ten-dance and at WDSF: KSIS gives no points for them, so "+0 b" would claim the couple earned
-    /// nothing.
-    var givesPoints: Bool { discipline != "10T" && !isWDSF }
+    /// False at WDSF and for "OTHER": those places do not compare with the ones of a national class, so they stay out of
+    /// the place chart, the best place and the final placings; the result still counts as a competition and a podium.
+    var hasComparablePlace: Bool { !isWDSF && discipline != "OTHER" }
+
+    /// False in the ten-dance, at WDSF and for an "OTHER" result without points: KSIS gives none there, so "+0 b" would
+    /// claim the couple earned nothing.
+    var givesPoints: Bool { !isWDSF && (discipline == "STT" || discipline == "LAT" || pointsEarned > 0) }
 
     /// The name to show. A WDSF result without a number has only the event's raw text ("Kosice,Slovakia"), which
     /// reads as "WDSF · Košice".

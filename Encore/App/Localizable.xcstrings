@@ -12435,6 +12435,22 @@
         }
       }
     },
+    "Ostatné" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ostatné"
+          }
+        }
+      }
+    },
     "Ostáva %lld z %lld kôl. Právo na triedu platí podľa poradia po poslednom kole." : {
       "localizations" : {
         "en" : {

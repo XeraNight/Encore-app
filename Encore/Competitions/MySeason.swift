@@ -24,7 +24,7 @@ struct SeasonStats: Equatable {
     }
 
     struct Discipline: Identifiable, Equatable {
-        /// "STT", "LAT" or "10T".
+        /// "STT", "LAT", "10T" or "OTHER".
         let code: String
         let dances: [DanceRate]
         let finals: [FinalPlacing]
@@ -82,7 +82,7 @@ struct SeasonStats: Equatable {
         competitions = season.count
         finals = season.filter { $0.rounds?.contains(where: \.isFinal) == true }.count
         bestPlaceLine = season
-            .filter { $0.placement != nil && !$0.isWDSF }
+            .filter { $0.placement != nil && $0.hasComparablePlace }
             .min { ($0.placement ?? .max, -$0.coupleCount) < ($1.placement ?? .max, -$1.coupleCount) }?
             .placeLine
 
@@ -96,8 +96,8 @@ struct SeasonStats: Equatable {
                 for dance in round.dances {
                     let name = DanceNames.stored(fromKSIS: dance.dance)
                     if round.isFinal {
-                        // A WDSF final does not go into the national average of places.
-                        guard !result.isWDSF else { continue }
+                        // A final at WDSF or in "OTHER" does not go into the average of places.
+                        guard result.hasComparablePlace else { continue }
                         let places = dance.marks.compactMap { Int($0.mark) }
                         var entry = placings[result.discipline, default: [:]][name, default: (0, 0)]
                         entry.sum += places.reduce(0, +)
@@ -125,8 +125,8 @@ struct SeasonStats: Equatable {
             }
         }
 
-        // Štandard, Latina, then the ten-dance. A fixed order: a Set has another one in every launch of the app.
-        let known = ["STT", "LAT", "10T"]
+        // Štandard, Latina, the ten-dance, then the rest. A fixed order: a Set has another one in every launch of the app.
+        let known = ["STT", "LAT", "10T", "OTHER"]
         let codes = Set(crosses.keys).union(placings.keys).sorted {
             (known.firstIndex(of: $0) ?? known.count, $0) < (known.firstIndex(of: $1) ?? known.count, $1)
         }

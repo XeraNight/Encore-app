@@ -60,6 +60,17 @@ struct MySeasonTests {
         #expect(finals.map(\.average) == [3, 2])
     }
 
+    @Test func aMemorialOfOneDanceCountsButStaysOutOfPlacesAndPoints() throws {
+        let national = try result(date: "2026-10-03", place: 5)
+        let memorial = try result(date: "2026-10-11", discipline: "OTHER", place: 1, withFinal: true, category: "Memoriál - VV")
+        let stats = SeasonStats(results: [national, memorial], seasonStartYear: 2026)
+        #expect(stats.competitions == 2)
+        #expect(stats.bestPlaceLine == "5. z 12")
+        #expect(stats.disciplines.allSatisfy { $0.finals.isEmpty })
+        #expect(!memorial.givesPoints)
+        #expect(memorial.disciplineTitle == "Ostatné")
+    }
+
     @Test func aWDSFResultCountsButDoesNotMixIntoPlaces() throws {
         let national = try result(date: "2026-10-03", place: 5)
         let hosted = try result(date: "2026-11-14", place: 1, withFinal: true, category: "WDSF Rising Stars ST")

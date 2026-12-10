@@ -252,7 +252,7 @@ struct DisciplineStatsView: View {
         let points: [Point] = chartShowsCrosses
             ? stats.timeline.compactMap { item in item.rate.map { Point(id: item.id, date: item.date, value: $0 * 100) } }
             : results.compactMap { result in
-                guard let date = result.dateValue, let place = result.placement, !result.isWDSF else { return nil }
+                guard let date = result.dateValue, let place = result.placement, result.hasComparablePlace else { return nil }
                 return Point(id: result.id, date: date, value: Double(place))
             }
         let picked = results.first { $0.id == pickedId }

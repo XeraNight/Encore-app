@@ -359,6 +359,7 @@ struct MyResultsView: View {
                 chip(String(localized: "ŠTT"), .discipline("STT"))
                 chip(String(localized: "LAT"), .discipline("LAT"))
                 if coupleResults.contains(where: { $0.discipline == "10T" }) { chip(String(localized: "10T"), .discipline("10T")) }
+                if coupleResults.contains(where: { $0.discipline == "OTHER" }) { chip(String(localized: "Ostatné"), .discipline("OTHER")) }
                 ForEach(categories, id: \.self) { chip($0, .category($0)) }
             }
         }
