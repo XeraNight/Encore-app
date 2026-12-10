@@ -202,24 +202,35 @@ export function sideInPair(dancerName: string, couple: KsisPairNames): "partner"
   return nameKey(couple.partnerka) === name ? "partnerka" : null;
 }
 
-export type Discipline = "STT" | "LAT" | "10T";
+export type Discipline = "STT" | "LAT" | "10T" | "OTHER";
 
 /**
- * "Dospelí D ŠTT" → "STT". Only reads the discipline KSIS writes last: "ŠTT" and "LAT", "ST" and "LA" in the WDSF
- * categories held in Slovakia, and "10T" for the ten-dance of the Slovak championship; nothing else is inferred.
+ * "Dospelí D ŠTT" → "STT". Reads the discipline KSIS writes last: "ŠTT" and "LAT", "ST" and "LA" in the WDSF
+ * categories held in Slovakia, and "10T" for the ten-dance of the Slovak championship. Any other category is "OTHER",
+ * saved under its own name with nothing inferred about its dances: a one-dance memorial ("… - VV", "… - SA"), one that
+ * mixes standard and Latin, a class without a discipline ("Deti II E"). Null only for a category without a name.
  */
 export function disciplineOf(category: string): Discipline | null {
+  const name = clean(category);
+  if (name === "") return null;
   // KSIS writes the older competitions "STT" and the newer ones "ŠTT": one discipline, so the last word is read without
-  // its marks. A row read as no discipline is dropped, and a couple's older history used to vanish that way.
-  const last = normalizeDancerName(clean(category).split(" ").at(-1) ?? "");
+  // its marks.
+  const last = normalizeDancerName(name.split(" ").at(-1) ?? "");
   if (last === "10t") return "10T";
-  return last === "stt" || last === "st" ? "STT" : last === "lat" || last === "la" ? "LAT" : null;
+  return last === "stt" || last === "st" ? "STT" : last === "lat" || last === "la" ? "LAT" : "OTHER";
 }
 
-/** WDSF categories on the couple's page are written in English: "Rising Stars Standard", "Adult Latin". */
-export function wdsfDisciplineOf(category: string): "STT" | "LAT" | null {
-  const last = clean(category).split(" ").at(-1);
-  return last === "Standard" ? "STT" : last === "Latin" ? "LAT" : null;
+/**
+ * WDSF categories on the couple's page are written in English: "Rising Stars Standard", "Adult Latin", "Adult Ten
+ * Dance". The same competition may be listed a second time with a KSIS number, and the two are told to be one only when
+ * their disciplines match.
+ */
+export function wdsfDisciplineOf(category: string): Discipline | null {
+  const name = clean(category);
+  if (name === "") return null;
+  if (name.endsWith("Ten Dance")) return "10T";
+  const last = name.split(" ").at(-1);
+  return last === "Standard" ? "STT" : last === "Latin" ? "LAT" : "OTHER";
 }
 
 /**
@@ -583,7 +594,7 @@ export interface HistoryAccount {
   ignored: {
     /** No date, or one that cannot be a competition's. */
     badDate: number;
-    /** No discipline KSIS writes that we know ("ŠTT", "LAT", "10T"), so the row is neither saved nor counted. */
+    /** A category without a name, so the row is neither saved nor counted. */
     unknownCategory: number;
     /** A WDSF row without a place: there is nothing to save. */
     noPlace: number;

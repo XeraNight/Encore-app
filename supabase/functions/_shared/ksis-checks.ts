@@ -14,7 +14,7 @@ export type KsisWarning =
   | "page_incomplete"
   /** A cell in the couple's history holds text that was read as nothing. */
   | "unread_cells"
-  /** Competitions of the couple's history that were left out because their date or discipline is not one we know. */
+  /** Competitions of the couple's history that were left out because their date, category or place could not be read. */
   | "history_rows_left_out"
   /** A results page lists fewer couples than its header says started. */
   | "rows_fewer_than_couples"

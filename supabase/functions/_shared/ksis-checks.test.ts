@@ -92,11 +92,13 @@ Deno.test("couple page: a date, a place and a number of couples that cannot be r
   assertEquals(checkCouplePage(page, accountHistory(page.history)), ["unread_cells", "history_rows_left_out"]);
 });
 
-Deno.test("couple page: a competition in a discipline we do not know is told, not dropped quietly", () => {
-  const page = parseCouplePage(fixture("couple_page_18978.html").replace("Dospelí D LAT", "Dospelí D TAP"));
+Deno.test("couple page: a memorial of one dance is kept under its name, nothing is left out", () => {
+  const name = "Memoriál Tauke Turebekova - SA";
+  const page = parseCouplePage(fixture("couple_page_18978.html").replace("Dospelí D LAT", name));
   const account = accountHistory(page.history);
-  assert(account.ignored.unknownCategory >= 1);
-  assertEquals(checkCouplePage(page, account), ["history_rows_left_out"]);
+  assertEquals(account.stored.find((row) => row.entry.category === name)?.discipline, "OTHER");
+  assertEquals(lostRows(account), 0);
+  assertEquals(checkCouplePage(page, account), []);
 });
 
 Deno.test("results: every real page lists as many couples as it says started", () => {

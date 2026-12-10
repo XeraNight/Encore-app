@@ -60,14 +60,16 @@ Deno.test("places, standings and points read exactly as KSIS writes them", () =>
   assertEquals(splitPair("Nováková-Horváthová Anna - X Y"), { partner: "Nováková-Horváthová Anna", partnerka: "X Y" });
   assertEquals(disciplineOf("Dospelí D ŠTT"), "STT");
   assertEquals(disciplineOf("Junior II C LAT"), "LAT");
-  assertEquals(disciplineOf("Dospelí D"), null);
+  assertEquals(disciplineOf("Dospelí D"), "OTHER");
   // WDSF competitions held in Slovakia have a KSIS id and write the discipline short.
   assertEquals(disciplineOf("WDSF International Open ST"), "STT");
   assertEquals(disciplineOf("WDSF Rising Stars LA"), "LAT");
   // The ten-dance of the Slovak championship is its own discipline.
   assertEquals(disciplineOf("MSR Dospelí 10T"), "10T");
-  // An E class has no discipline and KSIS does not keep its results: not saved.
-  assertEquals(disciplineOf("Deti II E"), null);
+  // Anything else is kept as "OTHER": a memorial of one dance, a class without a discipline.
+  assertEquals(disciplineOf("Memoriál Tauke Turebekova - VV"), "OTHER");
+  assertEquals(disciplineOf("Memoriál Tauke Turebekova - SA"), "OTHER");
+  assertEquals(disciplineOf("Deti II E"), "OTHER");
   // The older competitions are written with a plain S: the same discipline (a couple's 2022 results were dropped).
   assertEquals(disciplineOf("Junior II C STT"), "STT");
   assertEquals(disciplineOf("Dospelí D Štt"), "STT");
@@ -615,7 +617,9 @@ Deno.test("a WDSF result gets the same negative number every time and a differen
   assert(wdsfResultId(row) !== wdsfResultId({ ...row, date: "2026-04-18" }));
   assertEquals(wdsfDisciplineOf("Rising Stars Standard"), "STT");
   assertEquals(wdsfDisciplineOf("Adult Latin"), "LAT");
-  assertEquals(wdsfDisciplineOf("Adult Ten Dance"), null);
+  assertEquals(wdsfDisciplineOf("Adult Ten Dance"), "10T");
+  assertEquals(wdsfDisciplineOf("Adult Show Dance"), "OTHER");
+  assertEquals(wdsfDisciplineOf(""), null);
 });
 
 Deno.test("a result from the future or from long before KSIS is not kept", () => {
