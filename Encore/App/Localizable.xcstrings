@@ -1979,18 +1979,18 @@
         }
       }
     },
-    "4. Predplatné a In-App platby" : {
+    "4. Cena" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "4. Subscriptions and in-app payments"
+            "value" : "4. Price"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "4. Predplatné a In-App platby"
+            "value" : "4. Cena"
           }
         }
       }
@@ -2011,18 +2011,18 @@
         }
       }
     },
-    "5. Bezplatné VIP licencie a dary" : {
+    "5. Moderácia a zablokovanie účtu" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "5. Free VIP licences and gifts"
+            "value" : "5. Moderation and account blocking"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "5. Bezplatné VIP licencie a dary"
+            "value" : "5. Moderácia a zablokovanie účtu"
           }
         }
       }
@@ -2043,18 +2043,18 @@
         }
       }
     },
-    "6. Moderácia a zablokovanie účtu" : {
+    "6. Vekové obmedzenie a ochrana mladistvých (GDPR)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "6. Moderation and account blocking"
+            "value" : "6. Age limits and protection of minors (GDPR)"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "6. Moderácia a zablokovanie účtu"
+            "value" : "6. Vekové obmedzenie a ochrana mladistvých (GDPR)"
           }
         }
       }
@@ -2087,22 +2087,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "7. Administrátorský a servisný prístup"
-          }
-        }
-      }
-    },
-    "7. Vekové obmedzenie a ochrana mladistvých (GDPR)" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7. Age limits and protection of minors (GDPR)"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7. Vekové obmedzenie a ochrana mladistvých (GDPR)"
           }
         }
       }
@@ -4247,6 +4231,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ENCORE DANCER"
+          }
+        }
+      }
+    },
+    "Encore je zadarmo. Aplikácia neobsahuje nákupy ani predplatné." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore is free. The app has no purchases or subscriptions."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encore je zadarmo. Aplikácia neobsahuje nákupy ani predplatné."
           }
         }
       }
@@ -13155,6 +13155,22 @@
         }
       }
     },
+    "Prevádzkovateľ má právo okamžite pozastaviť alebo zablokovať účet používateľovi, ktorý závažne poruší tieto Podmienky používania, pravidlá slušnosti, pokúsi sa o neoprávnený zásah do bezpečnosti alebo obťažovanie iných používateľov." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The operator has the right to immediately suspend or block the account of a user who seriously breaks these Terms of use or the rules of good conduct, or who attempts unauthorised interference with security or harasses other users."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prevádzkovateľ má právo okamžite pozastaviť alebo zablokovať účet používateľovi, ktorý závažne poruší tieto Podmienky používania, pravidlá slušnosti, pokúsi sa o neoprávnený zásah do bezpečnosti alebo obťažovanie iných používateľov."
+          }
+        }
+      }
+    },
     "PRIATELIA CEZ QR" : {
       "localizations" : {
         "en" : {
@@ -13727,22 +13743,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pohár %lld"
-          }
-        }
-      }
-    },
-    "Pokiaľ aplikácia ponúka platené funkcie alebo predplatné na iOS zariadeniach, platby sú spracovávané výhradne prostredníctvom Apple In-App Purchase (StoreKit) v súlade s pravidlami spoločnosti Apple. Správu predplatného a žiadosti o vrátenie peňazí je možné vykonávať cez nastavenia Apple ID." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Where the app offers paid features or subscriptions on iOS devices, payments are processed solely through Apple In-App Purchase (StoreKit) in line with Apple's rules. Subscriptions can be managed and refunds requested through your Apple ID settings."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pokiaľ aplikácia ponúka platené funkcie alebo predplatné na iOS zariadeniach, platby sú spracovávané výhradne prostredníctvom Apple In-App Purchase (StoreKit) v súlade s pravidlami spoločnosti Apple. Správu predplatného a žiadosti o vrátenie peňazí je možné vykonávať cez nastavenia Apple ID."
           }
         }
       }
@@ -15549,38 +15549,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preskočiť"
-          }
-        }
-      }
-    },
-    "Prevádzkovateľ aplikácie si vyhradzuje právo podľa vlastného uváženia bezplatne udeliť alebo predĺžiť plnú či čiastočnú prémiovú licenciu vybraným používateľom (VIP grant pre partnerov, trénerov, ambasádorov a testerov) bez vzniku nároku na takéto plnenie pre ostatných používateľov." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The operator of the app reserves the right, at its own discretion, to grant or extend a full or partial premium licence free of charge to selected users (a VIP grant for partners, coaches, ambassadors and testers), without this giving other users any claim to the same."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prevádzkovateľ aplikácie si vyhradzuje právo podľa vlastného uváženia bezplatne udeliť alebo predĺžiť plnú či čiastočnú prémiovú licenciu vybraným používateľom (VIP grant pre partnerov, trénerov, ambasádorov a testerov) bez vzniku nároku na takéto plnenie pre ostatných používateľov."
-          }
-        }
-      }
-    },
-    "Prevádzkovateľ má právo okamžite pozastaviť alebo zablokovať účet používateľovi, ktorý závažne poruší tieto Podmienky používania, pravidlá slušnosti, pokúsi sa o neoprávnený zásah do bezpečnosti alebo obťažovanie iných používateľov. V prípade zablokovania z dôvodu porušenia pravidiel nevzniká nárok na refundáciu predplatného." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The operator has the right to immediately suspend or block the account of a user who seriously breaks these Terms of use or the rules of good conduct, or who attempts unauthorised interference with security or harasses other users. If an account is blocked for breaking the rules, there is no right to a refund of the subscription."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prevádzkovateľ má právo okamžite pozastaviť alebo zablokovať účet používateľovi, ktorý závažne poruší tieto Podmienky používania, pravidlá slušnosti, pokúsi sa o neoprávnený zásah do bezpečnosti alebo obťažovanie iných používateľov. V prípade zablokovania z dôvodu porušenia pravidiel nevzniká nárok na refundáciu predplatného."
           }
         }
       }

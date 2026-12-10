@@ -177,22 +177,17 @@ public struct LegalComplianceView: View {
             )
 
             legalSection(
-                title: String(localized: "4. Predplatné a In-App platby"),
-                body: String(localized: "Pokiaľ aplikácia ponúka platené funkcie alebo predplatné na iOS zariadeniach, platby sú spracovávané výhradne prostredníctvom Apple In-App Purchase (StoreKit) v súlade s pravidlami spoločnosti Apple. Správu predplatného a žiadosti o vrátenie peňazí je možné vykonávať cez nastavenia Apple ID.")
+                title: String(localized: "4. Cena"),
+                body: String(localized: "Encore je zadarmo. Aplikácia neobsahuje nákupy ani predplatné.")
             )
 
             legalSection(
-                title: String(localized: "5. Bezplatné VIP licencie a dary"),
-                body: String(localized: "Prevádzkovateľ aplikácie si vyhradzuje právo podľa vlastného uváženia bezplatne udeliť alebo predĺžiť plnú či čiastočnú prémiovú licenciu vybraným používateľom (VIP grant pre partnerov, trénerov, ambasádorov a testerov) bez vzniku nároku na takéto plnenie pre ostatných používateľov.")
+                title: String(localized: "5. Moderácia a zablokovanie účtu"),
+                body: String(localized: "Prevádzkovateľ má právo okamžite pozastaviť alebo zablokovať účet používateľovi, ktorý závažne poruší tieto Podmienky používania, pravidlá slušnosti, pokúsi sa o neoprávnený zásah do bezpečnosti alebo obťažovanie iných používateľov.")
             )
 
             legalSection(
-                title: String(localized: "6. Moderácia a zablokovanie účtu"),
-                body: String(localized: "Prevádzkovateľ má právo okamžite pozastaviť alebo zablokovať účet používateľovi, ktorý závažne poruší tieto Podmienky používania, pravidlá slušnosti, pokúsi sa o neoprávnený zásah do bezpečnosti alebo obťažovanie iných používateľov. V prípade zablokovania z dôvodu porušenia pravidiel nevzniká nárok na refundáciu predplatného.")
-            )
-
-            legalSection(
-                title: String(localized: "7. Vekové obmedzenie a ochrana mladistvých (GDPR)"),
+                title: String(localized: "6. Vekové obmedzenie a ochrana mladistvých (GDPR)"),
                 body: String(localized: "Aplikácia Encore je určená pre tanečníkov všetkých vekových kategórií vrátane juniorov a mládeže. Používatelia mladší ako 16 rokov môžu aplikáciu používať a zakladať si účet výhradne so súhlasom svojho zákonného zástupcu (rodiča) v súlade s článkom 8 nariadenia GDPR a zákonom č. 18/2018 Z. z. o ochrane osobných údajov.")
             )
         }
