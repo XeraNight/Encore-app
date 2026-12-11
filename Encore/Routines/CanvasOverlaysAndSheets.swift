@@ -439,6 +439,23 @@ struct DrawingCanvas: View {
     }
 }
 
+/// A figure's number in its routine, the same as on the floor.
+struct FigureNumberDot: View {
+    let number: Int
+
+    var body: some View {
+        Text("\(number)")
+            .font(.system(.subheadline, design: .rounded).weight(.black))
+            .foregroundColor(Color.obsidian900)
+            .contentTransition(.numericText())
+            .frame(width: 30, height: 30)
+            .background(
+                LinearGradient(colors: [Color.gold400, Color.gold500], startPoint: .topLeading, endPoint: .bottomTrailing),
+                in: Circle()
+            )
+    }
+}
+
 // MARK: - Figure Order Sheet
 /// Reorders the figures of a routine by dragging; numbers and the lines on the floor follow at once.
 /// A figure added later goes to the end and can be moved where it belongs here.
@@ -489,15 +506,7 @@ struct FigureOrderSheet: View {
 
     private func row(_ figure: CanvasNode, number: Int) -> some View {
         HStack(spacing: 12) {
-            Text("\(number)")
-                .font(.system(.subheadline, design: .rounded).weight(.black))
-                .foregroundColor(Color.obsidian900)
-                .contentTransition(.numericText())
-                .frame(width: 30, height: 30)
-                .background(
-                    LinearGradient(colors: [Color.gold400, Color.gold500], startPoint: .topLeading, endPoint: .bottomTrailing),
-                    in: Circle()
-                )
+            FigureNumberDot(number: number)
             VStack(alignment: .leading, spacing: 2) {
                 Text(figure.figureName)
                     .font(.subheadline.weight(.bold))

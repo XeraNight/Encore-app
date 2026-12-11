@@ -13043,6 +13043,22 @@
         }
       }
     },
+    "po: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "after: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "po: %@"
+          }
+        }
+      }
+    },
     "POMOC A PRÁVNE" : {
       "localizations" : {
         "en" : {
@@ -13183,6 +13199,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PRECHOD"
+          }
+        }
+      }
+    },
+    "pred: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "before: %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pred: %@"
           }
         }
       }
@@ -25193,6 +25225,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ZABLOKOVANÍ"
+          }
+        }
+      }
+    },
+    "začiatok zostavy" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "start of the routine"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "začiatok zostavy"
           }
         }
       }
