@@ -1,9 +1,10 @@
 import SwiftUI
 
 // MARK: - Ako ste dopadli
-/// One circle per competition with the couple's place, a block per season, oldest first inside it. White only:
-/// filled for the podium, outlined for a final below it. The tapped competition (the newest at first) is written out
-/// under the circles with the number of couples, so a 1st of 9 never looks like a 1st of 40.
+/// One circle per competition with the couple's place, a block per season, oldest first inside it. One gold for every
+/// place, never gold, silver and bronze: filled for the podium, outlined for a final below it. The tapped competition
+/// (the newest at first) is written out under the circles with the number of couples, so a 1st of 9 never looks like
+/// a 1st of 40.
 struct ResultMedals: View {
     let results: [CompetitionResult]
     var titleSuffix = ""
@@ -44,8 +45,8 @@ struct ResultMedals: View {
                     }
                 }
                 HStack(spacing: 16) {
-                    legend(String(localized: "na pódiu"), fill: 0.95, stroke: 0)
-                    legend(String(localized: "vo finále"), fill: 0, stroke: 0.9)
+                    legend(String(localized: "na pódiu"), filled: true)
+                    legend(String(localized: "vo finále"), filled: false)
                 }
                 if let picked {
                     Button { open(picked) } label: { detail(picked) }
@@ -69,10 +70,10 @@ struct ResultMedals: View {
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-                .foregroundColor(isPodium ? Color.obsidian900 : .white.opacity(isFinal ? 1 : 0.65))
+                .foregroundColor(isPodium ? Color.obsidian900 : isFinal ? Color.gold400 : .white.opacity(0.65))
                 .frame(width: 40, height: 40)
-                .background(Color.white.opacity(isPodium ? 0.95 : isFinal ? 0 : 0.09), in: Circle())
-                .overlay(Circle().strokeBorder(Color.white.opacity(isFinal ? 0.9 : 0), lineWidth: 2))
+                .background(isPodium ? AnyShapeStyle(Color.goldLinearGradient) : AnyShapeStyle(Color.white.opacity(isFinal ? 0 : 0.09)), in: Circle())
+                .overlay(Circle().strokeBorder(Color.gold400.opacity(isFinal ? 0.9 : 0), lineWidth: 2))
                 .padding(4)
                 .overlay(Circle().strokeBorder(Color.gold400.opacity(isPicked ? 1 : 0), lineWidth: 1.5))
                 .scaleEffect(isPicked ? 1.08 : 1)
@@ -82,11 +83,11 @@ struct ResultMedals: View {
         .accessibilityAddTraits(isPicked ? .isSelected : [])
     }
 
-    private func legend(_ text: String, fill: Double, stroke: Double) -> some View {
+    private func legend(_ text: String, filled: Bool) -> some View {
         HStack(spacing: 6) {
             Circle()
-                .fill(Color.white.opacity(fill))
-                .overlay(Circle().strokeBorder(Color.white.opacity(stroke), lineWidth: 1.5))
+                .fill(filled ? AnyShapeStyle(Color.goldLinearGradient) : AnyShapeStyle(Color.clear))
+                .overlay(Circle().strokeBorder(Color.gold400.opacity(filled ? 0 : 0.9), lineWidth: 1.5))
                 .frame(width: 11, height: 11)
             Text(text)
                 .font(.caption)
