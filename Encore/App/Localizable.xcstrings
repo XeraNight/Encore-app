@@ -9843,22 +9843,6 @@
         }
       }
     },
-    "Napísaný text sa neuloží." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What you wrote will not be saved."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Napísaný text sa neuloží."
-          }
-        }
-      }
-    },
     "Napísať" : {
       "localizations" : {
         "en" : {
@@ -17355,22 +17339,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pätkový"
-          }
-        }
-      }
-    },
-    "Písať ďalej" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep writing"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Písať ďalej"
           }
         }
       }
@@ -25799,22 +25767,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zahodiť"
-          }
-        }
-      }
-    },
-    "Zahodiť reflexiu?" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Discard reflection?"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zahodiť reflexiu?"
           }
         }
       }
