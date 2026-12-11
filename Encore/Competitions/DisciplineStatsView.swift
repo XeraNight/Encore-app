@@ -17,7 +17,6 @@ struct DisciplineStatsView: View {
 
     /// Everything by default; a season picked stays picked.
     @AppStorage("disciplineStatsScope") private var scope = Scope.all
-    @State private var chartShowsCrosses = false
     @State private var pickedDate: Date?
     @State private var pickedId: UUID?
     @State private var openJudge: String?
@@ -45,7 +44,7 @@ struct DisciplineStatsView: View {
         seasonYear.map { " · \(SeasonStats.seasonTitle($0))" } ?? ""
     }
 
-    /// One point in the chart: a competition with its place or its share of crosses.
+    /// One point in the chart: a competition with its share of crosses.
     private struct Point: Identifiable {
         let id: UUID
         let date: Date
@@ -95,8 +94,9 @@ struct DisciplineStatsView: View {
                     if results.isEmpty {
                         note(emptyPeriod)
                     } else {
-                        chartCard(results, stats)
+                        ResultMedals(results: results, titleSuffix: scopeSuffix) { selectedResult = $0 }
                         dancesSection(stats)
+                        crossesChart(results, stats)
                         judgesSection(results)
                         placesSection(results)
                     }
@@ -107,7 +107,6 @@ struct DisciplineStatsView: View {
                 .padding(.top, 8)
                 .padding(.bottom, 120)
                 .animation(spring, value: scope)
-                .animation(spring, value: chartShowsCrosses)
             }
             .softTopEdge()
         }
@@ -247,28 +246,20 @@ struct DisciplineStatsView: View {
         }
     }
 
-    // MARK: Chart
-    private func chartCard(_ results: [CompetitionResult], _ stats: SeasonStats) -> some View {
-        let points: [Point] = chartShowsCrosses
-            ? stats.timeline.compactMap { item in item.rate.map { Point(id: item.id, date: item.date, value: $0 * 100) } }
-            : results.compactMap { result in
-                guard let date = result.dateValue, let place = result.placement, result.hasComparablePlace else { return nil }
-                return Point(id: result.id, date: date, value: Double(place))
-            }
-        let picked = results.first { $0.id == pickedId }
-        return VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: (chartShowsCrosses ? String(localized: "KRÍŽIKY") : String(localized: "UMIESTNENIA")) + scopeSuffix, systemImage: "chart.xyaxis.line") {
-                GoldModeSwitch(isSecond: $chartShowsCrosses, first: ("list.number", String(localized: "Miesto")), second: ("xmark.square", String(localized: "Krížiky")))
-            }
+    // MARK: Crosses over time
+    @ViewBuilder
+    private func crossesChart(_ results: [CompetitionResult], _ stats: SeasonStats) -> some View {
+        let points: [Point] = stats.timeline.compactMap { item in
+            item.rate.map { Point(id: item.id, date: item.date, value: $0 * 100) }
+        }
+        // One competition draws no line.
+        if points.count > 1 {
             VStack(alignment: .leading, spacing: 10) {
-                if points.isEmpty {
-                    Text(chartShowsCrosses ? "Krížiky zatiaľ nie sú uložené." : "Pri týchto súťažiach chýba umiestnenie.")
-                        .font(.footnote)
-                        .foregroundColor(.white.opacity(0.7))
-                } else {
+                HomeSectionHeader(title: String(localized: "KRÍŽIKY V ČASE") + scopeSuffix, systemImage: "chart.xyaxis.line")
+                VStack(alignment: .leading, spacing: 10) {
                     chart(points)
                         .opacity(appeared ? 1 : 0)
-                    if let picked {
+                    if let picked = results.first(where: { $0.id == pickedId }) {
                         Button { selectedResult = picked } label: {
                             CompetitionResultRow(result: picked, isMissingMarks: manager.isMissingMarks(picked))
                                 .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
@@ -276,16 +267,15 @@ struct DisciplineStatsView: View {
                         .buttonStyle(.pressable(scale: 0.98))
                         .transition(.opacity.combined(with: .scale(scale: 0.96)))
                     } else {
-                        Text(chartShowsCrosses ? "Podiel krížikov zo všetkých tancov a kôl. Ťukni na bod a uvidíš súťaž."
-                             : "Ťukni na bod a uvidíš súťaž.")
+                        Text("Podiel krížikov zo všetkých tancov a kôl. Ťukni na bod a uvidíš súťaž.")
                             .font(.caption)
                             .foregroundColor(Color.textSecondary)
                     }
                 }
+                .padding(14)
+                .homeCard(cornerRadius: 20)
+                .animation(spring, value: pickedId)
             }
-            .padding(14)
-            .homeCard(cornerRadius: 20)
-            .animation(spring, value: pickedId)
         }
     }
 
@@ -298,13 +288,12 @@ struct DisciplineStatsView: View {
                 .foregroundStyle(point.id == pickedId ? Color.encoreCrimsonLight : Color.gold300)
                 .symbolSize(point.id == pickedId ? 140 : 50)
         }
-        .chartYScale(domain: chartShowsCrosses ? .automatic(includesZero: true) : .automatic(includesZero: false, reversed: true))
+        .chartYScale(domain: .automatic(includesZero: true))
         .chartYAxis {
-            AxisMarks(position: .trailing, values: yTicks(points)) { value in
+            AxisMarks(position: .trailing, values: [0.0, 50, 100]) { value in
                 AxisGridLine().foregroundStyle(ChartAxisText.grid)
                 AxisValueLabel {
-                    let number = value.as(Double.self).map { Int($0.rounded()) } ?? 0
-                    ChartAxisText(chartShowsCrosses ? "\(number) %" : "\(number).")
+                    ChartAxisText("\(Int((value.as(Double.self) ?? 0).rounded())) %")
                 }
             }
         }
@@ -325,18 +314,7 @@ struct DisciplineStatsView: View {
             pickedId = points.min { abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date)) }?.id
         }
         .frame(height: 190)
-        .accessibilityLabel(chartShowsCrosses ? "Podiel krížikov v čase" : "Umiestnenia v čase")
-    }
-
-    /// Whole places only, a few of them, best at the top; the share of crosses at 0, 50 and 100 %.
-    private func yTicks(_ points: [Point]) -> [Double] {
-        if chartShowsCrosses { return [0, 50, 100] }
-        let places = points.map { Int($0.value) }
-        guard let best = places.min(), let worst = places.max() else { return [] }
-        let step = max(1, Int((Double(worst - best) / 3).rounded(.up)))
-        var ticks = Array(stride(from: best, through: worst, by: step))
-        if ticks.last != worst { ticks.append(worst) }
-        return ticks.map(Double.init)
+        .accessibilityLabel("Podiel krížikov v čase")
     }
 
     /// "7. 9." within a year, "9/24" over a longer time: short enough for the first and last date to fit.
@@ -349,21 +327,26 @@ struct DisciplineStatsView: View {
     // MARK: Dances
     @ViewBuilder
     private func dancesSection(_ stats: SeasonStats) -> some View {
+        // This season against the last one, whatever period is picked above.
+        let radar = DanceRadar.Discipline(ksisCode: discipline)
+            .map { DanceRadar.make(.competitions, $0, logs: [], results: manager.results(for: couple)) }
+        if let radar, radar.hasData {
+            VStack(alignment: .leading, spacing: 10) {
+                HomeSectionHeader(title: radar.metric.question, systemImage: "pentagon")
+                DanceRadarCard(radar: radar)
+                    .padding(14)
+                    .homeCard(cornerRadius: 20)
+            }
+        }
+        WorkOnCard(results: manager.results(for: couple).filter { $0.discipline == discipline })
         if let rated = stats.disciplines.first {
-            if !rated.dances.isEmpty {
+            // Bars where there is no radar: the ten-dance, or crosses only from older seasons.
+            if radar?.hasData != true, !rated.dances.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
                     HomeSectionHeader(title: String(localized: "KRÍŽIKY PODĽA TANCOV") + scopeSuffix, systemImage: "xmark.circle")
                     VStack(alignment: .leading, spacing: 12) {
                         ForEach(rated.dances) { dance in
                             crossBar(dance, isWeakest: dance.id == rated.weakest?.id)
-                        }
-                        if let weakest = rated.weakest {
-                            Label("Najviac rezerv: \(DanceNames.display(weakest.dance)). Tu dostávate najmenej krížikov.",
-                                  systemImage: "target")
-                                .font(.footnote.weight(.semibold))
-                                .foregroundColor(Color.gold300)
-                                .fixedSize(horizontal: false, vertical: true)
-                                .padding(.top, 2)
                         }
                     }
                     .padding(14)

@@ -43,6 +43,26 @@ struct MySeasonTests {
         #expect(stats.timeline.compactMap(\.rate) == [0.5, 0.5])
     }
 
+    @Test func theDanceWithTheFewestCrossesIsTheOneToWorkOn() throws {
+        func day(_ month: Int, _ day: Int) throws -> Date {
+            try #require(PlannerCalendar.calendar.date(from: DateComponents(year: 2026, month: month, day: day)))
+        }
+        let logs = [try day(11, 10), try day(9, 2)].map { date in
+            let entry = TrainingLogEntry(day: date, cadenceId: nil, title: "Tréning")
+            entry.danceName = "Quickstep"
+            return entry
+        }
+        let today = try day(11, 20)
+        let work = try #require(WorkOn(results: [try result(date: "2026-10-03")], logs: logs, today: today))
+        #expect(work.dance == "Quickstep")
+        #expect(work.crossesOfTen == 3)
+        // Only the training of the last month counts.
+        #expect(work.trainedLately == 1)
+        // Last season's crosses answer while this one has none; older ones do not.
+        #expect(WorkOn(results: [try result(date: "2025-10-03")], logs: [], today: today)?.dance == "Quickstep")
+        #expect(WorkOn(results: [try result(date: "2024-10-03")], logs: [], today: today) == nil)
+    }
+
     @Test func seasonRunsFromSeptemberToAugust() throws {
         let results = [try result(date: "2026-08-30"), try result(date: "2026-09-01"), try result(date: "2027-08-31")]
         #expect(SeasonStats(results: results, seasonStartYear: 2026).competitions == 2)

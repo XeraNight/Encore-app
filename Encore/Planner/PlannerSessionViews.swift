@@ -9,6 +9,10 @@ struct SessionEditorSheet: View {
     /// Day to start from when adding (a day tapped in the calendar).
     var initialDate: Date? = nil
     var initialKind: SessionKind = .solo
+    /// What a new training starts with, when it is made for one dance: its category and the goal
+    /// ("Popracovať na tanci Jive"). The goal also goes into a planned training that has none.
+    var initialCategory: String? = nil
+    var initialGoal: String? = nil
 
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
@@ -154,10 +158,15 @@ struct SessionEditorSheet: View {
     }
 
     private func load() {
-        defer { loaded = signature }
+        defer {
+            loaded = signature
+            // After the form is remembered, so closing it asks about the unsaved goal like about any change.
+            if let initialGoal, goal.isEmpty { goal = initialGoal }
+        }
         guard let session else {
             if let initialDate { day = initialDate }
             kind = initialKind
+            if let initialCategory { category = initialCategory }
             return
         }
         kind = session.kind

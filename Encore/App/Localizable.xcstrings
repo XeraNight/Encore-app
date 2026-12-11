@@ -113,6 +113,22 @@
         }
       }
     },
+    "%@ miesto" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ place"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ miesto"
+          }
+        }
+      }
+    },
     "%@ miesto (%@): chýba %lld b" : {
       "localizations" : {
         "en" : {
@@ -2203,6 +2219,22 @@
         }
       }
     },
+    "AKO STE DOPADLI?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HOW DID YOU PLACE?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AKO STE DOPADLI?"
+          }
+        }
+      }
+    },
     "AKO TO BOLO" : {
       "localizations" : {
         "en" : {
@@ -3387,6 +3419,38 @@
         }
       }
     },
+    "Dať ako cieľ tréningu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make it a training goal"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dať ako cieľ tréningu"
+          }
+        }
+      }
+    },
+    "KRÍŽIKY V ČASE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CROSSES OVER TIME"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KRÍŽIKY V ČASE"
+          }
+        }
+      }
+    },
     "KTORÝ TANEC VÁM IDE?" : {
       "localizations" : {
         "en" : {
@@ -3431,6 +3495,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "minulú sezónu %lld×"
+          }
+        }
+      }
+    },
+    "Na tréningu za posledný mesiac: %lld×" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trained in the last month: %lld×"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Na tréningu za posledný mesiac: %lld×"
+          }
+        }
+      }
+    },
+    "NA ČOM POPRACOVAŤ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHAT TO WORK ON?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NA ČOM POPRACOVAŤ?"
+          }
+        }
+      }
+    },
+    "Najmenej krížikov: %lld z 10" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fewest crosses: %lld of 10"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Najmenej krížikov: %lld z 10"
+          }
+        }
+      }
+    },
+    "Popracovať na tanci %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Work on %@"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Popracovať na tanci %@"
           }
         }
       }
@@ -3495,6 +3623,68 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V Súťažiach ulož krížiky porotcov zo súťaží."
+          }
+        }
+      }
+    },
+    "vo finále" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in the final"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vo finále"
+          }
+        }
+      }
+    },
+    "z %lld párov" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "of %lld couple"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "of %lld couples"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "z %lld páru"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "z %lld párov"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "z %lld párov"
+                }
+              }
+            }
           }
         }
       }
@@ -6439,22 +6629,6 @@
         }
       }
     },
-    "KRÍŽIKY" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CROSSES"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "KRÍŽIKY"
-          }
-        }
-      }
-    },
     "KRÍŽIKY PODĽA TANCOV" : {
       "localizations" : {
         "en" : {
@@ -7489,22 +7663,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Krížiky z KSIS"
-          }
-        }
-      }
-    },
-    "Krížiky zatiaľ nie sú uložené." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No crosses saved yet."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Krížiky zatiaľ nie sú uložené."
           }
         }
       }
@@ -9569,22 +9727,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Najprv vyber tanec."
-          }
-        }
-      }
-    },
-    "Najviac rezerv: %@. Tu dostávate najmenej krížikov." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Most room to grow: %@. You get the fewest crosses here."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Najviac rezerv: %@. Tu dostávate najmenej krížikov."
           }
         }
       }
@@ -15889,22 +16031,6 @@
         }
       }
     },
-    "Pri týchto súťažiach chýba umiestnenie." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "These competitions have no placing."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pri týchto súťažiach chýba umiestnenie."
-          }
-        }
-      }
-    },
     "Priblíženie %@" : {
       "localizations" : {
         "en" : {
@@ -21233,22 +21359,6 @@
         }
       }
     },
-    "UMIESTNENIA" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PLACINGS"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "UMIESTNENIA"
-          }
-        }
-      }
-    },
     "UPOZORNENIA" : {
       "localizations" : {
         "en" : {
@@ -22027,22 +22137,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Uložíš si vlastnú kópiu do albumu Encore. Ostane ti, aj keď partner zdieľanie zruší, a pozrieš si ju aj bez internetu."
-          }
-        }
-      }
-    },
-    "Umiestnenia v čase" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Placings over time"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Umiestnenia v čase"
           }
         }
       }
@@ -30397,22 +30491,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ťukni na Hlas alebo Text a zapíš, čo si chceš z tréningu zapamätať, alebo pridaj video z Fotiek. Poznámky sa tu zoradia podľa dní."
-          }
-        }
-      }
-    },
-    "Ťukni na bod a uvidíš súťaž." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap a point to see the competition."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ťukni na bod a uvidíš súťaž."
           }
         }
       }
