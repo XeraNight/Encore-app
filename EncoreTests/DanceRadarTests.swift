@@ -1,4 +1,6 @@
+import CoreGraphics
 import Foundation
+import SwiftUI
 import Testing
 @testable import Encore
 
@@ -76,5 +78,72 @@ struct DanceRadarTests {
         let radar = DanceRadar.make(.training, .latin, logs: [], results: [], today: try day(2026, 10, 25))
         #expect(!radar.hasData)
         #expect(radar.best == nil)
+    }
+
+    // MARK: The shape that flows
+
+    private func near(_ a: CGPoint, _ b: CGPoint) -> Bool { abs(a.x - b.x) < 0.0001 && abs(a.y - b.y) < 0.0001 }
+
+    private func season(_ values: [Double?]) -> DanceRadar.Season {
+        DanceRadar.Season(values: values, numbers: values.map { $0.map { Int($0 * 10) } })
+    }
+
+    /// The first dance is at the top, the second a fifth of the way clockwise; a value is how far out, 0…1 at most.
+    @Test func aRecordIsDrawnOnItsOwnRay() {
+        let corners = season([1, 0.5, 2, -1, 0]).corners
+        #expect(near(corners[0], CGPoint(x: 0, y: -1)))
+        let second = DanceRadar.Season.direction(1, of: 5)
+        #expect(near(corners[1], CGPoint(x: second.x * 0.5, y: second.y * 0.5)))
+        // Out of range is held at the edge and at the middle.
+        let third = DanceRadar.Season.direction(2, of: 5)
+        #expect(near(corners[2], third))
+        #expect(near(corners[3], .zero))
+    }
+
+    /// A dance without a record lies on the straight line between its neighbours, so the shape has no dent there.
+    @Test func aDanceWithoutARecordLiesBetweenItsNeighbours() {
+        let corners = season([1, nil, 1, 1, 1]).corners
+        let middle = CGPoint(x: (corners[0].x + corners[2].x) / 2, y: (corners[0].y + corners[2].y) / 2)
+        #expect(near(corners[1], middle))
+        // Two missing in a row split the line in thirds.
+        let two = season([1, nil, nil, 1, 1]).corners
+        #expect(near(two[1], CGPoint(x: two[0].x + (two[3].x - two[0].x) / 3, y: two[0].y + (two[3].y - two[0].y) / 3)))
+        #expect(near(two[2], CGPoint(x: two[0].x + (two[3].x - two[0].x) * 2 / 3, y: two[0].y + (two[3].y - two[0].y) * 2 / 3)))
+    }
+
+    @Test func oneRecordPutsEveryCornerOnItAndNoneOnTheMiddle() {
+        let one = season([nil, 0.5, nil, nil, nil])
+        #expect(one.corners.allSatisfy { near($0, one.corners[1]) })
+        let none = season([nil, nil, nil, nil, nil])
+        #expect(!none.hasValues)
+        #expect(none.corners.allSatisfy { near($0, .zero) })
+    }
+
+    @Test func numbersAreMixedOneByOne() {
+        let first = RadarNumbers(values: [1, 2, 3]), second = RadarNumbers(values: [3, 2])
+        // The shorter list counts as zeros.
+        #expect((first + second).values == [4, 4, 3])
+        #expect((first - second).values == [-2, 0, 3])
+        #expect((RadarNumbers.zero + first).values == first.values)
+        var half = first
+        half.scale(by: 0.5)
+        #expect(half.values == [0.5, 1, 1.5])
+        #expect(first.magnitudeSquared == 14)
+    }
+
+    @Test func theShapeGrowsOutOfTheMiddleAndFlowsWithItsNumbers() {
+        let center = CGPoint(x: 100, y: 100)
+        var outline = RadarOutline(corners: RadarNumbers(points: [CGPoint(x: 0, y: -1), CGPoint(x: 1, y: 0), CGPoint(x: 0, y: 1)]),
+                                   grow: 0, center: center, radius: 50)
+        #expect(outline.points.allSatisfy { near($0, center) })
+        outline.grow = 1
+        #expect(near(outline.points[0], CGPoint(x: 100, y: 50)))
+        #expect(near(outline.points[1], CGPoint(x: 150, y: 100)))
+        // Halfway between this shape and nothing: the corners and the growth are mixed together.
+        var halfway = outline.animatableData
+        halfway.scale(by: 0.5)
+        outline.animatableData = halfway
+        #expect(near(outline.points[0], CGPoint(x: 100, y: 87.5)))
+        #expect(outline.grow == 0.5)
     }
 }

@@ -334,7 +334,7 @@ struct DisciplineStatsView: View {
             VStack(alignment: .leading, spacing: 10) {
                 HomeSectionHeader(title: radar.metric.question, systemImage: "pentagon")
                 DanceRadarCard(radar: radar)
-                    .padding(14)
+                    .padding(DanceRadarCard.inset)
                     .homeCard(cornerRadius: 20)
             }
         }
