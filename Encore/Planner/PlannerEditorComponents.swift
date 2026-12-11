@@ -184,45 +184,118 @@ struct PlannerTextField: View {
     }
 }
 
-/// Row of capsules; the gold fill slides to the chosen one.
+/// Row of capsules with a gold thumb that slides to the chosen one. On the way the thumb stretches: its front edge
+/// runs ahead on a quick spring and its back edge follows on a slower one, so it is long while it moves and settles to
+/// the size of the capsule. Each name turns dark exactly where the thumb passes over it, because the dark copy of the
+/// row is only visible through the thumb.
 struct PlannerChoice<Value: Hashable>: View {
     let options: [(value: Value, title: String)]
     @Binding var selection: Value
 
-    @Namespace private var namespace
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// The option the thumb last settled on. It keeps its place while nothing is chosen and tells which way a change travels.
+    @State private var rest: Int?
+
+    private var selected: Int? { options.firstIndex { $0.value == selection } }
 
     var body: some View {
+        row(dark: false)
+            // The thumb is laid out from the capsules' own bounds in the same pass, so it is there from the first frame.
+            .overlayPreferenceValue(CapsuleBounds.self) { bounds in
+                GeometryReader { proxy in thumb(bounds, in: proxy) }
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
+            .sensoryFeedback(.selection, trigger: selection)
+            .onChange(of: selected, initial: true) { _, chosen in
+                if let chosen { rest = chosen }
+            }
+    }
+
+    /// The row of names. The light copy has the capsules and the buttons; the dark copy lies exactly over it (same
+    /// layout, so every name is in the same place) and is shown only inside the thumb.
+    private func row(dark: Bool) -> some View {
         HStack(spacing: 6) {
-            ForEach(options, id: \.value) { option in
-                let isOn = option.value == selection
-                Button {
-                    withAnimation(.spring(response: 0.32, dampingFraction: 0.8)) { selection = option.value }
-                } label: {
-                    Text(option.title)
-                        .font(.subheadline.weight(isOn ? .bold : .medium))
-                        .foregroundColor(isOn ? Color.obsidian900 : .white.opacity(0.75))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.75)
-                        .padding(.vertical, 10)
-                        .padding(.horizontal, 4)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background {
-                            ZStack {
-                                Capsule().fill(Color.white.opacity(0.05))
-                                if isOn {
-                                    Capsule()
-                                        .fill(Color.gold400)
-                                        .matchedGeometryEffect(id: "choice", in: namespace)
-                                }
-                            }
-                        }
-                        .overlay(Capsule().stroke(isOn ? Color.gold400.opacity(0.45) : Color.white.opacity(0.08), lineWidth: 1))
+            ForEach(Array(options.enumerated()), id: \.offset) { index, option in
+                let name = Text(option.title)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundColor(dark ? Color.obsidian900 : .white.opacity(0.75))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 4)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                if dark {
+                    name
+                } else {
+                    Button {
+                        withAnimation(.spring(response: 0.32, dampingFraction: 0.8)) { selection = option.value }
+                    } label: {
+                        name
+                            .background(Capsule().fill(Color.white.opacity(0.05)))
+                            .overlay(Capsule().stroke(Color.white.opacity(0.08), lineWidth: 1))
+                    }
+                    .buttonStyle(.pressable(scale: 0.94))
+                    .accessibilityAddTraits(index == selected ? .isSelected : [])
+                    .anchorPreference(key: CapsuleBounds.self, value: .bounds) { [index: $0] }
                 }
-                .buttonStyle(.pressable(scale: 0.94))
-                .accessibilityAddTraits(isOn ? .isSelected : [])
             }
         }
-        .sensoryFeedback(.selection, trigger: selection)
+    }
+
+    /// Gold with the dark names on it, cut to the thumb. The thumb is the overlap of two capsules, one that starts at
+    /// the thumb's leading edge and one that ends at its trailing edge. Each edge moves with its own spring, so the
+    /// thumb can be longer than a capsule while it travels.
+    @ViewBuilder
+    private func thumb(_ bounds: [Int: Anchor<CGRect>], in proxy: GeometryProxy) -> some View {
+        let shown = selected ?? rest ?? 0
+        if let frame = bounds[shown].map({ proxy[$0] }) {
+            let movingRight = shown > (rest ?? shown)
+            let quick = reduceMotion ? Animation.easeOut(duration: 0.15) : .spring(response: 0.26, dampingFraction: 0.82)
+            let slow = reduceMotion ? Animation.easeOut(duration: 0.15) : .spring(response: 0.32, dampingFraction: 0.86)
+            // A little room on both sides: a spring that overshoots the last capsule is not cut flat at the row's edge.
+            let room: CGFloat = 12
+            ZStack(alignment: .topLeading) {
+                Color.gold400
+                row(dark: true)
+                    .frame(width: proxy.size.width)
+                    .padding(.leading, room)
+            }
+            .frame(width: proxy.size.width + 2 * room, height: proxy.size.height, alignment: .topLeading)
+            .mask { ThumbEdge(side: .leading, edge: frame.minX + room).animation(movingRight ? slow : quick, value: shown) }
+            .mask { ThumbEdge(side: .trailing, edge: frame.maxX + room).animation(movingRight ? quick : slow, value: shown) }
+            .offset(x: -room)
+            .opacity(selected == nil ? 0 : 1)
+            .animation(.easeOut(duration: 0.15), value: selected == nil)
+        }
+    }
+}
+
+/// Where each capsule of a `PlannerChoice` is, by position in the row.
+private struct CapsuleBounds: PreferenceKey {
+    static var defaultValue: [Int: Anchor<CGRect>] { [:] }
+    static func reduce(value: inout [Int: Anchor<CGRect>], nextValue: () -> [Int: Anchor<CGRect>]) {
+        value.merge(nextValue()) { $1 }
+    }
+}
+
+/// A capsule as tall as its row that starts at `edge` and runs far past the other end of the row, so only this edge
+/// shapes what is left after cutting with it. Two of them, one per side, cut out one thumb.
+private struct ThumbEdge: Shape {
+    enum Side { case leading, trailing }
+
+    let side: Side
+    var edge: CGFloat
+
+    var animatableData: CGFloat {
+        get { edge }
+        set { edge = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        let reach = rect.width + rect.height
+        let box = CGRect(x: side == .leading ? edge : edge - reach, y: rect.minY, width: reach, height: rect.height)
+        return Path(roundedRect: box, cornerRadius: rect.height / 2, style: .continuous)
     }
 }
 
