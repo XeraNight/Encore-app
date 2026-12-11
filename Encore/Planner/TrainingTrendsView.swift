@@ -3,15 +3,20 @@ import SwiftData
 import SwiftUI
 
 // MARK: - Vývoj tréningov (Kalendár)
-/// The weeks and months behind "Tento týždeň": hours trained in the last 12 weeks (samotréning apart),
-/// each month of the season with trainings done and cancelled, the dances worked on most, how trainings
-/// felt and how many Top 3 items were ticked off. A training counts once it ended and was not cancelled,
-/// like in "Tento týždeň"; a weekly training counts from the day it was added.
+/// The weeks and months behind "Tento týždeň": how many weeks in a row had a training, hours trained in the last
+/// 12 weeks (samotréning apart), each month of the season with trainings done and cancelled, the dances worked on
+/// most, how trainings felt and how many Top 3 items were ticked off. A training counts once it ended and was not
+/// cancelled, like in "Tento týždeň"; a weekly training counts from the day it was added.
 struct TrainingTrends: Equatable {
+    /// What a day of the calendar shows; `ahead` is a day still to come.
+    enum Day: Equatable { case trained, cancelled, free, ahead }
+
     struct Week: Identifiable, Equatable {
         let start: Date
         let soloMinutes: Int
         let otherMinutes: Int
+        /// Monday to Sunday.
+        let days: [Day]
         var id: Date { start }
         var totalMinutes: Int { soloMinutes + otherMinutes }
     }
@@ -34,6 +39,8 @@ struct TrainingTrends: Equatable {
     static let weekCount = 12
 
     let weeks: [Week]
+    /// Weeks in a row with a training, up to this one.
+    let weekStreak: Int
     let months: [Month]
     let dances: [DanceCount]
     let feelings: [TrainingFeeling: Int]
@@ -54,30 +61,58 @@ struct TrainingTrends: Equatable {
         self.seasonStart = seasonStart
         let from = min(firstMonday, seasonStart)
 
+        /// The day's trainings that are over: the ones done, and how many were cancelled.
+        func ended(on day: Date) -> (done: [TrainingOccurrence], cancelled: Int) {
+            let over = TrainingOccurrence.on(day, cadences: cadences, sessions: sessions, logs: logs, wholePast: true)
+                .filter { $0.hasTime && $0.end <= now }
+            let done = over.filter { $0.entry(in: logs)?.status != .skipped }
+            return (done, over.count - done.count)
+        }
+
         var weekSolo: [Date: Int] = [:], weekOther: [Date: Int] = [:]
         var monthDone: [Date: Int] = [:], monthCancelled: [Date: Int] = [:]
+        var marks: [Date: Day] = [:]
         var day = from
         while day <= today {
             let monday = cal.date(byAdding: .day, value: 1 - PlannerCalendar.isoWeekday(of: day), to: day) ?? day
             let month = cal.date(from: cal.dateComponents([.year, .month], from: day)) ?? day
-            for occurrence in TrainingOccurrence.on(day, cadences: cadences, sessions: sessions, logs: logs, wholePast: true)
-            where occurrence.hasTime && occurrence.end <= now {
-                if occurrence.entry(in: logs)?.status == .skipped {
-                    if day >= seasonStart { monthCancelled[month, default: 0] += 1 }
-                    continue
-                }
+            let (done, cancelled) = ended(on: day)
+            for occurrence in done {
                 let minutes = Int(occurrence.end.timeIntervalSince(occurrence.start) / 60)
                 if occurrence.isSolo { weekSolo[monday, default: 0] += minutes } else { weekOther[monday, default: 0] += minutes }
-                if day >= seasonStart { monthDone[month, default: 0] += 1 }
             }
+            if day >= seasonStart {
+                monthDone[month, default: 0] += done.count
+                monthCancelled[month, default: 0] += cancelled
+            }
+            marks[day] = !done.isEmpty ? .trained : cancelled > 0 ? .cancelled : .free
             guard let next = cal.date(byAdding: .day, value: 1, to: day) else { break }
             day = next
         }
 
         weeks = (0..<Self.weekCount).compactMap { offset in
             guard let start = cal.date(byAdding: .weekOfYear, value: offset, to: firstMonday) else { return nil }
-            return Week(start: start, soloMinutes: weekSolo[start] ?? 0, otherMinutes: weekOther[start] ?? 0)
+            let days: [Day] = (0..<7).map { weekday in
+                guard let date = cal.date(byAdding: .day, value: weekday, to: start), date <= today else { return .ahead }
+                return marks[date] ?? .free
+            }
+            return Week(start: start, soloMinutes: weekSolo[start] ?? 0, otherMinutes: weekOther[start] ?? 0, days: days)
         }
+
+        func hasTraining(weekOf monday: Date) -> Bool {
+            (0..<7).contains { weekday in
+                guard let date = cal.date(byAdding: .day, value: weekday, to: monday), date <= today else { return false }
+                return !ended(on: date).done.isEmpty
+            }
+        }
+        // This week joins the row once it has a training, and does not end it before that. Ten years is far enough.
+        var streak = hasTraining(weekOf: thisMonday) ? 1 : 0
+        var monday = thisMonday
+        while streak < 520, let earlier = cal.date(byAdding: .weekOfYear, value: -1, to: monday), hasTraining(weekOf: earlier) {
+            streak += 1
+            monday = earlier
+        }
+        weekStreak = streak
 
         let seasonLogs = logs.filter { $0.day >= seasonStart && $0.day <= now }
         var monthReflections: [Date: Int] = [:]
@@ -130,7 +165,8 @@ struct TrainingTrendsView: View {
                 ScrollView {
                     if let trends {
                         VStack(alignment: .leading, spacing: 22) {
-                            DanceRadarSection(logs: logs, priorities: priorities)
+                            if !trends.isEmpty { TrainingStreakCard(trends: trends) }
+                            DanceRadarSection(logs: logs)
                             TrainingTrendsContent(trends: trends)
                         }
                             .padding(.horizontal, 20)
@@ -181,8 +217,8 @@ struct TrainingTrendsContent: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .homeCard(cornerRadius: 20)
             } else {
-                weeksSection
                 monthsSection
+                weeksSection
                 if !trends.dances.isEmpty || !trends.feelings.isEmpty || trends.prioritiesDone > 0 {
                     seasonSection
                 }

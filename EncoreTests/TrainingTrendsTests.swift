@@ -37,5 +37,20 @@ struct TrainingTrendsTests {
         #expect(lastWeek.otherMinutes == 60)
         #expect(lastWeek.soloMinutes == 60)
         #expect(trends.weeks.filter { $0.otherMinutes > 0 }.count == 6)
+        #expect(lastWeek.days == [.free, .trained, .trained, .free, .free, .ahead, .ahead])
+        let cancelledWeek = try date(2026, 9, 7)
+        #expect(trends.weeks.first { $0.start == cancelledWeek }?.days[1] == .cancelled)
+        // The cancelled week of 7 September ends the row: five weeks since.
+        #expect(trends.weekStreak == 5)
+
+        // On Monday morning, before this week's first training, the row still stands.
+        let monday = TrainingTrends(cadences: [weekly], sessions: [solo], logs: [cancelled], priorities: [],
+                                    now: try date(2026, 10, 19, 12))
+        #expect(monday.weekStreak == 5)
+        // A whole week without a training ends it.
+        weekly.createdAt = try date(2027, 1, 1)
+        let later = TrainingTrends(cadences: [weekly], sessions: [solo], logs: [cancelled], priorities: [],
+                                   now: try date(2026, 10, 27, 12))
+        #expect(later.weekStreak == 0)
     }
 }

@@ -1503,6 +1503,52 @@
         }
       }
     },
+    "%lld týždňov po sebe" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld week in a row"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld weeks in a row"
+                }
+              }
+            }
+          }
+        },
+        "sk" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld týždeň po sebe"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld týždne po sebe"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld týždňov po sebe"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld z %lld" : {
       "localizations" : {
         "en" : {
@@ -1547,6 +1593,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld z %lld ✕"
+          }
+        }
+      }
+    },
+    "%lld z 10 krížikov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld of 10 crosses"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld z 10 krížikov"
           }
         }
       }
@@ -1606,9 +1668,27 @@
           }
         },
         "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld zrušené"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld zrušený"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld zrušené"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld zrušených"
+                }
+              }
+            }
           }
         }
       }
@@ -1719,6 +1799,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld.kolo"
+          }
+        }
+      }
+    },
+    "%lld× na tréningu" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld× in training"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld× na tréningu"
           }
         }
       }
@@ -2103,22 +2199,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ak sa objaví Čítať ďalej, ťukni naň a dočítajú sa zvyšné krížiky. Neskôr všetko obnovíš šípkou vpravo hore."
-          }
-        }
-      }
-    },
-    "AKO MI IDÚ TANCE" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HOW MY DANCES ARE GOING"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "AKO MI IDÚ TANCE"
           }
         }
       }
@@ -2987,6 +3067,22 @@
         }
       }
     },
+    "CHODÍŠ NA TRÉNINGY?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HOW REGULAR ARE YOU?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CHODÍŠ NA TRÉNINGY?"
+          }
+        }
+      }
+    },
     "CHOREOGRAFIE" : {
       "localizations" : {
         "en" : {
@@ -3287,6 +3383,150 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cieľ: %@"
+          }
+        }
+      }
+    },
+    "KTORÝ TANEC VÁM IDE?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHICH DANCE GOES WELL?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KTORÝ TANEC VÁM IDE?"
+          }
+        }
+      }
+    },
+    "minulú sezónu %lld z 10" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "last season %lld of 10"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minulú sezónu %lld z 10"
+          }
+        }
+      }
+    },
+    "minulú sezónu %lld×" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "last season %lld×"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "minulú sezónu %lld×"
+          }
+        }
+      }
+    },
+    "Posledných %lld týždňov" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Last %lld weeks"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posledných %lld týždňov"
+          }
+        }
+      }
+    },
+    "tréning" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "training"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tréning"
+          }
+        }
+      }
+    },
+    "túto sezónu ešte nič" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nothing yet this season"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "túto sezónu ešte nič"
+          }
+        }
+      }
+    },
+    "V Súťažiach ulož krížiky porotcov zo súťaží." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the judges’ crosses from your competitions in Competitions."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "V Súťažiach ulož krížiky porotcov zo súťaží."
+          }
+        }
+      }
+    },
+    "zrušený" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "cancelled"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zrušený"
+          }
+        }
+      }
+    },
+    "ČO NAJVIAC TRÉNUJEŠ?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WHAT DO YOU TRAIN MOST?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ČO NAJVIAC TRÉNUJEŠ?"
           }
         }
       }
@@ -7031,38 +7271,6 @@
         }
       }
     },
-    "Korekcie" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Corrections"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Korekcie"
-          }
-        }
-      }
-    },
-    "Koľko korekcií z Top 3 od trénera sa ti podarilo zvládnuť." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How many of your coach's Top 3 corrections you have mastered."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Koľko korekcií z Top 3 od trénera sa ti podarilo zvládnuť."
-          }
-        }
-      }
-    },
     "Koľko taktov figúru tancuješ. Encore z toho vypočíta dĺžku figúry aj celej zostavy." : {
       "localizations" : {
         "en" : {
@@ -7075,22 +7283,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Koľko taktov figúru tancuješ. Encore z toho vypočíta dĺžku figúry aj celej zostavy."
-          }
-        }
-      }
-    },
-    "Koľkokrát je tanec zapísaný v reflexii po tréningu." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "How many times you wrote the dance in a reflection after training."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Koľkokrát je tanec zapísaný v reflexii po tréningu."
           }
         }
       }
@@ -13523,22 +13715,6 @@
         }
       }
     },
-    "Po lekcii zapíš k tancu Top 3 korekcie od trénera." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "After a lesson, write your coach's Top 3 corrections for the dance."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Po lekcii zapíš k tancu Top 3 korekcie od trénera."
-          }
-        }
-      }
-    },
     "Po tréningu na Domove napíš alebo nahovor, čo povedal tréner. Všetko nájdeš v Denníku." : {
       "localizations" : {
         "en" : {
@@ -13551,22 +13727,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Po tréningu na Domove napíš alebo nahovor, čo povedal tréner. Všetko nájdeš v Denníku."
-          }
-        }
-      }
-    },
-    "Pocity" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Feelings"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pocity"
           }
         }
       }
@@ -13615,22 +13775,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pod 16 rokov to vyžaduje zákon. Podľa mena ťa nikto nenájde, len cez ID tanečníka alebo QR kód."
-          }
-        }
-      }
-    },
-    "Podiel krížikov od porotcov v súťažiach z KSIS." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Share of judges' crosses in KSIS competitions."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podiel krížikov od porotcov v súťažiach z KSIS."
           }
         }
       }
@@ -18193,22 +18337,6 @@
         }
       }
     },
-    "Skvelé pocity a prelomy oproti únave, z poznámok Ako to bolo." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Great feelings and breakthroughs compared with tiredness, from your How it was notes."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skvelé pocity a prelomy oproti únave, z poznámok Ako to bolo."
-          }
-        }
-      }
-    },
     "Skvelý pocit" : {
       "localizations" : {
         "en" : {
@@ -20109,22 +20237,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Teplé"
-          }
-        }
-      }
-    },
-    "Teraz" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Now"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teraz"
           }
         }
       }
@@ -22159,22 +22271,6 @@
         }
       }
     },
-    "V Ako to bolo pridaj k pocitom aj tanec." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In How it was, add the dance to your feelings too."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V Ako to bolo pridaj k pocitom aj tanec."
-          }
-        }
-      }
-    },
     "V Apple Kalendári" : {
       "localizations" : {
         "en" : {
@@ -22267,22 +22363,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "V Režime raz zadáš, kedy trénuješ, a appka ti to pripomenie."
-          }
-        }
-      }
-    },
-    "V Súťažiach ulož krížiky porotcov zo súťaží tejto sezóny." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Competitions, save the judges' crosses from this season's competitions."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "V Súťažiach ulož krížiky porotcov zo súťaží tejto sezóny."
           }
         }
       }
@@ -26365,22 +26445,6 @@
         }
       }
     },
-    "Začiatok sezóny" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start of season"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Začiatok sezóny"
-          }
-        }
-      }
-    },
     "Zbaliť panel" : {
       "localizations" : {
         "en" : {
@@ -28443,22 +28507,6 @@
         }
       }
     },
-    "bez údajov" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "no data"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "bez údajov"
-          }
-        }
-      }
-    },
     "bodov" : {
       "localizations" : {
         "en" : {
@@ -30093,6 +30141,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ďalší mesiac"
+          }
+        }
+      }
+    },
+    "Ďalším tréningom začneš novú sériu." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your next training starts a new streak."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ďalším tréningom začneš novú sériu."
           }
         }
       }
