@@ -312,6 +312,8 @@ struct LibraryFigureDetailSheet: View {
         figure.name = nameText.trimmingCharacters(in: .whitespacesAndNewlines)
         figure.rhythm = rhythmText.trimmingCharacters(in: .whitespacesAndNewlines)
         figure.techniqueNotes = notesText
+        InstantNote.releaseRemoved(fromFigure: figure.id, notes: AttributedString(notesText),
+                                   videos: [figure.videoPath].compactMap { $0 }, in: modelContext)
         changed()
     }
 

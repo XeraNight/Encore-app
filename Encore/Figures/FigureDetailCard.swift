@@ -170,6 +170,7 @@ struct FigureDetailCard: View {
             noteEditor.video.stop()
             persistNotes()
             removeDeletedVoiceNotes()
+            releaseRemovedJournalNotes()
             playerGeneration += 1
             // Closed while writing: isWriting never turns false here, so the canvas gets its tab bar back now.
             onWritingChange?(false)
@@ -177,6 +178,8 @@ struct FigureDetailCard: View {
             playback.cardDidClose(nodeId: node.id)
         }
         .onChange(of: text) { scheduleSave() }
+        // "Z denníka" must not say "V figúre" about a note that was just deleted from the text.
+        .onChange(of: showJournal) { if showJournal { releaseRemovedJournalNotes() } }
         .onChange(of: node.notes) {
             // Changed from elsewhere (partner, coach, inbox): show it unless the user is typing.
             guard didLoadNotes, !isWriting else { return }
@@ -777,6 +780,12 @@ struct FigureDetailCard: View {
         try? modelContext.save()
     }
 
+    private func releaseRemovedJournalNotes() {
+        guard didLoadNotes else { return }
+        let videos = [node.videoPath, node.activeTargetVideoPath].compactMap { $0 } + node.mediaVault.map(\.filePath)
+        InstantNote.releaseRemoved(fromFigure: node.id, notes: text, videos: videos, in: modelContext)
+    }
+
     /// Recordings deleted from the text leave the phone when the figure closes (undo works until then).
     private func removeDeletedVoiceNotes() {
         let kept = Set(RichNote.voiceNotes(in: text).map(\.fileName))
@@ -948,6 +957,38 @@ struct FigureDetailCard: View {
         playback.stop(nodeId: node.id)
     }
 
+}
+
+// MARK: - A Denník note in a figure
+extension InstantNote {
+    /// A note of which nothing is left in the figure it was added to (a routine's or the library's) goes back among
+    /// the new ones in Denník, without its badge.
+    static func releaseRemoved(fromFigure figureId: UUID, notes: AttributedString, videos: [String], in context: ModelContext) {
+        let descriptor = FetchDescriptor<InstantNote>(predicate: #Predicate { $0.linkedFigureId == figureId })
+        let removed = ((try? context.fetch(descriptor)) ?? []).filter { !$0.isStill(in: notes, videos: videos) }
+        guard !removed.isEmpty else { return }
+        removed.forEach { $0.backToNew() }
+        try? context.save()
+    }
+
+    /// Whether a figure still holds something of this note: more than half of its words (the dancer may reword it
+    /// there), a voice note of the same length (the figure keeps its own copy under another name), its video, or a
+    /// photo (a copy too).
+    func isStill(in figureNotes: AttributedString, videos: [String]) -> Bool {
+        let mine = Self.words(text)
+        if !mine.isEmpty, mine.intersection(Self.words(RichNote.plain(figureNotes))).count * 2 > mine.count { return true }
+        if audioPath != nil, RichNote.voiceNotes(in: figureNotes).contains(where: { abs($0.duration - (audioDuration ?? 0)) < 0.1 }) {
+            return true
+        }
+        if let videoPath, videos.contains(videoPath) || figureNotes.runs.contains(where: { $0.videoNote?.path == videoPath }) {
+            return true
+        }
+        return imagePath != nil && !RichNote.photos(in: figureNotes).isEmpty
+    }
+
+    private static func words(_ text: String) -> Set<String> {
+        Set(text.lowercased().split { !$0.isLetter && !$0.isNumber }.map(String.init))
+    }
 }
 
 // MARK: - Looping Player view helpers

@@ -101,6 +101,25 @@ struct NotePhotoAndFilterTests {
         #expect(TrainingJournalView.JournalFilter.unassigned.matches(note))
     }
 
+    /// The badge "V figúre" stayed after the dancer had deleted the note from the figure.
+    @Test func aNoteDeletedFromItsFigureIsNoLongerThere() {
+        let words = InstantNote(text: "Lakte hore v otočke")
+        #expect(words.isStill(in: AttributedString("Rám. Lakte hore v otočke!"), videos: []))
+        #expect(words.isStill(in: AttributedString("Lakte vyššie v otočke"), videos: []))
+        #expect(!words.isStill(in: AttributedString("Rám drž pevne."), videos: []))
+        #expect(!words.isStill(in: AttributedString(), videos: []))
+
+        let voice = InstantNote(audioPath: "a.m4a", audioDuration: 12.5)
+        let copy = NoteMedia.voice(VoiceNoteRef(fileName: "copy.m4a", duration: 12.5)).piece
+        #expect(voice.isStill(in: copy, videos: []))
+        #expect(!voice.isStill(in: AttributedString("text"), videos: []))
+
+        let video = InstantNote(videoPath: "v.mp4")
+        #expect(video.isStill(in: AttributedString(), videos: ["v.mp4"]))
+        #expect(video.isStill(in: NoteMedia.video(VideoNoteRef(path: "v.mp4", isPortrait: true)).piece, videos: []))
+        #expect(!video.isStill(in: AttributedString(), videos: ["other.mp4"]))
+    }
+
     @Test func aPhotoNoteReadsAsAPhoto() {
         #expect(InstantNote(imagePath: "p.jpg").previewText == "Fotka")
         #expect(InstantNote(imagePath: "p.jpg").kindIcon == "photo.fill")
