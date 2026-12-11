@@ -3,7 +3,8 @@ import Foundation
 import SwiftData
 @testable import Encore
 
-/// Vývoj: done and cancelled trainings per month of the season, hours per week with samotréning apart.
+/// Vývoj: done and cancelled trainings per month of the season, the last weeks as a calendar, the weekly streak and
+/// the dances worked on.
 @MainActor
 struct TrainingTrendsTests {
     private let cal = PlannerCalendar.calendar
@@ -30,18 +31,22 @@ struct TrainingTrendsTests {
         let trends = TrainingTrends(cadences: [weekly], sessions: [solo], logs: [cancelled], priorities: [],
                                     now: try date(2026, 10, 16, 12))
 
+        #expect(!trends.isEmpty)
         #expect(trends.months.map(\.done) == [4, 3])
         #expect(trends.months.map(\.cancelled) == [1, 0])
+        // The calendar has the last four weeks, this one at the end; each had its Tuesday training.
         #expect(trends.weeks.count == TrainingTrends.weekCount)
+        #expect(trends.weeks.allSatisfy { $0.days[1] == .trained })
         let lastWeek = try #require(trends.weeks.last)
-        #expect(lastWeek.otherMinutes == 60)
-        #expect(lastWeek.soloMinutes == 60)
-        #expect(trends.weeks.filter { $0.otherMinutes > 0 }.count == 6)
         #expect(lastWeek.days == [.free, .trained, .trained, .free, .free, .ahead, .ahead])
-        let cancelledWeek = try date(2026, 9, 7)
-        #expect(trends.weeks.first { $0.start == cancelledWeek }?.days[1] == .cancelled)
         // The cancelled week of 7 September ends the row: five weeks since.
         #expect(trends.weekStreak == 5)
+
+        // A cancelled training is a cross on its day, while the calendar still reaches it.
+        let early = TrainingTrends(cadences: [weekly], sessions: [solo], logs: [cancelled], priorities: [],
+                                   now: try date(2026, 9, 10, 12))
+        let cancelledWeek = try date(2026, 9, 7)
+        #expect(early.weeks.first { $0.start == cancelledWeek }?.days[1] == .cancelled)
 
         // On Monday morning, before this week's first training, the row still stands.
         let monday = TrainingTrends(cadences: [weekly], sessions: [solo], logs: [cancelled], priorities: [],
@@ -52,5 +57,35 @@ struct TrainingTrendsTests {
         let later = TrainingTrends(cadences: [weekly], sessions: [solo], logs: [cancelled], priorities: [],
                                    now: try date(2026, 10, 27, 12))
         #expect(later.weekStreak == 0)
+    }
+
+    /// The radar and the list of dances must agree: a training counts once for every dance its reflection names.
+    @Test func countsEveryDanceAReflectionNamesOnce() throws {
+        let schema = Schema([TrainingCadence.self, TrainingLogEntry.self, PlannedSession.self, LessonPriority.self])
+        let container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)])
+        let context = container.mainContext
+
+        // Rumba is the dance of the training and of its first feeling, so it counts once; Jive is the second feeling.
+        let first = TrainingLogEntry(day: try date(2026, 10, 6), cadenceId: nil, title: "Latina")
+        first.danceName = "Rumba"
+        first.moments = [TrainingMoment(feelingRaw: TrainingFeeling.great.rawValue, danceName: "Rumba", note: ""),
+                         TrainingMoment(feelingRaw: TrainingFeeling.tired.rawValue, danceName: "Jive", note: "")]
+        let second = TrainingLogEntry(day: try date(2026, 10, 13), cadenceId: nil, title: "Latina")
+        second.danceName = "Jive"
+        // A reflection of the last season does not count.
+        let old = TrainingLogEntry(day: try date(2026, 6, 2), cadenceId: nil, title: "Latina")
+        old.danceName = "Rumba"
+        for entry in [first, second, old] { context.insert(entry) }
+
+        let now = try date(2026, 10, 16, 12)
+        let trends = TrainingTrends(cadences: [], sessions: [], logs: [first, second, old], priorities: [], now: now)
+
+        #expect(trends.dances.map(\.dance) == ["Jive", "Rumba"])
+        #expect(trends.dances.map(\.count) == [2, 1])
+        #expect(trends.feelings[.great] == 1)
+        #expect(trends.feelings[.tired] == 1)
+
+        // Nothing at all: Vývoj has nothing to show yet.
+        #expect(TrainingTrends(cadences: [], sessions: [], logs: [], priorities: [], now: now).isEmpty)
     }
 }

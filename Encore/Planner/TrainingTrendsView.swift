@@ -1,24 +1,20 @@
-import Charts
 import SwiftData
 import SwiftUI
 
 // MARK: - Vývoj tréningov (Kalendár)
-/// The weeks and months behind "Tento týždeň": how many weeks in a row had a training, hours trained in the last
-/// 12 weeks (samotréning apart), each month of the season with trainings done and cancelled, the dances worked on
-/// most, how trainings felt and how many Top 3 items were ticked off. A training counts once it ended and was not
-/// cancelled, like in "Tento týždeň"; a weekly training counts from the day it was added.
+/// The weeks and months behind "Tento týždeň": how many weeks in a row had a training, the last weeks as a small
+/// calendar, each month of the season with trainings done and cancelled, the dances worked on most, how trainings
+/// felt and how many Top 3 items were ticked off. A training counts once it ended and was not cancelled, like in
+/// "Tento týždeň"; a weekly training counts from the day it was added.
 struct TrainingTrends: Equatable {
     /// What a day of the calendar shows; `ahead` is a day still to come.
     enum Day: Equatable { case trained, cancelled, free, ahead }
 
     struct Week: Identifiable, Equatable {
         let start: Date
-        let soloMinutes: Int
-        let otherMinutes: Int
         /// Monday to Sunday.
         let days: [Day]
         var id: Date { start }
-        var totalMinutes: Int { soloMinutes + otherMinutes }
     }
 
     struct Month: Identifiable, Equatable {
@@ -36,7 +32,8 @@ struct TrainingTrends: Equatable {
         var id: String { dance }
     }
 
-    static let weekCount = 12
+    /// The weeks of the small calendar, this one last: about a month. The row of weeks above it counts every week.
+    static let weekCount = 4
 
     let weeks: [Week]
     /// Weeks in a row with a training, up to this one.
@@ -49,7 +46,10 @@ struct TrainingTrends: Equatable {
     let prioritiesDone: Int
     let seasonStart: Date
 
-    var isEmpty: Bool { weeks.allSatisfy { $0.totalMinutes == 0 } && months.allSatisfy { $0.done + $0.cancelled == 0 } }
+    var isEmpty: Bool {
+        weeks.allSatisfy { $0.days.allSatisfy { $0 == .free || $0 == .ahead } }
+            && months.allSatisfy { $0.done + $0.cancelled == 0 }
+    }
 
     init(cadences: [TrainingCadence], sessions: [PlannedSession], logs: [TrainingLogEntry],
          priorities: [LessonPriority], now: Date = Date()) {
@@ -69,18 +69,12 @@ struct TrainingTrends: Equatable {
             return (done, over.count - done.count)
         }
 
-        var weekSolo: [Date: Int] = [:], weekOther: [Date: Int] = [:]
         var monthDone: [Date: Int] = [:], monthCancelled: [Date: Int] = [:]
         var marks: [Date: Day] = [:]
         var day = from
         while day <= today {
-            let monday = cal.date(byAdding: .day, value: 1 - PlannerCalendar.isoWeekday(of: day), to: day) ?? day
             let month = cal.date(from: cal.dateComponents([.year, .month], from: day)) ?? day
             let (done, cancelled) = ended(on: day)
-            for occurrence in done {
-                let minutes = Int(occurrence.end.timeIntervalSince(occurrence.start) / 60)
-                if occurrence.isSolo { weekSolo[monday, default: 0] += minutes } else { weekOther[monday, default: 0] += minutes }
-            }
             if day >= seasonStart {
                 monthDone[month, default: 0] += done.count
                 monthCancelled[month, default: 0] += cancelled
@@ -96,7 +90,7 @@ struct TrainingTrends: Equatable {
                 guard let date = cal.date(byAdding: .day, value: weekday, to: start), date <= today else { return .ahead }
                 return marks[date] ?? .free
             }
-            return Week(start: start, soloMinutes: weekSolo[start] ?? 0, otherMinutes: weekOther[start] ?? 0, days: days)
+            return Week(start: start, days: days)
         }
 
         func hasTraining(weekOf monday: Date) -> Bool {
@@ -131,7 +125,8 @@ struct TrainingTrends: Equatable {
             Month(start: $0, done: monthDone[$0] ?? 0, cancelled: monthCancelled[$0] ?? 0, reflections: monthReflections[$0] ?? 0)
         }
 
-        dances = Dictionary(grouping: seasonLogs.compactMap(\.danceName), by: { $0 })
+        // Counted like the radar: a training counts once for every dance its reflection names.
+        dances = Dictionary(grouping: seasonLogs.flatMap { Array($0.dancesNamed) }, by: { $0 })
             .map { DanceCount(dance: $0.key, count: $0.value.count) }
             .sorted { ($0.count, -DanceNames.rank($0.dance)) > ($1.count, -DanceNames.rank($1.dance)) }
         let moments = seasonLogs.flatMap(\.moments)
@@ -195,21 +190,17 @@ struct TrainingTrendsView: View {
 }
 
 struct TrainingTrendsContent: View {
-    /// The two series of the hours chart; the same words name them in the legend.
-    private static let trainingsSeries: String = String(localized: "Tréningy")
-    private static let soloSeries: String = String(localized: "Samotréning")
-
     let trends: TrainingTrends
 
-    private func hoursBar(week: Date, minutes: Int, series: String) -> some ChartContent {
-        BarMark(x: .value("Týždeň", week, unit: .weekOfYear), y: .value("Hodiny", Double(minutes) / 60))
-            .foregroundStyle(by: .value("Druh", series))
+    /// The feelings noted this season, in their usual order.
+    private var feelings: [TrainingFeeling] {
+        TrainingFeeling.allCases.filter { (trends.feelings[$0] ?? 0) > 0 }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             if trends.isEmpty {
-                Text("Keď budeš mať za sebou pár tréningov, uvidíš tu hodiny po týždňoch, mesiace sezóny a tance, ktoré riešiš najviac.")
+                Text("Keď budeš mať za sebou pár tréningov, uvidíš tu, ako chodíš na tréningy, mesiace sezóny a tance, ktoré riešiš najviac.")
                     .font(.subheadline)
                     .foregroundColor(.white.opacity(0.7))
                     .fixedSize(horizontal: false, vertical: true)
@@ -218,57 +209,14 @@ struct TrainingTrendsContent: View {
                     .homeCard(cornerRadius: 20)
             } else {
                 monthsSection
-                weeksSection
-                if !trends.dances.isEmpty || !trends.feelings.isEmpty || trends.prioritiesDone > 0 {
-                    seasonSection
-                }
+                if !trends.dances.isEmpty { dancesSection }
+                if !feelings.isEmpty { feelingsSection }
+                if trends.prioritiesDone > 0 { prioritiesSection }
             }
             Text("Tréning sa ráta, keď skončil a nie je zrušený. Týždenný tréning od dňa jeho pridania.")
                 .font(.caption)
                 .foregroundColor(.white.opacity(0.45))
                 .fixedSize(horizontal: false, vertical: true)
-        }
-    }
-
-    // MARK: Weeks
-    private var weeksSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: String(localized: "HODINY ZA \(TrainingTrends.weekCount) TÝŽDŇOV"), systemImage: "chart.bar.fill")
-            VStack(alignment: .leading, spacing: 10) {
-                Chart {
-                    ForEach(trends.weeks) { week in
-                        hoursBar(week: week.start, minutes: week.otherMinutes, series: Self.trainingsSeries)
-                        hoursBar(week: week.start, minutes: week.soloMinutes, series: Self.soloSeries)
-                    }
-                }
-                .chartForegroundStyleScale(domain: [Self.trainingsSeries, Self.soloSeries], range: [Color.white.opacity(0.75), Color.gold400])
-                .chartLegend(position: .bottom, alignment: .leading)
-                .chartYAxis {
-                    AxisMarks(position: .trailing) { value in
-                        AxisGridLine().foregroundStyle(ChartAxisText.grid)
-                        // "0,5 h" instead of a second "0 h" when the weeks are short.
-                        AxisValueLabel {
-                            ChartAxisText("\((value.as(Double.self) ?? 0).formatted(.number.precision(.fractionLength(0...1)))) h")
-                        }
-                    }
-                }
-                .chartXAxis {
-                    // Every third week, its date centred under its bar. The newest bar stands at the card's edge, where
-                    // a date had no room and was cut to "1…".
-                    AxisMarks(values: trends.weeks.enumerated().filter { $0.offset % 3 == 1 }
-                        .map { $0.element.start.addingTimeInterval(3 * 24 * 3600) }) { value in
-                        AxisValueLabel(anchor: .top) {
-                            if let date = value.as(Date.self),
-                               let week = trends.weeks.last(where: { $0.start <= date }) {
-                                ChartAxisText(week.start.formatted(.dateTime.day().month(.defaultDigits)))
-                            }
-                        }
-                    }
-                }
-                .frame(height: 190)
-            }
-            .padding(14)
-            .homeCard(cornerRadius: 20)
         }
     }
 
@@ -278,31 +226,8 @@ struct TrainingTrendsContent: View {
             HomeSectionHeader(title: String(localized: "MESIACE SEZÓNY"), systemImage: "calendar")
             VStack(spacing: 0) {
                 ForEach(trends.months.reversed()) { month in
-                    HStack(spacing: 12) {
-                        Text(month.start.formatted(.dateTime.month(.wide)).capitalized)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundColor(.white)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.75)
-                            .frame(width: 96, alignment: .leading)
-                        VStack(alignment: .leading, spacing: 4) {
-                            GeometryReader { geo in
-                                ZStack(alignment: .leading) {
-                                    Capsule().fill(Color.white.opacity(0.08))
-                                    Capsule()
-                                        .fill(LinearGradient(colors: [Color.gold400, Color.gold500], startPoint: .leading, endPoint: .trailing))
-                                        .frame(width: geo.size.width * (month.attendance ?? 0))
-                                }
-                            }
-                            .frame(height: 6)
-                            Text(monthDetail(month))
-                                .font(.caption2)
-                                .foregroundColor(Color.textSecondary)
-                        }
-                    }
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 10)
-                    .accessibilityElement(children: .combine)
+                    BarRow(title: month.start.formatted(.dateTime.month(.wide)).capitalized,
+                           fraction: month.attendance ?? 0, detail: monthDetail(month))
                     if month.id != trends.months.first?.id { HomeRowDivider() }
                 }
             }
@@ -319,63 +244,88 @@ struct TrainingTrendsContent: View {
         return parts.joined(separator: " · ")
     }
 
-    // MARK: Season
-    private var seasonSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HomeSectionHeader(title: String(localized: "TÁTO SEZÓNA"), systemImage: "sparkles")
-            VStack(alignment: .leading, spacing: 14) {
-                if trends.prioritiesDone > 0 {
-                    Label("Zvládnuté priority z Top 3: \(trends.prioritiesDone)", systemImage: "checkmark.seal.fill")
-                        .font(.subheadline.weight(.bold))
-                        .foregroundColor(Color.syncEmerald)
-                }
-                if !trends.dances.isEmpty {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("Najviac riešené tance")
-                            .font(.caption.weight(.bold))
-                            .foregroundColor(Color.textSecondary)
-                        ForEach(trends.dances.prefix(5)) { dance in
-                            HStack {
-                                Text(DanceNames.display(dance.dance))
-                                    .font(.subheadline.weight(.semibold))
-                                    .foregroundColor(.white)
-                                Spacer()
-                                Text("\(dance.count)×")
-                                    .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                    .monospacedDigit()
-                                    .foregroundColor(Color.gold300)
-                            }
-                        }
-                    }
-                }
-                if !trends.feelings.isEmpty {
-                    HStack(spacing: 10) {
-                        ForEach(TrainingFeeling.allCases) { feeling in
-                            VStack(spacing: 2) {
-                                Image(systemName: feeling.symbol).font(.title2).foregroundStyle(Color.gold400)
-                                Text("\(trends.feelings[feeling] ?? 0)")
-                                    .font(.system(.subheadline, design: .rounded).weight(.heavy))
-                                    .foregroundColor(.white)
-                                Text(feeling.title)
-                                    .font(.caption2)
-                                    .foregroundColor(Color.textSecondary)
-                                    .multilineTextAlignment(.center)
-                                if let top = trends.feelingDances[feeling] {
-                                    Text("najčastejšie \(DanceNames.display(top.dance)) \(top.count)×")
-                                        .font(.caption2.weight(.semibold))
-                                        .foregroundColor(Color.gold300)
-                                        .multilineTextAlignment(.center)
-                                }
-                            }
-                            .frame(maxWidth: .infinity)
-                            .accessibilityElement(children: .combine)
-                        }
-                    }
-                }
+    // MARK: This season
+    /// The five dances named most often, each with a bar against the busiest one: the same counts as the radar.
+    private var dancesSection: some View {
+        let top = Array(trends.dances.prefix(5))
+        let most = Double(max(top.first?.count ?? 1, 1))
+        return seasonCard(title: String(localized: "NAJVIAC RIEŠENÉ TANCE"), icon: "figure.dance") {
+            ForEach(top) { dance in
+                BarRow(title: DanceNames.display(dance.dance), fraction: Double(dance.count) / most,
+                       detail: String(localized: "\(dance.count)× na tréningu"))
+                if dance.id != top.last?.id { HomeRowDivider() }
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .homeCard(cornerRadius: 20)
         }
+    }
+
+    /// Each feeling noted this season with how often, and the dance it came with most.
+    private var feelingsSection: some View {
+        seasonCard(title: String(localized: "AKO SA TI TRÉNOVALO?"), icon: "face.smiling") {
+            ForEach(feelings) { feeling in
+                HomeRow(icon: feeling.symbol, title: feeling.title, subtitle: feelingDance(feeling),
+                        detail: "\(trends.feelings[feeling] ?? 0)×", showsChevron: false)
+                if feeling != feelings.last { HomeRowDivider() }
+            }
+        }
+    }
+
+    private func feelingDance(_ feeling: TrainingFeeling) -> String? {
+        trends.feelingDances[feeling].map { String(localized: "najčastejšie \(DanceNames.display($0.dance)) \($0.count)×") }
+    }
+
+    private var prioritiesSection: some View {
+        seasonCard(title: String(localized: "TOP 3 OD TRÉNERA"), icon: "list.number") {
+            HomeRow(icon: "checkmark.seal.fill", title: String(localized: "Zvládnuté priority"),
+                    detail: "\(trends.prioritiesDone)", showsChevron: false)
+        }
+    }
+
+    /// A card of what this season brought: the gold title with its icon, "Táto sezóna" on the right, rows in glass.
+    private func seasonCard<Rows: View>(title: String, icon: String, @ViewBuilder rows: () -> Rows) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HomeSectionHeader(title: title, systemImage: icon) {
+                Text("Táto sezóna")
+                    .font(.caption)
+                    .foregroundColor(Color.textSecondary)
+            }
+            VStack(spacing: 0) { rows() }
+                .homeCard(cornerRadius: 20)
+        }
+    }
+}
+
+/// A name, a gold bar and a line of words under it: one row of the months and of the dances.
+private struct BarRow: View {
+    let title: String
+    /// 0…1.
+    let fraction: Double
+    let detail: String
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Text(title)
+                .font(.subheadline.weight(.semibold))
+                .foregroundColor(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .frame(width: 96, alignment: .leading)
+            VStack(alignment: .leading, spacing: 4) {
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Color.white.opacity(0.08))
+                        Capsule()
+                            .fill(LinearGradient(colors: [Color.gold400, Color.gold500], startPoint: .leading, endPoint: .trailing))
+                            .frame(width: geo.size.width * fraction)
+                    }
+                }
+                .frame(height: 6)
+                Text(detail)
+                    .font(.caption2)
+                    .foregroundColor(Color.textSecondary)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .accessibilityElement(children: .combine)
     }
 }

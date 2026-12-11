@@ -3566,15 +3566,45 @@
     "Posledných %lld týždňov" : {
       "localizations" : {
         "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Last %lld weeks"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Last %lld week"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Last %lld weeks"
+                }
+              }
+            }
           }
         },
         "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Posledných %lld týždňov"
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Posledný %lld týždeň"
+                }
+              },
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Posledné %lld týždne"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Posledných %lld týždňov"
+                }
+              }
+            }
           }
         }
       }
@@ -4309,22 +4339,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dočítaj krížiky z KSIS"
-          }
-        }
-      }
-    },
-    "Druh" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Type"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Druh"
           }
         }
       }
@@ -5305,22 +5319,6 @@
         }
       }
     },
-    "HODINY ZA %lld TÝŽDŇOV" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HOURS OVER %lld WEEKS"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "HODINY ZA %lld TÝŽDŇOV"
-          }
-        }
-      }
-    },
     "Harmonogram" : {
       "localizations" : {
         "en" : {
@@ -5777,22 +5775,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Hodinu pred tréningom, po tréningu a pred súťažou."
-          }
-        }
-      }
-    },
-    "Hodiny" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hours"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hodiny"
           }
         }
       }
@@ -7137,22 +7119,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kde, napr. na konci Jive nohy nestíhali"
-          }
-        }
-      }
-    },
-    "Keď budeš mať za sebou pár tréningov, uvidíš tu hodiny po týždňoch, mesiace sezóny a tance, ktoré riešiš najviac." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Once you have a few training sessions behind you, you will see weekly hours, the months of the season and the dances you work on most here."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keď budeš mať za sebou pár tréningov, uvidíš tu hodiny po týždňoch, mesiace sezóny a tance, ktoré riešiš najviac."
           }
         }
       }
@@ -9727,22 +9693,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Najprv vyber tanec."
-          }
-        }
-      }
-    },
-    "Najviac riešené tance" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Most worked-on dances"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Najviac riešené tance"
           }
         }
       }
@@ -20831,22 +20781,6 @@
         }
       }
     },
-    "Tréningy" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Training"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tréningy"
-          }
-        }
-      }
-    },
     "Tréningy a súťaže" : {
       "localizations" : {
         "en" : {
@@ -21183,22 +21117,6 @@
         }
       }
     },
-    "TÁTO SEZÓNA" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "THIS SEASON"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "TÁTO SEZÓNA"
-          }
-        }
-      }
-    },
     "Táto sezóna" : {
       "localizations" : {
         "en" : {
@@ -21291,22 +21209,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Týždenný tréning"
-          }
-        }
-      }
-    },
-    "Týždeň" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Week"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Týždeň"
           }
         }
       }
@@ -28249,22 +28151,6 @@
         }
       }
     },
-    "Zvládnuté priority z Top 3: %lld" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top 3 priorities mastered: %lld"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zvládnuté priority z Top 3: %lld"
-          }
-        }
-      }
-    },
     "Zvuk" : {
       "localizations" : {
         "en" : {
@@ -31035,6 +30921,70 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "−%lld s"
+          }
+        }
+      }
+    },
+    "NAJVIAC RIEŠENÉ TANCE" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MOST WORKED-ON DANCES"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NAJVIAC RIEŠENÉ TANCE"
+          }
+        }
+      }
+    },
+    "AKO SA TI TRÉNOVALO?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HOW IS TRAINING GOING?"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AKO SA TI TRÉNOVALO?"
+          }
+        }
+      }
+    },
+    "Zvládnuté priority" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Priorities mastered"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zvládnuté priority"
+          }
+        }
+      }
+    },
+    "Keď budeš mať za sebou pár tréningov, uvidíš tu, ako chodíš na tréningy, mesiace sezóny a tance, ktoré riešiš najviac." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once you have a few training sessions behind you, you will see here how often you go, the months of the season and the dances you work on most."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keď budeš mať za sebou pár tréningov, uvidíš tu, ako chodíš na tréningy, mesiace sezóny a tance, ktoré riešiš najviac."
           }
         }
       }
