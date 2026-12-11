@@ -59,31 +59,32 @@ struct TrainingTrendsTests {
         #expect(later.weekStreak == 0)
     }
 
-    /// The radar and the list of dances must agree: a training counts once for every dance its reflection names.
-    @Test func countsEveryDanceAReflectionNamesOnce() throws {
+    /// Feelings count for this season only, and each one names the dance it came with most often.
+    @Test func countsThisSeasonsFeelingsAndTheirDances() throws {
         let schema = Schema([TrainingCadence.self, TrainingLogEntry.self, PlannedSession.self, LessonPriority.self])
         let container = try ModelContainer(for: schema, configurations: [ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)])
         let context = container.mainContext
 
-        // Rumba is the dance of the training and of its first feeling, so it counts once; Jive is the second feeling.
         let first = TrainingLogEntry(day: try date(2026, 10, 6), cadenceId: nil, title: "Latina")
-        first.danceName = "Rumba"
         first.moments = [TrainingMoment(feelingRaw: TrainingFeeling.great.rawValue, danceName: "Rumba", note: ""),
                          TrainingMoment(feelingRaw: TrainingFeeling.tired.rawValue, danceName: "Jive", note: "")]
         let second = TrainingLogEntry(day: try date(2026, 10, 13), cadenceId: nil, title: "Latina")
-        second.danceName = "Jive"
+        second.moments = [TrainingMoment(feelingRaw: TrainingFeeling.tired.rawValue, danceName: "Jive", note: ""),
+                          TrainingMoment(feelingRaw: TrainingFeeling.great.rawValue, danceName: nil, note: "")]
         // A reflection of the last season does not count.
         let old = TrainingLogEntry(day: try date(2026, 6, 2), cadenceId: nil, title: "Latina")
-        old.danceName = "Rumba"
+        old.moments = [TrainingMoment(feelingRaw: TrainingFeeling.great.rawValue, danceName: "Waltz", note: "")]
         for entry in [first, second, old] { context.insert(entry) }
 
         let now = try date(2026, 10, 16, 12)
         let trends = TrainingTrends(cadences: [], sessions: [], logs: [first, second, old], priorities: [], now: now)
 
-        #expect(trends.dances.map(\.dance) == ["Jive", "Rumba"])
-        #expect(trends.dances.map(\.count) == [2, 1])
-        #expect(trends.feelings[.great] == 1)
-        #expect(trends.feelings[.tired] == 1)
+        #expect(trends.feelings[.great] == 2)
+        #expect(trends.feelings[.tired] == 2)
+        #expect(trends.feelings[.breakthrough] == nil)
+        #expect(trends.feelingDances[.great] == TrainingTrends.DanceCount(dance: "Rumba", count: 1))
+        #expect(trends.feelingDances[.tired] == TrainingTrends.DanceCount(dance: "Jive", count: 2))
+        #expect(trends.feelingDances[.breakthrough] == nil)
 
         // Nothing at all: Vývoj has nothing to show yet.
         #expect(TrainingTrends(cadences: [], sessions: [], logs: [], priorities: [], now: now).isEmpty)

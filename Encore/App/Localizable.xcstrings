@@ -30925,22 +30925,6 @@
         }
       }
     },
-    "NAJVIAC RIEŠENÉ TANCE" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "MOST WORKED-ON DANCES"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "NAJVIAC RIEŠENÉ TANCE"
-          }
-        }
-      }
-    },
     "AKO SA TI TRÉNOVALO?" : {
       "localizations" : {
         "en" : {
@@ -30973,18 +30957,18 @@
         }
       }
     },
-    "Keď budeš mať za sebou pár tréningov, uvidíš tu, ako chodíš na tréningy, mesiace sezóny a tance, ktoré riešiš najviac." : {
+    "Keď budeš mať za sebou pár tréningov, uvidíš tu, ako chodíš na tréningy a ako ti ide sezóna." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Once you have a few training sessions behind you, you will see here how often you go, the months of the season and the dances you work on most."
+            "value" : "Once you have a few training sessions behind you, you will see here how often you go and how your season is going."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keď budeš mať za sebou pár tréningov, uvidíš tu, ako chodíš na tréningy, mesiace sezóny a tance, ktoré riešiš najviac."
+            "value" : "Keď budeš mať za sebou pár tréningov, uvidíš tu, ako chodíš na tréningy a ako ti ide sezóna."
           }
         }
       }

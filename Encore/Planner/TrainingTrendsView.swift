@@ -26,10 +26,9 @@ struct TrainingTrends: Equatable {
         var attendance: Double? { done + cancelled > 0 ? Double(done) / Double(done + cancelled) : nil }
     }
 
-    struct DanceCount: Identifiable, Equatable {
+    struct DanceCount: Equatable {
         let dance: String
         let count: Int
-        var id: String { dance }
     }
 
     /// The weeks of the small calendar, this one last: about a month. The row of weeks above it counts every week.
@@ -39,7 +38,6 @@ struct TrainingTrends: Equatable {
     /// Weeks in a row with a training, up to this one.
     let weekStreak: Int
     let months: [Month]
-    let dances: [DanceCount]
     let feelings: [TrainingFeeling: Int]
     /// The dance named most often with each feeling ("Únava: Jive 3×").
     let feelingDances: [TrainingFeeling: DanceCount]
@@ -125,10 +123,6 @@ struct TrainingTrends: Equatable {
             Month(start: $0, done: monthDone[$0] ?? 0, cancelled: monthCancelled[$0] ?? 0, reflections: monthReflections[$0] ?? 0)
         }
 
-        // Counted like the radar: a training counts once for every dance its reflection names.
-        dances = Dictionary(grouping: seasonLogs.flatMap { Array($0.dancesNamed) }, by: { $0 })
-            .map { DanceCount(dance: $0.key, count: $0.value.count) }
-            .sorted { ($0.count, -DanceNames.rank($0.dance)) > ($1.count, -DanceNames.rank($1.dance)) }
         let moments = seasonLogs.flatMap(\.moments)
         feelings = Dictionary(grouping: moments.compactMap(\.feeling), by: { $0 }).mapValues(\.count)
         feelingDances = Dictionary(grouping: moments.filter { $0.danceName != nil }, by: { $0.feeling })
@@ -200,7 +194,7 @@ struct TrainingTrendsContent: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 22) {
             if trends.isEmpty {
-                Text("Keď budeš mať za sebou pár tréningov, uvidíš tu, ako chodíš na tréningy, mesiace sezóny a tance, ktoré riešiš najviac.")
+                Text("Keď budeš mať za sebou pár tréningov, uvidíš tu, ako chodíš na tréningy a ako ti ide sezóna.")
                     .font(.subheadline)
                     .foregroundColor(.white.opacity(0.7))
                     .fixedSize(horizontal: false, vertical: true)
@@ -209,7 +203,6 @@ struct TrainingTrendsContent: View {
                     .homeCard(cornerRadius: 20)
             } else {
                 monthsSection
-                if !trends.dances.isEmpty { dancesSection }
                 if !feelings.isEmpty { feelingsSection }
                 if trends.prioritiesDone > 0 { prioritiesSection }
             }
@@ -245,19 +238,6 @@ struct TrainingTrendsContent: View {
     }
 
     // MARK: This season
-    /// The five dances named most often, each with a bar against the busiest one: the same counts as the radar.
-    private var dancesSection: some View {
-        let top = Array(trends.dances.prefix(5))
-        let most = Double(max(top.first?.count ?? 1, 1))
-        return seasonCard(title: String(localized: "NAJVIAC RIEŠENÉ TANCE"), icon: "figure.dance") {
-            ForEach(top) { dance in
-                BarRow(title: DanceNames.display(dance.dance), fraction: Double(dance.count) / most,
-                       detail: String(localized: "\(dance.count)× na tréningu"))
-                if dance.id != top.last?.id { HomeRowDivider() }
-            }
-        }
-    }
-
     /// Each feeling noted this season with how often, and the dance it came with most.
     private var feelingsSection: some View {
         seasonCard(title: String(localized: "AKO SA TI TRÉNOVALO?"), icon: "face.smiling") {
@@ -294,7 +274,7 @@ struct TrainingTrendsContent: View {
     }
 }
 
-/// A name, a gold bar and a line of words under it: one row of the months and of the dances.
+/// A name, a gold bar and a line of words under it: one month of the season.
 private struct BarRow: View {
     let title: String
     /// 0…1.
