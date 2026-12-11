@@ -3275,6 +3275,22 @@
         }
       }
     },
+    "Čo už je vo figúre, tam zostane." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What is already in a figure stays there."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Čo už je vo figúre, tam zostane."
+          }
+        }
+      }
+    },
     "DENNÍK" : {
       "localizations" : {
         "en" : {

@@ -13,9 +13,11 @@ struct JournalInsertSheet: View {
     let onUseVideo: (InstantNote, _ asModel: Bool) -> Void
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
     @Query(sort: \InstantNote.createdAt, order: .reverse) private var notes: [InstantNote]
     @StateObject private var player = VoiceNotePlayer()
     @State private var showJournal = false
+    @State private var noteToDelete: InstantNote?
 
     private var calendar: Calendar { PlannerCalendar.calendar }
 
@@ -59,9 +61,28 @@ struct JournalInsertSheet: View {
                 ToolbarItem(placement: .primaryAction) { Button("Celý denník") { showJournal = true } }
             }
             .sheet(isPresented: $showJournal) { TrainingJournalView() }
+            .confirmationDialog("Zmazať poznámku?", isPresented: Binding(get: { noteToDelete != nil }, set: { if !$0 { noteToDelete = nil } }),
+                                titleVisibility: .visible, presenting: noteToDelete) { note in
+                Button("Zmazať", role: .destructive) { delete(note) }
+                Button("Ponechať", role: .cancel) {}
+            } message: { note in
+                if note.reflection(in: modelContext) != nil {
+                    Text(InstantNote.reflectionDeleteWarning)
+                } else if note.isImported {
+                    Text("Čo už je vo figúre, tam zostane.")
+                } else {
+                    Text("Nedá sa to vrátiť.")
+                }
+            }
             .onDisappear { player.stop() }
         }
         .preferredColorScheme(.dark)
+    }
+
+    private func delete(_ note: InstantNote) {
+        player.stop()
+        withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { note.delete(in: modelContext) }
+        try? modelContext.save()
     }
 
     /// A video or a photo from Fotky goes into Denník and straight to its place in the notes.
@@ -101,6 +122,17 @@ struct JournalInsertSheet: View {
                         .font(.caption2.weight(.semibold))
                         .foregroundColor(Color.syncEmerald)
                 }
+                Button { noteToDelete = note } label: {
+                    Image(systemName: "trash")
+                        .font(.footnote)
+                        .foregroundColor(.white.opacity(0.55))
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.pressable(scale: 0.85))
+                .padding(.vertical, -14)
+                .padding(.trailing, -12)
+                .accessibilityLabel("Zmazať poznámku")
             }
             if note.hasText {
                 Text(note.text)
