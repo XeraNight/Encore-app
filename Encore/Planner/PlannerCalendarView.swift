@@ -17,7 +17,7 @@ struct TrainingOccurrence: Identifiable {
     let day: Date
 
     /// Days back a weekly training still shows without anything recorded, so a forgotten reflection
-    /// or "Vynechať" can be filled in. Older days show only what was recorded.
+    /// or "Tréning nebol" can be filled in. Older days show only what was recorded.
     static let missedDays = 7
 
     var id: String {
@@ -164,8 +164,8 @@ struct TrainingOccurrence: Identifiable {
 }
 
 // MARK: - Training card
-/// Time, title and place; Nejdem before the end, the reflection after it. A cancelled training is crossed
-/// out and can be restored.
+/// Time, title and place; Nejdem before the end, the reflection after it, which can also be left out. A
+/// cancelled training is crossed out and can be restored.
 struct TrainingOccurrenceCard: View {
     let occurrence: TrainingOccurrence
     let entry: TrainingLogEntry?
@@ -176,6 +176,11 @@ struct TrainingOccurrenceCard: View {
     private var status: TrainingStatus { entry?.status ?? .planned }
     private var hasEnded: Bool { Date() > occurrence.end }
     private var isCancelled: Bool { status == .skipped }
+    /// False for a training marked "Bez reflexie": attended, with nothing written about it.
+    private var hasReflection: Bool {
+        guard let entry else { return false }
+        return !entry.reflectionNote.isEmpty || !entry.moments.isEmpty || entry.danceName != nil || occurrence.goalOutcome != nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -230,10 +235,17 @@ struct TrainingOccurrenceCard: View {
         switch status {
         case .planned, .going:
             // A training counts unless cancelled, so there is nothing to confirm before it: only "Nejdem".
+            // After it the reflection can be left out without cancelling the training.
             if hasEnded {
-                HStack(spacing: 10) {
-                    pill(String(localized: "Zapísať reflexiu"), icon: "square.and.pencil", filled: true, action: onDebrief)
-                    pill(String(localized: "Vynechať"), icon: "xmark", filled: false) { onSetStatus(.skipped) }
+                VStack(alignment: .leading, spacing: 2) {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 10) { reflectionChoices }
+                        VStack(alignment: .leading, spacing: 8) { reflectionChoices }
+                    }
+                    HStack {
+                        Spacer()
+                        smallButton(String(localized: "Tréning nebol"), color: .white.opacity(0.7)) { onSetStatus(.skipped) }
+                    }
                 }
             } else {
                 HStack {
@@ -248,6 +260,21 @@ struct TrainingOccurrenceCard: View {
                     .foregroundColor(Color.textSecondary)
                 Spacer()
                 smallButton(String(localized: "Vrátiť"), color: Color.gold400) { onSetStatus(.planned) }
+            }
+        case .attended where !hasReflection:
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 14) {
+                    doneLabel
+                    Spacer(minLength: 0)
+                    doneChoices
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    doneLabel
+                    HStack(spacing: 14) {
+                        Spacer()
+                        doneChoices
+                    }
+                }
             }
         case .attended:
             VStack(alignment: .leading, spacing: 8) {
@@ -275,6 +302,27 @@ struct TrainingOccurrenceCard: View {
                 }
             }
         }
+    }
+
+    @ViewBuilder
+    private var reflectionChoices: some View {
+        pill(String(localized: "Zapísať reflexiu"), icon: "square.and.pencil", filled: true, action: onDebrief)
+        pill(String(localized: "Bez reflexie"), icon: "checkmark", filled: false) { onSetStatus(.attended) }
+    }
+
+    private var doneLabel: some View {
+        Label("Odtrénované", systemImage: "checkmark.circle.fill")
+            .font(.subheadline.weight(.bold))
+            .foregroundColor(Color.syncEmerald)
+    }
+
+    @ViewBuilder
+    private var doneChoices: some View {
+        // A deleted training has nothing to go back to.
+        if occurrence.hasTime {
+            smallButton(String(localized: "Vrátiť"), color: .white.opacity(0.7)) { onSetStatus(.planned) }
+        }
+        smallButton(String(localized: "Zapísať reflexiu"), color: Color.gold400, action: onDebrief)
     }
 
     private func pill(_ title: String, icon: String, filled: Bool, action: @escaping () -> Void) -> some View {

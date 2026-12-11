@@ -2811,6 +2811,22 @@
         }
       }
     },
+    "Bez reflexie" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No reflection"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bez reflexie"
+          }
+        }
+      }
+    },
     "Bez tanca" : {
       "localizations" : {
         "en" : {
@@ -11331,6 +11347,22 @@
         }
       }
     },
+    "Odtrénované" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odtrénované"
+          }
+        }
+      }
+    },
     "OK" : {
       "localizations" : {
         "en" : {
@@ -19617,6 +19649,22 @@
         }
       }
     },
+    "Tréning nebol" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Didn't happen"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tréning nebol"
+          }
+        }
+      }
+    },
     "TRIEDY" : {
       "localizations" : {
         "en" : {
@@ -24219,22 +24267,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vymazať videá z Encore?"
-          }
-        }
-      }
-    },
-    "Vynechať" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vynechať"
           }
         }
       }
