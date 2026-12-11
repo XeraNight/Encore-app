@@ -568,6 +568,8 @@ struct FigurePickerSheet: View {
     private func add(to item: FigureLibraryItem) {
         item.techniqueNotes = item.techniqueNotes.isEmpty ? trimmedText : item.techniqueNotes + "\n" + trimmedText
         note.linkedFigureId = item.id
+        // Sent to the cloud like any change: without this the next download of the library wrote the old text back.
+        FigureLibrarySync.push(item)
         finish()
     }
 }
