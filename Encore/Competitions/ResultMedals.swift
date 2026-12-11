@@ -4,7 +4,7 @@ import SwiftUI
 /// One circle per competition with the couple's place, a block per season, oldest first inside it. One gold for every
 /// place, never gold, silver and bronze: filled for the podium, outlined for a final below it. The tapped competition
 /// (the newest at first) is written out under the circles with the number of couples, so a 1st of 9 never looks like
-/// a 1st of 40.
+/// a 1st of 40. When the card opens, the circles come up one after another.
 struct ResultMedals: View {
     let results: [CompetitionResult]
     var titleSuffix = ""
@@ -12,6 +12,8 @@ struct ResultMedals: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pickedId: UUID?
+    /// Turns true when the card is on screen; the circles come up one after another from then on.
+    @State private var appeared = false
 
     private var picked: CompetitionResult? {
         results.first { $0.id == pickedId } ?? results.max { $0.date < $1.date }
@@ -29,6 +31,9 @@ struct ResultMedals: View {
 
     var body: some View {
         let seasons = seasons
+        // The circles come up in reading order, all within about 0.6 s however many there are.
+        let order = Dictionary(seasons.flatMap(\.results).enumerated().map { ($1.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let step = min(0.035, 0.6 / Double(max(order.count, 1)))
         VStack(alignment: .leading, spacing: 10) {
             HomeSectionHeader(title: String(localized: "AKO STE DOPADLI?") + titleSuffix, systemImage: "medal.fill")
             VStack(alignment: .leading, spacing: 16) {
@@ -40,7 +45,7 @@ struct ResultMedals: View {
                                 .foregroundColor(Color.textSecondary)
                         }
                         LazyVGrid(columns: [GridItem(.adaptive(minimum: 48), spacing: 8)], spacing: 8) {
-                            ForEach(season.results) { medal($0) }
+                            ForEach(season.results) { medal($0, order: order[$0.id] ?? 0, step: step) }
                         }
                     }
                 }
@@ -51,6 +56,10 @@ struct ResultMedals: View {
                 if let picked {
                     Button { open(picked) } label: { detail(picked) }
                         .buttonStyle(.pressable(scale: 0.98))
+                        // Last of all: the line about the newest competition comes in once the circles are there.
+                        .opacity(appeared || reduceMotion ? 1 : 0)
+                        .offset(y: appeared || reduceMotion ? 0 : 10)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.35).delay(Double(order.count) * step + 0.1), value: appeared)
                 }
             }
             .padding(14)
@@ -58,9 +67,10 @@ struct ResultMedals: View {
         }
         .animation(reduceMotion ? nil : .spring(response: 0.3, dampingFraction: 0.75), value: pickedId)
         .sensoryFeedback(.selection, trigger: pickedId)
+        .onAppear { appeared = true }
     }
 
-    private func medal(_ result: CompetitionResult) -> some View {
+    private func medal(_ result: CompetitionResult, order: Int, step: Double) -> some View {
         let isPodium = (result.placement ?? .max) <= 3
         let isFinal = !isPodium && result.rounds?.contains(where: \.isFinal) == true
         let isPicked = result.id == picked?.id
@@ -79,6 +89,7 @@ struct ResultMedals: View {
                 .scaleEffect(isPicked ? 1.08 : 1)
         }
         .buttonStyle(.pressable(scale: 0.88))
+        .popsIn(appeared, order: order, step: step, bouncy: isPodium)
         .accessibilityLabel(Text(verbatim: "\(headline(result)), \(result.displayName)"))
         .accessibilityAddTraits(isPicked ? .isSelected : [])
     }
