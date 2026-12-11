@@ -26,6 +26,8 @@ struct DisciplineStatsView: View {
     @State private var selectedResult: CompetitionResult?
     @State private var browser: KSISBrowserTarget?
     @State private var appeared = false
+    /// The crosses line starts to draw itself once it is on screen, not when the screen opens far above it.
+    @State private var lineDrawn = false
 
     private enum Scope: String, CaseIterable {
         case all, season, previous
@@ -258,7 +260,9 @@ struct DisciplineStatsView: View {
                 HomeSectionHeader(title: String(localized: "KRÍŽIKY V ČASE") + scopeSuffix, systemImage: "chart.xyaxis.line")
                 VStack(alignment: .leading, spacing: 10) {
                     chart(points)
-                        .opacity(appeared ? 1 : 0)
+                        .mask { WipeMask(progress: lineDrawn || reduceMotion ? 1 : 0) }
+                        .animation(reduceMotion ? nil : .easeInOut(duration: 1.0).delay(0.1), value: lineDrawn)
+                        .onScrollVisibilityChange(threshold: 0.4) { if $0 { lineDrawn = true } }
                     if let picked = results.first(where: { $0.id == pickedId }) {
                         Button { selectedResult = picked } label: {
                             CompetitionResultRow(result: picked, isMissingMarks: manager.isMissingMarks(picked))
@@ -580,6 +584,35 @@ struct DisciplineStatsView: View {
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .homeCard(cornerRadius: 20)
+    }
+}
+
+// MARK: - Line that draws itself
+/// Uncovers what it masks from the left, with a soft edge so a point fades in as the edge passes it: 0 shows
+/// nothing, 1 shows everything. Animating `progress` draws a chart's line from its first point to its last.
+struct WipeMask: View, Animatable {
+    var progress: Double
+
+    var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    var body: some View {
+        GeometryReader { proxy in
+            let width = max(proxy.size.width, 1)
+            let feather = min(36, width * 0.15)
+            // The soft edge runs from `edge - feather` to `edge`; at 1 the whole edge is past the right end.
+            let edge = progress * (width + feather)
+            LinearGradient(
+                stops: [
+                    .init(color: .black, location: 0),
+                    .init(color: .black, location: max(0, (edge - feather) / width)),
+                    .init(color: .clear, location: min(1, edge / width)),
+                ],
+                startPoint: .leading, endPoint: .trailing
+            )
+        }
     }
 }
 
