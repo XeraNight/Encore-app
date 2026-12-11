@@ -28,6 +28,8 @@ struct DisciplineStatsView: View {
     @State private var appeared = false
     /// The crosses line starts to draw itself once it is on screen, not when the screen opens far above it.
     @State private var lineDrawn = false
+    /// The points counted so far while the card opens; from 0 up to the real number.
+    @State private var shownPoints = 0
 
     private enum Scope: String, CaseIterable {
         case all, season, previous
@@ -122,6 +124,10 @@ struct DisciplineStatsView: View {
         }
         .onAppear {
             withAnimation(reduceMotion ? nil : .spring(response: 0.8, dampingFraction: 0.85).delay(0.1)) { appeared = true }
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 1.1).delay(0.25)) { shownPoints = standing.points ?? 0 }
+        }
+        .onChange(of: standing.points) { _, points in
+            withAnimation(reduceMotion ? nil : .easeOut(duration: 0.7)) { shownPoints = points ?? 0 }
         }
         .sheet(item: $selectedResult) { result in
             KSISResultDetailView(result: result) { url in
@@ -140,14 +146,14 @@ struct DisciplineStatsView: View {
                 .font(.system(size: 52, weight: .heavy, design: .rounded))
                 .foregroundColor(.white)
                 .frame(minWidth: 56)
+                .popsIn(appeared, order: 0, bouncy: true)
             VStack(alignment: .leading, spacing: 5) {
                 Text(couple.title)
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(.white)
                     .lineLimit(2)
                 HStack(spacing: 12) {
-                    Label(standing.points.map { String(localized: "\($0) bodov") } ?? String(localized: "– bodov"),
-                          systemImage: "star.fill")
+                    pointsLabel
                     Label("\(standing.finals.map(String.init) ?? "–") finále", systemImage: "rosette")
                 }
                 .font(.caption.weight(.bold))
@@ -163,6 +169,32 @@ struct DisciplineStatsView: View {
         .padding(16)
         .homeCard(cornerRadius: 20)
         .accessibilityElement(children: .combine)
+    }
+
+    /// The points roll up from 0 when the card opens. The finished text sits underneath, unseen, so nothing next to
+    /// it shifts while the number grows.
+    private var pointsLabel: some View {
+        let shown = reduceMotion ? (standing.points ?? 0) : shownPoints
+        return Label {
+            Text(verbatim: Self.pointsText(standing.points))
+                .monospacedDigit()
+                .hidden()
+                .overlay(alignment: .leading) {
+                    if standing.points == nil {
+                        Text(verbatim: Self.pointsText(nil))
+                    } else {
+                        CountingText(value: Double(shown)) { Self.pointsText($0) }
+                    }
+                }
+        } icon: {
+            Image(systemName: "star.fill")
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: Self.pointsText(standing.points)))
+    }
+
+    private static func pointsText(_ points: Int?) -> String {
+        points.map { String(localized: "\($0) bodov") } ?? String(localized: "– bodov")
     }
 
     // MARK: Period
@@ -613,6 +645,26 @@ struct WipeMask: View, Animatable {
                 startPoint: .leading, endPoint: .trailing
             )
         }
+    }
+}
+
+// MARK: - Number that counts up
+/// A number that runs through every value on its way instead of jumping: animate `value` and the digits count.
+struct CountingText: View, Animatable {
+    var value: Double
+    /// The text for one whole number, so a unit and its Slovak plural come along ("2 body", "5 bodov").
+    let text: (Int) -> String
+
+    var animatableData: Double {
+        get { value }
+        set { value = newValue }
+    }
+
+    var body: some View {
+        Text(verbatim: text(Int(value.rounded())))
+            .monospacedDigit()
+            .lineLimit(1)
+            .fixedSize()
     }
 }
 
