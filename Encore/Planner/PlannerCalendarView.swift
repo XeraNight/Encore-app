@@ -166,12 +166,34 @@ struct TrainingOccurrence: Identifiable {
 // MARK: - Training card
 /// Time, title and place; Nejdem before the end, the reflection after it, which can also be left out. A
 /// cancelled training is crossed out and can be restored.
+/// The check beside "Odtrénované". Right after the tap it draws itself into the circle like a stamp.
+private struct StampedCheck: View {
+    let draws: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var drawn = false
+
+    var body: some View {
+        Image(systemName: "checkmark.circle.fill")
+            // While active the check waits undrawn; switching it off draws it. It has to be on screen undrawn
+            // for a moment first, so the switch waits for the next turn of the main loop.
+            .symbolEffect(.drawOn, isActive: draws && !drawn && !reduceMotion)
+            .task {
+                guard draws, !drawn else { return }
+                try? await Task.sleep(for: .milliseconds(60))
+                drawn = true
+            }
+    }
+}
+
 struct TrainingOccurrenceCard: View {
     let occurrence: TrainingOccurrence
     let entry: TrainingLogEntry?
     let onSetStatus: (TrainingStatus) -> Void
     let onDebrief: () -> Void
     let onEdit: () -> Void
+
+    /// Set by the tap on "Bez reflexie", so only that tap stamps the check, not every time the card is shown.
+    @State private var stamps = false
 
     private var status: TrainingStatus { entry?.status ?? .planned }
     private var hasEnded: Bool { Date() > occurrence.end }
@@ -307,13 +329,20 @@ struct TrainingOccurrenceCard: View {
     @ViewBuilder
     private var reflectionChoices: some View {
         pill(String(localized: "Zapísať reflexiu"), icon: "square.and.pencil", filled: true, action: onDebrief)
-        pill(String(localized: "Bez reflexie"), icon: "checkmark", filled: false) { onSetStatus(.attended) }
+        pill(String(localized: "Bez reflexie"), icon: "checkmark", filled: false) {
+            stamps = true
+            onSetStatus(.attended)
+        }
     }
 
     private var doneLabel: some View {
-        Label("Odtrénované", systemImage: "checkmark.circle.fill")
-            .font(.subheadline.weight(.bold))
-            .foregroundColor(Color.syncEmerald)
+        Label {
+            Text("Odtrénované")
+        } icon: {
+            StampedCheck(draws: stamps)
+        }
+        .font(.subheadline.weight(.bold))
+        .foregroundColor(Color.syncEmerald)
     }
 
     @ViewBuilder
@@ -374,6 +403,8 @@ struct PlannerCalendarView: View {
     @State private var openResult: CompetitionResult?
     @State private var browser: KSISBrowserTarget?
     @State private var changeTick = 0
+    /// The status the last tap set, so marking a training as trained can feel different from the other changes.
+    @State private var lastSetStatus: TrainingStatus = .planned
 
     private static let calendar = PlannerCalendar.calendar
 
@@ -408,7 +439,7 @@ struct PlannerCalendarView: View {
                 selectedDay = Self.calendar.isDate(today, equalTo: newMonth, toGranularity: .month) ? today : newMonth
             }
         }
-        .sensoryFeedback(.selection, trigger: changeTick)
+        .sensoryFeedback(trigger: changeTick) { _, _ in lastSetStatus == .attended ? .success : .selection }
         .task { if results.results.isEmpty { await results.loadAllData() } }
         .onChange(of: results.results.map(\.id), initial: true) { _, _ in
             PlannedCompetition.linkDanced(competitions, to: results.results, context: modelContext)
@@ -645,6 +676,7 @@ struct PlannerCalendarView: View {
         withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
             occurrence.setStatus(status, logs: logs, context: modelContext)
         }
+        lastSetStatus = status
         changeTick += 1
     }
 
