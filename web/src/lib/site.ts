@@ -1,5 +1,5 @@
-// One place for everything the landing page states about the app. Prices and plan contents mirror the
-// iOS paywall (Encore/SubscriptionPaywallView.swift, EncoreProducts.storekit); change them together.
+// One place for everything the landing page states about the app. The app is free: no plans, prices or
+// subscriptions (decided 7. 12. 2026). Say only "zadarmo" / "free", never "forever".
 
 import type { Locale } from '@/components/LanguageProvider'
 
@@ -21,113 +21,6 @@ export const SCREENS: Record<'home' | 'canvas' | 'notes' | 'video' | 'plan' | 'c
   video: undefined,
   plan: '/screens/plan.jpg',
   competitions: '/screens/competitions.jpg',
-}
-
-export type Billing = 'monthly' | 'annual'
-
-export interface Plan {
-  name: 'Free' | 'Plus' | 'Premium'
-  tagline: string
-  price: Record<Billing, string>
-  /** Annual saving against twelve monthly payments, shown on the annual tab. */
-  annualSaving?: string
-  features: string[]
-  highlighted?: boolean
-}
-
-export const PLANS: Plan[] = [
-  {
-    name: 'Free',
-    tagline: 'Navždy zadarmo. Všetko podstatné na tréning.',
-    price: { monthly: '0 €', annual: '0 €' },
-    features: [
-      'Parket a jedna zostava na každý tanec',
-      'Poznámky, diktovanie a hlasové poznámky',
-      'Tréningový plán a kalendár',
-      'Výsledky a krížiky z KSIS',
-      'Záloha vlastných zostáv v cloude',
-      'Kópia zostavy pre partnera cez QR kód',
-    ],
-  },
-  {
-    name: 'Plus',
-    tagline: 'Pre páry, ktoré trénujú každý týždeň.',
-    price: { monthly: '5,99 €', annual: '49,99 €' },
-    annualSaving: 'ušetríš 30 %',
-    highlighted: true,
-    features: [
-      'Všetko z Free',
-      'Neobmedzené zostavy na každý tanec',
-      'Top 3 priority po lekcii: tri hlavné korekcie trénera na Domove',
-      'Moja sezóna: krížiky podľa tancov, finále a vývoj počas sezóny',
-      'Súťažný deň: tance v poradí a pri každom tvoje Top 3 pred kolom',
-      'Vývoj tréningov: hodiny po týždňoch, mesiace sezóny a zvládnuté priority',
-      'Strih hodinovej lekcie na jednotlivé figúry',
-      'Vzhľad: ikony appky, motívy lístka v Encore aj v Apple Peňaženke a rámiky profilovky',
-    ],
-  },
-  {
-    name: 'Premium',
-    tagline: 'Pre tých, ktorí chcú vidieť každý detail.',
-    price: { monthly: '14,99 €', annual: '129,99 €' },
-    annualSaving: 'ušetríš 28 %',
-    features: [
-      'Všetko z Plus',
-      'Porovnanie so vzorom: priesvitný vzor, olovnica, sklon ramien',
-      'Korekcie z porovnania uložené rovno k figúre',
-      'Časová os figúry: prvý a posledný záber vedľa seba',
-    ],
-  },
-]
-
-export const PLANS_EN: Plan[] = [
-  {
-    name: 'Free',
-    tagline: 'Free forever. Everything essential for practice.',
-    price: { monthly: '€0', annual: '€0' },
-    features: [
-      '2D floor plan and one routine per dance',
-      'Text notes, voice dictation, and audio notes',
-      'Practice planner and training calendar',
-      'Competition results and adjudicator marks from KSIS',
-      'Cloud backup of your routines and notes',
-      'Share a routine copy with your partner via QR code',
-    ],
-  },
-  {
-    name: 'Plus',
-    tagline: 'For couples who train every week.',
-    price: { monthly: '€5.99', annual: '€49.99' },
-    annualSaving: 'save 30%',
-    highlighted: true,
-    features: [
-      'Everything in Free',
-      'Unlimited routines for every dance',
-      'Top 3 post-lesson priorities: three key coach cues pinned on Home',
-      'My Season: recall marks by dance, finals, and season progression',
-      'Competition Day: dances in order with your Top 3 cues before each round',
-      'Training trends: weekly hours, season months, and completed priorities',
-      'Lesson Splitter: cut an hour-long lesson video into individual figures',
-      'Appearance: app icons, Encore & Apple Wallet card themes, and profile frames',
-    ],
-  },
-  {
-    name: 'Premium',
-    tagline: 'For dancers who want to see every detail.',
-    price: { monthly: '€14.99', annual: '€129.99' },
-    annualSaving: 'save 28%',
-    features: [
-      'Everything in Plus',
-      'Reference comparison: ghost overlay, plumb line, shoulder tilt',
-      'Comparison corrections saved straight to the figure',
-      'Figure timeline: first and latest clips side by side',
-    ],
-  },
-]
-
-export const PLANS_BY_LOCALE: Record<Locale, Plan[]> = {
-  sk: PLANS,
-  en: PLANS_EN,
 }
 
 export const FAQ: { q: string; a: string }[] = [
@@ -153,11 +46,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Môžem Encore používať zadarmo?',
-    a: 'Áno, navždy. Free obsahuje parket, poznámky, plán, výsledky z KSIS aj poslanie kópie zostavy partnerovi cez QR kód. Plus a Premium pridávajú neobmedzené zostavy, Top 3 priority a analýzu videa.',
-  },
-  {
-    q: 'Ako zruším predplatné?',
-    a: 'V Nastaveniach iPhonu ťukni na svoje meno, potom Predplatné a Encore. Predplatné platí do konca zaplateného obdobia a potom sa už neobnoví.',
+    a: 'Áno. Encore je zadarmo a všetko v appke je otvorené: zostavy, poznámky, kalendár, výsledky z KSIS aj nástroje na video.',
   },
   {
     q: 'Ako zmažem svoj účet?',
@@ -188,11 +77,7 @@ export const FAQ_EN: { q: string; a: string }[] = [
   },
   {
     q: 'Can I use Encore for free?',
-    a: 'Yes, forever. Free includes the 2D floor, notes, planner, KSIS results, and QR routine sharing with your partner. Plus and Premium add unlimited routines, Top 3 priorities, and video analysis tools.',
-  },
-  {
-    q: 'How do I cancel my subscription?',
-    a: 'Open iPhone Settings, tap your name, then Subscriptions and select Encore. Your plan remains active until the end of the current billing period and won’t renew afterward.',
+    a: 'Yes. Encore is free and everything in the app is open: routines, notes, calendar, KSIS results and the video tools.',
   },
   {
     q: 'How do I delete my account?',

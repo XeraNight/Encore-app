@@ -31,7 +31,7 @@ export default function TermsPageClient() {
                 Terms of Use &amp; End User License Agreement (EULA)
               </h1>
               <p className="mt-2 text-xs text-white/60">
-                Last updated: October 1, 2026 • Version 1.0 (iOS / Web)
+                Last updated: December 13, 2026 • Version 1.1 (iOS / Web)
               </p>
               <p className="mt-3 rounded-xl border border-[#FFE088]/20 bg-white/[0.05] px-4 py-2.5 text-xs text-white/70">
                 English translation provided for convenience. In the event of any discrepancy, the Slovak version is legally binding.
@@ -49,22 +49,8 @@ export default function TermsPageClient() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-semibold text-white">2. Subscriptions &amp; In-App Purchases (Apple StoreKit)</h2>
-              <p>
-                Encore offers a free tier (Free) and optional auto-renewing subscriptions (<strong>Encore Plus</strong> and <strong>Encore Premium</strong>):
-              </p>
-              <ul className="list-disc space-y-2 pl-5 text-zinc-300">
-                <li><strong>Billing:</strong> Payment is charged to your Apple ID account upon purchase confirmation.</li>
-                <li>
-                  <strong>Auto-renewal:</strong> Subscriptions renew automatically for the same price and period unless canceled at least 24 hours before the end of the current billing period.
-                </li>
-                <li>
-                  <strong>Management &amp; cancellation:</strong> You may manage or cancel your subscription anytime in iPhone Settings (<em>Settings → Your Apple ID → Subscriptions</em>).
-                </li>
-                <li>
-                  <strong>Refunds:</strong> All payments and refund requests are governed by Apple’s policies and handled directly through <code>reportaproblem.apple.com</code>.
-                </li>
-              </ul>
+              <h2 className="text-lg font-semibold text-white">2. Price</h2>
+              <p>Encore is free. The app has no purchases or subscriptions.</p>
             </section>
 
             <section className="space-y-3">
@@ -144,7 +130,7 @@ export default function TermsPageClient() {
                 Podmienky používania &amp; Licenčná zmluva (EULA)
               </h1>
               <p className="mt-2 text-xs text-white/60">
-                Posledná aktualizácia: 1. októbra 2026 • Verzia 1.0 (iOS / Web)
+                Posledná aktualizácia: 13. decembra 2026 • Verzia 1.1 (iOS / Web)
               </p>
             </div>
 
@@ -159,22 +145,8 @@ export default function TermsPageClient() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-semibold text-white">2. Predplatné a In-App platby (Apple StoreKit)</h2>
-              <p>
-                Encore ponúka bezplatnú verziu (Free) a voliteľné prémiové balíky s automatickým obnovovaním (<strong>Encore Plus</strong> a <strong>Encore Premium</strong>):
-              </p>
-              <ul className="list-disc space-y-2 pl-5 text-zinc-300">
-                <li><strong>Fakturácia:</strong> Platba sa zúčtuje na Váš účet Apple ID pri potvrdení nákupu.</li>
-                <li>
-                  <strong>Automatické obnovovanie:</strong> Predplatné sa automaticky obnovuje za rovnakú cenu a na rovnaké obdobie, pokiaľ ho nezrušíte najmenej 24 hodín pred uplynutím aktuálneho predplatného obdobia.
-                </li>
-                <li>
-                  <strong>Správa a zrušenie:</strong> Používateľ môže predplatné kedykoľvek spravovať alebo zrušiť v systémových nastaveniach iPhonu (<em>Nastavenia → Vaše Apple ID → Predplatné</em>).
-                </li>
-                <li>
-                  <strong>Vrátenie peňazí:</strong> Všetky platby a prípadné žiadosti o refundáciu podliehajú pravidlám spoločnosti Apple a vybavujú sa priamo cez portál <code>reportaproblem.apple.com</code>.
-                </li>
-              </ul>
+              <h2 className="text-lg font-semibold text-white">2. Cena</h2>
+              <p>Encore je zadarmo. Aplikácia neobsahuje nákupy ani predplatné.</p>
             </section>
 
             <section className="space-y-3">

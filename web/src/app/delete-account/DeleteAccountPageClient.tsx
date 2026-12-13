@@ -94,21 +94,6 @@ export default function DeleteAccountPageClient() {
                 <li>Spojenia, pozývacie tokeny a priradené registrácie Apple Peňaženky.</li>
               </ul>
             )}
-            <p className="text-xs text-white/60">
-              {isEn ? (
-                <>
-                  * If you have an active Encore Plus or Premium subscription through the Apple App Store, deleting your
-                  account does not automatically cancel Apple ID billing per Apple’s rules. Cancel your subscription in{' '}
-                  <em>iPhone Settings → Apple ID → Subscriptions</em>.
-                </>
-              ) : (
-                <>
-                  * Ak máš aktívne predplatné Encore Plus alebo Premium cez Apple App Store, zmazanie účtu v aplikácii
-                  podľa pravidiel Apple automaticky neruší fakturáciu v Apple ID. Predplatné zrušíš v{' '}
-                  <em>Nastavenia iPhonu → Apple ID → Predplatné</em>.
-                </>
-              )}
-            </p>
           </section>
 
           <section className="space-y-4">

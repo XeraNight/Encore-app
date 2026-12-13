@@ -31,7 +31,7 @@ export default function PrivacyPageClient() {
                 Privacy Policy
               </h1>
               <p className="mt-2 text-xs text-white/60">
-                Last updated: October 28, 2026 • Version 1.2 (iOS / Web)
+                Last updated: December 13, 2026 • Version 1.3 (iOS / Web)
               </p>
               <p className="mt-3 rounded-xl border border-[#FFE088]/20 bg-white/[0.05] px-4 py-2.5 text-xs text-white/70">
                 English translation provided for convenience. In the event of any discrepancy, the Slovak version is legally binding.
@@ -108,14 +108,14 @@ export default function PrivacyPageClient() {
                 Data is stored securely in <strong>Supabase</strong> under a valid Data Processing Agreement (DPA) on servers located in the European Union (Ireland). Traffic is encrypted with TLS/HTTPS and database access is protected by strict Row Level Security (RLS) policies. On iPhone, local data is isolated inside Apple’s Sandbox and auth sessions are stored in the system Keychain.
               </p>
               <p>
-                We do not store user profile photos or payment card details on our servers (subscriptions and payments are handled exclusively by Apple via StoreKit in the App Store). Cloud video sharing is disabled in version 1; training videos remain strictly in Photos on your iPhone.
+                We do not store user profile photos or payment card details on our servers. Cloud video sharing is disabled in version 1; training videos remain strictly in Photos on your iPhone.
               </p>
               <p>We use the following contracted processors to operate the service:</p>
               <ul className="list-disc space-y-2 pl-5">
                 <li><strong>Supabase</strong> (Ireland, EU): user accounts, authentication, text backups, and TLS-encrypted database.</li>
                 <li><strong>Cloudflare</strong> (EU data centers): domain management and network security.</li>
                 <li><strong>Resend</strong> (Ireland, EU): sending verification code and password recovery emails.</li>
-                <li><strong>Apple</strong> &amp; <strong>Google</strong>: Sign in with Apple or Google when chosen; subscription billing exclusively via Apple (App Store).</li>
+                <li><strong>Apple</strong> &amp; <strong>Google</strong>: Sign in with Apple or Google when chosen.</li>
                 <li><strong>Vercel</strong>: hosting and delivery of this website.</li>
                 <li><strong>PostHog</strong> (EU): cookieless, aggregated website statistics without visitor profiling. Note: PostHog is used strictly on this website — the Encore iOS app contains no analytics, telemetry, or PostHog SDK.</li>
                 <li><strong>Formspree</strong>: processes messages sent through the contact form on this website (name, email, message).</li>
@@ -176,7 +176,7 @@ export default function PrivacyPageClient() {
                 Zásady ochrany osobných údajov (Privacy Policy)
               </h1>
               <p className="mt-2 text-xs text-white/60">
-                Posledná aktualizácia: 28. 10. 2026 • Verzia 1.2 (iOS / Web)
+                Posledná aktualizácia: 13. 12. 2026 • Verzia 1.3 (iOS / Web)
               </p>
             </div>
 
@@ -250,14 +250,14 @@ export default function PrivacyPageClient() {
                 Dáta sú bezpečne ukladané v databáze <strong>Supabase</strong> s platnou zmluvou o spracovaní údajov (DPA) a servermi umiestnenými v Európskej únii (Írsko). Komunikácia je šifrovaná pomocou TLS/HTTPS a prístup k databáze chránia striktné bezpečnostné politiky Row Level Security (RLS). Na iPhone sú dáta izolované v systéme Apple Sandbox a autentifikačná relácia je bezpečne uložená v systémovej Kľúčenke (Keychain).
               </p>
               <p>
-                Aplikácia na servery neukladá žiadne profilové fotky používateľov ani žiadne údaje o nákupoch a platbách (predplatné a platby spracúva výhradne Apple cez StoreKit v App Store; Encore nemá prístup k platobným kartám). Zdieľanie videí je vo verzii 1 vypnuté; tréningové videá ostávajú výlučne vo Fotkách na Vašom iPhone.
+                Aplikácia na servery neukladá žiadne profilové fotky používateľov ani žiadne údaje o nákupoch a platbách. Zdieľanie videí je vo verzii 1 vypnuté; tréningové videá ostávajú výlučne vo Fotkách na Vašom iPhone.
               </p>
               <p>Na prevádzku služby využívame týchto zmluvných spracovateľov:</p>
               <ul className="list-disc space-y-2 pl-5">
                 <li><strong>Supabase</strong> (Írsko, EÚ): používateľské účty, autentifikácia, textové zálohy a databáza so šifrovaním TLS.</li>
                 <li><strong>Cloudflare</strong> (dátové centrá v EÚ): správa domény a bezpečnosť sieťovej infraštruktúry.</li>
                 <li><strong>Resend</strong> (Írsko, EÚ): odosielanie e-mailov s overovacím kódom a obnovou hesla.</li>
-                <li><strong>Apple</strong> a <strong>Google</strong>: prihlásenie cez Apple alebo Google, ak si ho zvolíte; platby predplatného spracúva výhradne Apple (App Store).</li>
+                <li><strong>Apple</strong> a <strong>Google</strong>: prihlásenie cez Apple alebo Google, ak si ho zvolíte.</li>
                 <li><strong>Vercel</strong>: hosting a prevádzka tejto webovej stránky a anonymná technická prevádzka.</li>
                 <li><strong>PostHog</strong> (EÚ): súhrnná anonymná štatistika používania webovej stránky bez cookies a bez profilovania návštevníkov. Upozorňujeme, že PostHog sa týka výlučne tejto webstránky – mobilná aplikácia Encore žiadnu analytiku, telemetriu ani PostHog neobsahuje a nepoužíva.</li>
                 <li><strong>Formspree</strong>: spracúva správy z kontaktného formulára na tejto webstránke (meno, e-mail, text správy).</li>

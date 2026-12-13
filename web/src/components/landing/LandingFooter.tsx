@@ -10,13 +10,11 @@ const PRODUCT_LINKS = {
   sk: [
     { href: '/#funkcie', label: 'Funkcie' },
     { href: '/#pre-koho', label: 'Pre koho' },
-    { href: '/#cennik', label: 'Cenník' },
     { href: '/#otazky', label: 'Otázky' },
   ],
   en: [
     { href: '/#funkcie', label: 'Features' },
     { href: '/#pre-koho', label: 'Who it’s for' },
-    { href: '/#cennik', label: 'Pricing' },
     { href: '/#otazky', label: 'FAQ' },
   ],
 } as const

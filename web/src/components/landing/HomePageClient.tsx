@@ -11,7 +11,6 @@ import ShowreelVideo from '@/components/landing/ShowreelVideo'
 import ChaosToOrderSection from '@/components/landing/ChaosToOrderSection'
 import FeatureSplitShowcase, { type SplitFeatureItem } from '@/components/landing/FeatureSplitShowcase'
 import AudienceTabs from '@/components/landing/AudienceTabs'
-import PricingSection from '@/components/landing/PricingSection'
 import Faq from '@/components/landing/Faq'
 import DownloadCTA from '@/components/landing/DownloadCTA'
 import LandingFooter from '@/components/landing/LandingFooter'
@@ -232,7 +231,7 @@ const STEPS_BY_LOCALE = {
     { title: 'Trénuj', text: 'Zostavy, poznámky a výsledky sa skladajú samy do jedného denníka.' },
   ],
   en: [
-    { title: 'Create your account', text: 'With email, Google, or Apple. Free forever.' },
+    { title: 'Create your account', text: 'With email, Google, or Apple. Free.' },
     { title: 'Connect your partner', text: 'Scan a QR code or enter a Dancer ID to link your partnership.' },
     { title: 'Hit the floor', text: 'Routines, coach notes, and competition results come together in one journal.' },
   ],
@@ -350,7 +349,7 @@ export default function HomePageClient() {
                 </a>
               </div>
               <p className="mt-5 text-sm text-white/65">
-                {isEn ? 'Free for iPhone · Optional Plus & Premium' : 'Zadarmo pre iPhone · Plus a Premium voliteľne'}
+                {isEn ? 'Free for iPhone' : 'Zadarmo pre iPhone'}
               </p>
             </div>
 
@@ -485,7 +484,6 @@ export default function HomePageClient() {
         </section>
 
         <AudienceTabs />
-        <PricingSection />
         <Faq />
         <DownloadCTA />
       </main>

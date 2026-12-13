@@ -21,8 +21,8 @@ const SUPPORT_FAQ = {
       a: 'V aplikácii otvor Profil → Členská karta a ťukni na „Pridať do Apple Peňaženky“. Karta slúži na rýchle spojenie s tanečníkmi v Encore cez QR kód a nie je oficiálnym preukazom SZTŠ.',
     },
     {
-      q: 'Ako zmažem účet alebo zruším predplatné?',
-      a: 'Účet zmažeš priamo v aplikácii v Profil → Nastavenia → Zmazať účet a osobné dáta (alebo podľa postupu na stránke Zmazanie účtu). Predplatné zrušíš v Nastaveniach iPhonu → Apple ID → Predplatné.',
+      q: 'Ako zmažem účet?',
+      a: 'Účet zmažeš priamo v aplikácii v Profil → Nastavenia → Zmazať účet a osobné dáta (alebo podľa postupu na stránke Zmazanie účtu).',
     },
   ],
   en: [
@@ -39,8 +39,8 @@ const SUPPORT_FAQ = {
       a: 'Open Profile → Member Card in Encore and tap "Add to Apple Wallet". The pass lets you connect quickly with other dancers via QR code and is not an official SZTŠ ID.',
     },
     {
-      q: 'How do I delete my account or cancel a subscription?',
-      a: 'Delete your account in-app via Profile → Settings → Delete account and personal data (or follow the steps on our Delete Account page). Manage or cancel subscriptions in iPhone Settings → Apple ID → Subscriptions.',
+      q: 'How do I delete my account?',
+      a: 'Delete your account in-app via Profile → Settings → Delete account and personal data (or follow the steps on our Delete Account page).',
     },
   ],
 } as const
