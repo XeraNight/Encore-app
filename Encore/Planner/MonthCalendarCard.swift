@@ -157,6 +157,9 @@ struct MonthCalendarCard: View {
             Text(monthTitle)
                 .font(.system(.title3, design: .rounded).weight(.heavy))
                 .foregroundColor(.white)
+                // One line for every month: a long name beside the Dnes button would otherwise wrap and push the grid down.
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
                 .contentTransition(.numericText(countsDown: direction < 0))
                 .accessibilityAddTraits(.isHeader)
 
