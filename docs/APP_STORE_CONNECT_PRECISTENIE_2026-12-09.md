@@ -5,6 +5,19 @@ Návod krok za krokom, ako pripraviť App Store Connect (ASC), aby sa verzia 1.0
 
 👤 robíš ty v ASC · 🧑‍💻 robím ja v kóde (po tvojom áno) · 🌐 robí Antigravity na webe · ✅ nič netreba
 
+## Stav 13. 12. 2026 (čo ešte bráni odoslaniu)
+
+| Vec | Stav 13. 12. | Kto |
+|---|---|---|
+| **Build** | **602** nahraný 13. 12. (všetko z 11. a 12. 12. vrátane animácií Súťaží a Kalendára). Vyber ho v §9. Na skutočnom iPhone neskúšaný. | ✅ / 👤 test |
+| **Web** | Ešte **nie je opravený**. Živé stránky 13. 12.: `/` má Cenník, Plus a Premium, 49,99 € a 129,99 €, „Navždy zadarmo“, „Áno, navždy“; `/terms` bod 2 o predplatnom; `/privacy` „predplatné a platby spracúva Apple cez StoreKit“; `/support` a `/delete-account` „Predplatné zrušíš v Nastaveniach…“ (`/delete-account` v tabuľke §1 chýbal). | 🌐 |
+| **Snímky obrazovky** | Neexistujú (v `Encore-promo/out/appstore` je len široký obrázok z §9 listingu). Bez aspoň jednej snímky ASC verziu neodošle. | 👤 + 🧑‍💻 |
+| **Demo účet** | Neviem, či existuje. Treba overený e-mail, heslo bez expirácie a pár ukážkových dát. | 👤 |
+| **Appka** | Overené v kóde 13. 12.: v 1 869 textoch nie je predplatné, cena ani „navždy“; povolenia (kamera, mikrofón, Fotky, reč, kalendár, Face ID) majú text SK aj EN; verzia 1.0; `ITSAppUsesNonExemptEncryption = false`; audio na pozadí len pre metronóm; v Prepojeniach je „Zablokovať“ aj „Nahlásiť používateľa“; v Nastaveniach „Zmazať účet a osobné dáta“ a „Stiahnuť moje dáta“. 500 testov prešlo. | ✅ |
+| **Vekové hodnotenie** | Nové otázky (Shared Location, Dating) treba vyplniť najneskôr do 12. 1. 2027 (§6). | 👤 |
+
+Web na `/privacy` uvádza PostHog „len pre webovú stránku, appka žiadnu analytiku nemá“. To sedí s appkou (App Privacy v §8 ostáva bez analytiky).
+
 Podklady: `docs/APP_STORE_LISTING_V1.md` (hotové texty a anglické poznámky pre review), `docs/ZADARMO_WEB_A_APP_STORE_2026-12-08.md`
 (zmeny webu a zmluvných textov), Apple stránky prečítané 9. 12. (odkazy na konci).
 
