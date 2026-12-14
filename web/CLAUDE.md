@@ -46,4 +46,4 @@ Premium iOS app (SwiftUI) plus a separate Next.js web app for competitive ballro
 
 - Competition data comes from KSIS (szts.ksis.eu). Read exactly what it shows. Never invent competition rules or class-promotion numbers from memory; use KSIS data or a rules table with a source and a date.
 - Dancer identity is the personal KSIS number. The pair number belongs to the current pair, not to the person.
-- Studio plan: the subscription belongs to the studio. "Trainer" is a role in a studio membership, not a separate account type.
+- The app is free (decided 7. 12. 2026): no plans, prices or subscriptions anywhere. Say only "zadarmo" / "free", never "forever". "Trainer" is a role, not a separate account type.
