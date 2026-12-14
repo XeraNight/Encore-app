@@ -101,12 +101,12 @@ function AuthConfirmContent() {
           {isEn ? 'Open Encore app' : 'Otvoriť aplikáciu Encore'}
         </a>
 
-        <Link
+        <a
           href={APP_STORE_PATH}
           className="inline-flex min-h-11 w-full items-center justify-center rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-3 text-sm font-semibold text-white/85 transition hover:border-[#FFE088]/40 hover:text-white"
         >
           {isEn ? 'Don’t have the app yet? Download on the App Store' : 'Ešte nemáš aplikáciu? Stiahnuť v App Store'}
-        </Link>
+        </a>
       </div>
 
       <div className="flex w-full justify-between border-t border-white/10 pt-4 text-xs text-white/60">

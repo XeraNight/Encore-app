@@ -1,14 +1,9 @@
 import { NextResponse } from 'next/server'
+import { APP_STORE_URL } from '@/lib/site'
 
-// MARK: - App Store Search / Direct App Link Redirect
-// Redirects to the Apple App Store search for "Encore" (or direct app ID if set in environment)
+// The site's own short link to Encore in the App Store (buttons and QR codes point here).
 export async function GET() {
-  const directAppId = process.env.NEXT_PUBLIC_APP_STORE_ID
-  const appStoreUrl = directAppId 
-    ? `https://apps.apple.com/app/id${directAppId}`
-    : (process.env.NEXT_PUBLIC_APP_STORE_URL || 'https://apps.apple.com/search?term=Encore')
-
-  return NextResponse.redirect(appStoreUrl, {
+  return NextResponse.redirect(APP_STORE_URL, {
     status: 307,
     headers: {
       'Cache-Control': 'no-cache',

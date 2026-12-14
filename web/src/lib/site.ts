@@ -7,7 +7,10 @@ export const SITE_URL = 'https://www.encore-sk.com'
 export const SUPPORT_EMAIL = 'support@encore-sk.com'
 export const OPERATOR = 'Jakub Kalina'
 
-/** Redirects to the App Store listing (set NEXT_PUBLIC_APP_STORE_ID on Vercel). */
+/** Encore in the App Store (its public Apple ID from App Store Connect). */
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6822448998'
+
+/** Our own short link to APP_STORE_URL, used by buttons and printed QR codes. */
 export const APP_STORE_PATH = '/download/ios'
 
 /**

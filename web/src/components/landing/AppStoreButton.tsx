@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { APP_STORE_PATH } from '@/lib/site'
 import { useLanguage } from '@/components/LanguageProvider'
 import { IconApple } from './Icons'
@@ -12,7 +11,8 @@ export default function AppStoreButton({ size = 'large' }: { size?: 'large' | 's
   const isEn = locale === 'en'
 
   return (
-    <Link
+    // A plain link: next/link would prefetch the redirect to apps.apple.com, which the CSP blocks.
+    <a
       href={APP_STORE_PATH}
       className={`group inline-flex items-center gap-3 rounded-2xl border border-white/25 bg-black text-white transition hover:border-white/50 active:scale-[0.97] ${
         large ? 'h-14 px-5' : 'h-10 px-3.5'
@@ -26,6 +26,6 @@ export default function AppStoreButton({ size = 'large' }: { size?: 'large' | 's
         </span>
         <span className={`font-semibold tracking-tight ${large ? 'text-[21px]' : 'text-[15px]'}`}>App Store</span>
       </span>
-    </Link>
+    </a>
   )
 }
