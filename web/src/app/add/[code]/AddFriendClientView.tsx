@@ -1,8 +1,9 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
 import { QRCodeSVG } from 'qrcode.react'
+import { useIsAppleMobile } from '@/lib/device'
 import { useDocumentTitle, useLanguage } from '@/components/LanguageProvider'
 import LanguageToggle from '@/components/LanguageToggle'
 
@@ -32,15 +33,9 @@ export default function AddFriendClientView({
     'Encore: Dancer Connection Invite',
   )
 
-  const [isIOS, setIsIOS] = useState(false)
+  const isIOS = useIsAppleMobile()
   const [copied, setCopied] = useState(false)
   const [redirecting, setRedirecting] = useState(false)
-
-  useEffect(() => {
-    const ua = navigator.userAgent || ''
-    const isAppleDevice = /iPhone|iPad|iPod/i.test(ua)
-    setIsIOS(isAppleDevice)
-  }, [])
 
   const copyToClipboard = async (text: string) => {
     try {

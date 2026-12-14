@@ -1,6 +1,15 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useHydrated } from '@/lib/device'
+
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)'
+
+function subscribeToMotion(onChange: () => void) {
+  const motion = window.matchMedia(REDUCED_MOTION)
+  motion.addEventListener('change', onChange)
+  return () => motion.removeEventListener('change', onChange)
+}
 
 /**
  * A short loop of the real app inside the phone frame (/video/app/app-<name>.webm, .mp4 and .jpg).
@@ -19,19 +28,15 @@ export default function PhoneVideo({
   active?: boolean
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [mounted, setMounted] = useState(false)
+  // The first client render matches the server's poster <img>; the <video> comes after hydration.
+  const mounted = useHydrated()
+  const reducedMotion = useSyncExternalStore(
+    subscribeToMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => false,
+  )
   const [visible, setVisible] = useState(false)
-  const [reducedMotion, setReducedMotion] = useState(false)
   const playing = mounted && active && visible && !reducedMotion
-
-  useEffect(() => {
-    setMounted(true)
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const read = () => setReducedMotion(motion.matches)
-    read()
-    motion.addEventListener('change', read)
-    return () => motion.removeEventListener('change', read)
-  }, [])
 
   useEffect(() => {
     if (!mounted) return

@@ -1,10 +1,11 @@
 'use client'
 
-import React, { useEffect, useState, Suspense } from 'react'
+import React, { useEffect, Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { APP_STORE_PATH } from '@/lib/site'
+import { useIsAppleMobile } from '@/lib/device'
 import { useDocumentTitle, useLanguage } from '@/components/LanguageProvider'
 import LanguageToggle from '@/components/LanguageToggle'
 
@@ -12,7 +13,7 @@ function AuthConfirmContent() {
   const { locale } = useLanguage()
   const isEn = locale === 'en'
   const searchParams = useSearchParams()
-  const [isIOS, setIsIOS] = useState(false)
+  const isIOS = useIsAppleMobile()
 
   useDocumentTitle('Overenie účtu · Encore', 'Account Verification · Encore')
 
@@ -24,18 +25,12 @@ function AuthConfirmContent() {
   const appSchemeUrl = `encore://auth-callback?type=${encodeURIComponent(type)}`
 
   useEffect(() => {
-    if (hasError) return
-    const ua = navigator.userAgent || ''
-    const isApple = /iPhone|iPad|iPod/i.test(ua)
-    setIsIOS(isApple)
-
-    if (isApple) {
-      const timer = setTimeout(() => {
-        window.location.href = appSchemeUrl
-      }, 500)
-      return () => clearTimeout(timer)
-    }
-  }, [appSchemeUrl, hasError])
+    if (hasError || !isIOS) return
+    const timer = setTimeout(() => {
+      window.location.href = appSchemeUrl
+    }, 500)
+    return () => clearTimeout(timer)
+  }, [appSchemeUrl, hasError, isIOS])
 
   if (hasError) {
     return (
