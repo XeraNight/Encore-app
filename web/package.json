@@ -16,7 +16,6 @@
     "clsx": "^2.1.1",
     "next": "16.3.0",
     "passkit-generator": "^3.6.1",
-    "posthog-js": "^1.433.2",
     "qrcode.react": "^4.2.0",
     "react": "19.2.8",
     "react-dom": "19.2.8",

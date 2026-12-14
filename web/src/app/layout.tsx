@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
 import './globals.css'
-import { PostHogProvider } from '@/components/PostHogProvider'
 import { LanguageProvider } from '@/components/LanguageProvider'
 import { Analytics } from '@vercel/analytics/next'
 
@@ -30,9 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="sk" className={`dark ${inter.variable}`}>
       <body className="font-sans antialiased bg-[#140206] text-[#F5F5F5] selection:bg-[#D4AF37]/30 selection:text-white">
-        <PostHogProvider>
-          <LanguageProvider>{children}</LanguageProvider>
-        </PostHogProvider>
+        <LanguageProvider>{children}</LanguageProvider>
         <Analytics />
       </body>
     </html>

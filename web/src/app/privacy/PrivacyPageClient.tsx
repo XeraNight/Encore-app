@@ -31,7 +31,7 @@ export default function PrivacyPageClient() {
                 Privacy Policy
               </h1>
               <p className="mt-2 text-xs text-white/60">
-                Last updated: December 13, 2026 • Version 1.3 (iOS / Web)
+                Last updated: December 14, 2026 • Version 1.3 (iOS / Web)
               </p>
               <p className="mt-3 rounded-xl border border-[#FFE088]/20 bg-white/[0.05] px-4 py-2.5 text-xs text-white/70">
                 English translation provided for convenience. In the event of any discrepancy, the Slovak version is legally binding.
@@ -117,7 +117,6 @@ export default function PrivacyPageClient() {
                 <li><strong>Resend</strong> (Ireland, EU): sending verification code and password recovery emails.</li>
                 <li><strong>Apple</strong> &amp; <strong>Google</strong>: Sign in with Apple or Google when chosen.</li>
                 <li><strong>Vercel</strong>: hosting and delivery of this website.</li>
-                <li><strong>PostHog</strong> (EU): cookieless, aggregated website statistics without visitor profiling. Note: PostHog is used strictly on this website — the Encore iOS app contains no analytics, telemetry, or PostHog SDK.</li>
                 <li><strong>Formspree</strong>: processes messages sent through the contact form on this website (name, email, message).</li>
               </ul>
             </section>
@@ -176,7 +175,7 @@ export default function PrivacyPageClient() {
                 Zásady ochrany osobných údajov (Privacy Policy)
               </h1>
               <p className="mt-2 text-xs text-white/60">
-                Posledná aktualizácia: 13. 12. 2026 • Verzia 1.3 (iOS / Web)
+                Posledná aktualizácia: 14. 12. 2026 • Verzia 1.3 (iOS / Web)
               </p>
             </div>
 
@@ -259,7 +258,6 @@ export default function PrivacyPageClient() {
                 <li><strong>Resend</strong> (Írsko, EÚ): odosielanie e-mailov s overovacím kódom a obnovou hesla.</li>
                 <li><strong>Apple</strong> a <strong>Google</strong>: prihlásenie cez Apple alebo Google, ak si ho zvolíte.</li>
                 <li><strong>Vercel</strong>: hosting a prevádzka tejto webovej stránky a anonymná technická prevádzka.</li>
-                <li><strong>PostHog</strong> (EÚ): súhrnná anonymná štatistika používania webovej stránky bez cookies a bez profilovania návštevníkov. Upozorňujeme, že PostHog sa týka výlučne tejto webstránky – mobilná aplikácia Encore žiadnu analytiku, telemetriu ani PostHog neobsahuje a nepoužíva.</li>
                 <li><strong>Formspree</strong>: spracúva správy z kontaktného formulára na tejto webstránke (meno, e-mail, text správy).</li>
               </ul>
             </section>

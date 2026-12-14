@@ -8,13 +8,11 @@ import { type NextRequest, NextResponse } from 'next/server'
 // ═══════════════════════════════════════════════════════════
 
 const isDev = process.env.NODE_ENV === 'development'
-const hasPostHog = Boolean(process.env.NEXT_PUBLIC_POSTHOG_KEY)
 
 const CONNECT_SOURCES = [
   "'self'",
   'https://iukblwlttvrcdclmlyxu.supabase.co',
   'wss://iukblwlttvrcdclmlyxu.supabase.co',
-  ...(hasPostHog ? ['https://eu.posthog.com', 'https://eu-assets.i.posthog.com'] : []),
 ].join(' ')
 
 const SECURITY_HEADERS: Record<string, string> = {
