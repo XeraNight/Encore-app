@@ -24,8 +24,6 @@ class AppDelegate: NSObject, UIApplicationDelegate {
 @main
 struct EncoreApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
-    /// Each account's own data on this iPhone; switching accounts switches the database.
-    @StateObject private var accounts = AccountStore.shared
 
     init() {
         MainActor.assumeIsolated {
@@ -38,7 +36,6 @@ struct EncoreApp: App {
     var body: some Scene {
         WindowGroup {
             RootAppView()
-                .modelContainer(accounts.container)
                 .preferredColorScheme(.dark)
                 .onOpenURL { url in
                     // 1. Google Sign-In redirect
@@ -280,5 +277,9 @@ struct RootAppView: View {
                 }
             }
         }
+        // Each account's own database, given here in the same update that swaps sign-in for the tabs. Given in the
+        // App's scene it arrived one update late: a new account's tabs read the previous account's notes and crashed
+        // once that database closed.
+        .modelContainer(accounts.container)
     }
 }
