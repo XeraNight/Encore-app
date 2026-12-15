@@ -204,6 +204,7 @@ struct RootAppView: View {
                 .zIndex(250)
             }
         }
+        .splitScreenEmbers()
         .animation(.easeInOut(duration: 0.32), value: isSplashActive)
         .animation(.easeInOut(duration: 0.32), value: standing.isAccountBanned)
         .animation(.easeInOut(duration: 0.32), value: authManager.isAuthenticated)
