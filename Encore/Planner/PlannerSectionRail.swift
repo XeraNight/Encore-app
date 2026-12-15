@@ -125,6 +125,7 @@ private struct PlannerSectionRailModifier: ViewModifier {
     @State private var current: PlannerStop?
     @State private var choice: PlannerRailChoice?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     func body(content: Content) -> some View {
         ScrollViewReader { proxy in
@@ -135,8 +136,9 @@ private struct PlannerSectionRailModifier: ViewModifier {
                 })
                 .onPreferenceChange(PlannerRailKey.self) { follow($0) }
                 .overlay(alignment: .trailing) {
-                    // With fewer than three parts there is nothing to jump between.
-                    if stops.count >= 3, let current {
+                    // With fewer than three parts there is nothing to jump between. On a wide screen the parts stand in two
+                    // columns side by side, not one under another, so there is no line to run along.
+                    if sizeClass != .regular, stops.count >= 3, let current {
                         PlannerSectionRail(stops: stops, current: current, dayIsToday: dayIsToday) { jump(to: $0, proxy) }
                     }
                 }

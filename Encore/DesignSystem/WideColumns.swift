@@ -6,6 +6,7 @@ import SwiftUI
 /// One layout switches its arrangement, so the views inside stay the same when the phone folds or unfolds: text being
 /// typed, focus and scroll position survive.
 struct WideColumns<Leading: View, Trailing: View>: View {
+    var alignment: HorizontalAlignment = .center
     var spacing: CGFloat = 18
     @ViewBuilder var leading: Leading
     @ViewBuilder var trailing: Trailing
@@ -15,12 +16,22 @@ struct WideColumns<Leading: View, Trailing: View>: View {
     var body: some View {
         let layout = sizeClass == .regular
             ? AnyLayout(HStackLayout(alignment: .top, spacing: 24))
-            : AnyLayout(VStackLayout(spacing: spacing))
+            : AnyLayout(VStackLayout(alignment: alignment, spacing: spacing))
         layout {
-            VStack(spacing: spacing) { leading }
-                .frame(maxWidth: .infinity, alignment: .top)
-            VStack(spacing: spacing) { trailing }
-                .frame(maxWidth: .infinity, alignment: .top)
+            VStack(alignment: alignment, spacing: spacing) { leading }
+                .frame(maxWidth: .infinity, alignment: Alignment(horizontal: alignment, vertical: .top))
+            VStack(alignment: alignment, spacing: spacing) { trailing }
+                .frame(maxWidth: .infinity, alignment: Alignment(horizontal: alignment, vertical: .top))
         }
+    }
+}
+
+// MARK: - Button row width
+extension View {
+    /// A row of buttons that share its width (filters, a section switch) keeps a comfortable size on a wide screen and
+    /// stands at the start of the row instead of stretching across it. A phone is narrower than the limit: no change.
+    func buttonRowWidth() -> some View {
+        frame(maxWidth: 480)
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

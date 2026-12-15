@@ -74,7 +74,8 @@ struct DancePlannerView: View {
                         Group {
                             switch section {
                             case .calendar:
-                                VStack(alignment: .leading, spacing: 24) {
+                                // On the open iPhone Duo the month and its day stand on the left, the rest on the right.
+                                WideColumns(alignment: .leading, spacing: 24) {
                                     PlannerCalendarView(
                                         cadences: cadences,
                                         logs: logs,
@@ -84,6 +85,7 @@ struct DancePlannerView: View {
                                         adding: $adding,
                                         onOpenRoutine: { section = .routine }
                                     )
+                                } trailing: {
                                     PlannerTodayView(hasPlan: !(cadences.isEmpty && sessions.isEmpty && competitions.isEmpty))
                                     PlannerCompetitionsView(competitions: competitions, part: .upcoming)
                                     PlannerWeekSummary(cadences: cadences, sessions: sessions, logs: logs)
@@ -239,6 +241,7 @@ struct DancePlannerView: View {
             }
         }
         .tourTarget(.calendarMode)
+        .buttonRowWidth()
         .padding(.horizontal, 20)
     }
 }
