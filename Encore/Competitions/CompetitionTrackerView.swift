@@ -32,18 +32,22 @@ struct CompetitionTrackerView: View {
 
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    dancerSection
-                    if let couple = manager.activeCouple {
-                        coupleSection(couple)
-                    }
-                    unsavedSection
-                    if let competition = todaysCompetition {
-                        competitionDaySection(competition)
-                    }
-                    marksReminder
+                    // On the open iPhone Duo the dancer and the couple stand on the left, the competitions on the right.
+                    WideColumns(alignment: .leading, spacing: 24) {
+                        dancerSection
+                        if let couple = manager.activeCouple {
+                            coupleSection(couple)
+                        }
+                        unsavedSection
+                    } trailing: {
+                        if let competition = todaysCompetition {
+                            competitionDaySection(competition)
+                        }
+                        marksReminder
 
-                    if showsLatestResults {
-                        latestResultsSection
+                        if showsLatestResults {
+                            latestResultsSection
+                        }
                     }
 
                     Text("Zdroj: KSIS (szts.ksis.eu). Oficiálne výsledky a body eviduje Slovenský zväz tanečného športu.")
