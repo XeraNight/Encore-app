@@ -284,10 +284,13 @@ struct HomeCaptureWorkspace: View {
                     Label(item.title, systemImage: item.iconName)
                         .font(.footnote.weight(.bold))
                         .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .minimumScaleFactor(0.75)
                         .foregroundColor(isSelected ? Color.obsidian900 : .white)
                         .padding(.vertical, 11)
-                        .padding(.horizontal, 14)
+                        .padding(.horizontal, 10)
+                        // Three equal shares of the row: a narrow column (the open iPhone Duo held upright) or large
+                        // text shrinks every title a little instead of cutting one of them.
+                        .frame(maxWidth: .infinity)
                         .background {
                             ZStack {
                                 Capsule().fill(Color.white.opacity(0.1))
