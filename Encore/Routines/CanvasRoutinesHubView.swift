@@ -6,6 +6,7 @@ import SwiftData
 public struct CanvasRoutinesHubView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.horizontalSizeClass) private var sizeClass
     @Query(sort: \Routine.updatedAt, order: .reverse) private var routines: [Routine]
 
     @State private var searchText = ""
@@ -62,6 +63,10 @@ public struct CanvasRoutinesHubView: View {
         }
     }
 
+    private var routineColumns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: sizeClass == .regular ? 2 : 1)
+    }
+
     private var statsText: String {
         let figures = routines.reduce(0) { $0 + $1.canvasNodes.count }
         return String(localized: "\(routines.count) zostáv") + " · " + String(localized: "\(figures) figúr")
@@ -83,7 +88,8 @@ public struct CanvasRoutinesHubView: View {
                         if filteredRoutines.isEmpty {
                             emptyState
                         } else {
-                            LazyVStack(spacing: 14) {
+                            // Two columns on the open iPhone Duo, one on a phone.
+                            LazyVGrid(columns: routineColumns, spacing: 14) {
                                 ForEach(filteredRoutines) { routine in
                                     RoutineCard(routine: routine) {
                                         selectedRoutineForCanvas = routine
@@ -250,6 +256,7 @@ public struct CanvasRoutinesHubView: View {
                     .accessibilityAddTraits(isSelected ? .isSelected : [])
                 }
             }
+            .buttonRowWidth()
 
             if !routines.isEmpty {
                 Text(statsText)
