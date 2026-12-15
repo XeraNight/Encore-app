@@ -67,25 +67,6 @@ struct RoutineCanvasView: View {
         BallroomFloorConfig.floorHeight + 2 * annotationMarginY // 1260 + 128 = 1388 pt
     }
     
-    /// Fallback size used only for the very first render frame, before GeometryReader
-    /// has measured real space. Looked up through the active window scene instead of
-    /// UIScreen.main (deprecated in iOS 26 for multi-scene environments).
-    private static var fallbackViewportSize: CGSize {
-        if let window = UIApplication.shared.connectedScenes
-            .compactMap({ $0 as? UIWindowScene })
-            .flatMap({ $0.windows })
-            .first(where: { $0.isKeyWindow }) ?? UIApplication.shared.connectedScenes
-            .compactMap({ $0 as? UIWindowScene })
-            .flatMap({ $0.windows })
-            .first {
-            let size = window.bounds.size
-            if size.width > 0 && size.height > 0 {
-                return size
-            }
-        }
-        return CGSize(width: 393, height: 852)
-    }
-    
     /// Pinch limit when zooming out: a bit further than "whole floor fits", so there is room around it.
     private func computedMinScale(for viewport: CGSize) -> CGFloat {
         max(fitScale(for: viewport) * 0.72, 0.2)
@@ -101,11 +82,9 @@ struct RoutineCanvasView: View {
 
     /// Scale at which the whole floor just fits the screen (used by the "fit" buttons).
     private func fitScale(for viewport: CGSize) -> CGFloat {
-        let fallback = Self.fallbackViewportSize
-        let w = viewport.width > 0 ? viewport.width : fallback.width
-        let h = viewport.height > 0 ? viewport.height : fallback.height
-        let availableW = max(w - 24, 280)
-        let availableH = max(h - Self.reservedTop - Self.reservedBottom, 320)
+        // Before the first measurement the size is zero and the minimums below hold.
+        let availableW = max(viewport.width - 24, 280)
+        let availableH = max(viewport.height - Self.reservedTop - Self.reservedBottom, 320)
         let fit = min(availableW / contentWidth, availableH / contentHeight)
         return max(fit, 0.35)
     }
@@ -184,7 +163,7 @@ struct RoutineCanvasView: View {
         )
         
         GeometryReader { geo in
-            let viewport = geo.size.width > 0 ? geo.size : Self.fallbackViewportSize
+            let viewport = geo.size
             let minScale = computedMinScale(for: viewport)
             let effectiveScale = min(max(scale * activeZoom, minScale), maxScale)
             
@@ -516,11 +495,11 @@ struct RoutineCanvasView: View {
             }
             .frame(width: viewport.width, height: viewport.height)
             .onAppear {
-                let initSize = geo.size.width > 0 ? geo.size : Self.fallbackViewportSize
-                viewportSize = initSize
-                if !hasInitializedView {
+                viewportSize = geo.size
+                // Without a measured size the first fit waits for onChange below.
+                if !hasInitializedView, geo.size.width > 0, geo.size.height > 0 {
                     hasInitializedView = true
-                    fitBallroomFloor(in: initSize, animated: false)
+                    fitBallroomFloor(in: geo.size, animated: false)
                 }
             }
             .onChange(of: geo.size) { oldSize, newSize in
