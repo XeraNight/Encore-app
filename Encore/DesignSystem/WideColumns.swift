@@ -26,6 +26,27 @@ struct WideColumns<Leading: View, Trailing: View>: View {
     }
 }
 
+// MARK: - Wide grid
+/// Cards in even columns: `phone` columns on a phone, `wide` on a wide screen (the open iPhone Duo), so cards keep a
+/// card size instead of stretching across the screen.
+struct WideGrid<Content: View>: View {
+    var phone = 1
+    var wide = 2
+    var spacing: CGFloat = 14
+    var rowSpacing: CGFloat?
+    @ViewBuilder var content: Content
+
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    var body: some View {
+        let count = sizeClass == .regular ? wide : phone
+        LazyVGrid(
+            columns: Array(repeating: GridItem(.flexible(), spacing: spacing, alignment: .top), count: count),
+            spacing: rowSpacing ?? spacing
+        ) { content }
+    }
+}
+
 // MARK: - Button row width
 extension View {
     /// A row of buttons that share its width (filters, a section switch) keeps a comfortable size on a wide screen and
