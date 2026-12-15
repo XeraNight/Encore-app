@@ -80,3 +80,13 @@ fixtures/*raw*.html
 
 # ── KSIS pages saved in Safari (real names): only anonymized copies in fixtures/ksis/ are committed ──
 Encore:ksis-samples/
+
+# ── Swift package lock (kept on purpose) ───────────────────
+# The exact package versions every build uses: builds stay reproducible and a version change shows up in a diff.
+!Encore.xcodeproj/project.xcworkspace/
+Encore.xcodeproj/project.xcworkspace/*
+!Encore.xcodeproj/project.xcworkspace/xcshareddata/
+Encore.xcodeproj/project.xcworkspace/xcshareddata/*
+!Encore.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+Encore.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/*
+!Encore.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
