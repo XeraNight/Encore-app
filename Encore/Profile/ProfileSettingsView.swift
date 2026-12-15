@@ -53,6 +53,7 @@ struct ProfileSettingsView: View {
                         .foregroundColor(Color.white.opacity(0.45))
                         .frame(maxWidth: .infinity)
                 }
+                .readableWidth()
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
                 .padding(.bottom, 120)

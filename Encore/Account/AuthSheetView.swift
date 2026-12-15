@@ -114,6 +114,7 @@ struct AuthSheetView: View {
                         legalLinks
                         Spacer(minLength: 12)
                     }
+                    .readableWidth()
                     .padding(.horizontal, 20)
                     .frame(minHeight: geometry.size.height)
                     .animation(.spring(response: 0.35, dampingFraction: 0.85), value: selectedTab)

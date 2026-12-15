@@ -35,3 +35,13 @@ extension View {
             .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+// MARK: - Readable width
+extension View {
+    /// A page of one column (a form, a list of settings) keeps a width that reads well and stands in the middle of a
+    /// wide screen, so a switch stays next to its label. A phone is narrower than the limit: no change.
+    func readableWidth() -> some View {
+        frame(maxWidth: 640)
+            .frame(maxWidth: .infinity)
+    }
+}
