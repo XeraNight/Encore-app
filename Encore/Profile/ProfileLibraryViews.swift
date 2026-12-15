@@ -16,8 +16,10 @@ struct ProfileRoutinesListView: View {
                     if routines.isEmpty {
                         ProfileEmptyState(icon: "rectangle.dashed", text: String(localized: "Zatiaľ nemáš žiadne zostavy."))
                     }
-                    ForEach(routines) { routine in
-                        RoutineCard(routine: routine) { routineToOpen = routine }
+                    WideGrid {
+                        ForEach(routines) { routine in
+                            RoutineCard(routine: routine) { routineToOpen = routine }
+                        }
                     }
                 }
                 .padding(20)
@@ -73,10 +75,12 @@ struct ProfileFiguresListView: View {
                         HomeSectionHeader(title: DanceNames.display(group.dance).uppercased(), count: group.figures.count)
                             .padding(.top, 12)
                             .padding(.horizontal, 4)
-                        ForEach(group.figures) { figure in
-                            Button { selectedFigure = figure } label: { figureRow(figure) }
-                                .buttonStyle(.pressable(scale: 0.97))
-                                .transition(.opacity.combined(with: .scale(scale: 0.97)))
+                        WideGrid(phone: 1, wide: 3, spacing: 10) {
+                            ForEach(group.figures) { figure in
+                                Button { selectedFigure = figure } label: { figureRow(figure) }
+                                    .buttonStyle(.pressable(scale: 0.97))
+                                    .transition(.opacity.combined(with: .scale(scale: 0.97)))
+                            }
                         }
                     }
                 }
@@ -225,36 +229,39 @@ struct ProfileMediaListView: View {
                     if nodesWithMedia.isEmpty && figuresWithMedia.isEmpty && dances.isEmpty {
                         ProfileEmptyState(icon: "tray", text: String(localized: "Zatiaľ tu nie sú videá ani poznámky."))
                     }
-                    if !nodesWithMedia.isEmpty {
-                        HomeRowGroup(title: String(localized: "Z MOJICH ZOSTÁV")) {
-                            ForEach(Array(nodesWithMedia.enumerated()), id: \.element.id) { index, node in
-                                if index > 0 { HomeRowDivider() }
-                                Button { selectedNode = node } label: {
-                                    mediaRow(node.figureName, node.routine?.name ?? String(localized: "Zostava"), video: node.videoPath != nil, note: hasText(node.notes))
+                    // On the open iPhone Duo the groups stand two side by side, one under the other on a phone.
+                    WideGrid(spacing: 22) {
+                        if !nodesWithMedia.isEmpty {
+                            HomeRowGroup(title: String(localized: "Z MOJICH ZOSTÁV")) {
+                                ForEach(Array(nodesWithMedia.enumerated()), id: \.element.id) { index, node in
+                                    if index > 0 { HomeRowDivider() }
+                                    Button { selectedNode = node } label: {
+                                        mediaRow(node.figureName, node.routine?.name ?? String(localized: "Zostava"), video: node.videoPath != nil, note: hasText(node.notes))
+                                    }
+                                    .buttonStyle(.pressable(scale: 0.98))
                                 }
-                                .buttonStyle(.pressable(scale: 0.98))
                             }
                         }
-                    }
-                    if !figuresWithMedia.isEmpty {
-                        HomeRowGroup(title: String(localized: "FIGÚRY")) {
-                            ForEach(Array(figuresWithMedia.enumerated()), id: \.element.id) { index, figure in
-                                if index > 0 { HomeRowDivider() }
-                                Button { selectedFigure = figure } label: {
-                                    mediaRow(figure.name, figure.danceName, video: figure.videoPath != nil, note: hasText(figure.techniqueNotes))
+                        if !figuresWithMedia.isEmpty {
+                            HomeRowGroup(title: String(localized: "FIGÚRY")) {
+                                ForEach(Array(figuresWithMedia.enumerated()), id: \.element.id) { index, figure in
+                                    if index > 0 { HomeRowDivider() }
+                                    Button { selectedFigure = figure } label: {
+                                        mediaRow(figure.name, figure.danceName, video: figure.videoPath != nil, note: hasText(figure.techniqueNotes))
+                                    }
+                                    .buttonStyle(.pressable(scale: 0.98))
                                 }
-                                .buttonStyle(.pressable(scale: 0.98))
                             }
                         }
-                    }
-                    if !dances.isEmpty {
-                        HomeRowGroup(title: String(localized: "TANCE")) {
-                            ForEach(Array(dances.enumerated()), id: \.element.id) { index, dance in
-                                if index > 0 { HomeRowDivider() }
-                                Button { selectedDance = dance } label: {
-                                    mediaRow(dance.name, dance.category == "Standard" ? String(localized: "Štandard") : String(localized: "Latina"), video: dance.videoPath != nil, note: hasText(dance.info))
+                        if !dances.isEmpty {
+                            HomeRowGroup(title: String(localized: "TANCE")) {
+                                ForEach(Array(dances.enumerated()), id: \.element.id) { index, dance in
+                                    if index > 0 { HomeRowDivider() }
+                                    Button { selectedDance = dance } label: {
+                                        mediaRow(dance.name, dance.category == "Standard" ? String(localized: "Štandard") : String(localized: "Latina"), video: dance.videoPath != nil, note: hasText(dance.info))
+                                    }
+                                    .buttonStyle(.pressable(scale: 0.98))
                                 }
-                                .buttonStyle(.pressable(scale: 0.98))
                             }
                         }
                     }
