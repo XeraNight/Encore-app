@@ -190,6 +190,7 @@ struct RoutineCanvasView: View {
             
             ZStack {
                 EllegancePageBackground()
+                    .ignoresSafeArea()
                     .allowsHitTesting(false)
                 
                 // 1. Gesture Receiver Spanning Edge-to-Edge Viewport (1:1 Touch Tracking for Canvas Pan & Zoom)
@@ -533,7 +534,10 @@ struct RoutineCanvasView: View {
                 }
             }
         }
-        .ignoresSafeArea()
+        // Top and bottom only: the floor and its buttons stay clear of what the system holds on a side (the clock,
+        // camera and tab bar column of an iPhone Duo, the Dynamic Island of an iPhone held sideways). The velvet
+        // still reaches under it.
+        .ignoresSafeArea(edges: .vertical)
         .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
 
