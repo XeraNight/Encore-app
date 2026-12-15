@@ -63,14 +63,15 @@ struct ContentView: View {
 
                                 // Everything under the logo. While the hub is open a tap here only closes it. The catcher
                                 // lies on this part alone: over the whole page it would take the taps of the hub's buttons.
-                                VStack(spacing: 18) {
+                                // On the open iPhone Duo the field and its buttons stand on the left, what was saved on the right.
+                                WideColumns(spacing: 18) {
                                     HomeCaptureWorkspace(
                                         fieldHeight: fieldHeight,
                                         isTyping: $isTyping,
                                         isCameraPresented: $showCameraModal
                                     )
                                     .id("capture")
-
+                                } trailing: {
                                     NotesInboxStrip(
                                         notes: sortedInbox,
                                         onOpenAll: { showNotesInbox = true },

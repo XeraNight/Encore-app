@@ -27,6 +27,7 @@ struct NotesInboxStrip: View {
     let onOpenNote: (InstantNote) -> Void
 
     @Environment(\.modelContext) private var modelContext
+    @Environment(\.horizontalSizeClass) private var sizeClass
     /// A note that is also a reflection asks first: deleting it deletes the reflection too.
     @State private var noteToConfirm: InstantNote?
 
@@ -70,7 +71,8 @@ struct NotesInboxStrip: View {
                     .padding(.vertical, 2)
                 }
                 .scrollTargetBehavior(.viewAligned)
-                .scrollClipDisabled()
+                // Cards slide out to the screen edge on a phone; in a column of a wide screen they stop at its edge.
+                .scrollClipDisabled(sizeClass != .regular)
             }
         }
         .animation(.spring(response: 0.38, dampingFraction: 0.8), value: notes.map(\.id))
