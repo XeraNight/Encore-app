@@ -99,7 +99,7 @@ struct VideoVaultView: View {
                         if filteredItems.isEmpty {
                             emptyVaultView
                         } else {
-                            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 14) {
+                            WideGrid(phone: 2, wide: 4, spacing: 12, rowSpacing: 14) {
                                 ForEach(filteredItems) { entry in
                                     videoCard(for: entry)
                                         .transition(.scale(scale: 0.95).combined(with: .opacity))
