@@ -25,52 +25,55 @@ struct StudioToolsView: View {
                 VStack(alignment: .leading, spacing: 22) {
                     header
 
-                    if showsCoachTools {
-                        HomeRowGroup(title: "TRÉNER") {
-                            toolRow(icon: "person.3.sequence.fill", title: "Moji zverenci",
-                                    subtitle: "Zostavy žiakov, poznámky trénera a priradenie figúr") { showCoachRoster = true }
-                        }
-                        .transition(.opacity)
-                    }
-
-                    HomeRowGroup(title: String(localized: "TRÉNING")) {
-                        toolRow(icon: "person.crop.rectangle.fill", title: String(localized: "Zrkadlo"),
-                                subtitle: String(localized: "Predná kamera na celú obrazovku, aj s prisvietením")) { showDanceMirror = true }
-                        HomeRowDivider()
-                        toolRow(icon: "metronome.fill", title: String(localized: "Metronóm a tempo"),
-                                subtitle: String(localized: "Klik pre všetkých 10 tancov, hrá aj popri hudbe")) { showDanceMetronome = true }
-                        HomeRowDivider()
-                        toolRow(icon: "person.line.dotted.person.fill", title: String(localized: "Porovnanie videí"),
-                                subtitle: String(localized: "Svoje video vedľa vzoru, v tom istom momente")) { showCompare = true }
-                        HomeRowDivider()
-                        toolRow(icon: "scissors", title: String(localized: "Strih lekcie na figúry"),
-                                subtitle: String(localized: "Dlhé video z lekcie rozdelíš na jednotlivé figúry")) { showSeminarSplitter = true }
-                    }
-
-                    if AppFeatures.coachTools {
-                        HomeRowGroup(title: "SEMINÁR") {
-                            NavigationLink {
-                                GuestRoutinesListView()
-                            } label: {
-                                HomeRow(icon: "key.fill", title: "Požičané zostavy",
-                                        subtitle: "Zostavy, ktoré ti tanečníci požičali kľúčom")
+                    // On the open iPhone Duo training tools stand on the left, the seminar and the hall on the right.
+                    WideColumns(alignment: .leading, spacing: 22) {
+                        if showsCoachTools {
+                            HomeRowGroup(title: "TRÉNER") {
+                                toolRow(icon: "person.3.sequence.fill", title: "Moji zverenci",
+                                        subtitle: "Zostavy žiakov, poznámky trénera a priradenie figúr") { showCoachRoster = true }
                             }
-                            .buttonStyle(.pressable(scale: 0.98))
+                            .transition(.opacity)
                         }
-                    }
 
-                    HomeRowGroup(title: String(localized: "SÁLA")) {
-                        HStack(spacing: 0) {
-                            HomeRow(
-                                icon: "tv.fill",
-                                title: String(localized: "Obrazovka v sále"),
-                                subtitle: String(localized: "AirPlay pošle videá, parket zrkadlíš z Ovládacieho centra."),
-                                showsChevron: false
-                            )
-                            AirPlayRoutePickerRepresentable(tintColor: UIColor(Color.gold400))
-                                .frame(width: 44, height: 44)
-                                .padding(.trailing, 10)
-                                .accessibilityLabel("Vybrať obrazovku")
+                        HomeRowGroup(title: String(localized: "TRÉNING")) {
+                            toolRow(icon: "person.crop.rectangle.fill", title: String(localized: "Zrkadlo"),
+                                    subtitle: String(localized: "Predná kamera na celú obrazovku, aj s prisvietením")) { showDanceMirror = true }
+                            HomeRowDivider()
+                            toolRow(icon: "metronome.fill", title: String(localized: "Metronóm a tempo"),
+                                    subtitle: String(localized: "Klik pre všetkých 10 tancov, hrá aj popri hudbe")) { showDanceMetronome = true }
+                            HomeRowDivider()
+                            toolRow(icon: "person.line.dotted.person.fill", title: String(localized: "Porovnanie videí"),
+                                    subtitle: String(localized: "Svoje video vedľa vzoru, v tom istom momente")) { showCompare = true }
+                            HomeRowDivider()
+                            toolRow(icon: "scissors", title: String(localized: "Strih lekcie na figúry"),
+                                    subtitle: String(localized: "Dlhé video z lekcie rozdelíš na jednotlivé figúry")) { showSeminarSplitter = true }
+                        }
+                    } trailing: {
+                        if AppFeatures.coachTools {
+                            HomeRowGroup(title: "SEMINÁR") {
+                                NavigationLink {
+                                    GuestRoutinesListView()
+                                } label: {
+                                    HomeRow(icon: "key.fill", title: "Požičané zostavy",
+                                            subtitle: "Zostavy, ktoré ti tanečníci požičali kľúčom")
+                                }
+                                .buttonStyle(.pressable(scale: 0.98))
+                            }
+                        }
+
+                        HomeRowGroup(title: String(localized: "SÁLA")) {
+                            HStack(spacing: 0) {
+                                HomeRow(
+                                    icon: "tv.fill",
+                                    title: String(localized: "Obrazovka v sále"),
+                                    subtitle: String(localized: "AirPlay pošle videá, parket zrkadlíš z Ovládacieho centra."),
+                                    showsChevron: false
+                                )
+                                AirPlayRoutePickerRepresentable(tintColor: UIColor(Color.gold400))
+                                    .frame(width: 44, height: 44)
+                                    .padding(.trailing, 10)
+                                    .accessibilityLabel("Vybrať obrazovku")
+                            }
                         }
                     }
                 }
