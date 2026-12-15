@@ -27,31 +27,35 @@ struct ProfileView: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 24) {
-                        header
-                        accountCard
-                        danceWorldSection
-                        HomeRowGroup(title: String(localized: "MÔJ LÍSTOK")) {
-                            NavigationLink { MemberCardScreen() } label: {
-                                HomeRow(icon: "wallet.pass.fill", title: String(localized: "Členský lístok"), subtitle: String(localized: "QR na prepojenie a Apple Peňaženka"))
+                        // On the open iPhone Duo who you are stands on the left, your card, library and settings on the right.
+                        WideColumns(alignment: .leading, spacing: 24) {
+                            header
+                            accountCard
+                            danceWorldSection
+                        } trailing: {
+                            HomeRowGroup(title: String(localized: "MÔJ LÍSTOK")) {
+                                NavigationLink { MemberCardScreen() } label: {
+                                    HomeRow(icon: "wallet.pass.fill", title: String(localized: "Členský lístok"), subtitle: String(localized: "QR na prepojenie a Apple Peňaženka"))
+                                }
+                                .buttonStyle(.pressable(scale: 0.98))
+                                HomeRowDivider()
+                                NavigationLink { AppearanceView() } label: {
+                                    HomeRow(icon: "paintpalette.fill", title: String(localized: "Vzhľad"), subtitle: String(localized: "Ikona appky, motív lístka a rámik profilovky"))
+                                }
+                                .buttonStyle(.pressable(scale: 0.98))
                             }
-                            .buttonStyle(.pressable(scale: 0.98))
-                            HomeRowDivider()
-                            NavigationLink { AppearanceView() } label: {
-                                HomeRow(icon: "paintpalette.fill", title: String(localized: "Vzhľad"), subtitle: String(localized: "Ikona appky, motív lístka a rámik profilovky"))
+                            librarySection
+                            HomeRowGroup {
+                                NavigationLink { TipsView() } label: {
+                                    HomeRow(icon: "lightbulb.fill", title: String(localized: "Tipy"), subtitle: String(localized: "Ako na to, a sprievodca znova"))
+                                }
+                                .buttonStyle(.pressable(scale: 0.98))
+                                HomeRowDivider()
+                                NavigationLink { ProfileSettingsView() } label: {
+                                    HomeRow(icon: "gearshape.fill", title: String(localized: "Nastavenia"), subtitle: String(localized: "Účet, prihlásenie, upozornenia, dáta a pomoc"))
+                                }
+                                .buttonStyle(.pressable(scale: 0.98))
                             }
-                            .buttonStyle(.pressable(scale: 0.98))
-                        }
-                        librarySection
-                        HomeRowGroup {
-                            NavigationLink { TipsView() } label: {
-                                HomeRow(icon: "lightbulb.fill", title: String(localized: "Tipy"), subtitle: String(localized: "Ako na to, a sprievodca znova"))
-                            }
-                            .buttonStyle(.pressable(scale: 0.98))
-                            HomeRowDivider()
-                            NavigationLink { ProfileSettingsView() } label: {
-                                HomeRow(icon: "gearshape.fill", title: String(localized: "Nastavenia"), subtitle: String(localized: "Účet, prihlásenie, upozornenia, dáta a pomoc"))
-                            }
-                            .buttonStyle(.pressable(scale: 0.98))
                         }
 
                         // Room for the tab bar
