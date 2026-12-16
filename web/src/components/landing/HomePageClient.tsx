@@ -410,21 +410,15 @@ export default function HomePageClient() {
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {VIDEO_TOOLS_BY_LOCALE[locale].map((tool, index) => (
                 <Reveal key={tool.eyebrow} delay={index * 90}>
-                  <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.07] transition hover:border-[#FFE088]/30">
-                    <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-white/10 bg-[radial-gradient(85%_70%_at_50%_42%,#6E0819_0%,#42040E_58%,#1E0207_100%)]">
-                      <div
-                        aria-hidden="true"
-                        className="absolute h-36 w-36 rounded-full border border-[#FFE088]/15 transition duration-500 group-hover:scale-110 motion-reduce:transition-none"
-                      />
-                      <tool.icon className="relative h-16 w-16 text-[#FFE088] transition duration-500 group-hover:scale-105 motion-reduce:transition-none" />
-                      <p className="absolute bottom-3 left-5 font-rounded text-[11px] font-black uppercase tracking-[0.14em] text-[#FFE088]">
-                        {tool.eyebrow}
-                      </p>
-                    </div>
-                    <div className="p-6">
-                      <h3 className="font-rounded text-xl font-bold text-white">{tool.title}</h3>
-                      <p className="mt-2 text-[15px] leading-relaxed text-white/75">{tool.text}</p>
-                    </div>
+                  <article className="group flex h-full flex-col rounded-[20px] border border-white/10 bg-white/[0.07] p-6 transition hover:border-[#FFE088]/30">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#5C0614] text-[#FFE088] transition duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                      <tool.icon className="h-6 w-6" />
+                    </span>
+                    <p className="mt-5 font-rounded text-[11px] font-black uppercase tracking-[0.14em] text-[#FFE088]">
+                      {tool.eyebrow}
+                    </p>
+                    <h3 className="font-rounded mt-2 text-xl font-bold text-white">{tool.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-white/75">{tool.text}</p>
                   </article>
                 </Reveal>
               ))}
