@@ -1,5 +1,12 @@
 import SwiftUI
 
+// MARK: - Wide page
+enum WidePage {
+    /// From this width a page is wide. The open iPhone Duo gives a page about 830 points held sideways and about 630
+    /// held upright, a large iPhone about 400: only the first holds two columns or a row of tiles that read well.
+    static let minimumWidth: CGFloat = 720
+}
+
 // MARK: - Wide columns
 /// A page's two parts side by side where the page is wide (the open iPhone Duo held sideways), one under the other
 /// where it is narrow (a phone, the open Duo held upright, a half in Split View), instead of one column stretched
@@ -23,11 +30,8 @@ struct WideColumns<Leading: View, Trailing: View>: View {
     }
 }
 
-/// Even columns side by side from `minimumWidth` on, one under the other below it.
+/// Even columns side by side on a wide page (`WidePage.minimumWidth`), one under the other on a narrower one.
 private struct ColumnsLayout: Layout {
-    /// The open iPhone Duo gives a page about 830 points held sideways and about 630 held upright, a large iPhone
-    /// about 400: only the first holds two columns that read well.
-    static let minimumWidth: CGFloat = 720
     /// Between the parts one under the other.
     let spacing: CGFloat
     /// Between the columns side by side.
@@ -69,7 +73,7 @@ private struct ColumnsLayout: Layout {
 
     /// Decided by the width offered, the same way while measuring and placing.
     private func isWide(_ proposal: ProposedViewSize) -> Bool {
-        (proposal.width ?? 0) >= Self.minimumWidth
+        (proposal.width ?? 0) >= WidePage.minimumWidth
     }
 
     private func columnWidth(_ width: CGFloat, count: Int) -> CGFloat {
