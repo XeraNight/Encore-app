@@ -70,7 +70,7 @@ const SPLIT_FEATURES_BY_LOCALE: Record<Locale, SplitFeatureItem[]> = {
       points: [
         'Orientácia podľa DLHEJ a KRÁTKEJ STENY so šípkami smeru tanca',
         'Vlastné názvy figúr (Feather Step, Bounce Fallaway, Trojkrok, Pletenec, Zášvih...)',
-        'Kreslenie na parket, zrkadlenie na obrazovku a zdieľanie zostavy partnerovi cez QR kód',
+        'Kreslenie na parket a zrkadlenie na obrazovku',
       ],
       screen: SCREENS.canvas,
       video: 'canvas',
@@ -136,7 +136,7 @@ const SPLIT_FEATURES_BY_LOCALE: Record<Locale, SplitFeatureItem[]> = {
       points: [
         'Aligned to LONG WALL and SHORT WALL with directional Line of Dance arrows',
         'Custom figure names (Feather Step, Bounce Fallaway, Natural Spin Turn, Open Hip Twist...)',
-        'Freehand floor drawing, screen mirroring, and instant QR routine sharing with your partner',
+        'Freehand floor drawing and screen mirroring',
       ],
       screen: SCREENS.canvas,
       video: 'canvas',

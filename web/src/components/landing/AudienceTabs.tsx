@@ -39,7 +39,6 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       video: '/video/promo/routine',
       videoAlt: 'Zostava na 2D parkete v aplikácii Encore',
       points: [
-        'Kópiu svojej zostavy na 2D parkete pošleš partnerovi cez QR kód za sekundu.',
         'Spojenie si môžeš označiť ako Pár (partner to potvrdí vo svojom Encore).',
         'Výsledky páru, body a krížiky porotcov z KSIS uložené jedným ťuknutím do histórie.',
       ],
@@ -67,7 +66,6 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       video: '/video/promo/routine',
       videoAlt: 'A routine on the 2D floor in the Encore app',
       points: [
-        'Send a copy of your 2D floor routine to your partner via QR code in one second.',
         'Link your partnership directly in Encore (confirmed by your partner in their app).',
         'Save your partnership’s competition results, points, and recall marks from KSIS in one tap.',
       ],

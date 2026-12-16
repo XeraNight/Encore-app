@@ -9,8 +9,8 @@ import { ContactForm } from '@/components/ContactForm'
 const SUPPORT_FAQ = {
   sk: [
     {
-      q: 'Ako funguje zálohovanie a zdieľanie zostáv?',
-      a: 'Keď si prihlásený do svojho účtu, tvoje vlastné zostavy, poznámky a knižnica figúr sa bezpečne zálohujú v cloude (Supabase EÚ) a máš ich aj na novom iPhone. Partnerovi pošleš kópiu zostavy cez QR kód za sekundu.',
+      q: 'Ako funguje zálohovanie zostáv?',
+      a: 'Keď si prihlásený do svojho účtu, tvoje vlastné zostavy, poznámky a knižnica figúr sa bezpečne zálohujú v cloude (Supabase EÚ) a máš ich aj na novom iPhone.',
     },
     {
       q: 'Funguje Encore aj v tanečnej sále bez signálu?',
@@ -27,8 +27,8 @@ const SUPPORT_FAQ = {
   ],
   en: [
     {
-      q: 'How do cloud backup and routine sharing work?',
-      a: 'When you’re signed in, your routines, notes, and figure library back up securely to the cloud (Supabase EU) so they’re ready on a new iPhone. You can send a copy of any routine to your partner via QR code in a second.',
+      q: 'How does cloud backup work?',
+      a: 'When you’re signed in, your routines, notes, and figure library back up securely to the cloud (Supabase EU) so they’re ready on a new iPhone.',
     },
     {
       q: 'Does Encore work in studios with no reception?',

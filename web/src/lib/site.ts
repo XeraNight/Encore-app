@@ -41,7 +41,7 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Kto vidí moje zostavy a videá?',
-    a: 'Tvoje zostavy a poznámky vidíš iba ty. Partnerovi môžeš poslať kópiu zostavy cez QR kód. Spojeniam sa po overení v KSIS zobrazia tvoje výsledky iba vtedy, ak si ich zdieľanie v Nastaveniach sám zapneš. Videá ostávajú v tvojich Fotkách.',
+    a: 'Tvoje zostavy a poznámky vidíš iba ty. Tvoje výsledky z KSIS uvidia spojenia iba vtedy, ak si v Nastaveniach zapneš Ukazovať moje výsledky spojeniam. Videá ostávajú v tvojich Fotkách.',
   },
   {
     q: 'Je Encore aj pre Android?',
@@ -72,7 +72,7 @@ export const FAQ_EN: { q: string; a: string }[] = [
   },
   {
     q: 'Who can see my routines and videos?',
-    a: 'Only you can see your routines and notes. You can share a copy of a routine with your partner via QR code. Connected dancers only see your verified KSIS results if you explicitly turn sharing on in Settings. Training videos stay in your Photos library.',
+    a: 'Only you can see your routines and notes. Your connections see your KSIS results only if you turn on Show my results to connections in Settings. Training videos stay in your Photos library.',
   },
   {
     q: 'Is Encore available on Android?',
