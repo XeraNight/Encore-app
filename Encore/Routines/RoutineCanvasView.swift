@@ -616,7 +616,7 @@ struct RoutineCanvasView: View {
                             routine.updatedAt = dbRoutine.updated_at
                             routine.lastModifiedBy = dbRoutine.last_modified_by
                         }
-                        reconcileNodes(with: dbNodes)
+                        routine.reconcileNodes(with: dbNodes, in: modelContext, keepingPositionOf: activelyDraggedNodeIDs)
                         Logger.canvas.info("Routine fully synchronized with remote DB.")
                     }
                 }
@@ -671,42 +671,11 @@ struct RoutineCanvasView: View {
               let (_, dbNodes) = await SupabaseSyncManager.shared.fetchRoutine(routine.id) else { return }
 
         await MainActor.run {
-            reconcileNodes(with: dbNodes)
+            routine.reconcileNodes(with: dbNodes, in: modelContext, keepingPositionOf: activelyDraggedNodeIDs)
             if userInitiated {
                 showToastNotification(message: String(localized: "Zostava obnovená ✓"))
             }
         }
-    }
-
-    /// Brings the figures in line with the server in place. Figures are never recreated, so local-only
-    /// data (the original video, formatting, rotation, the video vault) survives every sync.
-    /// An empty answer never wipes local figures.
-    private func reconcileNodes(with dbNodes: [DBCanvasNodeRow]) {
-        guard !dbNodes.isEmpty || routine.canvasNodes.isEmpty else { return }
-        var existingMap = Dictionary(routine.canvasNodes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        var newNodes: [CanvasNode] = []
-
-        for dbNode in dbNodes {
-            if let existing = existingMap.removeValue(forKey: dbNode.id) {
-                existing.apply(row: dbNode, includingPosition: !activelyDraggedNodeIDs.contains(existing.id))
-                newNodes.append(existing)
-            } else {
-                let node = CanvasNode(row: dbNode)
-                node.routine = routine
-                modelContext.insert(node)
-                newNodes.append(node)
-            }
-        }
-
-        for leftover in existingMap.values {
-            modelContext.delete(leftover)
-        }
-        routine.canvasNodes = newNodes
-        try? modelContext.save()
-        // The server's version is not a change of ours: only later edits here go up.
-        Task { await SyncLedger.shared.downloaded(dbNodes) }
-        // The figures came with their plain text only: their formatted notes (voice notes in them) come from the backup.
-        Task { await DeviceBackup.restoreFigureNotes(for: newNodes, in: modelContext) }
     }
 
     private func scheduleRemoteMoveSave() {

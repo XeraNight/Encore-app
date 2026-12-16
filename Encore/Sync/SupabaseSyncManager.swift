@@ -127,6 +127,40 @@ nonisolated struct RoutineSnapshot: Sendable {
     }
 }
 
+extension Routine {
+    /// Brings the figures in line with the server in place. Figures are never recreated, so local-only
+    /// data (the original video, formatting, rotation, the video vault) survives every sync.
+    /// An empty answer never wipes local figures. A figure being dragged keeps the position under the finger.
+    @MainActor
+    func reconcileNodes(with dbNodes: [DBCanvasNodeRow], in context: ModelContext, keepingPositionOf held: Set<UUID> = []) {
+        guard !dbNodes.isEmpty || canvasNodes.isEmpty else { return }
+        var existingMap = Dictionary(canvasNodes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var newNodes: [CanvasNode] = []
+
+        for dbNode in dbNodes {
+            if let existing = existingMap.removeValue(forKey: dbNode.id) {
+                existing.apply(row: dbNode, includingPosition: !held.contains(existing.id))
+                newNodes.append(existing)
+            } else {
+                let node = CanvasNode(row: dbNode)
+                node.routine = self
+                context.insert(node)
+                newNodes.append(node)
+            }
+        }
+
+        for leftover in existingMap.values {
+            context.delete(leftover)
+        }
+        canvasNodes = newNodes
+        try? context.save()
+        // The server's version is not a change of ours: only later edits here go up.
+        Task { await SyncLedger.shared.downloaded(dbNodes) }
+        // The figures came with their plain text only: their formatted notes (voice notes in them) come from the backup.
+        Task { await DeviceBackup.restoreFigureNotes(for: newNodes, in: context) }
+    }
+}
+
 extension CanvasNode {
     /// A figure that arrived from the server (realtime or refresh).
     convenience init(row: DBCanvasNodeRow) {
@@ -343,6 +377,29 @@ final class SupabaseSyncManager: Sendable {
         }
     }
     
+    /// The figures of several routines, a few routines per request so no answer reaches the server's row limit.
+    @SyncActor
+    func fetchNodes(ofRoutines routineIds: [UUID]) async -> [DBCanvasNodeRow]? {
+        guard let client else { return nil }
+        var rows: [DBCanvasNodeRow] = []
+        do {
+            for start in stride(from: 0, to: routineIds.count, by: 25) {
+                let ids = routineIds[start..<min(start + 25, routineIds.count)]
+                let chunk: [DBCanvasNodeRow] = try await client
+                    .from("canvas_nodes")
+                    .select()
+                    .in("routine_id", values: ids.map { $0.uuidString.lowercased() })
+                    .execute()
+                    .value
+                rows += chunk
+            }
+            return rows
+        } catch {
+            Logger.sync.error("Failed to fetch figures: \(error.localizedDescription, privacy: .public)")
+            return nil
+        }
+    }
+
     @SyncActor
     /// Deletes the routine on the server; offline it waits in the ledger and goes when the network is back,
     /// so a routine deleted on the plane does not come back with the next refresh.
@@ -395,6 +452,8 @@ final class SupabaseSyncManager: Sendable {
 
     /// Pull-to-refresh: what waits goes up first, then routines created elsewhere are added and ones changed
     /// elsewhere updated (newer wins). A routine still waiting here, or deleted here, is left alone.
+    /// Added and updated routines, and ones still without figures here, get their figures in the same pull,
+    /// so a new iPhone does not show "0 figúr" on every card until each canvas is opened.
     @MainActor
     func pullRoutines(into context: ModelContext) async {
         _ = await sendPending(in: context)
@@ -402,17 +461,23 @@ final class SupabaseSyncManager: Sendable {
         let local = (try? context.fetch(FetchDescriptor<Routine>())) ?? []
         let localById = Dictionary(local.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let deletedHere = Set(await SyncLedger.shared.deletedRoutineIds)
+        var needFigures: [Routine] = []
 
         for row in cloudRoutines where !deletedHere.contains(row.id) {
             if let existing = localById[row.id] {
-                guard row.updated_at > existing.updatedAt, !(await SyncLedger.shared.isPending(row.id)) else { continue }
-                existing.name = row.name
-                existing.danceName = row.dance_name
-                existing.danceCategory = row.dance_category
-                existing.updatedAt = row.updated_at
-                existing.lastModifiedBy = row.last_modified_by
+                guard !(await SyncLedger.shared.isPending(row.id)) else { continue }
+                if row.updated_at > existing.updatedAt {
+                    existing.name = row.name
+                    existing.danceName = row.dance_name
+                    existing.danceCategory = row.dance_category
+                    existing.updatedAt = row.updated_at
+                    existing.lastModifiedBy = row.last_modified_by
+                    needFigures.append(existing)
+                } else if existing.canvasNodes.isEmpty {
+                    needFigures.append(existing)
+                }
             } else {
-                context.insert(Routine(
+                let routine = Routine(
                     id: row.id,
                     name: row.name,
                     danceName: row.dance_name,
@@ -420,10 +485,21 @@ final class SupabaseSyncManager: Sendable {
                     createdAt: row.created_at,
                     updatedAt: row.updated_at,
                     lastModifiedBy: row.last_modified_by
-                ))
+                )
+                context.insert(routine)
+                needFigures.append(routine)
             }
         }
         try? context.save()
+
+        guard !needFigures.isEmpty,
+              let rows = await fetchNodes(ofRoutines: needFigures.map(\.id)) else { return }
+        let rowsByRoutine = Dictionary(grouping: rows, by: \.routine_id)
+        // A routine edited here while the figures were on their way keeps its own; it goes up first next time.
+        let pendingNow = Set(await SyncLedger.shared.pendingRoutineIds)
+        for routine in needFigures where !routine.isGone && !pendingNow.contains(routine.id) {
+            routine.reconcileNodes(with: rowsByRoutine[routine.id] ?? [], in: context)
+        }
     }
 
     @SyncActor
