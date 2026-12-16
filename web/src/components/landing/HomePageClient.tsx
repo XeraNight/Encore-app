@@ -32,13 +32,13 @@ const TRUST_BY_LOCALE: Record<Locale, { icon: Icon; label: string }[]> = {
     { icon: IconOffline, label: 'Funguje aj bez signálu v sále' },
     { icon: IconShield, label: 'Dáta na serveroch v EÚ' },
     { icon: IconNoAds, label: 'Bez reklám' },
-    { icon: IconPeople, label: 'Po slovensky aj anglicky · podpora KSIS' },
+    { icon: IconPeople, label: 'Po slovensky aj anglicky' },
   ],
   en: [
     { icon: IconOffline, label: 'Works offline in any studio' },
     { icon: IconShield, label: 'Hosted on EU servers' },
     { icon: IconNoAds, label: 'Zero ads' },
-    { icon: IconPeople, label: 'Built for Ballroom & Latin · KSIS ready' },
+    { icon: IconPeople, label: 'Built for Ballroom & Latin' },
   ],
 }
 
