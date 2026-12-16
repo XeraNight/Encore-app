@@ -1,17 +1,18 @@
 'use client'
 
 import { useState, type KeyboardEvent } from 'react'
-import Image from 'next/image'
 import { useLanguage, type Locale } from '@/components/LanguageProvider'
 import { IconCheck } from './Icons'
+import LoopVideo from './LoopVideo'
 
 interface AudienceItem {
   id: string
   label: string
   eyebrow: string
   title: string
-  image: string
-  imageAlt: string
+  /** A loop in /video/promo (.webm, .mp4 and the .jpg poster), 960 × 720. */
+  video: string
+  videoAlt: string
   points: string[]
 }
 
@@ -22,8 +23,8 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       label: 'Tanečník',
       eyebrow: 'SAMOTRÉNING A LEKCIE',
       title: 'Vieš, na čom pracuješ. Každý týždeň.',
-      image: '/images/hero_ballroom_floor.jpg',
-      imageAlt: 'Tanečné topánky a iPhone na parkete počas tréningu',
+      video: '/video/promo/metronome',
+      videoAlt: 'Knižnica figúr a metronóm v aplikácii Encore',
       points: [
         'Rýchly zápis po lekcii (Text, Hlas, Kamera) rovno k vybranému tancu v Denníku.',
         'Top 3 priority od trénera máš na Domove a pred súťažným kolom, kým ich nezvládneš.',
@@ -35,8 +36,8 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       label: 'Pár',
       eyebrow: 'TANEČNÝ PÁR A KSIS',
       title: 'Tanečný pár. Každý vo svojom mobile.',
-      image: '/images/training_couple.jpg',
-      imageAlt: 'Tanečný pár na parkete pozerá zostavu v iPhone',
+      video: '/video/promo/routine',
+      videoAlt: 'Zostava na 2D parkete v aplikácii Encore',
       points: [
         'Kópiu svojej zostavy na 2D parkete pošleš partnerovi cez QR kód za sekundu.',
         'Spojenie si môžeš označiť ako Pár (partner to potvrdí vo svojom Encore).',
@@ -50,8 +51,8 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       label: 'Dancer',
       eyebrow: 'SOLO PRACTICE & LESSONS',
       title: 'Know what you’re working on. Every week.',
-      image: '/images/hero_ballroom_floor.jpg',
-      imageAlt: 'Dance shoes and iPhone on the ballroom floor during practice',
+      video: '/video/promo/metronome',
+      videoAlt: 'Figure library and metronome in the Encore app',
       points: [
         '1-tap post-lesson capture (Text, Voice, Camera) tagged directly to the right dance in your Journal.',
         'Your coach’s Top 3 priorities stay pinned on Home and before each competition round until mastered.',
@@ -63,8 +64,8 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       label: 'Couple',
       eyebrow: 'PARTNERSHIP & KSIS',
       title: 'One couple. Each on their own iPhone.',
-      image: '/images/training_couple.jpg',
-      imageAlt: 'Ballroom couple reviewing a routine together on an iPhone',
+      video: '/video/promo/routine',
+      videoAlt: 'A routine on the 2D floor in the Encore app',
       points: [
         'Send a copy of your 2D floor routine to your partner via QR code in one second.',
         'Link your partnership directly in Encore (confirmed by your partner in their app).',
@@ -153,18 +154,7 @@ export default function AudienceTabs() {
           </ul>
         </div>
         <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] border border-white/10 bg-[#140206]">
-          <Image
-            key={audience.image}
-            src={audience.image}
-            alt={audience.imageAlt}
-            fill
-            sizes="(min-width: 1024px) 380px, 90vw"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140206]/70 via-transparent to-transparent"
-          />
+          <LoopVideo key={audience.video} src={audience.video} width={960} height={720} alt={audience.videoAlt} />
         </div>
       </div>
     </section>
