@@ -48,8 +48,8 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'Zatiaľ je Encore iba pre iPhone. Verziu pre Android plánujeme neskôr.',
   },
   {
-    q: 'Môžem Encore používať zadarmo?',
-    a: 'Áno. Encore je zadarmo a všetko v appke je otvorené: zostavy, poznámky, kalendár, výsledky z KSIS aj nástroje na video.',
+    q: 'Koľko Encore stojí?',
+    a: 'Nič. Encore je zadarmo a nemá žiadne nákupy ani predplatné.',
   },
   {
     q: 'Ako zmažem svoj účet?',
@@ -79,8 +79,8 @@ export const FAQ_EN: { q: string; a: string }[] = [
     a: 'Encore is currently iPhone-only. An Android version is planned for a future release.',
   },
   {
-    q: 'Can I use Encore for free?',
-    a: 'Yes. Encore is free and everything in the app is open: routines, notes, calendar, KSIS results and the video tools.',
+    q: 'How much does Encore cost?',
+    a: 'Nothing. Encore is free, with no purchases or subscriptions.',
   },
   {
     q: 'How do I delete my account?',
