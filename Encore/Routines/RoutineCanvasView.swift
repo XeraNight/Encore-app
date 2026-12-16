@@ -154,7 +154,8 @@ struct RoutineCanvasView: View {
         self._libraryItems = Query(filter: #Predicate<FigureLibraryItem> { $0.danceName == danceName })
     }
     
-    var body: some View {
+    /// The floor, its figures and every control laid over it, edge to edge from top to bottom.
+    @ViewBuilder private var canvasScreen: some View {
         let isStandard = routine.danceCategory.lowercased() == "standard"
         let accentColor = isStandard ? Color.standardBlue : Color.latinPink
         let visibleNodes = routine.canvasNodes.filter { $0.id != pendingDelete?.id }
@@ -333,121 +334,12 @@ struct RoutineCanvasView: View {
                 .clipped()
                 
                 // ── 3. Floating controls: drawing + AirPlay left, "+ Figúra" centre, view options right ──
-                VStack {
-                    Spacer()
-
-                    HStack(alignment: .bottom) {
-                        VStack(spacing: 12) {
-                            airPlayButton
-
-                            LiquidGlassCircleButton(
-                                icon: isDrawingMode ? "pencil.line" : "pencil",
-                                label: isDrawingMode ? String(localized: "Ukončiť kreslenie") : String(localized: "Kresliť po parkete"),
-                                isActive: isDrawingMode,
-                                activeColor: LuxuryTheme.latinCrimson
-                            ) {
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { isDrawingMode.toggle() }
-                            }
-                            .accessibilityIdentifier("canvas.draw")
-
-                            if isDrawingMode && !sketch.isEmpty {
-                                LiquidGlassCircleButton(icon: "arrow.uturn.backward", label: String(localized: "Vrátiť ťah"), size: 38) {
-                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { _ = sketch.popLast() }
-                                    saveSketch()
-                                }
-                                .transition(.scale.combined(with: .opacity))
-                                LiquidGlassCircleButton(icon: "trash", label: String(localized: "Zmazať kresbu"), size: 38) {
-                                    confirmClearSketch = true
-                                }
-                                .transition(.scale.combined(with: .opacity))
-                            }
-                        }
-
-                        Spacer()
-
-                        if isDrawingMode {
-                            sketchColorPicker
-                                .transition(.scale(scale: 0.8).combined(with: .opacity))
-                        } else {
-                            addFigureButton
-                                .accessibilityIdentifier("canvas.addFigure")
-                                .transition(.scale(scale: 0.8).combined(with: .opacity))
-                        }
-
-                        Spacer()
-
-                        VStack(spacing: 12) {
-                            LiquidGlassCircleButton(icon: "scope", label: String(localized: "Vycentrovať figúry")) {
-                                fitAllNodes()
-                            }
-                            .accessibilityIdentifier("canvas.fit")
-                            viewOptionsMenu
-                                .accessibilityIdentifier("canvas.viewOptions")
-                        }
-                    }
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, Self.controlsBottom(geo.safeAreaInsets.bottom))
-                    .animation(.spring(response: 0.32, dampingFraction: 0.8), value: isDrawingMode)
-                }
-                .frame(width: viewport.width, height: viewport.height)
+                floatingControls(bottom: Self.controlsBottom(geo.safeAreaInsets.bottom))
+                    .frame(width: viewport.width, height: viewport.height)
 
                 // ── 4. Top bar: back, title + live status, QR and more ──
-                VStack(spacing: 10) {
-                    // Buttons sit on the edges; the title is laid over the middle, so it is centred on the
-                    // screen (and with the status pill) no matter how many buttons each side has.
-                    HStack(alignment: .center, spacing: 10) {
-                        LiquidGlassCircleButton(icon: "chevron.left", label: String(localized: "Späť")) {
-                            if let onBack { onBack() } else { dismiss() }
-                        }
-                        .accessibilityIdentifier("canvas.back")
-
-                        Spacer(minLength: 0)
-
-                        moreMenu
-                            .accessibilityIdentifier("canvas.more")
-                    }
-                    .overlay {
-                        // Tapping the title renames the routine.
-                        Button {
-                            renameText = routine.name
-                            showRename = true
-                        } label: {
-                            VStack(spacing: 2) {
-                                HStack(spacing: 4) {
-                                    Text(routine.name)
-                                        .font(.system(.subheadline, design: .rounded).weight(.bold))
-                                        .foregroundColor(.white)
-                                        .lineLimit(1)
-                                    Image(systemName: "pencil")
-                                        .font(.caption2.weight(.bold))
-                                        .foregroundColor(Color.textSecondary)
-                                }
-                                Text(DanceNames.display(routine.danceName).uppercased())
-                                    .font(.system(.caption2, design: .rounded).weight(.black))
-                                    .foregroundColor(LuxuryTheme.gold400)
-                                    .tracking(1.2)
-                                    .lineLimit(1)
-                            }
-                            .frame(minHeight: 44)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.pressable(scale: 0.96))
-                        // Two 44 pt buttons + spacing on each side stay free.
-                        .frame(maxWidth: max(viewport.width - 2 * (20 + 44 + 10 + 44 + 8), 100))
-                        .accessibilityElement(children: .combine)
-                        .accessibilityAddTraits(.isHeader)
-                        .accessibilityHint("Premenovať zostavu")
-                        .accessibilityIdentifier("canvas.rename")
-                    }
-
-                    statusPill
-                    screenSleepGuard
-
-                    Spacer()
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, max(geo.safeAreaInsets.top, 54))
-                .frame(width: viewport.width, height: viewport.height)
+                topBar(width: viewport.width, top: max(geo.safeAreaInsets.top, 54))
+                    .frame(width: viewport.width, height: viewport.height)
 
                 // "Figúra zmazaná · Vrátiť" above the floating controls
                 if let pending = pendingDelete {
@@ -517,6 +409,10 @@ struct RoutineCanvasView: View {
         // camera and tab bar column of an iPhone Duo, the Dynamic Island of an iPhone held sideways). The velvet
         // still reaches under it.
         .ignoresSafeArea(edges: .vertical)
+    }
+
+    var body: some View {
+        canvasScreen
         .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
 
@@ -838,6 +734,127 @@ struct RoutineCanvasView: View {
             guard isShared else { return }
             realtimeManager.connect(to: routine.id, userName: userName)
         }
+    }
+
+    /// Drawing and AirPlay on the left, "+ Figúra" in the middle, the view options on the right, `bottom` points
+    /// above the bottom of the screen.
+    private func floatingControls(bottom: CGFloat) -> some View {
+        VStack {
+            Spacer()
+
+            HStack(alignment: .bottom) {
+                VStack(spacing: 12) {
+                    airPlayButton
+
+                    LiquidGlassCircleButton(
+                        icon: isDrawingMode ? "pencil.line" : "pencil",
+                        label: isDrawingMode ? String(localized: "Ukončiť kreslenie") : String(localized: "Kresliť po parkete"),
+                        isActive: isDrawingMode,
+                        activeColor: LuxuryTheme.latinCrimson
+                    ) {
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { isDrawingMode.toggle() }
+                    }
+                    .accessibilityIdentifier("canvas.draw")
+
+                    if isDrawingMode && !sketch.isEmpty {
+                        LiquidGlassCircleButton(icon: "arrow.uturn.backward", label: String(localized: "Vrátiť ťah"), size: 38) {
+                            withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) { _ = sketch.popLast() }
+                            saveSketch()
+                        }
+                        .transition(.scale.combined(with: .opacity))
+                        LiquidGlassCircleButton(icon: "trash", label: String(localized: "Zmazať kresbu"), size: 38) {
+                            confirmClearSketch = true
+                        }
+                        .transition(.scale.combined(with: .opacity))
+                    }
+                }
+
+                Spacer()
+
+                if isDrawingMode {
+                    sketchColorPicker
+                        .transition(.scale(scale: 0.8).combined(with: .opacity))
+                } else {
+                    addFigureButton
+                        .accessibilityIdentifier("canvas.addFigure")
+                        .transition(.scale(scale: 0.8).combined(with: .opacity))
+                }
+
+                Spacer()
+
+                VStack(spacing: 12) {
+                    LiquidGlassCircleButton(icon: "scope", label: String(localized: "Vycentrovať figúry")) {
+                        fitAllNodes()
+                    }
+                    .accessibilityIdentifier("canvas.fit")
+                    viewOptionsMenu
+                        .accessibilityIdentifier("canvas.viewOptions")
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, bottom)
+            .animation(.spring(response: 0.32, dampingFraction: 0.8), value: isDrawingMode)
+        }
+    }
+
+    /// Back, the routine's name with the live status under it, and the "more" menu, `top` points below the top of the
+    /// screen. `width` is the canvas's, so the name keeps clear of the buttons on both sides.
+    private func topBar(width: CGFloat, top: CGFloat) -> some View {
+        VStack(spacing: 10) {
+            // Buttons sit on the edges; the title is laid over the middle, so it is centred on the
+            // screen (and with the status pill) no matter how many buttons each side has.
+            HStack(alignment: .center, spacing: 10) {
+                LiquidGlassCircleButton(icon: "chevron.left", label: String(localized: "Späť")) {
+                    if let onBack { onBack() } else { dismiss() }
+                }
+                .accessibilityIdentifier("canvas.back")
+
+                Spacer(minLength: 0)
+
+                moreMenu
+                    .accessibilityIdentifier("canvas.more")
+            }
+            .overlay {
+                // Tapping the title renames the routine.
+                Button {
+                    renameText = routine.name
+                    showRename = true
+                } label: {
+                    VStack(spacing: 2) {
+                        HStack(spacing: 4) {
+                            Text(routine.name)
+                                .font(.system(.subheadline, design: .rounded).weight(.bold))
+                                .foregroundColor(.white)
+                                .lineLimit(1)
+                            Image(systemName: "pencil")
+                                .font(.caption2.weight(.bold))
+                                .foregroundColor(Color.textSecondary)
+                        }
+                        Text(DanceNames.display(routine.danceName).uppercased())
+                            .font(.system(.caption2, design: .rounded).weight(.black))
+                            .foregroundColor(LuxuryTheme.gold400)
+                            .tracking(1.2)
+                            .lineLimit(1)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.pressable(scale: 0.96))
+                // Two 44 pt buttons + spacing on each side stay free.
+                .frame(maxWidth: max(width - 2 * (20 + 44 + 10 + 44 + 8), 100))
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityHint("Premenovať zostavu")
+                .accessibilityIdentifier("canvas.rename")
+            }
+
+            statusPill
+            screenSleepGuard
+
+            Spacer()
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, top)
     }
 
     private var statusPill: some View {
@@ -1241,3 +1258,4 @@ private struct DeleteFigureAlert: ViewModifier {
         }
     }
 }
+
