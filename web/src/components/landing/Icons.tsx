@@ -41,6 +41,23 @@ export const IconVideo = (p: SVGProps<SVGSVGElement>) => (
   </Icon>
 )
 
+export const IconCompare = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <rect x="2.5" y="6" width="8.5" height="12" rx="2" />
+    <rect x="13" y="6" width="8.5" height="12" rx="2" />
+    <path d="m5.6 10 2.6 2-2.6 2Z" fill="currentColor" />
+    <path d="m16.1 10 2.6 2-2.6 2Z" fill="currentColor" />
+  </Icon>
+)
+
+export const IconScissors = (p: SVGProps<SVGSVGElement>) => (
+  <Icon {...p}>
+    <circle cx="6" cy="6.5" r="2.8" />
+    <circle cx="6" cy="17.5" r="2.8" />
+    <path d="M8.4 8 20 17M8.4 16 20 7" />
+  </Icon>
+)
+
 export const IconCalendar = (p: SVGProps<SVGSVGElement>) => (
   <Icon {...p}>
     <rect x="3" y="5" width="18" height="16" rx="3" />

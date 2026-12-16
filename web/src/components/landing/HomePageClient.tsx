@@ -1,7 +1,6 @@
 'use client'
 
 import type { ComponentType, SVGProps } from 'react'
-import Image from 'next/image'
 import { useDocumentTitle, useLanguage, type Locale } from '@/components/LanguageProvider'
 import LandingNavbar from '@/components/landing/LandingNavbar'
 import AppStoreButton from '@/components/landing/AppStoreButton'
@@ -15,10 +14,13 @@ import Faq from '@/components/landing/Faq'
 import DownloadCTA from '@/components/landing/DownloadCTA'
 import LandingFooter from '@/components/landing/LandingFooter'
 import {
+  IconCompare,
   IconNoAds,
   IconOffline,
   IconPeople,
+  IconScissors,
   IconShield,
+  IconTrophy,
   IconVideo,
 } from '@/components/landing/Icons'
 import { SCREENS } from '@/lib/site'
@@ -181,22 +183,19 @@ const VIDEO_TOOLS_BY_LOCALE = {
       eyebrow: 'VIDEO DUEL',
       title: 'Tvoje video vedľa vzoru',
       text: 'Pusti si svoje video z tréningu a vzor naraz, spomaľ ich na kritický krok a zapni si priesvitný vzor alebo olovnicu.',
-      image: '/images/iphone_filming_parquet.jpg',
-      imageAlt: 'iPhone na parkete natáčajúci tanečný pár počas tréningu',
+      icon: IconCompare,
     },
     {
       eyebrow: 'STRIH LEKCIE',
       title: 'Hodinové video rozdelené na figúry',
       text: 'Dlhé video z lekcie si v aplikácii rozstriháš na jednotlivé figúry a uložíš priamo k svojej zostave na parkete.',
-      image: '/images/training_couple.jpg',
-      imageAlt: 'Tanečný pár na parkete prezerá rozstrihané figúry v iPhone',
+      icon: IconScissors,
     },
     {
       eyebrow: 'SÚŤAŽNÝ DEŇ',
       title: 'Rýchla príprava pred kolom',
       text: 'V deň súťaže máš tance zoradené v poradí a pri každom svoje Top 3 od trénera, ktoré si prečítaš za 10 sekúnd pred nástupom na parket.',
-      image: '/images/competition_candid.jpg',
-      imageAlt: 'Tanečný pár so štartovým číslom 42 pred nástupom na súťažný parket SZTŠ',
+      icon: IconTrophy,
     },
   ],
   en: [
@@ -204,25 +203,22 @@ const VIDEO_TOOLS_BY_LOCALE = {
       eyebrow: 'VIDEO DUEL',
       title: 'Your clip next to a reference',
       text: 'Play your practice clip alongside a reference video in sync, slow down a critical beat, and overlay a ghost reference or plumb line.',
-      image: '/images/iphone_filming_parquet.jpg',
-      imageAlt: 'iPhone filming a ballroom couple on the practice floor',
+      icon: IconCompare,
     },
     {
       eyebrow: 'LESSON SPLITTER',
       title: 'An hour-long lesson cut into figures',
       text: 'Split a long private-lesson video right inside Encore into individual figures and attach each clip straight to your floor routine.',
-      image: '/images/training_couple.jpg',
-      imageAlt: 'Ballroom couple reviewing split figure clips on an iPhone',
+      icon: IconScissors,
     },
     {
       eyebrow: 'COMPETITION DAY',
       title: '10-second prep before every round',
       text: 'On competition day your dances are lined up in order with your coach’s Top 3 cues under each dance, ready to glance at right before stepping on the floor.',
-      image: '/images/competition_candid.jpg',
-      imageAlt: 'Ballroom couple wearing competition number 42 before stepping onto the floor',
+      icon: IconTrophy,
     },
   ],
-} as const
+} satisfies Record<Locale, { eyebrow: string; title: string; text: string; icon: Icon }[]>
 
 const STEPS_BY_LOCALE = {
   sk: [
@@ -290,18 +286,6 @@ export default function HomePageClient() {
                 }}
               />
             ))}
-          </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.07] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_38%,black_15%,transparent_82%)]"
-          >
-            <Image
-              src="/images/hero_ballroom_floor.jpg"
-              alt=""
-              fill
-              sizes="100vw"
-              className="object-cover object-center mix-blend-luminosity"
-            />
           </div>
 
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-28 sm:px-6 sm:pt-36 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12 lg:pb-24">
@@ -427,18 +411,12 @@ export default function HomePageClient() {
               {VIDEO_TOOLS_BY_LOCALE[locale].map((tool, index) => (
                 <Reveal key={tool.eyebrow} delay={index * 90}>
                   <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.07] transition hover:border-[#FFE088]/30">
-                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#140206]">
-                      <Image
-                        src={tool.image}
-                        alt={tool.imageAlt}
-                        fill
-                        sizes="(min-width: 768px) 360px, 92vw"
-                        className="object-cover transition duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
-                      />
+                    <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden border-b border-white/10 bg-[radial-gradient(85%_70%_at_50%_42%,#6E0819_0%,#42040E_58%,#1E0207_100%)]">
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#140206]/85 via-[#140206]/20 to-transparent"
+                        className="absolute h-36 w-36 rounded-full border border-[#FFE088]/15 transition duration-500 group-hover:scale-110 motion-reduce:transition-none"
                       />
+                      <tool.icon className="relative h-16 w-16 text-[#FFE088] transition duration-500 group-hover:scale-105 motion-reduce:transition-none" />
                       <p className="absolute bottom-3 left-5 font-rounded text-[11px] font-black uppercase tracking-[0.14em] text-[#FFE088]">
                         {tool.eyebrow}
                       </p>
