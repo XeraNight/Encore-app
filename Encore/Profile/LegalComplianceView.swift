@@ -112,6 +112,7 @@ public struct LegalComplianceView: View {
                 • Rok narodenia (len rok, nie dátum): ak môžeš mať menej ako 16 rokov, pri registrácii súhlasí rodič a ostatní ťa nájdu len podľa ID tanečníka alebo QR kódu, nie podľa mena. Právny základ: plnenie zmluvy a čl. 8 GDPR.
                 • Tanečné materiály: zostavy, choreografie, vlastné poznámky a nahrávky figúr. Vidíš ich len ty a ľudia, s ktorými ich sám zdieľaš.
                 • Záloha denníka, plánu a poznámok: text zápisov z Denníka, Plánu a poznámok z Domova ukladáme na server, aby si ich dostal späť na novom iPhone. Z toho istého dôvodu ukladáme aj kópie tvojich hlasových poznámok, v súkromnom úložisku Encore; zmažú sa, keď zmažeš poznámku alebo účet. Videá a fotky ostávajú v iPhone. Vidíš ich len ty.
+                • Diktovanie: keď niečo namiesto písania nadiktuješ, reč prevádza na text rozpoznávanie reči od Apple a zvuk pri tom môže spracovať Apple na svojich serveroch. Encore ten zvuk neukladá, uloží sa len text.
                 • Tréningové videá a porovnanie so vzorom: videá sú v tvojich Fotkách. Čiary a sklon v porovnaní kreslíš sám; appka nerozpoznáva postavu ani tvár a videá nepoužíva na biometrickú identifikáciu.
                 • Súťažné dáta z verejného systému KSIS (szts.ksis.eu), ktoré si uložíš zo stránky KSIS otvorenej v appke: kto si v KSIS (osobné číslo z preukazu, meno, klub, triedy), tvoje páry a pri tvojich súťažiach trieda, body, finále a výsledky.
                 """)
