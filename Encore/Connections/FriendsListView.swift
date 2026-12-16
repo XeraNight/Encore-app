@@ -54,15 +54,15 @@ struct FriendsListView: View {
             EllegancePageBackground()
 
             ScrollView(showsIndicators: false) {
-                // On the open iPhone Duo the QR buttons, tabs and search stand on the left, the people on the right.
-                WideColumns(alignment: .leading, spacing: 16) {
+                // A few people do not fill two columns: on the open iPhone Duo the page stays one column in the middle.
+                VStack(alignment: .leading, spacing: 16) {
                     quickActions
                     tabsBar
                     if showsSearch { searchBar }
-                } trailing: {
                     if connectionManager.loadFailed { staleNote }
                     tabContent
                 }
+                .readableWidth()
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
                 .padding(.bottom, 120)   // clear of the tab bar
