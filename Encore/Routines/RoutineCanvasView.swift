@@ -72,27 +72,28 @@ struct RoutineCanvasView: View {
         max(fitScale(for: viewport) * 0.72, 0.2)
     }
 
-    /// Room taken by the top bar (title, live status) and by the floating controls with "+ Figúra".
-    /// A fitted floor sits between them, so no wall label hides under a button.
-    private static let reservedTop: CGFloat = 150
-    private static let reservedBottom: CGFloat = 160
-    private static var fitShiftY: CGFloat { (reservedTop - reservedBottom) / 2 }
-    /// The floating controls sit just above the tab bar, not high over it.
-    private static func controlsBottom(_ safeAreaBottom: CGFloat) -> CGFloat { max(safeAreaBottom + 66, 100) }
+    /// Where the buttons sit, from the safe area the system leaves the canvas (nil until it is measured).
+    private var edges: CanvasEdges { CanvasEdges(safeArea: safeArea ?? EdgeInsets()) }
+    /// Room taken by the top bar (title, live status) and by the floating controls with "+ Figúra", from the screen
+    /// edge. A fitted floor sits between them, so no wall label hides under a button.
+    private var reservedTop: CGFloat { edges.top + 96 }
+    private var reservedBottom: CGFloat { edges.bottom + 60 }
+    private var fitShiftY: CGFloat { (reservedTop - reservedBottom) / 2 }
 
     /// Scale at which the whole floor just fits the screen (used by the "fit" buttons).
     private func fitScale(for viewport: CGSize) -> CGFloat {
         // Before the first measurement the size is zero and the minimums below hold.
         let availableW = max(viewport.width - 24, 280)
-        let availableH = max(viewport.height - Self.reservedTop - Self.reservedBottom, 320)
+        let availableH = max(viewport.height - reservedTop - reservedBottom, 320)
         let fit = min(availableW / contentWidth, availableH / contentHeight)
         return max(fit, 0.35)
     }
     
     @State private var translation: CGSize = .zero
     @State private var scale: CGFloat = 0.42
-    @State private var hasInitializedView: Bool = false
+    @State private var floorMovedByHand = false
     @State private var viewportSize: CGSize = .zero
+    @State private var safeArea: EdgeInsets?
     @State private var activelyDraggedNodeIDs: Set<UUID> = []
     @State private var activePan: CGSize = .zero
     @State private var activeZoom: CGFloat = 1.0
@@ -192,6 +193,7 @@ struct RoutineCanvasView: View {
                             scale: effectiveScale
                         )
                         activePan = .zero
+                        floorMovedByHand = true
                     },
                     onPinchChanged: { zoomFactor in
                         guard !isDrawingMode else { return }
@@ -208,6 +210,7 @@ struct RoutineCanvasView: View {
                             scale: clamped
                         )
                         activeZoom = 1.0
+                        floorMovedByHand = true
                     }
                 )
                 .frame(width: viewport.width, height: viewport.height)
@@ -334,11 +337,11 @@ struct RoutineCanvasView: View {
                 .clipped()
                 
                 // ── 3. Floating controls: drawing + AirPlay left, "+ Figúra" centre, view options right ──
-                floatingControls(bottom: Self.controlsBottom(geo.safeAreaInsets.bottom))
+                floatingControls
                     .frame(width: viewport.width, height: viewport.height)
 
                 // ── 4. Top bar: back, title + live status, QR and more ──
-                topBar(width: viewport.width, top: max(geo.safeAreaInsets.top, 54))
+                topBar(width: viewport.width)
                     .frame(width: viewport.width, height: viewport.height)
 
                 // "Figúra zmazaná · Vrátiť" above the floating controls
@@ -362,7 +365,7 @@ struct RoutineCanvasView: View {
                         }
                         .padding(.horizontal, 18)
                         .glassEffect(.regular, in: .capsule)
-                        .padding(.bottom, Self.controlsBottom(geo.safeAreaInsets.bottom) + 62)
+                        .padding(.bottom, edges.bottom + 62)
                     }
                     .frame(width: viewport.width, height: viewport.height)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -377,7 +380,7 @@ struct RoutineCanvasView: View {
                             .padding(.horizontal, 16)
                             .padding(.vertical, 10)
                             .glassEffect(.regular, in: .capsule)
-                            .padding(.top, max(geo.safeAreaInsets.top, 54) + 88)
+                            .padding(.top, edges.top + 88)
                         Spacer()
                     }
                     .frame(width: viewport.width, height: viewport.height)
@@ -388,18 +391,13 @@ struct RoutineCanvasView: View {
             .frame(width: viewport.width, height: viewport.height)
             .onAppear {
                 viewportSize = geo.size
-                // Without a measured size the first fit waits for onChange below.
-                if !hasInitializedView, geo.size.width > 0, geo.size.height > 0 {
-                    hasInitializedView = true
-                    fitBallroomFloor(in: geo.size, animated: false)
-                }
+                fitWhileUntouched()
             }
             .onChange(of: geo.size) { oldSize, newSize in
                 guard newSize.width > 0, newSize.height > 0 else { return }
                 viewportSize = newSize
-                if !hasInitializedView {
-                    hasInitializedView = true
-                    fitBallroomFloor(in: newSize, animated: false)
+                if !floorMovedByHand {
+                    fitWhileUntouched()
                 } else if abs(oldSize.width - newSize.width) > 5 || abs(oldSize.height - newSize.height) > 5 {
                     translation = clampedTranslation(translation, viewportSize: newSize, scale: scale)
                 }
@@ -409,6 +407,16 @@ struct RoutineCanvasView: View {
         // camera and tab bar column of an iPhone Duo, the Dynamic Island of an iPhone held sideways). The velvet
         // still reaches under it.
         .ignoresSafeArea(edges: .vertical)
+        .background {
+            // The canvas reaches under the top and bottom, so its own geometry says nothing about them; a plain
+            // view behind it still gets the real safe area (without the keyboard of a figure's note).
+            Color.clear
+                .ignoresSafeArea(.keyboard)
+                .onGeometryChange(for: EdgeInsets.self) { $0.safeAreaInsets } action: { insets in
+                    safeArea = insets
+                    fitWhileUntouched()
+                }
+        }
     }
 
     var body: some View {
@@ -736,9 +744,8 @@ struct RoutineCanvasView: View {
         }
     }
 
-    /// Drawing and AirPlay on the left, "+ Figúra" in the middle, the view options on the right, `bottom` points
-    /// above the bottom of the screen.
-    private func floatingControls(bottom: CGFloat) -> some View {
+    /// Drawing and AirPlay on the left, "+ Figúra" in the middle, the view options on the right.
+    private var floatingControls: some View {
         VStack {
             Spacer()
 
@@ -791,15 +798,16 @@ struct RoutineCanvasView: View {
                         .accessibilityIdentifier("canvas.viewOptions")
                 }
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, bottom)
+            .padding(.leading, edges.leadingPadding)
+            .padding(.trailing, edges.trailingPadding)
+            .padding(.bottom, edges.bottom)
             .animation(.spring(response: 0.32, dampingFraction: 0.8), value: isDrawingMode)
         }
     }
 
-    /// Back, the routine's name with the live status under it, and the "more" menu, `top` points below the top of the
-    /// screen. `width` is the canvas's, so the name keeps clear of the buttons on both sides.
-    private func topBar(width: CGFloat, top: CGFloat) -> some View {
+    /// Back, the routine's name with the live status under it, and the "more" menu. `width` is the canvas's, so the
+    /// name keeps clear of the buttons on both sides.
+    private func topBar(width: CGFloat) -> some View {
         VStack(spacing: 10) {
             // Buttons sit on the edges; the title is laid over the middle, so it is centred on the
             // screen (and with the status pill) no matter how many buttons each side has.
@@ -841,7 +849,8 @@ struct RoutineCanvasView: View {
                 }
                 .buttonStyle(.pressable(scale: 0.96))
                 // Two 44 pt buttons + spacing on each side stay free.
-                .frame(maxWidth: max(width - 2 * (20 + 44 + 10 + 44 + 8), 100))
+                .frame(maxWidth: max(
+                    width - 2 * (max(edges.leadingPadding, edges.trailingPadding) + 44 + 10 + 44 + 8), 100))
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityHint("Premenovať zostavu")
@@ -853,8 +862,9 @@ struct RoutineCanvasView: View {
 
             Spacer()
         }
-        .padding(.horizontal, 20)
-        .padding(.top, top)
+        .padding(.leading, edges.leadingPadding)
+        .padding(.trailing, edges.trailingPadding)
+        .padding(.top, edges.top)
     }
 
     private var statusPill: some View {
@@ -1104,13 +1114,22 @@ struct RoutineCanvasView: View {
         SupabaseSyncManager.shared.syncRoutineOnBackground(routine)
     }
     
+    /// Fits the floor between the buttons once the canvas size and the safe area are known, and again when either
+    /// changes (the safe area settles a moment after the canvas opens, the iPhone turns or folds) until a finger moves
+    /// the floor. Not while a figure's note is written: the tab bar hides then, and the floor would jump behind it.
+    private func fitWhileUntouched() {
+        guard !floorMovedByHand, !figureIsWriting, safeArea != nil, viewportSize.width > 0, viewportSize.height > 0
+        else { return }
+        fitBallroomFloor(in: viewportSize, animated: false)
+    }
+
     /// Fits the entire ballroom floor within the user's viewport with comfortable padding,
     /// ensuring the full wooden floor, golden outer border, and left/right wall markings are immediately visible.
     private func fitBallroomFloor(in viewport: CGSize, animated: Bool = true) {
         guard viewport.width > 0, viewport.height > 0 else { return }
         let targetScale = fitScale(for: viewport)
         
-        let centred = CGSize(width: 0, height: Self.fitShiftY)
+        let centred = CGSize(width: 0, height: fitShiftY)
         if animated {
             withAnimation(.spring(response: 0.38, dampingFraction: 0.75)) {
                 scale = targetScale
@@ -1141,7 +1160,7 @@ struct RoutineCanvasView: View {
         let boundsWidth  = max(maxX - minX + 60, contentWidth)
         let boundsHeight = max(maxY - minY + 60, contentHeight)
         let availableWidth  = max(viewportSize.width  - 24,  280)
-        let availableHeight = max(viewportSize.height - Self.reservedTop - Self.reservedBottom, 320)
+        let availableHeight = max(viewportSize.height - reservedTop - reservedBottom, 320)
         let targetScale = min(max(min(availableWidth / boundsWidth, availableHeight / boundsHeight), minS), maxScale)
         
         withAnimation(.spring(response: 0.38, dampingFraction: 0.75)) {
@@ -1149,7 +1168,7 @@ struct RoutineCanvasView: View {
             translation = clampedTranslation(
                 CGSize(
                     width:  CGFloat(1500.0 - centerX) * targetScale,
-                    height: CGFloat(1500.0 - centerY) * targetScale + Self.fitShiftY
+                    height: CGFloat(1500.0 - centerY) * targetScale + fitShiftY
                 ),
                 viewportSize: viewportSize,
                 scale: targetScale
@@ -1259,3 +1278,25 @@ private struct DeleteFigureAlert: ViewModifier {
     }
 }
 
+/// How far the canvas's floating buttons sit from each edge of the screen: 20 points from a bare edge, and 8 points
+/// clear of whatever the system holds there (the status bar, the home indicator, the tab bar, the side column of an
+/// iPhone Duo), so the gap looks the same all round.
+private struct CanvasEdges {
+    private static let bareEdge: CGFloat = 20
+    private static let besideSystem: CGFloat = 8
+
+    /// From the top and bottom of the screen (the canvas reaches under both).
+    let top: CGFloat
+    let bottom: CGFloat
+    /// Inside the side safe area, which the canvas keeps clear of.
+    let leadingPadding: CGFloat
+    let trailingPadding: CGFloat
+
+    init(safeArea: EdgeInsets) {
+        func fromEdge(_ inset: CGFloat) -> CGFloat { max(Self.bareEdge, inset + Self.besideSystem) }
+        top = fromEdge(safeArea.top)
+        bottom = fromEdge(safeArea.bottom)
+        leadingPadding = fromEdge(safeArea.leading) - safeArea.leading
+        trailingPadding = fromEdge(safeArea.trailing) - safeArea.trailing
+    }
+}
