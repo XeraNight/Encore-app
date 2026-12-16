@@ -10,11 +10,21 @@ interface AudienceItem {
   label: string
   eyebrow: string
   title: string
-  /** A loop in /video/promo (.webm, .mp4 and the .jpg poster), 960 × 720. */
-  video: string
+  video: PromoLoop
   videoAlt: string
   points: string[]
 }
+
+/** A loop in /video/promo (.webm, .mp4 and the .jpg poster); its size also shapes the frame around it. */
+interface PromoLoop {
+  src: string
+  width: number
+  height: number
+}
+
+// Both made in Raylight. The metronome clip is shown whole, so its "Made in Raylight" badge is never half cut off.
+const METRONOME_LOOP: PromoLoop = { src: '/video/promo/metronome', width: 1280, height: 720 }
+const ROUTINE_LOOP: PromoLoop = { src: '/video/promo/routine', width: 960, height: 720 }
 
 const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
   sk: [
@@ -23,7 +33,7 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       label: 'Tanečník',
       eyebrow: 'SAMOTRÉNING A LEKCIE',
       title: 'Vieš, na čom pracuješ. Každý týždeň.',
-      video: '/video/promo/metronome',
+      video: METRONOME_LOOP,
       videoAlt: 'Knižnica figúr a metronóm v aplikácii Encore',
       points: [
         'Rýchly zápis po lekcii (Text, Hlas, Kamera) rovno k vybranému tancu v Denníku.',
@@ -36,7 +46,7 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       label: 'Pár',
       eyebrow: 'TANEČNÝ PÁR A KSIS',
       title: 'Tanečný pár. Každý vo svojom mobile.',
-      video: '/video/promo/routine',
+      video: ROUTINE_LOOP,
       videoAlt: 'Zostava na 2D parkete v aplikácii Encore',
       points: [
         'Spojenie si môžeš označiť ako Pár (partner to potvrdí vo svojom Encore).',
@@ -50,7 +60,7 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       label: 'Dancer',
       eyebrow: 'SOLO PRACTICE & LESSONS',
       title: 'Know what you’re working on. Every week.',
-      video: '/video/promo/metronome',
+      video: METRONOME_LOOP,
       videoAlt: 'Figure library and metronome in the Encore app',
       points: [
         '1-tap post-lesson capture (Text, Voice, Camera) tagged directly to the right dance in your Journal.',
@@ -63,7 +73,7 @@ const AUDIENCES_BY_LOCALE: Record<Locale, AudienceItem[]> = {
       label: 'Couple',
       eyebrow: 'PARTNERSHIP & KSIS',
       title: 'One couple. Each on their own iPhone.',
-      video: '/video/promo/routine',
+      video: ROUTINE_LOOP,
       videoAlt: 'A routine on the 2D floor in the Encore app',
       points: [
         'Link your partnership directly in Encore (confirmed by your partner in their app).',
@@ -151,8 +161,17 @@ export default function AudienceTabs() {
             ))}
           </ul>
         </div>
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[16px] border border-white/10 bg-[#140206]">
-          <LoopVideo key={audience.video} src={audience.video} width={960} height={720} alt={audience.videoAlt} />
+        <div
+          className="relative w-full overflow-hidden rounded-[16px] border border-white/10 bg-[#140206]"
+          style={{ aspectRatio: `${audience.video.width} / ${audience.video.height}` }}
+        >
+          <LoopVideo
+            key={audience.video.src}
+            src={audience.video.src}
+            width={audience.video.width}
+            height={audience.video.height}
+            alt={audience.videoAlt}
+          />
         </div>
       </div>
     </section>
