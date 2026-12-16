@@ -31,7 +31,7 @@ export default function PrivacyPageClient() {
                 Privacy Policy
               </h1>
               <p className="mt-2 text-xs text-white/60">
-                Last updated: December 14, 2026 • Version 1.3 (iOS / Web)
+                Last updated: December 16, 2026 • Version 1.4 (iOS / Web)
               </p>
               <p className="mt-3 rounded-xl border border-[#FFE088]/20 bg-white/[0.05] px-4 py-2.5 text-xs text-white/70">
                 English translation provided for convenience. In the event of any discrepancy, the Slovak version is legally binding.
@@ -64,13 +64,13 @@ export default function PrivacyPageClient() {
                   <strong>Dance materials &amp; routines:</strong> Routines, choreographies, personal notes, and figure recordings. Visible only to you and the people you explicitly share them with.
                 </li>
                 <li>
-                  <strong>Journal, Planner &amp; Notes backup:</strong> Text entries from your Journal (post-practice reflections), Planner (practices, competitions, weekly schedule, Top 3 priorities), and Home notes are stored on Supabase servers in the EU so they restore on a new iPhone. Videos, voice recordings, and photos remain on your iPhone. Only you can view them, and they are deleted with your account.
+                  <strong>Journal, Planner &amp; Notes backup:</strong> Text entries from your Journal (post-practice reflections), Planner (practices, competitions, weekly schedule, Top 3 priorities), and Home notes are stored on Supabase servers in the EU so they restore on a new iPhone. Videos and photos remain on your iPhone. Only you can view them, and they are deleted with your account.
                 </li>
                 <li>
                   <strong>Training videos &amp; reference comparison:</strong> Videos stay in your device’s Photos library. When comparing with a reference video, you draw alignment lines manually; the app does not detect bodies or faces, performs no biometric identification, and runs no automated posture analysis. Training videos are not uploaded to our servers.
                 </li>
                 <li>
-                  <strong>Microphone &amp; speech transcription:</strong> Spoken coach notes are transcribed into text using Apple’s speech recognition. Audio may be processed by Apple under Apple’s privacy policy. Encore never stores audio recordings on its servers — only the resulting note text is saved.
+                  <strong>Microphone, voice notes &amp; dictation:</strong> Recorded voice notes stay on your iPhone, and we keep copies in Encore’s private storage so they restore on a new iPhone; they are deleted when you delete the note or your account. When you dictate instead of typing, Apple’s speech recognition turns speech into text, and Apple may process the audio under its privacy policy. Encore does not store dictation audio; only the text is saved.
                 </li>
                 <li>
                   <strong>Public competition data (SZTŠ / ksis.eu):</strong> Public results from KSIS (szts.ksis.eu) that you save from a KSIS page opened inside the app: your KSIS identity (license number, name, club, classes), your partnerships, and for your competitions: class, points, finals, placements, and adjudicator recall marks. Names of other dancers and couples are not stored.
@@ -110,13 +110,13 @@ export default function PrivacyPageClient() {
               <p>
                 We do not store user profile photos or payment card details on our servers. Cloud video sharing is disabled in version 1; training videos remain strictly in Photos on your iPhone.
               </p>
-              <p>We use the following contracted processors to operate the service:</p>
+              <p>We use the following providers to operate the service:</p>
               <ul className="list-disc space-y-2 pl-5">
                 <li><strong>Supabase</strong> (Ireland, EU): user accounts, authentication, text backups, and TLS-encrypted database.</li>
-                <li><strong>Cloudflare</strong> (EU data centers): domain management and network security.</li>
-                <li><strong>Resend</strong> (Ireland, EU): sending verification code and password recovery emails.</li>
+                <li><strong>Cloudflare</strong> (EU data centers): domain management, network security, and storage of voice note copies (Cloudflare R2, in Europe).</li>
+                <li><strong>Resend</strong> (Plus Five Five, Inc.): sends sign-up confirmation and password recovery emails. It receives your email address and the message and stores them in the USA; the transfer is protected by EU Standard Contractual Clauses, the EU–US Data Privacy Framework, and a data processing agreement.</li>
                 <li><strong>Apple</strong> &amp; <strong>Google</strong>: Sign in with Apple or Google when chosen.</li>
-                <li><strong>Vercel</strong>: hosting and delivery of this website.</li>
+                <li><strong>Vercel</strong> (Vercel Inc., USA): hosts this website and the server that creates your Apple Wallet pass. When you add or refresh the pass, the app sends that server your sign-in token, and the server prepares the pass details from your account (such as name, club, and invitation QR code). When someone opens this website, Vercel processes technical visit data such as the IP address, and Vercel Web Analytics counts page visits without cookies (the app has no analytics). Data may be processed in the USA under the EU–US Data Privacy Framework.</li>
                 <li><strong>Formspree</strong>: processes messages sent through the contact form on this website (name, email, message).</li>
               </ul>
             </section>
@@ -124,7 +124,7 @@ export default function PrivacyPageClient() {
             <section className="space-y-3">
               <h2 className="text-lg font-semibold text-white">6. Public Sports Data (SZTŠ / ksis.eu)</h2>
               <p>
-                When you open a KSIS page inside the app, the page is sent to our server, which extracts only data relating to you: your KSIS identity (license number, name, club, and classes when you select yourself in the member list), your partnerships (including past ones), and for your competitions: class, points, finals, placements, and adjudicator recall marks. Names of other members and couples are never stored. Until verified by Encore or your verified partner, only you can view these results. You save partnerships with your partner’s consent and may remove any partnership and its results at any time. Once verified, connected dancers can view your class, points, and saved competitions only if you explicitly enable result sharing in Settings (disabled by default). Legal basis: legitimate interest (Art. 6(1)(f) GDPR), tracking your own athletic performance. The sole official and binding source of results is the Slovak DanceSport Federation (SZTŠ).
+                When you open a KSIS page inside the app, the page is sent to our server, which extracts only data relating to you: your KSIS identity (license number, name, club, and classes when you select yourself in the member list), your partnerships (including past ones), and for your competitions: class, points, finals, placements, and adjudicator recall marks. Names of other members and couples are never stored. You save partnerships with your partner’s consent and may remove any partnership and its results at any time. If you turn on Show my results to connections in Settings, people you are connected with see the class, points, and saved competitions of your couples. It is off by default. Legal basis: legitimate interest (Art. 6(1)(f) GDPR), tracking your own athletic performance. The sole official and binding source of results is the Slovak DanceSport Federation (SZTŠ).
               </p>
             </section>
 
@@ -140,7 +140,7 @@ export default function PrivacyPageClient() {
                     <strong>Download data (portability):</strong> Go to <strong>Profile → Settings → Download my data</strong> in Encore for an immediate copy of your stored records.
                   </li>
                   <li>
-                    <strong>Delete account (erasure):</strong> Go to <strong>Profile → Settings → Delete account and personal data</strong>. Your login credentials, text backups, routines, and profile are permanently removed from the database.
+                    <strong>Delete account (erasure):</strong> Go to <strong>Profile → Settings → Delete account and personal data</strong>. Your login credentials, text backups, voice note copies, routines, and profile are permanently removed.
                   </li>
                 </ul>
                 <div className="border-t border-[#D4AF37]/10 pt-2">
@@ -175,7 +175,7 @@ export default function PrivacyPageClient() {
                 Zásady ochrany osobných údajov (Privacy Policy)
               </h1>
               <p className="mt-2 text-xs text-white/60">
-                Posledná aktualizácia: 14. 12. 2026 • Verzia 1.3 (iOS / Web)
+                Posledná aktualizácia: 16. 12. 2026 • Verzia 1.4 (iOS / Web)
               </p>
             </div>
 
@@ -205,13 +205,13 @@ export default function PrivacyPageClient() {
                   <strong>Tanečné materiály a zostavy:</strong> Zostavy, choreografie, vlastné poznámky a nahrávky figúr. Vidí ich len používateľ a ľudia, s ktorými ich sám zdieľa.
                 </li>
                 <li>
-                  <strong>Záloha Denníka, Plánu a poznámok:</strong> Text zápisov z Denníka (reflexie po tréningu), Plánu (tréningy, súťaže, týždenný režim, Top 3 priority) a poznámok z Domova ukladáme na server Supabase v EÚ, aby sa vrátili na novom iPhone. Videá, hlasové poznámky a fotky ostávajú v iPhone. Vidí ich len používateľ a zmažú sa spolu s účtom.
+                  <strong>Záloha Denníka, Plánu a poznámok:</strong> Text zápisov z Denníka (reflexie po tréningu), Plánu (tréningy, súťaže, týždenný režim, Top 3 priority) a poznámok z Domova ukladáme na server Supabase v EÚ, aby sa vrátili na novom iPhone. Videá a fotky ostávajú v iPhone. Vidí ich len používateľ a zmažú sa spolu s účtom.
                 </li>
                 <li>
                   <strong>Tréningové videá a porovnanie so vzorom:</strong> Videá sú uložené vo Fotkách na zariadení používateľa. Pri porovnaní so vzorom kreslí čiary a sklon používateľ sám; aplikácia nerozpoznáva postavu ani tvár, videá nepoužíva na biometrickú identifikáciu a nevykonáva žiadnu automatickú analýzu postoja. Tréningové videá sa na servery neukladajú.
                 </li>
                 <li>
-                  <strong>Mikrofón a hlasový prepis:</strong> Hlasové pokyny trénera prepisuje do textu rozpoznávanie reči od Apple. Zvuk pri tom môže spracovať Apple podľa svojich zásad ochrany súkromia. Encore zvukové nahrávky na svoj server neukladá, uloží sa len výsledný text poznámky.
+                  <strong>Mikrofón, hlasové poznámky a diktovanie:</strong> Nahraté hlasové poznámky ostávajú v iPhone a ich kópie ukladáme v súkromnom úložisku Encore, aby sa vrátili na novom iPhone; zmažú sa, keď zmažete poznámku alebo účet. Keď niečo namiesto písania nadiktujete, reč prevádza na text rozpoznávanie reči od Apple a zvuk pri tom môže spracovať Apple podľa svojich zásad ochrany súkromia. Zvuk z diktovania Encore neukladá, uloží sa len text.
                 </li>
                 <li>
                   <strong>Verejné súťažné dáta (SZTŠ / ksis.eu):</strong> Súťažné dáta z verejného systému KSIS (szts.ksis.eu), ktoré si používateľ uloží zo stránky KSIS otvorenej v aplikácii: kto ste v KSIS (osobné číslo z preukazu, meno, klub, triedy), Vaše páry a pri Vašich súťažiach trieda, body, finále a výsledky vrátane krížikov porotcov. Mená ostatných tanečníkov a párov sa neukladajú.
@@ -251,13 +251,13 @@ export default function PrivacyPageClient() {
               <p>
                 Aplikácia na servery neukladá žiadne profilové fotky používateľov ani žiadne údaje o nákupoch a platbách. Zdieľanie videí je vo verzii 1 vypnuté; tréningové videá ostávajú výlučne vo Fotkách na Vašom iPhone.
               </p>
-              <p>Na prevádzku služby využívame týchto zmluvných spracovateľov:</p>
+              <p>Na prevádzku služby využívame týchto poskytovateľov:</p>
               <ul className="list-disc space-y-2 pl-5">
                 <li><strong>Supabase</strong> (Írsko, EÚ): používateľské účty, autentifikácia, textové zálohy a databáza so šifrovaním TLS.</li>
-                <li><strong>Cloudflare</strong> (dátové centrá v EÚ): správa domény a bezpečnosť sieťovej infraštruktúry.</li>
-                <li><strong>Resend</strong> (Írsko, EÚ): odosielanie e-mailov s overovacím kódom a obnovou hesla.</li>
+                <li><strong>Cloudflare</strong> (dátové centrá v EÚ): správa domény, bezpečnosť siete a úložisko kópií hlasových poznámok (Cloudflare R2, v Európe).</li>
+                <li><strong>Resend</strong> (Plus Five Five, Inc.): posiela e-maily na potvrdenie registrácie a obnovu hesla. Dostane od nás Vašu e-mailovú adresu a obsah správy a ukladá ich v USA; prenos chránia štandardné zmluvné doložky EÚ, rámec EU–US Data Privacy Framework a zmluva o spracovaní údajov.</li>
                 <li><strong>Apple</strong> a <strong>Google</strong>: prihlásenie cez Apple alebo Google, ak si ho zvolíte.</li>
-                <li><strong>Vercel</strong>: hosting a prevádzka tejto webovej stránky a anonymná technická prevádzka.</li>
+                <li><strong>Vercel</strong> (Vercel Inc., USA): prevádzkuje tento web a server, ktorý vytvára lístok do Apple Peňaženky. Keď si lístok pridávate alebo obnovujete, aplikácia mu pošle Váš prihlasovací token a server z Vášho účtu pripraví údaje na lístku (napríklad meno, klub a QR kód pozvánky). Keď niekto otvorí tento web, Vercel spracúva technické údaje o návšteve, ako je IP adresa, a Vercel Web Analytics počíta návštevy stránok bez cookies (aplikácia žiadnu analytiku nemá). Údaje môže spracúvať v USA a riadi sa rámcom EU–US Data Privacy Framework.</li>
                 <li><strong>Formspree</strong>: spracúva správy z kontaktného formulára na tejto webstránke (meno, e-mail, text správy).</li>
               </ul>
             </section>
@@ -265,7 +265,7 @@ export default function PrivacyPageClient() {
             <section className="space-y-3">
               <h2 className="text-lg font-semibold text-white">6. Verejné športové dáta (SZTŠ / ksis.eu)</h2>
               <p>
-                Keď v aplikácii otvoríte stránku KSIS, aplikácia ju pošle na náš server, ktorý z nej prečíta len údaje o Vás. Uloží: kto ste v KSIS (osobné číslo z preukazu, meno, klub a triedy, keď sa sami vyberiete v zozname členov), Vaše páry vrátane skončených a pri Vašich súťažiach triedu, body, finále, umiestnenia a krížiky porotcov. Mená ostatných členov a párov sa neukladajú. Kým Vás neoverí Encore alebo Váš overený partner či partnerka, tieto údaje vidíte len Vy. Páry ukladáte so súhlasom partnera alebo partnerky a každý pár aj s jeho výsledkami môžete kedykoľvek odstrániť. Ak ste overený a v nastaveniach zapnete ukazovanie výsledkov spojeniam, používatelia, s ktorými ste spojení, uvidia triedu, body a uložené súťaže Vašich párov (predvolene je to vypnuté). Právny základ: oprávnený záujem (čl. 6 ods. 1 písm. f GDPR), evidencia vlastnej športovej výkonnosti. Jediným oficiálnym a záväzným zdrojom výsledkov je Slovenský zväz tanečného športu (SZTŠ).
+                Keď v aplikácii otvoríte stránku KSIS, aplikácia ju pošle na náš server, ktorý z nej prečíta len údaje o Vás. Uloží: kto ste v KSIS (osobné číslo z preukazu, meno, klub a triedy, keď sa sami vyberiete v zozname členov), Vaše páry vrátane skončených a pri Vašich súťažiach triedu, body, finále, umiestnenia a krížiky porotcov. Mená ostatných členov a párov sa neukladajú. Páry ukladáte so súhlasom partnera alebo partnerky a každý pár aj s jeho výsledkami môžete kedykoľvek odstrániť. Ak v nastaveniach zapnete Ukazovať moje výsledky spojeniam, používatelia, s ktorými ste spojení, uvidia triedu, body a uložené súťaže Vašich párov. Predvolene je to vypnuté. Právny základ: oprávnený záujem (čl. 6 ods. 1 písm. f GDPR), evidencia vlastnej športovej výkonnosti. Jediným oficiálnym a záväzným zdrojom výsledkov je Slovenský zväz tanečného športu (SZTŠ).
               </p>
             </section>
 
@@ -281,7 +281,7 @@ export default function PrivacyPageClient() {
                     <strong>Stiahnutie dát (prenosnosť):</strong> V Encore prejdite do <strong>Profil → Nastavenia → Stiahnuť moje dáta</strong> pre okamžité stiahnutie kópie Vašich uložených údajov.
                   </li>
                   <li>
-                    <strong>Zmazanie účtu (právo na vymazanie):</strong> V Encore prejdite do <strong>Profil → Nastavenia → Zmazať účet a osobné dáta</strong>. Týmto krokom sa okamžite a trvalo vymažú Vaše prihlasovacie údaje, textové zálohy, choreografie a profil z databázy.
+                    <strong>Zmazanie účtu (právo na vymazanie):</strong> V Encore prejdite do <strong>Profil → Nastavenia → Zmazať účet a osobné dáta</strong>. Týmto krokom sa okamžite a trvalo vymažú Vaše prihlasovacie údaje, textové zálohy, kópie hlasových poznámok, choreografie a profil.
                   </li>
                 </ul>
                 <div className="border-t border-[#D4AF37]/10 pt-2">

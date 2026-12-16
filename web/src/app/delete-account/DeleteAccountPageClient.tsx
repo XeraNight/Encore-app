@@ -82,7 +82,7 @@ export default function DeleteAccountPageClient() {
                 <li>Your Supabase Auth login account (email, password, Apple / Google sign-in link).</li>
                 <li>Your dancer profile (name, club, birth year, Dancer ID).</li>
                 <li>All 2D dance floor routines and figures (routines, canvas nodes).</li>
-                <li>Cloud backups of your Journal, Planner, Top 3 priorities, voice note transcripts, and KSIS results.</li>
+                <li>Cloud backups of your Journal, Planner, Top 3 priorities, voice notes, and KSIS results.</li>
                 <li>Connections, invite tokens, and linked Apple Wallet pass registrations.</li>
               </ul>
             ) : (
