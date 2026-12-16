@@ -83,7 +83,7 @@ public struct CanvasRoutinesHubView: View {
                         if filteredRoutines.isEmpty {
                             emptyState
                         } else {
-                            // Two columns on the open iPhone Duo, one on a phone.
+                            // Two columns on the open iPhone Duo held sideways, one on a phone and with the Duo held upright.
                             WideGrid {
                                 ForEach(filteredRoutines) { routine in
                                     RoutineCard(routine: routine) {

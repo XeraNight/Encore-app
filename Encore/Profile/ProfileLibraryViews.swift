@@ -75,7 +75,7 @@ struct ProfileFiguresListView: View {
                         HomeSectionHeader(title: DanceNames.display(group.dance).uppercased(), count: group.figures.count)
                             .padding(.top, 12)
                             .padding(.horizontal, 4)
-                        WideGrid(phone: 1, wide: 3, spacing: 10) {
+                        WideGrid(minimumWidth: 240, spacing: 10) {
                             ForEach(group.figures) { figure in
                                 Button { selectedFigure = figure } label: { figureRow(figure) }
                                     .buttonStyle(.pressable(scale: 0.97))
@@ -229,7 +229,7 @@ struct ProfileMediaListView: View {
                     if nodesWithMedia.isEmpty && figuresWithMedia.isEmpty && dances.isEmpty {
                         ProfileEmptyState(icon: "tray", text: String(localized: "Zatiaľ tu nie sú videá ani poznámky."))
                     }
-                    // On the open iPhone Duo the groups stand two side by side, one under the other on a phone.
+                    // On the open iPhone Duo held sideways the groups stand two side by side, one under the other otherwise.
                     WideGrid(spacing: 22) {
                         if !nodesWithMedia.isEmpty {
                             HomeRowGroup(title: String(localized: "Z MOJICH ZOSTÁV")) {

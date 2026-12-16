@@ -99,7 +99,7 @@ struct VideoVaultView: View {
                         if filteredItems.isEmpty {
                             emptyVaultView
                         } else {
-                            WideGrid(phone: 2, wide: 4, spacing: 12, rowSpacing: 14) {
+                            WideGrid(minimumWidth: 150, spacing: 12, rowSpacing: 14) {
                                 ForEach(filteredItems) { entry in
                                     videoCard(for: entry)
                                         .transition(.scale(scale: 0.95).combined(with: .opacity))
