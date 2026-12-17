@@ -41,3 +41,10 @@ Každá obrazovka na webe aj v iOS aplikácii sa povinne riadi štandardom **§1
 2. **Malé kroky & Build:** Po každej úprave over build (`xcodebuild` pre iOS alebo `npm run build` pre web). Nikdy netvrď, že je hotovo, bez overenia buildu.
 3. **Nemazať ani nepremenovávať súbory ani targety** bez explicitného schválenia.
 4. **Vekslenie medzi nástrojmi:** [CLAUDE.md](file:///Users/jakub/Documents/Encore/CLAUDE.md) patrí Claudeovi, [GEMINI.md](file:///Users/jakub/Documents/Encore/GEMINI.md) patrí Gemini. Nemeň ani neprepísuj pravidlá určené pre Claude.
+5. **Stručnosť odpovedí:** Píš čo najkratšie a najstručnejšie (minimum textu, krátke odrážky bez zbytočnej omáčky).
+
+---
+
+## 📌 4. Pamäť a kontext pre budúce konverzácie
+
+* **Košice Grand Prix 2027 (`kosice-grandprix.com` / TK Ellegance):** Súčasný web klubu pre súťaž je staršia statická HTML/jQuery šablóna provizórne prečistená cez AI (bez bezpečnostných HTTP hlavičiek `HSTS`/`CSP`/`X-Frame-Options`, nedotiahnuté mikroanimácie). Po vydaní Encore má Jakub príležitosť navrhnúť trénerovi moderný, bezpečný web pre ročník 2027, prípadne ho prepojiť s Encore (partnerstvo/promovanie na domácej súťaži).

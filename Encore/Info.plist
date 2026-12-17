@@ -2,15 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
-	<key>CFBundleLocalizations</key>
-	<array>
-		<string>sk</string>
-		<string>en</string>
-	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Encore Dance</string>
 	<key>CFBundleExecutable</key>
@@ -19,6 +12,11 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>sk</string>
+		<string>en</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>Encore Dance</string>
 	<key>CFBundlePackageType</key>
@@ -52,16 +50,18 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>GIDClientID</key>
 	<string>390349651729-rbam5nu6pulablrmuolqdf8m0fr6ohak.apps.googleusercontent.com</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSCameraUsageDescription</key>
-	<string>Encore potrebuje prístup ku kamere na nahrávanie tréningových videí figúr a skenovanie QR kódov pozvánok.</string>
-	<key>NSFaceIDUsageDescription</key>
-	<string>Encore používa Face ID na odomknutie aplikácie a na potvrdenie citlivých krokov, napríklad zmazania účtu.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Encore si vytvorí vlastný karmínový kalendár Encore a pridáva doň tvoje tréningy a súťaže. Pracuje iba s udalosťami, ktoré sám vytvoril, ostatné nemení.</string>
 	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
 	<string>Encore pridá tvoje tréningy a súťaže do kalendára iba na tvoju žiadosť. Existujúce udalosti nečíta.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Encore potrebuje prístup ku kamere na nahrávanie tréningových videí figúr a skenovanie QR kódov pozvánok.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Encore používa Face ID na odomknutie aplikácie a na potvrdenie citlivých krokov, napríklad zmazania účtu.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Encore potrebuje prístup k mikrofónu na nahrávanie hlasových poznámok trénera a zachytenie zvuku k tréningovým videám.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
@@ -93,6 +93,8 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
